@@ -20,6 +20,7 @@ function fresh() {
     srs: { cards: {}, custom: [] }, // cardId -> { ease, interval, due, reps, lapses, at }
     exams: {},       // examId -> [{ at, score, max, sections }]
     streak: { last: null, count: 0, best: 0, days: {} }, // days: date -> activity count
+    daily: { goal: 5, learned: {} }, // word trainer: wordId -> date learned
   };
 }
 
@@ -29,6 +30,7 @@ function migrate(s) {
   out.settings = { ...f.settings, ...(s.settings || {}) };
   out.srs = { ...f.srs, ...(s.srs || {}) };
   out.streak = { ...f.streak, ...(s.streak || {}) };
+  out.daily = { ...f.daily, ...(s.daily || {}) };
   out.schema = SCHEMA;
   return out;
 }

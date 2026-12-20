@@ -6,6 +6,7 @@ import { conjugate, PERSONS } from './conjugate.js';
 import { LEVELS, SECTIONS, level } from '../data/levels.js';
 import VERBS from '../data/verbs.js';
 import INFO from '../data/info.js';
+import { WORDS, wordById } from '../data/words/index.js';
 
 const app = document.getElementById('app');
 
@@ -112,6 +113,14 @@ function bindQuiz(root, id, questions, onScore) {
 }
 
 // ---------- views ----------
+function homeDailyCard() {
+  const done = learnedToday(); const goal = store.get().daily.goal; const due = dueWordIds().length;
+  const w = nextNewWord();
+  return `<a class="card daily-home" href="#/daily" style="margin-top:12px">
+    <div class="row" style="padding:0"><div class="grow"><div class="muted small">📚 ${t('daily')} · ${done}/${goal}</div>
+    ${w && done < goal ? `<div class="big-word ${artClass(w.de)}" style="font-size:1.4rem">${esc(w.de)}</div><div class="muted small">${t('word_of_day')} →</div>` : `<div class="title" style="font-weight:800">${done >= goal ? t('goal_done') : t('start_learning')}</div>`}
+    </div>${due ? `<span class="chip">🔁 ${due}</span>` : ''}</div>${bar(Math.min(100, (done / goal) * 100))}</a>`;
+}
 function viewHome() {
   const s = store.get();
   const due = dueIds().length;
@@ -125,6 +134,7 @@ function viewHome() {
         <div class="stat"><b>✅ ${store.todayCount()}</b><span>${t('today_done')}</span></div>
       </div>
     </div>
+    ${homeDailyCard()}
     <div class="section-title"><h2>${t('levels')}</h2></div>
     <div class="grid">
       ${LEVELS.map((lv) => {
@@ -298,6 +308,7 @@ function startTimer(minutes, onEnd) {
 function allWords() {
   const map = {};
   LEVELS.forEach((lv) => lv.data.vocab.forEach((th) => th.words.forEach((w) => { map['v:' + plainWord(w[0])] = { de: w[0], en: w[1], bn: w[2], ex: w[3], lvl: lv.name }; })));
+  WORDS.forEach((w) => { map['w:' + w.id] = { de: w.de, en: w.en, bn: w.bn, ex: w.ex?.[0]?.[0] || (w.ex && w.ex['Präsens'] ? w.ex['Präsens'][0] : ''), lvl: (w.lvl || '').toUpperCase() }; });
   store.get().srs.custom.forEach((c) => { map[c.id] = { de: c.de, en: c.meaning, bn: c.meaning, ex: c.ex, lvl: '★' }; });
   return map;
 }
@@ -334,6 +345,7 @@ function viewVerbs(q = '') {
 }
 function viewVerb(inf) {
   const v = VERBS.find((x) => x.inf === inf); if (!v) return notFound();
+  if (v.ex) return `<section class="fade-in">${wordHead(v)}${wordDetail(v, { compact: false })}</section>`;
   const c = conjugate(v);
   return `<section class="fade-in"><div class="row" style="padding:0;gap:10px"><h1 style="margin:0">${esc(v.inf)}</h1>${say(v.inf)}</div><p class="muted">${esc(lang() === 'bn' ? v.bn : v.en)}</p>
     ${Object.entries(c).map(([tense, forms]) => `<h2>${tense}</h2><div class="tbl-wrap"><table class="tbl"><tbody>${forms.map((f, i) => `<tr><td class="muted">${PERSONS[i]}</td><td><b>${esc(f)}</b></td><td style="width:40px">${say(`${PERSONS[i].split('/')[0]} ${f}`)}</td></tr>`).join('')}</tbody></table></div>`).join('')}</section>`;
@@ -352,6 +364,7 @@ function buildIndex() {
     d.writing.forEach((r) => idx.push({ k: `${r.de} ${r.task}`, title: r.de, sub: `${lv.name} · ${t('writing')}`, href: `#/level/${lv.id}/writing/${r.id}` }));
     d.redemittel.forEach((r) => r.phrases.forEach((p) => idx.push({ k: p.join(' '), title: p[0], sub: `${lv.name} · ${t('redemittel')}`, href: `#/level/${lv.id}/redemittel/${r.id}` })));
   });
+  WORDS.forEach((w) => idx.push({ k: `${w.de} ${w.en} ${w.bn}`, title: w.de, sub: `${t('daily')} · ${meaning(w)}`, href: `#/daily/word/${encodeURIComponent(w.id)}` }));
   INFO.forEach((p) => idx.push({ k: `${p.de} ${p.title.bn} ${p.title.en} ${p.md}`, title: L(p.title), sub: t('info'), href: `#/info/${p.id}` }));
   VERBS.forEach((v) => idx.push({ k: `${v.inf} ${v.en} ${v.bn}`, title: v.inf, sub: t('verbs'), href: `#/verbs/${encodeURIComponent(v.inf)}` }));
   return idx;
@@ -385,6 +398,133 @@ function viewSettings() {
     <p class="muted small" style="text-align:center;margin-top:20px">Deutsch A2–B2 · v1.0</p></section>`;
 }
 
+
+// ---------- daily word trainer ----------
+const TENSE_BN = { 'Präsens': 'বর্তমান কাল', 'Präteritum': 'অতীত (লেখার ভাষায়)', 'Perfekt': 'অতীত (কথ্য ভাষায়)', 'Plusquamperfekt': 'অতীতের আগের অতীত', 'Futur I': 'ভবিষ্যৎ কাল', 'Konjunktiv II': 'কল্পনা / ভদ্র অনুরোধ' };
+const TENSE_EN = { 'Präsens': 'present', 'Präteritum': 'simple past (written)', 'Perfekt': 'past (spoken)', 'Plusquamperfekt': 'past perfect', 'Futur I': 'future', 'Konjunktiv II': 'conditional / polite' };
+const TYPE_LABEL = { v: 'Verb', n: 'Nomen', a: 'Adjektiv', x: 'Wort' };
+const meaning = (w) => (lang() === 'bn' ? w.bn || w.en : w.en || w.bn);
+const learnedMap = () => store.get().daily.learned;
+const learnedToday = () => Object.values(learnedMap()).filter((d) => d === store.today()).length;
+const nextNewWord = () => WORDS.find((w) => !learnedMap()[w.id]);
+const dueWordIds = () => dueIds().filter((id) => id.startsWith('w:') && wordById(id.slice(2)));
+const exLine = (e) => `<div class="ex-line">${say(e[0])}<div><div class="de">${esc(e[0])}</div>${e[1] || e[2] ? `<div class="tr">${esc(lang() === 'bn' ? e[1] || e[2] : e[2] || e[1])}</div>` : ''}</div></div>`;
+
+function wordHead(w) {
+  return `<div class="word-hero card"><div class="chips"><span class="chip">${TYPE_LABEL[w.t]}</span><span class="chip">${(w.lvl || '').toUpperCase()}</span>${w.theme ? `<span class="chip">${esc(w.theme)}</span>` : ''}</div>
+    <div class="row" style="padding:10px 0 0;gap:12px"><div class="big-word ${artClass(w.de)}">${esc(w.de)}</div>${say(w.t === 'v' ? w.inf : w.de)}</div>
+    <div class="meaning">${esc(meaning(w))}</div></div>`;
+}
+
+function wordDetail(w, { compact = false } = {}) {
+  let body = '';
+  if (w.t === 'v') {
+    const c = conjugate(w);
+    body = Object.entries(c).map(([tense, forms]) => {
+      const e = w.ex && w.ex[tense];
+      if (compact && !['Präsens', 'Präteritum', 'Perfekt', 'Futur I'].includes(tense)) return '';
+      return `<div class="card tense-card"><div class="tense-head"><b>${tense}</b><span class="muted small">${lang() === 'bn' ? TENSE_BN[tense] : TENSE_EN[tense]}</span></div>
+        <div class="forms">${forms.map((f, i) => `<div><span class="muted">${PERSONS[i]}</span> <b>${esc(f)}</b></div>`).join('')}</div>
+        ${e ? exLine(e) : ''}</div>`;
+    }).join('');
+  } else if (w.t === 'n') {
+    body = `<div class="card"><div class="forms forms-2"><div><span class="muted">Singular</span> <b class="${artClass(w.de)}">${esc(w.de)}</b></div><div><span class="muted">Plural</span> <b>${esc(w.pl || '–')}</b></div></div></div>
+      ${w.ex?.length ? `<div class="card" style="margin-top:10px">${w.ex.map(exLine).join('')}</div>` : ''}`;
+  } else if (w.t === 'a') {
+    body = `<div class="card"><div class="forms forms-3"><div><span class="muted">Positiv</span> <b>${esc(w.de)}</b></div><div><span class="muted">Komparativ</span> <b>${esc(w.comp)}</b></div><div><span class="muted">Superlativ</span> <b>${esc(w.sup)}</b></div></div></div>
+      ${w.ex?.length ? `<div class="card" style="margin-top:10px">${w.ex.map(exLine).join('')}</div>` : ''}`;
+  } else if (w.ex?.length) body = `<div class="card">${w.ex.map(exLine).join('')}</div>`;
+  const fam = w.fam?.length ? `<h3 style="margin-top:16px">${t('word_family')}</h3><div class="chips">${w.fam.map((f) => `<span class="chip">${esc(f)}</span>`).join('')}</div>` : '';
+  const own = localStorage.getItem('sent:' + w.id) || '';
+  const sentence = compact ? (own ? `<div class="tip" style="margin-top:12px">✍️ ${esc(own)}</div>` : '')
+    : `<h3 style="margin-top:16px">${t('own_sentence')}</h3><textarea class="input small-ta" data-sent="${esc(w.id)}" placeholder="${t('own_sentence_ph')}">${esc(own)}</textarea>`;
+  return `<div class="word-detail">${body}${fam}${sentence}</div>`;
+}
+
+function viewDaily() {
+  const d = store.get().daily;
+  const done = learnedToday(); const goal = d.goal;
+  const total = Object.keys(d.learned).length; const due = dueWordIds().length;
+  const next = nextNewWord();
+  const recent = Object.entries(d.learned).sort((a, b) => (a[1] < b[1] ? 1 : -1)).slice(0, 30).map(([id]) => wordById(id)).filter(Boolean);
+  return `<section class="fade-in"><h1>${t('daily')}</h1><p class="muted">${t('daily_sub')}</p>
+    <div class="card daily-hero"><div class="row" style="padding:0"><div class="grow"><div class="muted small">${t('new_today')}</div><div class="daily-count">${done} <span>/ ${goal}</span></div></div><div style="font-size:2.4rem">${done >= goal ? '🏆' : '🌱'}</div></div>
+      ${bar(Math.min(100, (done / goal) * 100))}
+      ${next ? `<a class="btn primary block" style="margin-top:14px" href="#/daily/learn">${done >= goal ? t('learn_more') : t('start_learning')} →</a>` : `<p class="muted">${t('all_learned')}</p>`}</div>
+    <div class="grid grid-2" style="margin-top:12px">
+      <a class="card tile" href="#/daily/review" style="--tc:var(--c-listening)"><div class="ic">🔁</div><h3>${t('review')}</h3><div class="count">${due} ${t('review_due')}</div></a>
+      <a class="card tile" href="#/flashcards" style="--tc:var(--c-vocab)"><div class="ic">🃏</div><h3>${t('flashcards')}</h3><div class="count">${t('all_cards')}</div></a>
+    </div>
+    <div class="card" style="margin-top:12px"><label class="lbl" style="margin-top:0">${t('daily_goal')}</label><div class="seg">${[5, 10, 15, 20].map((n) => `<button data-goal="${n}" class="${goal === n ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+    ${recent.length ? `<div class="section-title"><h2>${t('learned_words')} (${total})</h2></div><div class="chips">${recent.map((w) => `<a class="chip" href="#/daily/word/${encodeURIComponent(w.id)}">${esc(w.de)}</a>`).join('')}</div>` : ''}
+  </section>`;
+}
+
+let moreUntil = 0;
+function viewLearn() {
+  const done = learnedToday(); const goal = store.get().daily.goal;
+  const w = nextNewWord();
+  if (!w) return `<section class="fade-in"><div class="card empty"><div class="big">🎓</div>${t('all_learned')}</div></section>`;
+  if (done >= Math.max(goal, moreUntil) && done > 0) {
+    return `<section class="fade-in"><div class="card empty"><div class="big">🎉</div><h2>${t('goal_done')}</h2><p>${done} ${t('words')}</p>
+      <div class="btn-row" style="justify-content:center"><button class="btn primary" data-more>${t('learn_more')}</button><a class="btn ghost" href="#/daily/review">🔁 ${t('review')}</a></div></div></section>`;
+  }
+  return `<section class="fade-in"><div class="muted small" style="margin-bottom:8px">${t('new_today')}: ${done + 1} / ${Math.max(goal, moreUntil)}</div>
+    ${wordHead(w)}${wordDetail(w)}
+    <div class="sticky-cta"><button class="btn primary block" data-learned="${esc(w.id)}">${t('learned_next')}</button></div></section>`;
+}
+
+// Review with varied quiz modes: 0 flip & self-rate, 1 meaning MCQ, 2 type the word, 3 listen & choose.
+let rv = null;
+function pickOptions(w, key) {
+  const pool = WORDS.filter((x) => x.id !== w.id && x.t === w.t && (key === 'de' || meaning(x) !== meaning(w)));
+  const opts = [];
+  while (opts.length < 3 && pool.length) opts.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  opts.splice(Math.floor(Math.random() * 4), 0, w);
+  return opts;
+}
+function viewReview() {
+  const due = dueWordIds();
+  if (!rv || rv.answered === null && !due.includes(rv.id)) {
+    const id = due[0];
+    if (!id) return `<section class="fade-in"><h1>${t('review')}</h1><div class="card empty"><div class="big">🎉</div><p>${t('no_due')}</p><a class="btn ghost" href="#/daily">←</a></div></section>`;
+    const w = wordById(id.slice(2));
+    const card = store.get().srs.cards[id];
+    const mode = ttsAvailable() ? (card.reps + Object.keys(store.get().srs.cards).length) % 4 : (card.reps % 3);
+    rv = { id, w, mode, answered: null, opts: mode === 1 || mode === 3 ? pickOptions(w, mode === 3 ? 'de' : 'm') : null };
+  }
+  const { w, mode, answered } = rv;
+  const left = dueWordIds().length;
+  let q = '';
+  if (mode === 0) q = `<div class="card flash" data-rvflip><div><div class="${artClass(w.de)}">${esc(w.de)}</div>${answered !== null ? `<div class="back">${esc(meaning(w))}</div>` : `<div class="muted small" style="margin-top:10px">${t('show_answer')}</div>`}</div></div>`;
+  if (mode === 1) q = `<div class="card"><div class="muted small">${t('choose_meaning')}</div><div class="big-word ${artClass(w.de)}" style="margin:8px 0 14px">${esc(w.de)} ${say(w.t === 'v' ? w.inf : w.de)}</div><div class="opts">${rv.opts.map((o, i) => `<button class="opt ${answered !== null ? (o.id === w.id ? 'correct' : answered === i ? 'wrong' : '') : ''}" data-rvopt="${i}">${esc(meaning(o))}</button>`).join('')}</div></div>`;
+  if (mode === 2) q = `<div class="card"><div class="muted small">${t('type_word')}</div><div class="meaning" style="margin:8px 0 14px">${esc(meaning(w))}</div>
+    <form id="rvType"><input class="input" id="rvInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${w.t === 'n' ? 'der/die/das …' : '…'}" ${answered !== null ? 'disabled' : ''} value="${esc(rv.typed || '')}"><div class="btn-row">${answered === null ? `<button class="btn primary block">${t('check')}</button>` : ''}</div></form></div>`;
+  if (mode === 3) q = `<div class="card" style="text-align:center"><div class="muted small">${t('listen_choose')}</div><button class="btn primary" style="margin:12px 0" data-say="${esc(w.t === 'v' ? w.inf : w.de)}">🔊 ${t('play')}</button><div class="opts" style="text-align:left">${rv.opts.map((o, i) => `<button class="opt ${answered !== null ? (o.id === w.id ? 'correct' : answered === i ? 'wrong' : '') : ''}" data-rvopt="${i}">${esc(o.de)}</button>`).join('')}</div></div>`;
+  let after = '';
+  if (answered !== null) {
+    const ok = rv.correct;
+    after = (mode === 0
+      ? `<div class="rate">${['again', 'hard', 'good', 'easy'].map((g, i) => `<button class="btn r-${g}" data-rvrate="${i}">${t(g)}<small>${nextLabel(rv.id, i)}</small></button>`).join('')}</div>`
+      : `<div class="feedback" style="margin-top:12px">${ok ? t('correct') : `${t('wrong')} <b>${esc(w.de)}</b> = ${esc(meaning(w))}`}</div><button class="btn primary block" style="margin-top:12px" data-rvnext>${t('next_word')}</button>`)
+      + `<div style="margin-top:14px">${wordDetail(w, { compact: true })}</div>`;
+  }
+  return `<section class="fade-in"><div class="row" style="padding:0 0 10px"><h1 class="grow" style="margin:0">${t('review')}</h1><span class="chip">${left} ${t('review_due')}</span></div>${q}${after}</section>`;
+}
+const normWord = (s) => s.toLowerCase().replace(/\s+/g, ' ').replace(/[.!?]/g, '').trim();
+function answerReview(i, typed) {
+  if (!rv || rv.answered !== null) return;
+  if (rv.mode === 2) { rv.typed = typed; const want = normWord(rv.w.de); const got = normWord(typed); rv.correct = got === want || got === normWord(rv.w.de.replace(/^(der|die|das|sich)\s/, '')) && rv.w.t !== 'n'; rv.answered = 0; }
+  else if (rv.mode === 0) { rv.answered = 0; return; }
+  else { rv.answered = i; rv.correct = rv.opts[i].id === rv.w.id; }
+  if (rv.w.t === 'n' && rv.mode === 2 && !rv.correct && normWord(typed) === normWord(rv.w.de.replace(/^(der|die|das)\s/, ''))) rv.articleOnly = true;
+}
+
+function viewWord(id) {
+  const w = wordById(id); if (!w) return notFound();
+  return `<section class="fade-in">${wordHead(w)}${wordDetail(w)}</section>`;
+}
+
 // ---------- info pages ----------
 function viewInfoList() {
   return `<section class="fade-in"><h1>${t('info')}</h1><p class="muted">${t('info_sub')}</p>
@@ -409,10 +549,14 @@ function route() {
   else if (a === 'level' && c) html = viewSection(b, c);
   else if (a === 'level') html = viewLevel(b);
   else if (a === 'exam') html = viewExam(b, c);
-  else if (a === 'flashcards') { html = viewFlashcards(); nav = 'flashcards'; }
+  else if (a === 'flashcards') { html = viewFlashcards(); nav = 'daily'; }
   else if (a === 'verbs' && b) { html = viewVerb(b); nav = 'verbs'; }
   else if (a === 'verbs') { html = viewVerbs(); nav = 'verbs'; }
   else if (a === 'search') { html = viewSearch(); nav = 'search'; }
+  else if (a === 'daily' && b === 'learn') { html = viewLearn(); nav = 'daily'; }
+  else if (a === 'daily' && b === 'review') { html = viewReview(); nav = 'daily'; }
+  else if (a === 'daily' && b === 'word') { html = viewWord(c); nav = 'daily'; }
+  else if (a === 'daily') { html = viewDaily(); nav = 'daily'; }
   else if (a === 'info' && b) html = viewInfo(b);
   else if (a === 'info') html = viewInfoList();
   else if (a === 'settings') { html = viewSettings(); nav = 'settings'; }
@@ -444,6 +588,11 @@ function afterRender(parts) {
   if (a === 'exam' && examState?.phase === 'run') {
     const lv = level(b); const ex = lv.data.exams.find((e) => e.id === c);
     startTimer(ex.sections[examState.sec].minutes, () => { toast('⏱ Zeit ist um!'); nextExamSection(ex); });
+  }
+  app.querySelectorAll('[data-sent]').forEach((ta) => { ta.oninput = () => localStorage.setItem('sent:' + ta.dataset.sent, ta.value); });
+  if (a === 'daily' && b === 'review') {
+    const f = app.querySelector('#rvType');
+    if (f) { const inp = f.querySelector('input'); if (rv.answered === null) inp.focus(); f.onsubmit = (e) => { e.preventDefault(); answerReview(null, inp.value); render(); }; }
   }
   if (a === 'search') {
     const q = app.querySelector('#q'); const out = app.querySelector('#results');
@@ -484,6 +633,17 @@ document.addEventListener('click', (e) => {
     store.save(); toast(`${t('added')} (+${n})`); return;
   }
   if (e.target.closest('[data-flip]')) { fcShow = true; render(); return; }
+  const learned = e.target.closest('[data-learned]');
+  if (learned) { const id = learned.dataset.learned; store.get().daily.learned[id] = store.today(); addCard('w:' + id); store.touch(); store.save(); render(); window.scrollTo(0, 0); return; }
+  if (e.target.closest('[data-more]')) { moreUntil = learnedToday() + 5; render(); return; }
+  const goalBtn = e.target.closest('[data-goal]');
+  if (goalBtn) { store.get().daily.goal = +goalBtn.dataset.goal; store.save(); render(); return; }
+  const rvo = e.target.closest('[data-rvopt]');
+  if (rvo) { answerReview(+rvo.dataset.rvopt); render(); return; }
+  if (e.target.closest('[data-rvflip]') && rv && rv.answered === null) { answerReview(); render(); return; }
+  const rvr = e.target.closest('[data-rvrate]');
+  if (rvr) { review(rv.id, +rvr.dataset.rvrate); rv = null; render(); window.scrollTo(0, 0); return; }
+  if (e.target.closest('[data-rvnext]')) { review(rv.id, rv.correct ? 2 : 0); rv = null; render(); window.scrollTo(0, 0); return; }
   const rate = e.target.closest('[data-rate]');
   if (rate) { review(rate.dataset.id, +rate.dataset.rate); fcShow = false; render(); return; }
   const set = e.target.closest('[data-set]');
