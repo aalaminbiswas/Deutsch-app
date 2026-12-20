@@ -5,12 +5,40 @@ import { addCard, addCustom, dueIds, review, nextLabel } from './srs.js';
 import { conjugate, PERSONS } from './conjugate.js';
 import { LEVELS, SECTIONS, level } from '../data/levels.js';
 import VERBS from '../data/verbs.js';
+import INFO from '../data/info.js';
 
 const app = document.getElementById('app');
 
 // ---------- helpers ----------
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const md = (s) => esc(s).split(/\n{2,}/).map((p) => `<p>${p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</p>`).join('');
+const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a class="lnk" href="$2" target="_blank" rel="noopener">$1</a>');
+// Small Markdown renderer for info pages: ##, ###, -, 1., | tables |, **bold**, [links](url)
+function mdPage(src) {
+  const out = []; const lines = src.split('\n'); let i = 0;
+  while (i < lines.length) {
+    const l = lines[i].trim();
+    if (!l) { i++; continue; }
+    if (l.startsWith('### ')) { out.push(`<h3>${inline(l.slice(4))}</h3>`); i++; continue; }
+    if (l.startsWith('## ')) { out.push(`<h2>${inline(l.slice(3))}</h2>`); i++; continue; }
+    if (l.startsWith('|')) {
+      const rows = []; while (i < lines.length && lines[i].trim().startsWith('|')) { rows.push(lines[i].trim()); i++; }
+      const cells = (r) => r.replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+      const body = rows.filter((r, k) => k !== 1 || !/^\|[\s:|-]+\|$/.test(r));
+      out.push(`<div class="tbl-wrap info-tbl"><table class="tbl"><thead><tr>${cells(body[0]).map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.slice(1).map((r) => `<tr>${cells(r).map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      continue;
+    }
+    if (/^(- |\d+\. )/.test(l)) {
+      const ordered = /^\d+\. /.test(l); const items = [];
+      while (i < lines.length && /^(- |\d+\. )/.test(lines[i].trim())) { items.push(lines[i].trim().replace(/^(- |\d+\. )/, '')); i++; }
+      out.push(`<${ordered ? 'ol' : 'ul'} class="info-list">${items.map((x) => `<li>${inline(x)}</li>`).join('')}</${ordered ? 'ol' : 'ul'}>`);
+      continue;
+    }
+    const para = []; while (i < lines.length && lines[i].trim() && !/^(#|\||- |\d+\. )/.test(lines[i].trim())) { para.push(lines[i].trim()); i++; }
+    out.push(`<p>${inline(para.join(' '))}</p>`);
+  }
+  return out.join('');
+}
 const say = (text) => (ttsAvailable() ? `<button class="say" data-say="${esc(text)}" aria-label="Anhören">🔊</button>` : '');
 const bar = (pct, cls = '') => `<div class="bar ${cls}"><i style="width:${Math.round(pct)}%"></i></div>`;
 const toast = (msg) => { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 1800); };
@@ -110,7 +138,8 @@ function viewHome() {
       }).join('')}
     </div>
     <div class="section-title"><h2>${t('tools')}</h2></div>
-    <div class="grid grid-3">
+    <div class="grid grid-2">
+      <a class="card tile" href="#/info" style="--tc:var(--c-exam)"><div class="ic">🎓</div><h3>${t('info')}</h3><div class="count">${INFO.length} ${t('pages')}</div></a>
       <a class="card tile" href="#/flashcards" style="--tc:var(--c-vocab)"><div class="ic">🃏</div><h3>${t('flashcards')}</h3><div class="count">${Object.keys(s.srs.cards).length}</div></a>
       <a class="card tile" href="#/verbs" style="--tc:var(--c-grammar)"><div class="ic">🔁</div><h3>${t('verbs')}</h3><div class="count">${VERBS.length}</div></a>
       <a class="card tile" href="#/search" style="--tc:var(--c-reading)"><div class="ic">🔍</div><h3>${t('search')}</h3><div class="count">A2–B2</div></a>
@@ -149,7 +178,7 @@ function viewSection(lid, sec) {
   const head = `<h1>${lv.name} · ${secTitle(sec)}</h1>`;
   if (!items.length) return `<section class="fade-in">${head}<div class="card empty"><div class="big">🛠️</div>${t('coming')}</div></section>`;
   if (sec === 'exam') {
-    return `<section class="fade-in">${head}<div class="list">${items.map((ex) => {
+    return `<section class="fade-in">${head}<a class="card row" href="#/info" style="margin-bottom:12px"><div class="num">🎓</div><div class="grow"><div class="title">${t('info')}</div><div class="sub">${t('info_sub')}</div></div><span class="chev">›</span></a><div class="list">${items.map((ex) => {
       const runs = s.exams[ex.id] || []; const last = runs[runs.length - 1];
       const mins = ex.sections.reduce((n, x) => n + x.minutes, 0);
       return `<a class="card row" href="#/exam/${lid}/${ex.id}">
@@ -323,6 +352,7 @@ function buildIndex() {
     d.writing.forEach((r) => idx.push({ k: `${r.de} ${r.task}`, title: r.de, sub: `${lv.name} · ${t('writing')}`, href: `#/level/${lv.id}/writing/${r.id}` }));
     d.redemittel.forEach((r) => r.phrases.forEach((p) => idx.push({ k: p.join(' '), title: p[0], sub: `${lv.name} · ${t('redemittel')}`, href: `#/level/${lv.id}/redemittel/${r.id}` })));
   });
+  INFO.forEach((p) => idx.push({ k: `${p.de} ${p.title.bn} ${p.title.en} ${p.md}`, title: L(p.title), sub: t('info'), href: `#/info/${p.id}` }));
   VERBS.forEach((v) => idx.push({ k: `${v.inf} ${v.en} ${v.bn}`, title: v.inf, sub: t('verbs'), href: `#/verbs/${encodeURIComponent(v.inf)}` }));
   return idx;
 }
@@ -355,6 +385,17 @@ function viewSettings() {
     <p class="muted small" style="text-align:center;margin-top:20px">Deutsch A2–B2 · v1.0</p></section>`;
 }
 
+// ---------- info pages ----------
+function viewInfoList() {
+  return `<section class="fade-in"><h1>${t('info')}</h1><p class="muted">${t('info_sub')}</p>
+    <div class="list">${INFO.map((p) => `<a class="card row" href="#/info/${p.id}"><div class="num">${p.icon || 'ℹ️'}</div><div class="grow"><div class="title">${esc(L(p.title))}</div><div class="sub">${esc(p.de)}${p.updated ? ' · ' + esc(p.updated) : ''}</div></div><span class="chev">›</span></a>`).join('')}</div></section>`;
+}
+function viewInfo(id) {
+  const p = INFO.find((x) => x.id === id); if (!p) return notFound();
+  return `<section class="fade-in lesson info-page"><div class="chips" style="margin-bottom:8px"><span class="chip">${t('info')}</span>${p.updated ? `<span class="chip">${esc(p.updated)}</span>` : ''}</div>
+    <h1>${esc(L(p.title))}</h1><div class="card">${mdPage(p.md)}</div></section>`;
+}
+
 const notFound = () => `<div class="card empty"><div class="big">🤔</div>404</div>`;
 
 // ---------- router ----------
@@ -372,6 +413,8 @@ function route() {
   else if (a === 'verbs' && b) { html = viewVerb(b); nav = 'verbs'; }
   else if (a === 'verbs') { html = viewVerbs(); nav = 'verbs'; }
   else if (a === 'search') { html = viewSearch(); nav = 'search'; }
+  else if (a === 'info' && b) html = viewInfo(b);
+  else if (a === 'info') html = viewInfoList();
   else if (a === 'settings') { html = viewSettings(); nav = 'settings'; }
   else html = notFound();
   return { html, nav, parts };

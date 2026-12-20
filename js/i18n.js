@@ -62,6 +62,9 @@ const S = {
   offline_ready: { bn: 'অ্যাপ এখন অফলাইনেও চলবে', en: 'App now works offline' },
   install: { bn: 'অ্যাপ ইনস্টল করো', en: 'Install app' },
   no_results: { bn: 'কিছু পাওয়া যায়নি', en: 'No results' },
+  info: { bn: 'পরীক্ষার তথ্য', en: 'Exam info' },
+  info_sub: { bn: 'Goethe ও telc: গঠন, পয়েন্ট, ফি, কেন্দ্র, রেজিস্ট্রেশন', en: 'Goethe & telc: format, points, fees, centres, registration' },
+  pages: { bn: 'পাতা', en: 'pages' },
   tense: { bn: 'কাল', en: 'Tense' },
 };
 

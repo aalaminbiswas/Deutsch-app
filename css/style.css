@@ -314,3 +314,12 @@ a.tile, .tile { display: flex; }
 .tile.wide { background: linear-gradient(120deg, color-mix(in srgb, var(--c-exam) 12%, var(--bg-elev)), var(--bg-elev) 60%); }
 [data-theme="dark"] .moon { display: none; }
 [data-theme="light"] .sun, :root:not([data-theme]) .sun { display: none; }
+.info-page h2 { margin-top: 22px; font-size: 1.1rem; }
+.info-page h2:first-child { margin-top: 0; }
+.info-page h3 { margin-top: 16px; }
+.info-list { padding-left: 20px; margin: 0 0 12px; }
+.info-list li { margin-bottom: 6px; }
+.info-tbl { margin: 10px 0 14px; }
+.info-tbl td, .info-tbl th { white-space: normal; min-width: 110px; vertical-align: top; }
+a.lnk { color: #2563eb; text-decoration: underline; text-underline-offset: 2px; }
+[data-theme="dark"] a.lnk { color: #7aa7ff; }
