@@ -1,0 +1,16 @@
+// Regenerates the precache list + version in sw.js. Run after changing files:
+//   node scripts/build-sw.mjs
+import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const include = ['index.html', 'manifest.webmanifest', 'css', 'js', 'data', 'icons'];
+const files = [];
+const walk = (p) => { const s = fs.statSync(path.join(root, p)); if (s.isDirectory()) fs.readdirSync(path.join(root, p)).sort().forEach((f) => walk(path.join(p, f))); else files.push(p.split(path.sep).join('/')); };
+include.forEach(walk);
+const hash = crypto.createHash('sha1'); files.forEach((f) => hash.update(f).update(fs.readFileSync(path.join(root, f))));
+const version = hash.digest('hex').slice(0, 10);
+const swPath = path.join(root, 'sw.js');
+let sw = fs.readFileSync(swPath, 'utf8');
+sw = sw.replace(/const VERSION = '.*?';/, `const VERSION = '${version}';`)
+       .replace(/const FILES = \[[\s\S]*?\];/, `const FILES = [\n  './',\n${files.map((f) => `  './${f}',`).join('\n')}\n];`);
+fs.writeFileSync(swPath, sw);
+console.log(`sw.js: ${files.length} files, version ${version}`);
