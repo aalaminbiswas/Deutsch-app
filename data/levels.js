@@ -1,0 +1,24 @@
+import a2 from './a2/index.js';
+import b1 from './b1/index.js';
+import b2 from './b2/index.js';
+
+export const LEVELS = [
+  { id: 'a2', name: 'A2', de: 'Grundlegende Kenntnisse', title: { bn: 'বেসিক থেকে একটু এগিয়ে', en: 'Elementary' },
+    desc: { bn: 'দৈনন্দিন কথাবার্তা, অতীত কাল, পরিবার, কেনাকাটা, ডাক্তার', en: 'Everyday talk, past tense, family, shopping, doctor' }, data: a2 },
+  { id: 'b1', name: 'B1', de: 'Fortgeschrittene Sprachverwendung', title: { bn: 'স্বাধীনভাবে কথা বলা', en: 'Intermediate' },
+    desc: { bn: 'কাজ, মতামত, চিঠি, Nebensätze, Passiv', en: 'Work, opinions, letters, subordinate clauses, passive' }, data: b1 },
+  { id: 'b2', name: 'B2', de: 'Selbständige Sprachverwendung', title: { bn: 'আত্মবিশ্বাসী জার্মান', en: 'Upper intermediate' },
+    desc: { bn: 'আলোচনা, যুক্তি, Konjunktiv, অফিসিয়াল লেখা', en: 'Discussion, argumentation, Konjunktiv, formal writing' }, data: b2 },
+];
+export const level = (id) => LEVELS.find((l) => l.id === id);
+
+// Section definitions shared by all levels.
+export const SECTIONS = [
+  { id: 'grammar', icon: '📘', color: 'var(--c-grammar)', unit: 'topics' },
+  { id: 'vocab', icon: '🗂️', color: 'var(--c-vocab)', unit: 'words' },
+  { id: 'reading', icon: '📖', color: 'var(--c-reading)', unit: 'texts' },
+  { id: 'listening', icon: '🎧', color: 'var(--c-listening)', unit: 'texts' },
+  { id: 'writing', icon: '✍️', color: 'var(--c-writing)', unit: 'topics' },
+  { id: 'redemittel', icon: '💬', color: 'var(--c-redemittel)', unit: 'topics' },
+  { id: 'exam', icon: '🎯', color: 'var(--c-exam)', unit: 'tests' },
+];
