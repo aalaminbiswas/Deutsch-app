@@ -694,5 +694,14 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     if (!navigator.serviceWorker.controller) reg.addEventListener('updatefound', () => {
       reg.installing?.addEventListener('statechange', (ev) => { if (ev.target.state === 'activated') toast(t('offline_ready')); });
     });
+    // Check for a new version whenever the app comes back to the foreground.
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
   }).catch(() => {});
+  // When a new version takes over, reload once so the update shows (not in the middle of a mock test).
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloaded || location.hash.startsWith('#/exam')) return;
+    reloaded = true; location.reload();
+  });
 }
