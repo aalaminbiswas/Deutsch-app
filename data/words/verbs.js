@@ -4,7 +4,9 @@
 // ex: one short example per tense: [Deutsch, বাংলা, English]
 const V = (inf, en, bn, lvl, conj, ex, fam) => ({ t: 'v', id: inf, inf, de: inf, en, bn, lvl, aux: 'haben', ...conj, ex, fam });
 
-export default [
+import MORE from './verbs-more.js';
+
+const CORE = [
   V('sein', 'to be', 'হওয়া / থাকা', 'a2', { pres: ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'], prtForms: ['war', 'warst', 'war', 'waren', 'wart', 'waren'], pp: 'gewesen', aux: 'sein', k2Forms: ['wäre', 'wärst', 'wäre', 'wären', 'wärt', 'wären'] }, {
     'Präsens': ['Ich bin heute sehr müde.', 'আমি আজ খুব ক্লান্ত।', 'I am very tired today.'],
     'Präteritum': ['Gestern war das Wetter schön.', 'গতকাল আবহাওয়া সুন্দর ছিল।', 'Yesterday the weather was nice.'],
@@ -363,3 +365,5 @@ export default [
     'Konjunktiv II': ['An deiner Stelle würde ich mich sofort bewerben.', 'তোমার জায়গায় আমি এখনই আবেদন করতাম।', 'In your place I would apply right away.'],
   }, ['die Bewerbung', 'der Bewerber', 'das Bewerbungsgespräch']),
 ];
+
+export default [...CORE, ...MORE];

@@ -1,6 +1,9 @@
 // B1 content: each section lives in its own file.
 import grammar from './grammar.js';
-import vocab from './vocab.js';
+import vocabCore from './vocab.js';
+import vocabMore from './vocab-more.js';
+
+const vocab = [...vocabCore, ...vocabMore];
 import reading from './reading.js';
 import listening from './listening.js';
 import writing from './writing.js';

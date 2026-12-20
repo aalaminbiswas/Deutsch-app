@@ -6,7 +6,7 @@ import { conjugate, PERSONS } from './conjugate.js';
 import { LEVELS, SECTIONS, level } from '../data/levels.js';
 import VERBS from '../data/verbs.js';
 import INFO from '../data/info.js';
-import { WORDS, wordById } from '../data/words/index.js';
+import { WORDS, CURATED, LEVEL_WORDS, wordById } from '../data/words/index.js';
 
 const app = document.getElementById('app');
 
@@ -406,7 +406,21 @@ const TYPE_LABEL = { v: 'Verb', n: 'Nomen', a: 'Adjektiv', x: 'Wort' };
 const meaning = (w) => (lang() === 'bn' ? w.bn || w.en : w.en || w.bn);
 const learnedMap = () => store.get().daily.learned;
 const learnedToday = () => Object.values(learnedMap()).filter((d) => d === store.today()).length;
-const nextNewWord = () => WORDS.find((w) => !learnedMap()[w.id]);
+const dailyLevels = () => { const l = store.get().daily.levels; return l && l.length ? l : ['a2', 'b1', 'b2']; };
+// New words: one from the curated list (verbs with all tenses, nouns, adjectives), then two from the level vocabulary,
+// only from the levels the learner switched on.
+const nextNewWord = () => {
+  const lv = dailyLevels(); const L = learnedMap();
+  const pick = (t) => CURATED.find((w) => w.t === t && lv.includes(w.lvl) && !L[w.id]);
+  const k = Object.keys(L).filter((id) => !id.startsWith('lv:')).length;
+  const order = ['v', 'n', 'v', 'a', 'n'];
+  let cw; for (let i = 0; i < order.length && !cw; i++) cw = pick(order[(k + i) % order.length]);
+  const c = cw ? [cw] : [];
+  const l = LEVEL_WORDS.filter((w) => lv.includes(w.lvl) && !L[w.id]);
+  const n = Object.keys(L).length;
+  if (!c.length || !l.length) return c[0] || l[0];
+  return n % 3 === 0 ? c[0] : l[0];
+};
 const dueWordIds = () => dueIds().filter((id) => id.startsWith('w:') && wordById(id.slice(2)));
 const exLine = (e) => `<div class="ex-line">${say(e[0])}<div><div class="de">${esc(e[0])}</div>${e[1] || e[2] ? `<div class="tr">${esc(lang() === 'bn' ? e[1] || e[2] : e[2] || e[1])}</div>` : ''}</div></div>`;
 
@@ -455,7 +469,8 @@ function viewDaily() {
       <a class="card tile" href="#/daily/review" style="--tc:var(--c-listening)"><div class="ic">🔁</div><h3>${t('review')}</h3><div class="count">${due} ${t('review_due')}</div></a>
       <a class="card tile" href="#/flashcards" style="--tc:var(--c-vocab)"><div class="ic">🃏</div><h3>${t('flashcards')}</h3><div class="count">${t('all_cards')}</div></a>
     </div>
-    <div class="card" style="margin-top:12px"><label class="lbl" style="margin-top:0">${t('daily_goal')}</label><div class="seg">${[5, 10, 15, 20].map((n) => `<button data-goal="${n}" class="${goal === n ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+    <div class="card" style="margin-top:12px"><label class="lbl" style="margin-top:0">${t('daily_goal')}</label><div class="seg">${[5, 10, 15, 20].map((n) => `<button data-goal="${n}" class="${goal === n ? 'on' : ''}">${n}</button>`).join('')}</div>
+      <label class="lbl">${t('word_levels')}</label><div class="seg">${['a2', 'b1', 'b2'].map((l) => `<button data-dlvl="${l}" class="${dailyLevels().includes(l) ? 'on' : ''}">${l.toUpperCase()} <span class="muted small">${WORDS.filter((w) => w.lvl === l).length}</span></button>`).join('')}</div></div>
     ${recent.length ? `<div class="section-title"><h2>${t('learned_words')} (${total})</h2></div><div class="chips">${recent.map((w) => `<a class="chip" href="#/daily/word/${encodeURIComponent(w.id)}">${esc(w.de)}</a>`).join('')}</div>` : ''}
   </section>`;
 }
@@ -636,6 +651,8 @@ document.addEventListener('click', (e) => {
   const learned = e.target.closest('[data-learned]');
   if (learned) { const id = learned.dataset.learned; store.get().daily.learned[id] = store.today(); addCard('w:' + id); store.touch(); store.save(); render(); window.scrollTo(0, 0); return; }
   if (e.target.closest('[data-more]')) { moreUntil = learnedToday() + 5; render(); return; }
+  const dl = e.target.closest('[data-dlvl]');
+  if (dl) { const d = store.get().daily; const cur = new Set(dailyLevels()); const l = dl.dataset.dlvl; if (cur.has(l)) { if (cur.size > 1) cur.delete(l); } else cur.add(l); d.levels = ['a2', 'b1', 'b2'].filter((x) => cur.has(x)); store.save(); render(); return; }
   const goalBtn = e.target.closest('[data-goal]');
   if (goalBtn) { store.get().daily.goal = +goalBtn.dataset.goal; store.save(); render(); return; }
   const rvo = e.target.closest('[data-rvopt]');

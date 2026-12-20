@@ -20,7 +20,7 @@ function fresh() {
     srs: { cards: {}, custom: [] }, // cardId -> { ease, interval, due, reps, lapses, at }
     exams: {},       // examId -> [{ at, score, max, sections }]
     streak: { last: null, count: 0, best: 0, days: {} }, // days: date -> activity count
-    daily: { goal: 5, learned: {} }, // word trainer: wordId -> date learned
+    daily: { goal: 5, learned: {}, levels: ['b1', 'b2'] }, // word trainer: wordId -> date learned; levels = which levels give new words
   };
 }
 

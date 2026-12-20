@@ -73,6 +73,7 @@ const S = {
   learned_next: { bn: 'শিখেছি ✓ পরের শব্দ', en: 'Learned ✓ next word' },
   goal_done: { bn: 'আজকের লক্ষ্য পূর্ণ! 🎉', en: 'Daily goal reached! 🎉' },
   daily_goal: { bn: 'দৈনিক লক্ষ্য', en: 'Daily goal' },
+  word_levels: { bn: 'কোন লেভেলের নতুন শব্দ আসবে', en: 'New words from levels' },
   learned_words: { bn: 'শেখা শব্দ', en: 'Learned words' },
   review: { bn: 'রিভিশন', en: 'Review' },
   review_due: { bn: 'রিভিশন বাকি', en: 'reviews due' },
