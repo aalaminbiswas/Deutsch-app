@@ -15,7 +15,7 @@ const SCENES = fs.existsSync(scenes) ? (await import(scenes)).default : {};
 const MEN = new Set(['Kellner', 'Herr Klein', 'Mitarbeiter', 'Paul', 'Tom', 'Reisender', 'Verkäufer', 'Ben', 'Nachbar', 'Beamter',
   'Felix', 'Jan', 'Omar', 'Arzt', 'Tim', 'Jonas', 'Leon', 'Partner', 'Chef', 'Moderator', 'Personaler', 'Berater', 'Kollege', 'Tobias',
   'Kunde', 'Mann', 'Herr Demir', 'Herr Schulz', 'Dr. Berg', 'Herr Yilmaz', 'Herr Lang', 'Referent', 'Herr Becker', 'Dr. Yilmaz',
-  'Malik', 'Herr Krause', 'Herr Vogel', 'Sprecher', 'Reporter', 'Herr Nowak', 'B', 'Kundendienst', 'IT-Hotline', 'Schalter']);
+  'Malik', 'Apotheker', 'Bankberater', 'Koch', 'Herr Krause', 'Herr Vogel', 'Sprecher', 'Reporter', 'Herr Nowak', 'B', 'Kundendienst', 'IT-Hotline', 'Schalter']);
 const LEARNER = new Set(['du', 'ich']);
 
 // One voice per person; two men or two women in one conversation get different voices.
