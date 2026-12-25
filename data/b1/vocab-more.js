@@ -24,6 +24,9 @@ export default [
     ['die Ausrede, -n', 'excuse', 'অজুহাত', 'Das ist doch nur eine Ausrede!'],
     ['sich trauen', 'to dare', 'সাহস করা', 'Du musst dich nur trauen!'],
     ['klingeln', 'to ring (the bell)', 'বেল বাজানো', 'Du musst zweimal klingeln.'],
+    ['Geht so.', 'So-so.', 'চলছে আরকি।', 'Wie geht\'s? – Geht so.'],
+    ['Ich bin raus.', 'Count me out.', 'আমি নেই এতে।', 'Kino um elf? Nee, ich bin raus.'],
+    ['Dann ein andermal.', 'Another time then.', 'তাহলে আরেকদিন।', 'Du hast keine Zeit? Dann ein andermal.'],
   ] },
   { id: 'b1-v-verben-alltag', de: 'Wichtige Verben im Alltag', title: { bn: 'রোজকার দরকারি ক্রিয়া', en: 'Key everyday verbs' }, words: [
     ['erledigen', 'to get done, take care of', 'কাজ সেরে ফেলা', 'Ich muss heute noch ein paar Sachen erledigen.'],
@@ -41,6 +44,9 @@ export default [
     ['ausprobieren', 'to try out', 'চেষ্টা করে দেখা', 'Ich möchte das neue Restaurant ausprobieren.'],
     ['klappen', 'to work out', 'ঠিকঠাক হওয়া', 'Hat alles geklappt mit der Wohnung?'],
     ['schaffen', 'to manage', 'পেরে ওঠা', 'Ich schaffe das heute nicht mehr.'],
+    ['Mach ich.', 'Will do.', 'করে দেব।', 'Kaufst du Brot? – Mach ich.'],
+    ['Passt.', 'That works for me.', 'চলবে।', 'Um zehn bei dir? – Passt.'],
+    ['Logisch!', 'Of course!', 'তা তো বটেই!', 'Kommst du auch? – Logisch!'],
   ] },
   { id: 'b1-v-charakter', de: 'Charakter & Eigenschaften', title: { bn: 'স্বভাব ও বৈশিষ্ট্য', en: 'Character & traits' }, words: [
     ['tolerant', 'tolerant', 'সহনশীল', 'Meine Mitbewohner sind sehr tolerant.'],
@@ -211,6 +217,9 @@ export default [
     ['der Akku, -s', 'battery', 'ব্যাটারি', 'Mein Akku ist fast leer.'],
     ['aufladen', 'to charge', 'চার্জ দেওয়া', 'Kann ich hier mein Handy aufladen?'],
     ['Bescheid sagen / geben', 'to let someone know', 'জানিয়ে দেওয়া', 'Sag mir Bescheid, ob du kommst.'],
+    ['Ich bin\'s.', 'It\'s me.', 'আমি বলছি।', 'Hallo Mama, ich bin\'s.'],
+    ['Alles gut.', 'It\'s fine.', 'সমস্যা নেই, সব ঠিক।', 'Oh, Entschuldigung! – Alles gut.'],
+    ['Geht klar.', 'Sure, no problem.', 'ঠিক আছে, হয়ে যাবে।', 'Kannst du mich abholen? – Geht klar.'],
   ] },
   { id: 'b1-v-einladung', de: 'Essen, Kochen & Einladungen', title: { bn: 'খাবার, রান্না ও দাওয়াত', en: 'Food, cooking & invitations' }, words: [
     ['sich bedanken für', 'to thank for', 'ধন্যবাদ জানানো', 'Ich möchte mich für die Einladung bedanken.'],
@@ -228,6 +237,9 @@ export default [
     ['Prost! / Guten Appetit!', 'Cheers! / Enjoy your meal!', 'চিয়ার্স! / ভালোভাবে খাও!', 'Guten Appetit! – Danke, gleichfalls.'],
     ['die Vorspeise / die Nachspeise', 'starter / dessert', 'স্টার্টার / ডেজার্ট', 'Als Nachspeise nehme ich Eis.'],
     ['getrennt oder zusammen?', 'separately or together?', 'আলাদা না একসাথে বিল?', 'Zahlen Sie getrennt oder zusammen?'],
+    ['Bin dabei!', 'I\'m in!', 'আমি আছি!', 'Ihr geht ins Kino? Ich bin dabei!'],
+    ['Freu mich!', 'Looking forward to it!', 'খুশি লাগছে!', 'Bis Samstag, ich freu mich!'],
+    ['Quatsch!', 'Nonsense!', 'ধুর, বাজে কথা!', 'Du bist zu alt dafür. – Quatsch!'],
   ] },
   { id: 'b1-v-freizeit', de: 'Freizeit, Sport & Kultur', title: { bn: 'অবসর, খেলা ও সংস্কৃতি', en: 'Leisure, sport & culture' }, words: [
     ['der Zuschauer, -', 'spectator', 'দর্শক', 'Im Stadion waren 40.000 Zuschauer.'],

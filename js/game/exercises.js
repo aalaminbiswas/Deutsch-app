@@ -5,7 +5,10 @@ const sample = (a, n) => shuffle(a).slice(0, n);
 const whole = (head) => head.replace(/\s\(Pl\.\)$/, '');
 export const bare = (head) => whole(head).replace(/^(der|die|das|sich)\s/, '');
 // Whole phrases ("Wie läuft's?") are taught and labelled differently from single words.
-export const isPhrase = (head) => /[.!?…]$|[/(]/.test(whole(head)) || /\s/.test(bare(head));
+// A verb with its preposition (sich kümmern um) counts as a word.
+const PREP = /^\S+ (an|auf|aus|bei|für|gegen|in|mit|nach|über|um|unter|von|vor|zu)$/;
+export const isPhrase = (head) => /[.!?…]$|[/(]/.test(whole(head)) || (/\s/.test(bare(head)) && !PREP.test(bare(head)));
+export const newLabel = (head) => (/[.!?…]$/.test(head) ? 'ex_new_phrase' : isPhrase(head) && !/[/(]/.test(head) ? 'ex_new_expr' : 'ex_new');
 export const tokens = (s) => s.replace(/[„“"]/g, '').split(/\s+/).map((x) => x.replace(/[.,!?;:]+$/, '')).filter((x) => x && !/^[–-]$/.test(x));
 const MAX_TILES = 10;
 const canBuild = (s) => { const n = tokens(s).length; return n >= 3 && n <= MAX_TILES && !/…/.test(s); };

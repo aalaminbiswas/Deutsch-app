@@ -179,3 +179,21 @@ body.playing main { padding: 0; }
 .gap-line mark { background: none; color: var(--lv); font-weight: 800; }
 .claim { font-size: 1.15rem; margin: 18px 0; }
 [data-model] { margin-top: 16px; }
+
+/* ===== Scenes from everyday life ===== */
+.where { font-weight: 600; margin: 6px 0 10px; }
+.play-scene { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 84px; margin: 14px 0; border: 0; border-radius: 20px; background: var(--lv-soft); color: var(--lv); font-size: 1.2rem; font-weight: 800; }
+.play-scene.small { min-height: 56px; margin: 0; font-size: 1.05rem; }
+.play-scene.playing { background: var(--lv); color: #fff; }
+.hear-text { margin: 10px 0; } .hear-text p { margin: 4px 0; }
+.script { display: grid; gap: 16px; }
+.script-line .who { font-size: .8rem; font-weight: 700; color: var(--muted); }
+.script-line .de { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.script-line .std { color: var(--lv); }
+.script-line .tr { color: var(--muted); font-size: .95rem; }
+.real { border: 2px dashed var(--line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 6px; }
+.real-row { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 6px; }
+.read-line { font-size: 1.65rem; font-weight: 700; line-height: 1.35; margin: 24px 0; }
+.chat-tr { margin: 10px 0; }
+.chat-task { font-weight: 700; margin: 14px 0 8px; }
+.chat .bubble .de, .story-line .de, .hear-text { overflow-wrap: anywhere; }

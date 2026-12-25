@@ -10,6 +10,7 @@ const { mergeCards, renameLearned } = await import('../js/migrate.js');
 const { UNITS, unitsOf } = await import('../js/game/units.js');
 const P = await import('../js/game/progress.js');
 const X = await import('../js/game/exercises.js');
+const { sceneLesson } = await import('../js/game/scenes.js');
 
 const verb = (inf) => VERBS.find((v) => v.inf === inf);
 const card = (reps, interval = reps) => ({ ease: 2.5, reps, interval, lapses: 0, due: 0, at: 0 });
@@ -32,11 +33,12 @@ test('a renamed word keeps its card and learned date', () => {
 
 test('60 units with 15 or more words, a conversation and a challenge', () => {
   assert.equal(UNITS.length, 60);
-  UNITS.forEach((u) => { assert.ok(u.words.length >= 15, u.id); assert.ok(u.dialog, u.id); if (u.story) assert.equal(u.steps.filter((s) => s.kind === 'story').flatMap((s) => s.words).filter(Boolean).length, u.words.length); assert.equal(u.steps.at(-1).kind, 'boss'); });
+  UNITS.forEach((u) => { assert.ok(u.words.length >= 15, u.id); assert.ok(u.dialog, u.id); if (u.story) assert.equal(u.steps.filter((s) => s.scene).flatMap((s) => s.words).filter(Boolean).length, u.words.length); assert.equal(u.steps.at(-1).kind, 'boss'); });
 });
 
 test('every step yields valid exercises', () => {
   for (const u of UNITS) for (const s of u.steps) for (let i = 0; i < 5; i++) {
+    if (s.scene?.mode) { sceneLesson(s.scene, s.words, u.words).forEach((e) => assert.ok(e.answer !== -1 && e.options?.length !== 1)); continue; }
     if (s.kind === 'story') { X.sceneTest(s.words, u.words, { audio: true }).forEach((e) => assert.ok(e && e.options?.length !== 1)); continue; }
     const list = s.kind === 'words' ? X.wordLesson(s.words, u.words, { warm: s.warm, audio: true }) : s.kind === 'grammar' ? X.grammarLesson(s.topic) : s.kind === 'talk' ? X.talkLesson(s.dialog) : X.challenge(u);
     if (s.kind === 'boss') assert.equal(list.length, 12, u.id);

@@ -9,6 +9,7 @@ import { esc, md, say, artClass, table } from '../ui.js';
 import { unitById } from './units.js';
 import * as X from './exercises.js';
 import { playScene, leaveScene, taskCount } from './story.js';
+import { sceneLesson, bindSceneScreen, SCENE_SCREENS, SCENE_PASSIVE } from './scenes.js';
 import { PASS, stepState, starsFor, finishStep, finishReview, gameLevel } from './progress.js';
 
 const REVIEW_SIZE = 15;
@@ -39,6 +40,7 @@ function exercisesFor(unit, step) {
   const audio = hasGermanVoice();
   if (step.kind === 'words') return X.wordLesson(step.words, unit.words, { warm: step.warm, due: dueExercises(3, unit.words.map((w) => w.card)), audio });
   if (step.kind === 'story') return [{ type: 'story', scene: { ...step.scene, beats: [...step.warm.map((w) => ({ recall: w.head, warm: true })), ...step.scene.beats] } }, ...X.sceneTest(step.words, unit.words, { due: dueExercises(2, unit.words.map((w) => w.card)), audio })];
+  if (step.scene) return sceneLesson(step.scene, step.words, unit.words);
   if (step.kind === 'grammar') return X.grammarLesson(step.topic);
   if (step.kind === 'talk') return X.talkLesson(step.dialog);
   return X.challenge(unit, { audio });
@@ -52,6 +54,7 @@ const bubble = ([who, de, bn, en], tail = '') => `<div class="bubble ${who === '
 const tileBoard = (tiles) => `<div class="slots" data-slots></div><div class="tiles">${tiles.map((x, i) => `<button class="tile-word" data-tile="${i}">${esc(x)}</button>`).join('')}</div>`;
 
 const SCREENS = {
+  ...SCENE_SCREENS,
   intro: { title: 'ex_new', html: ({ w }) => `<div class="card word-hero intro-card"><div class="intro-top">${`<div class="big-word ${artClass(w.de)}">${esc(w.de)}</div>`}${say(w.head)}</div><div class="meaning">${esc(tr(w))}</div>
     ${w.ex ? `<div class="ex-line">${say(w.ex[0])}<div><div class="de">${esc(w.ex[0])}</div><div class="tr">${esc(tr({ bn: w.ex[1], en: w.ex[2] }))}</div></div></div>` : ''}</div>` },
   rule: { title: 'ex_rule', html: ({ topic }) => `<h2>${esc(topic.de)}</h2><div class="card explain">${md(L(topic.explain))}</div>${table(topic.table)}${topic.tip ? `<div class="tip" style="margin-top:12px">💡 ${esc(L(topic.tip))}</div>` : ''}` },
@@ -71,7 +74,7 @@ const SCREENS = {
   match: { title: 'ex_match', html: (e) => `<div class="pairs"><div>${e.left.map((w) => `<button class="opt" data-l="${esc(w.id)}">${esc(w.head)}</button>`).join('')}</div><div>${e.right.map((w) => `<button class="opt" data-r="${esc(w.id)}">${esc(tr(w))}</button>`).join('')}</div></div>` },
   question: { title: 'ex_question', html: (e) => `<h2 class="q-text">${esc(e.q)}</h2>${optionList(e.options)}`, answer: (e) => `${e.options[e.answer]}${e.explain ? ` – ${L(e.explain)}` : ''}` },
 };
-const passive = (type) => ['intro', 'rule', 'dialog', 'story', 'guess', 'make'].includes(type);
+const passive = (type) => ['intro', 'rule', 'dialog', 'story', 'guess', 'make', ...SCENE_PASSIVE].includes(type);
 const scored = (e) => (e.type === 'story' ? taskCount(e.scene) : passive(e.type) ? 0 : 1);
 
 // ---------- frame ----------
@@ -125,9 +128,10 @@ function show() {
   // A scene takes longer than the test after it, so it fills more than half of the bar.
   const story = run.queue[0].type === 'story';
   setBar(story ? 0.6 + 0.4 * ((run.at - 1) / (run.queue.length - 1)) : run.at / run.queue.length);
-  $('[data-stage]').innerHTML = `<div class="fade-in"><div class="ex-title">${t(e.say ? 'ex_say' : e.warm ? 'story_warm' : e.type === 'intro' && X.isPhrase(e.w.head) ? 'ex_new_phrase' : screen.title)}</div>${screen.html(e)}</div>`;
+  $('[data-stage]').innerHTML = `<div class="fade-in"><div class="ex-title">${t(e.say ? 'ex_say' : e.warm ? 'story_warm' : e.type === 'intro' ? X.newLabel(e.w.head) : screen.title)}</div>${screen.html(e)}</div>`;
   window.scrollTo(0, 0);
   if (e.type === 'dialog') playDialog(e.dialog);
+  else if (SCENE_SCREENS[e.type]) bindSceneScreen(e, { stage: $('[data-stage]'), foot, next, answered });
   else if (BIND[e.type]) BIND[e.type](e);
   else if (passive(e.type)) foot(t('go_on'), next);
   else bindOptions(e);
@@ -157,7 +161,7 @@ function answered(e, ok, { note = '', heading = '' } = {}) {
   if (!ok && run.step?.kind !== 'boss') run.queue.push({ ...e, again: true });
   const answer = SCREENS[e.type].answer?.(e) || '';
   const spoken = e.type === 'build' ? e.de : e.gap ? e.w.ex[0] : e.w?.head;
-  const showAnswer = !ok || e.type === 'question' || e.type === 'cloze' || e.type === 'type' || e.type === 'listen' || note;
+  const showAnswer = !ok || e.type === 'question' || e.type === 'cloze' || e.type === 'type' || e.type === 'listen' || e.type === 'hearline' || e.type === 'written' || note;
   const extra = `<div class="verdict"><b>${ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : heading || t('not_quite')}</b>${spoken ? say(spoken) : ''}</div>
     ${showAnswer ? `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>` : ''}${ok && e.say ? `<div class="verdict-answer">${t('say_aloud')}</div>` : ''}`;
   foot(t('go_on'), () => { $('[data-stage]').classList.remove('locked'); next(); }, { extra, cls: ok ? 'ok' : 'bad' }).focus({ preventScroll: true });
@@ -292,7 +296,7 @@ function finish() {
     ${won ? `<div class="finish-stars">${step ? [1, 2, 3].map((i) => `<i class="${i <= stars ? 'on' : ''}">★</i>`).join('') : '✓'}</div>` : '<div class="finish-mark">↻</div>'}
     <h1>${boss ? t(won ? 'boss_won' : 'boss_lost') : t('lesson_done')}</h1>
     <div class="finish-stats"><div><b>${Math.round(share * 100)}%</b><span>${t('first_try')}</span></div><div><b>+${xp}</b><span>XP</span></div><div><b>${store.streakNow()}</b><span>${t('streak')}</span></div></div>
-    ${won && ['story', 'words'].includes(step?.kind) ? `<div class="finish-words"><b>${t('back_tomorrow')}</b><div>${step.words.map((w) => `<span>${esc(w.head)}</span>`).join('')}</div></div>` : ''}</div>`;
+    ${won && step?.words ? `<div class="finish-words"><b>${t('back_tomorrow')}</b><div>${step.words.map((w) => `<span>${esc(w.head)}</span>`).join('')}</div></div>` : ''}</div>`;
   if (won) foot(t('go_on'), () => { location.hash = '#/'; });
   else {
     foot(t('try_again'), () => { const { root: r, unit: u, step: s } = run; mountPlayer(r, u.id, s.key); });

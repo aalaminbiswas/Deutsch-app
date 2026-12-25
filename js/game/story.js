@@ -3,11 +3,12 @@
 import { t, L, lang } from '../i18n.js';
 import { md, esc, say, artClass } from '../ui.js';
 import * as X from './exercises.js';
-import { canRecord, startRecording, stopRecording, discardRecording } from './recorder.js';
+import { canRecord, discardRecording } from './recorder.js';
+import { bindRecorder } from './scenes.js';
 
 const tr = ([, bn, en]) => (lang() === 'bn' ? bn : en);
 const TASKS = ['ask', 'reply', 'build', 'write', 'truth', 'recall'];
-const kindOf = (beat) => ['guess', 'truth', 'recall', 'tell', 'line', 'word', 'tip', 'ask', 'reply', 'build', 'write', 'speak', 'free'].find((k) => k in beat);
+const kindOf = (beat) => ['guess', 'loud', 'hear', 'real', 'truth', 'recall', 'tell', 'line', 'word', 'tip', 'ask', 'reply', 'build', 'write', 'speak', 'free'].find((k) => k in beat);
 
 // Number of scored tasks in a scene.
 export const taskCount = (scene) => scene.beats.filter((b) => TASKS.includes(kindOf(b))).length;
@@ -67,10 +68,29 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
   const PLAY = {
     tell(b) { add(tellHTML(b.tell)); go(); },
     line(b) { add(lineHTML(b.who, b.line)); go(); },
+    // Heard first: the text stays hidden until the learner has said what it means. Not scored.
+    hear(b) {
+      const el = add(task(`${esc(b.who)} · ${t('story_hear')}`, `<button class="play-scene small" data-say="${esc(b.line[0])}">▶ <span>${t('listen_play')}</span></button><button class="hint-btn" data-show>${t('listen_cannot')}</button><div class="task-q">${t('what_said')}</div>${options(X.shuffle(b.hear.map((o, i) => [i, lang() === 'bn' ? o[0] : o[1]])))}`));
+      const show = el.querySelector('[data-show]');
+      show.onclick = () => { show.outerHTML = `<div class="task-q">${esc(b.line[0])}</div>`; };
+      choose(el, 0, (ok) => {
+        el.remove();
+        add(lineHTML(b.who, b.line));
+        foot(t('go_on'), next, { cls: ok ? 'ok' : 'calm', extra: `<div class="verdict"><b>${t(ok ? 'good_job' : 'heard_wrong')}</b></div>` });
+      });
+    },
+    loud(b) {
+      const el = add(task(`${esc(b.who)} · ${t('read_loud')}`, `<div class="task-q">${esc(b.line[0])}</div>`));
+      foot(t('read_done'), () => { el.remove(); add(lineHTML(b.who, b.line)); go(); });
+    },
+    real(b) {
+      add(`<div class="real"><div class="task-label">${t('real_title')}</div><div class="real-row"><span>🗣️</span><b>${esc(b.real[0])}</b>${say(b.real[0])}</div><div class="real-row"><span>✎</span><span>${esc(b.real[1])}</span></div><div class="tr">${esc(tr(b.real.slice(1)))}</div></div>`);
+      go();
+    },
     tip(b) { add(`<div class="tip story-tip">${md(L(b.tip))}</div>`); go(); },
     word(b) {
       const w = wordOf(b.word); const phrase = X.isPhrase(w.head);
-      add(`<div class="story-word ${phrase ? 'phrase' : ''}"><div class="grow"><div class="task-label">${t(phrase ? 'ex_new_phrase' : 'ex_new')}</div><div class="w ${artClass(w.de)}">${esc(w.de)}</div><div>${esc(lang() === 'bn' ? w.bn : w.en)}</div></div>${say(w.head)}${b.hook ? `<div class="hook"><span aria-hidden="true">🧠</span>${md(L(b.hook))}</div>` : ''}</div>`);
+      add(`<div class="story-word ${phrase ? 'phrase' : ''}"><div class="grow"><div class="task-label">${t(X.newLabel(w.head))}</div><div class="w ${artClass(w.de)}">${esc(w.de)}</div><div>${esc(lang() === 'bn' ? w.bn : w.en)}</div></div>${say(w.head)}${b.hook ? `<div class="hook"><span aria-hidden="true">🧠</span>${md(L(b.hook))}</div>` : ''}</div>`);
       go();
     },
     // The word appears in its sentence and the learner guesses first. A wrong guess costs nothing.
@@ -156,15 +176,7 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
     speak(b) {
       const el = add(task(t('story_speak'), `<div class="de speak-line"><span>${esc(b.speak[0])}</span>${say(b.speak[0])}</div><div class="tr">${esc(tr(b.speak))}</div>
         ${canRecord() ? `<button class="btn ghost block" data-rec>${t('rec_start')}</button><audio controls hidden></audio>` : ''}`));
-      const rec = el.querySelector('[data-rec]'); const audio = el.querySelector('audio');
-      let on = false;
-      if (rec) rec.onclick = async () => {
-        if (on) { stopRecording(); return; }
-        try {
-          await startRecording((url) => { on = false; audio.src = url; audio.hidden = false; rec.textContent = t('rec_again'); rec.classList.remove('recording'); audio.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
-          on = true; audio.hidden = true; rec.textContent = t('rec_stop'); rec.classList.add('recording');
-        } catch { rec.outerHTML = `<p class="muted small">${t('rec_denied')}</p>`; }
-      };
+      bindRecorder(el);
       foot(t('said_it'), () => { el.classList.add('answered'); el.querySelectorAll('[data-rec], audio').forEach((x) => x.remove()); next(); });
     },
   };

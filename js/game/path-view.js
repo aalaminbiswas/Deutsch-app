@@ -8,6 +8,10 @@ import { stepState, stepResult, unitOpen, unitPassed, currentStep, xpToday, game
 
 const ICON = {
   words: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>',
+  listen: '<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-1h1v7H6a2 2 0 0 1-2-2zM20 14a2 2 0 0 0-2-1h-1v7h1a2 2 0 0 0 2-2z"/>',
+  read: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>',
+  phone: '<path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>',
+  chat: '<path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
   story: '<path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/>',
   grammar: '<path d="M4 6h7v5H4zM13 13h7v5h-7zM13 6h7v5h-7zM4 13h7v5H4z"/>',
   talk: '<path d="M4 5h11v8H9l-3 3v-3H4z"/><path d="M18 9h2v8h-2v3l-3-3h-4"/>',
@@ -18,7 +22,7 @@ const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[name]
 const stepTitle = (unit, step) => {
   const base = t('step_' + step.kind);
   if (step.kind === 'words') return `${base} ${step.key.slice(1)}`;
-  if (step.kind === 'story') return L(step.scene.title);
+  if (step.scene) return L(step.scene.title);
   if (step.kind === 'grammar') return `${base}: ${step.topic.de}`;
   return base;
 };
@@ -61,7 +65,7 @@ function openSheet(root, unit, step) {
   const state = stepState(unit, step);
   const sheet = root.querySelector('#stepSheet');
   const words = step.words ? step.words.map((w) => w.head).join(' · ') : '';
-  const about = state === 'locked' ? t(unitOpen(unit) ? 'locked_step' : 'locked_unit') : step.kind === 'boss' ? t('boss_info') : step.kind === 'talk' ? L(step.dialog.title) : words;
+  const about = state === 'locked' ? t(unitOpen(unit) ? 'locked_step' : 'locked_unit') : step.kind === 'boss' ? t('boss_info') : step.kind === 'talk' ? L(step.dialog.title) : step.scene?.where ? L(step.scene.where) : words;
   sheet.className = `sheet lv-${unit.lvl}`;
   sheet.innerHTML = `<div class="sheet-body"><div class="muted small">${t('unit')} ${unit.n} · ${esc(unit.de)}</div><h2>${esc(stepTitle(unit, step))}</h2>${step.first && state !== 'locked' ? `<p>${esc(L(unit.story.about))}</p>` : ''}<p>${esc(about)}</p>
     ${state === 'locked' ? `<button class="btn ghost block" data-close>OK</button>` : `<a class="btn game block" href="#/play/${unit.id}/${step.key}">${state === 'done' ? t('play_again') : t('start')}</a>`}</div>`;
