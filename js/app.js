@@ -12,7 +12,7 @@ import { viewFlashcards, bindFlashcards, clickFlashcards, leaveFlashcards } from
 import { viewDaily, viewLearn, viewWord, clickDaily } from './screens/daily.js';
 import { viewVerbs, viewVerb, bindVerbs } from './screens/verbs.js';
 import { viewSearch, bindSearch, resetSearch } from './screens/search.js';
-import { viewSettings, clickSettings, changeSettings, applyTheme } from './screens/settings.js';
+import { viewSettings, bindSettings, clickSettings, changeSettings, applyTheme } from './screens/settings.js';
 import { viewInfoList, viewInfo } from './screens/info.js';
 
 const app = document.getElementById('app');
@@ -66,6 +66,7 @@ function afterRender(parts) {
   if (a === 'level' && d) bindItem(app, parts, render);
   if (a === 'exam') bindExam(parts, render);
   if (a === 'search') bindSearch(app);
+  if (a === 'settings') bindSettings();
   if (a === 'verbs' && !b) bindVerbs(app);
   if (a === 'flashcards') bindFlashcards(app, render);
   app.querySelectorAll('[data-sent]').forEach((ta) => { ta.oninput = () => localStorage.setItem('sent:' + ta.dataset.sent, ta.value); });

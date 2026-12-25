@@ -1,8 +1,8 @@
 // Settings: language, theme, speech, backup and reset.
 import { store } from '../store.js';
 import { t, lang } from '../i18n.js';
-import { ttsAvailable, hasGermanVoice } from '../tts.js';
-import { toast } from '../ui.js';
+import { ttsAvailable, hasGermanVoice, audioStatus, downloadAudio, AUDIO_MB } from '../tts.js';
+import { toast, bar } from '../ui.js';
 
 export function viewSettings() {
   const s = store.get().settings;
@@ -12,11 +12,35 @@ export function viewSettings() {
       <label class="lbl">${t('theme')}</label>${seg('theme', [['light', t('light')], ['dark', t('dark')], ['auto', t('auto')]])}
       <label class="lbl">${t('speech_rate')}</label>${seg('rate', [[0.7, '0.7×'], [0.9, '0.9×'], [1, '1×']])}
       ${ttsAvailable() ? `<div class="btn-row"><button class="btn ghost" data-say="Guten Tag! Ich lerne Deutsch.">🔊 Test</button></div>` : ''}${hasGermanVoice() ? '' : `<p class="muted small" style="margin:10px 0 0">${t('no_voice')}</p>`}</div>
+    ${AUDIO_MB ? `<div class="section-title"><h2>${t('audio_title')}</h2></div>
+    <div class="card"><p class="muted small">${t('audio_note').replace('{mb}', AUDIO_MB)}</p><div data-audio-box></div></div>` : ''}
     <div class="section-title"><h2>${t('backup')}</h2></div>
     <div class="card"><p class="muted small">${lang() === 'bn' ? 'তোমার প্রোগ্রেস শুধু এই ফোনে সেভ থাকে। ফোন বদলানোর আগে ব্যাকআপ ফাইল ডাউনলোড করে রাখো।' : 'Your progress is stored only on this device. Download a backup before switching phones.'}</p>
       <div class="btn-row"><button class="btn ghost" data-export>⬇ ${t('export')}</button><label class="btn ghost">⬆ ${t('import')}<input type="file" accept="application/json" data-import hidden></label></div>
       <div class="btn-row"><button class="btn ghost" style="color:var(--bad)" data-reset>${t('reset')}</button></div></div>
     <p class="muted small" style="text-align:center;margin-top:20px">Deutsch A2–B2 · v2.0</p></section>`;
+}
+
+// The download goes on while the learner uses other screens; the box shows it when they come back.
+let progress = null; // [saved, total] while downloading
+function drawAudio(state, failed = false) {
+  const box = document.querySelector('[data-audio-box]'); if (!box) return;
+  const [saved, total] = state;
+  box.innerHTML = saved >= total ? `<b>✓ ${t('audio_done')}</b>`
+    : `${bar((saved / total) * 100)}<p class="muted small" style="margin:8px 0">${failed ? t('audio_fail') : `${saved} / ${total}`}</p>${progress ? '' : `<button class="btn ghost block" data-audio-get>⬇ ${t('audio_get')}</button>`}`;
+}
+export async function bindSettings() {
+  if (progress) { drawAudio(progress); return; }
+  const { saved, total } = await audioStatus();
+  drawAudio(progress || [saved, total]);
+}
+async function getAudio() {
+  if (progress) return;
+  const { saved, total } = await audioStatus();
+  progress = [saved, total]; drawAudio(progress);
+  let last = progress; let failed = false;
+  try { await downloadAudio((n, all) => { last = progress = [n, all]; if (n % 10 === 0) drawAudio(progress); }); } catch { failed = true; }
+  progress = null; drawAudio(last, failed);
 }
 
 export function applyTheme() {
@@ -32,6 +56,7 @@ export function clickSettings(e, render) {
     const k = set.dataset.set; const v = k === 'rate' ? +set.dataset.val : set.dataset.val;
     store.setting(k, v); if (k === 'theme') applyTheme(); render(); return true;
   }
+  if (e.target.closest('[data-audio-get]')) { getAudio(); return true; }
   if (e.target.closest('[data-export]')) {
     const blob = new Blob([store.exportJSON()], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `deutsch-backup-${store.today()}.json`; a.click();
