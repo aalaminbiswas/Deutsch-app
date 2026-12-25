@@ -36,7 +36,7 @@ function makeUnit(lv, [themeId, ...topicIds], index) {
   scenes.forEach((s, i) => { s.warm = scenes.slice(0, i).reverse().flatMap((x) => x.words.filter((w) => !isPhrase(w.head))).slice(0, 2); });
   const steps = story ? [...scenes.slice(0, 2), ...grammar, ...scenes.slice(2)] : [...lessons.slice(0, 2), ...grammar, ...lessons.slice(2)];
   if (dialog && !story) steps.push({ key: 'talk', kind: 'talk', dialog });
-  if (daily) steps.splice(daily.after ?? steps.length, 0, { key: 'l1', kind: daily.mode, scene: daily, words: dailyWords });
+  if (daily) steps.push({ key: 'l1', kind: daily.mode, scene: daily, words: dailyWords });
   steps.push({ key: 'boss', kind: 'boss' });
   return { id: themeId, lvl: lv.id, n: index + 1, de: theme.de, title: theme.title, words, topics, dialog, story, steps,
     phrases: lv.data.redemittel.find((r) => r.id === PHRASES[themeId]) || null };
