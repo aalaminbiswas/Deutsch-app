@@ -5,6 +5,7 @@ import INFO from '../data/info.js';
 import { PATH, PHRASES } from '../data/path.js';
 import DIALOGS from '../data/dialogs/index.js';
 import STORIES from '../data/stories/index.js';
+import SCENES from '../data/scenes/index.js';
 import { WORDS } from '../data/words/index.js';
 let errors = 0; const ids = new Set();
 const err = (m) => { errors++; console.error('✗', m); };
@@ -44,11 +45,31 @@ Object.entries(DIALOGS).forEach(([id, d]) => {
   if (d.lines.filter((l) => l[0] === 'du').length < 3) err(`dialog ${id}: learner needs 3+ lines`);
   checkQs(`dialog ${id}`, d.q);
 });
+const voiceOf = new Map(); // a recording is found by its text, so one text has one voice
+Object.values(SCENES).flatMap((s) => s.lines).forEach((l) => { if (voiceOf.has(l.t) && voiceOf.get(l.t) !== l.v) err(`scenes: "${l.t}" has two voices`); voiceOf.set(l.t, l.v); });
+Object.entries(SCENES).forEach(([id, s]) => {
+  const theme = LEVELS.flatMap((l) => l.data.vocab).find((v) => v.id === id);
+  if (!theme) { err(`scene ${id}: unknown unit`); return; }
+  s.words.forEach((w) => { if (!theme.words.some((r) => r[0] === w)) err(`scene ${id}: ${w} is not in the unit's vocabulary`); });
+  s.lines.forEach((l, i) => { if (!l.s || !l.t || !l.bn || !l.en || !['lena', 'jonas', 'tom', 'mia'].includes(l.v)) err(`scene ${id} line ${i}`); });
+  const voices = new Map(); s.lines.forEach((l) => { if (voices.has(l.s) && voices.get(l.s) !== l.v) err(`scene ${id}: ${l.s} changes voice`); voices.set(l.s, l.v); });
+  const need = { listen: ['ask', 'catch', 'reply', 'say'], read: ['ask', 'written', 'reply', 'say'], phone: ['turns', 'ask', 'catch', 'say'], chat: ['turns', 'written'] }[s.mode];
+  if (!need || need.some((k) => !s[k])) { err(`scene ${id}: wrong mode or missing part`); return; }
+  (s.ask || []).forEach((a, i) => { if (!a.q.bn || !a.q.en || a.options.some((o) => o.length !== 2)) err(`scene ${id} question ${i}`); });
+  (s.catch || []).forEach((c, i) => { if (!s.lines[c.line]?.t.includes(c.options[0])) err(`scene ${id} catch ${i}: first option must be in the line`); });
+  (s.written || []).forEach((c, i) => { if (!s.lines[c.line]?.std?.toLowerCase().includes(c.options[0].toLowerCase())) err(`scene ${id} written ${i}: first option must be in the textbook form`); });
+  (s.turns || []).forEach((x, i) => {
+    if (s.mode === 'phone' && s.lines[x.line + 1]?.t !== x.options[0][0]) err(`scene ${id} turn ${i}: first option must be the next line`);
+    if (s.mode === 'chat' && (x.line !== i || !x.task.bn || x.model.length !== 3 || (x.use && !x.model[0].toLowerCase().includes(x.use.toLowerCase())))) err(`scene ${id} turn ${i}`);
+  });
+  if (s.reply && (!s.lines[s.reply.to] || s.reply.options.some((o) => o.length !== 3))) err(`scene ${id}: reply`);
+  if ((s.say && s.say.length !== 3) || !s.where.bn || !s.title.bn) err(`scene ${id}: say, where or title`);
+});
 Object.entries(STORIES).forEach(([id, st]) => {
   const theme = LEVELS.flatMap((l) => l.data.vocab).find((v) => v.id === id);
   if (!theme) { err(`story ${id}: unknown unit`); return; }
   const heads = theme.words.map((w) => w[0].split(',')[0].trim());
-  const taught = st.scenes.flatMap((s) => s.words);
+  const taught = [...st.scenes.flatMap((s) => s.words), ...(SCENES[id]?.words || [])];
   if ([...taught].sort().join() !== [...heads].sort().join()) err(`story ${id}: scenes must teach each word of the unit once`);
   st.scenes.forEach((sc, n) => {
     const at = `story ${id} scene ${n + 1}`;
@@ -59,6 +80,8 @@ Object.entries(STORIES).forEach(([id, st]) => {
       if (text && (text.length !== 3 || text.some((x) => !x))) err(`${at} beat ${i}: needs German, Bengali and English`);
       if (b.options && !(b.answer < b.options.length)) err(`${at} beat ${i}: answer`);
       if (b.guess && (!sc.words.includes(b.guess) || !b.tell || b.options.some((o) => o.length !== 2))) err(`${at} beat ${i}: guess`);
+      if (b.real && b.real.length !== 4) err(`${at} beat ${i}: real`);
+      if (b.hear && (b.hear.length !== 3 || b.hear.some((o) => o.length !== 2))) err(`${at} beat ${i}: hear`);
       if (b.recall && !sc.words.includes(b.recall)) err(`${at} beat ${i}: recall`);
       if (b.truth && (typeof b.answer !== 'boolean' || !b.why?.bn || !b.why?.en)) err(`${at} beat ${i}: truth`);
       if (b.use && !b.model[0].toLowerCase().includes(b.use.toLowerCase())) err(`${at} beat ${i}: model does not use ${b.use}`);

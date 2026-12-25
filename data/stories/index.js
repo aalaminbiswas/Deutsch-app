@@ -4,6 +4,9 @@
 //   { who: 'Tom', line: [de, bn, en] }           a character speaks ('ich' = the learner as Rafi)
 //   { tell: [de, bn, en], guess: 'zufällig', options: [[bn, en], ...], answer }
 //                                                new word in its sentence: guess the meaning first (not scored)
+//   { who, line, hear: [[bn, en], ...] }        heard before it is read: what did they say? First option is right
+//   { who, line, loud: true }                    the learner reads it aloud before hearing it
+//   { real: [spoken, written, bn, en] }          how it sounds in real life and how it is written
 //   { word: 'übrigens', hook: { bn, en } }       word or phrase from the line before, with a memory hook
 //   { truth: [de, bn, en], answer: true, why: { bn, en }, sense }
 //                                                true or false? With sense: true, does the sentence make sense?
@@ -17,6 +20,6 @@
 //   { free: { bn, en }, use, model: [de, bn, en] }  own words (must contain `use`), then compare with a model
 // Single words go through all stages: guess, hook, true or false, recall, own sentence or line.
 // Later scenes start by recalling words from earlier ones; that is added automatically.
-import b1 from './b1.js';
+import b1 from './b1/index.js';
 
 export default { ...b1 };
