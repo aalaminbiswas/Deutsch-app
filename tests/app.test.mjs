@@ -10,6 +10,7 @@ const { mergeCards, renameLearned } = await import('../js/migrate.js');
 const { UNITS, unitsOf } = await import('../js/game/units.js');
 const P = await import('../js/game/progress.js');
 const X = await import('../js/game/exercises.js');
+const { sceneLesson } = await import('../js/game/scenes.js');
 
 const verb = (inf) => VERBS.find((v) => v.inf === inf);
 const card = (reps, interval = reps) => ({ ease: 2.5, reps, interval, lapses: 0, due: 0, at: 0 });
@@ -32,13 +33,14 @@ test('a renamed word keeps its card and learned date', () => {
 
 test('60 units with 15 or more words, a conversation and a challenge', () => {
   assert.equal(UNITS.length, 60);
-  UNITS.forEach((u) => { assert.ok(u.words.length >= 15, u.id); assert.ok(u.dialog, u.id); if (u.story) assert.equal(u.steps.filter((s) => s.kind === 'story').flatMap((s) => s.words).filter(Boolean).length, u.words.length); assert.equal(u.steps.at(-1).kind, 'boss'); });
+  UNITS.forEach((u) => { assert.ok(u.words.length >= 15, u.id); assert.ok(u.dialog, u.id); if (u.story) assert.equal(u.steps.filter((s) => s.scene).flatMap((s) => s.words).filter(Boolean).length, u.words.length); assert.equal(u.steps.at(-1).kind, 'boss'); });
 });
 
 test('every step yields valid exercises', () => {
   for (const u of UNITS) for (const s of u.steps) for (let i = 0; i < 5; i++) {
+    if (s.scene?.mode) { sceneLesson(s.scene, s.words, u.words).forEach((e) => assert.ok(e.answer !== -1 && e.options?.length !== 1)); continue; }
     if (s.kind === 'story') { X.sceneTest(s.words, u.words, { audio: true }).forEach((e) => assert.ok(e && e.options?.length !== 1)); continue; }
-    const list = s.kind === 'words' ? X.wordLesson(s.words, u.words, { audio: true }) : s.kind === 'grammar' ? X.grammarLesson(s.topic) : s.kind === 'talk' ? X.talkLesson(s.dialog) : X.challenge(u);
+    const list = s.kind === 'words' ? X.wordLesson(s.words, u.words, { warm: s.warm, audio: true }) : s.kind === 'grammar' ? X.grammarLesson(s.topic) : s.kind === 'talk' ? X.talkLesson(s.dialog) : X.challenge(u);
     if (s.kind === 'boss') assert.equal(list.length, 12, u.id);
     if (s.kind === 'talk') assert.equal(list.filter((e) => e.say).length, u.dialog.lines.filter((l) => l[0] === 'du').length, u.id);
     list.forEach((e) => {
@@ -97,4 +99,15 @@ test('every recording belongs to a text and is listed', async () => {
   assert.ok(texts.every((x) => ['lena', 'jonas', 'tom', 'mia'].includes(x.voice)));
   assert.equal(audioKey(' Guten  Tag! '), audioKey('Guten Tag!'));
   assert.ok(CLIPS.every((name) => fs.existsSync(new URL(`../audio/${name}.mp3`, import.meta.url))));
+});
+
+test('word lessons show every word first, and start with words from the lesson before', () => {
+  const unit = UNITS.find((u) => !u.story);
+  const [w1, w2] = unit.steps.filter((s) => s.kind === 'words');
+  const list = X.wordLesson(w2.words, unit.words, { warm: w2.warm });
+  assert.ok(list[0].warm && w1.words.includes(list[0].w));
+  w2.words.forEach((w) => {
+    const at = list.findIndex((e) => e.type === 'intro' && e.w === w);
+    assert.ok(at > 0 && !list.slice(0, at).some((e) => e.w === w && e.type !== 'guess'), w.head);
+  });
 });

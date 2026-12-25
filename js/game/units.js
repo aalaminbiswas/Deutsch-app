@@ -3,6 +3,7 @@ import { LEVELS } from '../../data/levels.js';
 import { PATH, PHRASES } from '../../data/path.js';
 import DIALOGS from '../../data/dialogs/index.js';
 import STORIES from '../../data/stories/index.js';
+import SCENES from '../../data/scenes/index.js';
 import { EXAMPLES, wordByHead } from '../../data/words/index.js';
 import { plainWord } from '../ui.js';
 import { isPhrase } from './exercises.js';
@@ -21,8 +22,12 @@ function makeUnit(lv, [themeId, ...topicIds], index) {
   const words = theme.words.map(gameWord);
   const topics = topicIds.map((id) => lv.data.grammar.find((g) => g.id === id));
   const dialog = DIALOGS[themeId] || null;
+  const daily = SCENES[themeId] || null;
+  const dailyWords = (daily?.words || []).map((head) => words.find((w) => w.head === head)); // taught in the everyday scene
+  const read = words.filter((w) => !dailyWords.includes(w));
   const lessons = [];
-  for (let i = 0; i < words.length; i += WORDS_PER_LESSON) lessons.push({ key: `w${lessons.length + 1}`, kind: 'words', words: words.slice(i, i + WORDS_PER_LESSON) });
+  for (let i = 0; i < read.length; i += WORDS_PER_LESSON) lessons.push({ key: `w${lessons.length + 1}`, kind: 'words', words: read.slice(i, i + WORDS_PER_LESSON) });
+  lessons.forEach((s, i) => { s.warm = lessons.slice(0, i).reverse().flatMap((x) => x.words.filter((w) => !isPhrase(w.head)).slice(0, 2)).slice(0, 3); });
   const grammar = topics.map((g, i) => ({ key: `g${i + 1}`, kind: 'grammar', topic: g }));
   // Grammar comes between the word lessons, so new words and rules alternate.
   const story = STORIES[themeId] || null;
@@ -31,6 +36,7 @@ function makeUnit(lv, [themeId, ...topicIds], index) {
   scenes.forEach((s, i) => { s.warm = scenes.slice(0, i).reverse().flatMap((x) => x.words.filter((w) => !isPhrase(w.head))).slice(0, 2); });
   const steps = story ? [...scenes.slice(0, 2), ...grammar, ...scenes.slice(2)] : [...lessons.slice(0, 2), ...grammar, ...lessons.slice(2)];
   if (dialog && !story) steps.push({ key: 'talk', kind: 'talk', dialog });
+  if (daily) steps.splice(daily.after ?? steps.length, 0, { key: 'l1', kind: daily.mode, scene: daily, words: dailyWords });
   steps.push({ key: 'boss', kind: 'boss' });
   return { id: themeId, lvl: lv.id, n: index + 1, de: theme.de, title: theme.title, words, topics, dialog, story, steps,
     phrases: lv.data.redemittel.find((r) => r.id === PHRASES[themeId]) || null };
