@@ -98,6 +98,9 @@ export default [
     ['die Gehaltsabrechnung, -en', 'payslip', 'বেতনের হিসাব', 'Auf der Gehaltsabrechnung steht der Nettolohn.'],
     ['einarbeiten', 'to train (a new employee)', 'নতুন কর্মীকে কাজ শেখানো', 'Frau Weber arbeitet mich in den ersten Wochen ein.'],
     ['die Pause, -n', 'break', 'বিরতি', 'Wir machen um zwölf Mittagspause.'],
+    ['Kurze Frage!', 'Quick question!', 'ছোট একটা প্রশ্ন!', 'Kurze Frage! Wo liegt der Schlüssel?'],
+    ['Bin gleich da!', 'I\'ll be right there!', 'এখনই আসছি!', 'Wo bleibst du? – Bin gleich da!'],
+    ['Schönen Feierabend!', 'Enjoy your evening!', 'কাজ শেষে ভালো সময় কাটুক!', 'Ich gehe jetzt. – Schönen Feierabend!'],
   ] },
   { id: 'b1-v-behoerden', de: 'Behörden, Verträge & Formulare', title: { bn: 'সরকারি অফিস, চুক্তি ও ফর্ম', en: 'Authorities, contracts & forms' }, words: [
     ['die Behörde, -n', 'authority, office', 'সরকারি অফিস', 'Für das Visum muss ich zur Ausländerbehörde.'],
@@ -132,6 +135,9 @@ export default [
     ['sich leisten', 'to afford', 'সামর্থ্য থাকা', 'Das kann ich mir im Moment nicht leisten.'],
     ['die Ratenzahlung, -en', 'payment in instalments', 'কিস্তিতে পরিশোধ', 'Ich habe den Fernseher auf Ratenzahlung gekauft.'],
     ['die Garantie, -n', 'warranty', 'গ্যারান্টি', 'Das Gerät hat zwei Jahre Garantie.'],
+    ['Wer ist dran?', 'Who\'s next?', 'এবার কার পালা?', 'Guten Morgen! Wer ist dran?'],
+    ['Darf\'s ein bisschen mehr sein?', 'Is a little more all right?', 'একটু বেশি হলে চলবে?', 'Das sind 220 Gramm. Darf\'s ein bisschen mehr sein?'],
+    ['Haben Sie\'s passend?', 'Do you have the exact money?', 'ভাংতি টাকা আছে?', 'Drei Euro zehn, bitte. Haben Sie\'s passend?'],
   ] },
   { id: 'b1-v-arzt', de: 'Beim Arzt & in der Apotheke', title: { bn: 'ডাক্তার ও ফার্মেসিতে', en: 'At the doctor\'s & pharmacy' }, words: [
     ['die Beschwerden (Pl.)', 'complaints, symptoms', 'শারীরিক সমস্যা', 'Welche Beschwerden haben Sie?'],
@@ -149,6 +155,9 @@ export default [
     ['sich verletzen', 'to get hurt', 'আঘাত পাওয়া', 'Ich habe mich beim Fußball verletzt.'],
     ['der Krankenwagen, -', 'ambulance', 'অ্যাম্বুলেন্স', 'Ruf sofort einen Krankenwagen!'],
     ['der Hausarzt, ¨e', 'GP, family doctor', 'পারিবারিক ডাক্তার', 'Zuerst sollten Sie zu Ihrem Hausarzt gehen.'],
+    ['Ist es dringend?', 'Is it urgent?', 'এটা কি জরুরি?', 'Ist es dringend, oder können Sie bis morgen warten?'],
+    ['Ich schau mal.', 'Let me have a look.', 'একটু দেখি।', 'Haben Sie noch einen Termin? – Moment, ich schau mal.'],
+    ['Kommen Sie einfach vorbei.', 'Just drop in.', 'সোজা চলে আসুন।', 'Sie brauchen keinen Termin. Kommen Sie einfach vorbei.'],
   ] },
   { id: 'b1-v-unterwegs', de: 'Unterwegs: Bahn, Bus & Auto', title: { bn: 'যাতায়াত: ট্রেন, বাস ও গাড়ি', en: 'Getting around' }, words: [
     ['die Durchsage, -n', 'announcement', 'ঘোষণা', 'Hast du die Durchsage verstanden?'],
@@ -166,6 +175,9 @@ export default [
     ['der Fahrplan, ¨e', 'timetable', 'সময়সূচি', 'Laut Fahrplan kommt der Bus um 8:12.'],
     ['einsteigen / aussteigen', 'to get on / off', 'ওঠা / নামা', 'Bitte zuerst aussteigen lassen!'],
     ['pünktlich', 'on time', 'সময়মতো', 'Der Zug ist heute ausnahmsweise pünktlich.'],
+    ['Bitte alle aussteigen!', 'All change, please!', 'সবাই দয়া করে নেমে যান!', 'Endstation. Bitte alle aussteigen!'],
+    ['Wie immer.', 'As always.', 'সবসময়ের মতো।', 'Der Bus kommt zu spät. – Ja, wie immer.'],
+    ['Bitte zurückbleiben!', 'Stand clear, please!', 'দয়া করে দূরে থাকুন!', 'Die Türen schließen. Bitte zurückbleiben!'],
   ] },
   { id: 'b1-v-konnektoren', de: 'Kleine Wörter: Konnektoren & Zeit', title: { bn: 'ছোট দরকারি শব্দ: সংযোজক ও সময়', en: 'Small words: connectors & time' }, words: [
     ['trotzdem', 'nevertheless', 'তবুও', 'Es regnet, trotzdem gehen wir spazieren.'],
