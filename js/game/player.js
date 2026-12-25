@@ -1,7 +1,8 @@
 // Lesson player: shows one exercise at a time, gives feedback, repeats mistakes at the end.
+// Sound plays only when the learner taps a speaker button, never by itself.
 import { store } from '../store.js';
 import { t, L, lang } from '../i18n.js';
-import { speak, stop, hasGermanVoice } from '../tts.js';
+import { stop, hasGermanVoice } from '../tts.js';
 import { dueIds, review } from '../srs.js';
 import { WORDS, wordById } from '../../data/words/index.js';
 import { esc, md, say, artClass, table } from '../ui.js';
@@ -50,12 +51,12 @@ const tileBoard = (tiles) => `<div class="slots" data-slots></div><div class="ti
 
 const SCREENS = {
   intro: { title: 'ex_new', html: ({ w }) => `<div class="card word-hero intro-card"><div class="intro-top">${`<div class="big-word ${artClass(w.de)}">${esc(w.de)}</div>`}${say(w.head)}</div><div class="meaning">${esc(tr(w))}</div>
-    ${w.ex ? `<div class="ex-line">${say(w.ex[0])}<div><div class="de">${esc(w.ex[0])}</div><div class="tr">${esc(tr({ bn: w.ex[1], en: w.ex[2] }))}</div></div></div>` : ''}</div>`, auto: ({ w }) => w.head },
+    ${w.ex ? `<div class="ex-line">${say(w.ex[0])}<div><div class="de">${esc(w.ex[0])}</div><div class="tr">${esc(tr({ bn: w.ex[1], en: w.ex[2] }))}</div></div></div>` : ''}</div>` },
   rule: { title: 'ex_rule', html: ({ topic }) => `<h2>${esc(topic.de)}</h2><div class="card explain">${md(L(topic.explain))}</div>${table(topic.table)}${topic.tip ? `<div class="tip" style="margin-top:12px">💡 ${esc(L(topic.tip))}</div>` : ''}` },
   dialog: { title: 'ex_dialog', html: ({ dialog }) => `<h2>${esc(L(dialog.title))}</h2><div class="chat" data-chat></div>` },
   meaning: { title: 'ex_meaning', html: (e) => `<div class="ask">${wordBig(e.w)}${say(e.w.head)}</div>${optionList(e.options.map(tr))}`, answer: (e) => tr(e.w) },
   word: { title: 'ex_word', html: (e) => `<div class="ask"><div class="big-word">${esc(tr(e.w))}</div></div>${optionList(e.options.map((o) => o.head))}`, answer: (e) => e.w.head },
-  listen: { title: 'ex_listen', html: (e) => `<div class="ask"><button class="listen-btn" data-say="${esc(e.w.head)}" aria-label="${t('play')}">🔊</button></div>${optionList(e.options.map((o) => o.head))}`, answer: (e) => `${e.w.head} = ${tr(e.w)}`, auto: (e) => e.w.head },
+  listen: { title: 'ex_listen', html: (e) => `<div class="ask"><button class="listen-btn" data-say="${esc(e.w.head)}" aria-label="${t('play')}">🔊</button></div>${optionList(e.options.map((o) => o.head))}`, answer: (e) => `${e.w.head} = ${tr(e.w)}` },
   article: { title: 'ex_article', html: ({ w }) => `<div class="ask"><div class="big-word">${esc(X.bare(w.head))}</div><div class="muted">${esc(tr(w))}</div></div><div class="articles">${['der', 'die', 'das'].map((a) => `<button class="opt" data-article="${a}">${a}</button>`).join('')}</div>`, answer: (e) => e.w.head },
   cloze: { title: 'ex_cloze', html: (e) => `<div class="card">${gapLine(e.gap, '<span class="gap"></span>')}<div class="tr muted">${esc(tr({ bn: e.w.ex[1], en: e.w.ex[2] }))}</div></div>${optionList(e.options.map((o) => X.bare(o.head)))}`, answer: (e) => e.w.ex[0] },
   type: { title: 'ex_type', html: (e) => `<div class="card">${gapLine(e.gap, `<span class="gap hint">${esc(e.gap.form[0])}</span>`)}<div class="tr muted">${esc(tr({ bn: e.w.ex[1], en: e.w.ex[2] }))}</div></div><p class="muted">${esc(tr(e.w))}</p>
@@ -115,7 +116,6 @@ function show() {
   $('.bar > i').style.width = `${(run.at / run.queue.length) * 100}%`;
   $('[data-stage]').innerHTML = `<div class="fade-in"><div class="ex-title">${t(e.say ? 'ex_say' : screen.title)}</div>${screen.html(e)}</div>`;
   window.scrollTo(0, 0);
-  if (screen.auto && hasGermanVoice()) speak(screen.auto(e));
   if (e.type === 'dialog') playDialog(e.dialog);
   else if (passive(e.type)) foot(t('go_on'), next);
   else BIND[e.type]?.(e) ?? bindOptions(e);
@@ -134,7 +134,6 @@ function answered(e, ok, { note = '', heading = '' } = {}) {
   const extra = `<div class="verdict"><b>${ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : heading || t('not_quite')}</b>${spoken ? say(spoken) : ''}</div>
     ${showAnswer ? `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>` : ''}${ok && e.say ? `<div class="verdict-answer">${t('say_aloud')}</div>` : ''}`;
   foot(t('go_on'), () => { $('[data-stage]').classList.remove('locked'); next(); }, { extra, cls: ok ? 'ok' : 'bad' }).focus({ preventScroll: true });
-  if (spoken && hasGermanVoice()) speak(spoken);
 }
 
 function bindOptions(e) {
@@ -197,7 +196,6 @@ const BIND = {
     $$('[data-l], [data-r]').forEach((b) => { b.onclick = () => {
       if (b.classList.contains('correct')) return;
       const side = 'l' in b.dataset ? 'l' : 'r';
-      if (side === 'l' && hasGermanVoice()) speak(b.textContent);
       if (!sel || sel.side === side) { sel?.b.classList.remove('sel'); sel = { b, side }; b.classList.add('sel'); return; }
       const first = sel.b; sel = null; first.classList.remove('sel');
       if (first.dataset[side === 'l' ? 'r' : 'l'] === b.dataset[side]) {
@@ -217,7 +215,6 @@ function playDialog(dialog) {
   const step = () => {
     const l = dialog.lines[i++];
     $('[data-chat]').insertAdjacentHTML('beforeend', bubble(l));
-    if (hasGermanVoice()) speak([{ s: l[0], t: l[1] }]);
     $('[data-chat]').lastElementChild.scrollIntoView({ block: 'center', behavior: 'smooth' });
     foot(i < dialog.lines.length ? t('next_line') : t('go_on'), i < dialog.lines.length ? step : next);
   };
