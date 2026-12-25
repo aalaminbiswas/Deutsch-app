@@ -1,0 +1,97 @@
+# Records missing audio. Push a commit with [audio] in its message to a branch: the texts that
+# have no recording yet are spoken, checked and committed to the same branch as MP3 files.
+name: Audio
+on:
+  push:
+    branches-ignore: [main]
+concurrency:
+  group: audio-${{ github.ref }}
+jobs:
+  plan:
+    if: contains(github.event.head_commit.message, '[audio]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      shards: ${{ steps.todo.outputs.shards }}
+      total: ${{ steps.todo.outputs.total }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - id: todo
+        name: List missing recordings
+        run: |
+          node scripts/audio/index.mjs --todo > todo.json
+          node -e "
+            const n = JSON.parse(require('fs').readFileSync('todo.json')).length;
+            const total = Math.min(18, Math.ceil(n / 60));
+            console.log('shards=' + JSON.stringify(Array.from({ length: total }, (_, i) => i + 1)));
+            console.log('total=' + total);
+          " >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: todo
+          path: todo.json
+  record:
+    needs: plan
+    if: needs.plan.outputs.total != '0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/download-artifact@v8
+        with:
+          name: todo
+      - name: Install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg sox
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r scripts/audio/requirements.txt
+      - name: Record
+        run: python scripts/audio/generate.py todo.json out ${{ matrix.shard }}/${{ needs.plan.outputs.total }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: clips-${{ matrix.shard }}
+          path: out
+  commit:
+    needs: record
+    if: always() && needs.record.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: clips-*
+          path: new
+          merge-multiple: true
+      - name: Commit the recordings
+        run: |
+          mkdir -p audio
+          { echo "Add recordings"; echo; cat new/doubtful-*.txt; } > message.txt
+          cp new/*.mp3 audio/
+          node scripts/audio/index.mjs
+          node scripts/build-sw.mjs
+          rm -r new
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio data/audio-index.js sw.js
+          git commit -qF message.txt
+          git push

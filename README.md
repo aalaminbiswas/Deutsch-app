@@ -13,7 +13,8 @@ It works like a game: a path of 60 units, each finished by practising, ending in
 - **Story lessons**: read, choose, write and speak your way through a scene (first in B1 unit 1, more to follow)
 - **Word trainer** with spaced repetition and your own words
 - **Library**: grammar, reading, listening, writing, verb tables and Goethe/telc practice exams
-- Free, works offline, no account. Progress stays on the phone; voice recordings are never saved or sent.
+- **Natural German voices** for stories, conversations, words and exams
+- Free, works offline (audio is saved as you play it, or all at once in Settings), no account. Progress stays on the phone; voice recordings are never saved or sent.
 
 ## How it is organised
 
@@ -31,6 +32,8 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `js/app.js` | Starts the app and opens the right screen |
 | `js/game/` | The path, lessons, stories, exercises, stars and unlocking |
 | `js/screens/` | One file per other screen: library, word trainer, verbs, exam, search, settings |
+| `audio/`, `data/audio-index.js` | Recorded voices, one MP3 per text, and the generated list of them |
+| `js/tts.js` | Plays the recording of a text, or the phone's own voice if there is none |
 | `js/store.js`, `js/migrate.js` | Saved progress, and moving old progress to a new version |
 | `sw.js` | Offline use and updates. Generated, do not edit the file list by hand |
 | `scripts/`, `tests/` | Content check, `sw.js` generator and tests |
@@ -44,6 +47,16 @@ node scripts/check-content.mjs     # content complete and consistent
 node --test tests/*.test.mjs       # verb forms, progress upgrade, path, exercises
 node scripts/build-sw.mjs          # new version, so installed phones update themselves
 ```
+
+### Audio
+
+The German voices are recorded in advance with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache-2.0). The four
+voices in `scripts/audio/voices/` were invented from a written description and belong to no real person.
+
+After adding or changing German text, push a commit to your branch with `[audio]` in its message. GitHub then records what is
+missing, checks every recording with speech recognition and adds the files to the branch. Recordings it could not
+understand well are listed in that commit's message. To correct one that sounds wrong, see `scripts/audio/index.mjs`.
+Until a text has a recording, the phone's own voice reads it.
 
 GitHub runs the same checks on every pull request. Merging into `main` publishes the app through Vercel.
 Installed apps then update themselves and keep their progress.
