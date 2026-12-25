@@ -68,3 +68,13 @@ export const PATH = {
     ['b2-v-gesellschaft'],
   ],
 };
+
+// Useful phrases (Redemittel) that belong to a unit's conversation: theme id -> redemittel id.
+export const PHRASES = {
+  'a2-v-familie': 'a2-rm-vorstellen', 'a2-v-alltag': 'a2-rm-verstehen', 'a2-v-einkaufen': 'a2-rm-einkaufen',
+  'a2-v-freizeit': 'a2-rm-verabreden', 'a2-v-gesundheit': 'a2-rm-arzt', 'a2-v-arbeit': 'a2-rm-brief',
+  'b1-v-smalltalk': 'b1-rm-erzaehlen', 'b1-v-einladung': 'b1-rm-planen', 'b1-v-behoerden': 'b1-rm-formell',
+  'b1-v-meinung': 'b1-rm-meinung', 'b1-v-medien': 'b1-rm-praesentation', 'b1-v-gesellschaft': 'b1-rm-diskussion',
+  'b2-v-beziehungen': 'b2-rm-widersprechen', 'b2-v-meeting': 'b2-rm-verhandeln', 'b2-v-bildung': 'b2-rm-vortrag',
+  'b2-v-medien': 'b2-rm-argumentieren', 'b2-v-wirtschaft': 'b2-rm-grafik', 'b2-v-recht': 'b2-rm-formell',
+};

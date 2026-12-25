@@ -91,7 +91,7 @@ p { margin: 0 0 .7em; }
 .top-actions { margin-left: auto; display: flex; gap: 8px; }
 .icon-btn, .pill-btn {
   border: 1px solid var(--line); background: var(--bg-elev);
-  height: 36px; min-width: 36px; border-radius: 12px; padding: 0 10px;
+  height: 40px; min-width: 40px; border-radius: 12px; padding: 0 10px;
   display: inline-grid; place-items: center; font-weight: 700;
 }
 .pill-btn { border-radius: 999px; font-size: .85rem; }
@@ -198,7 +198,7 @@ a.card:active, button.card:active { transform: scale(.985); }
 
 /* Speaker */
 .say {
-  border: none; background: var(--chip); width: 32px; height: 32px; border-radius: 50%;
+  border: none; background: var(--chip); width: 40px; height: 40px; border-radius: 50%;
   display: inline-grid; place-items: center; flex: none; font-size: .95rem;
 }
 .say.playing { background: var(--de-gold); color: #000; }

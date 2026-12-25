@@ -2,7 +2,7 @@
 import { LEVELS } from '../data/levels.js';
 import VERBS from '../data/verbs.js';
 import INFO from '../data/info.js';
-import { PATH } from '../data/path.js';
+import { PATH, PHRASES } from '../data/path.js';
 import DIALOGS from '../data/dialogs/index.js';
 import { WORDS } from '../data/words/index.js';
 let errors = 0; const ids = new Set();
@@ -34,6 +34,9 @@ for (const lv of LEVELS) {
   lv.data.grammar.forEach((g) => { if (topics.filter((x) => x === g.id).length !== 1) err(`path: grammar ${g.id} must appear once`); });
   if (themes.length !== lv.data.vocab.length || topics.length !== lv.data.grammar.length) err(`path ${lv.id}: unknown id`);
 }
+{ const rm = LEVELS.flatMap((l) => l.data.redemittel.map((r) => r.id)); const used = Object.values(PHRASES);
+  rm.forEach((id) => { if (used.filter((x) => x === id).length !== 1) err(`path: phrases ${id} must appear once`); });
+  const all = LEVELS.flatMap((l) => l.data.vocab.map((v) => v.id)); [...Object.keys(PHRASES), ...Object.keys(DIALOGS)].forEach((id) => { if (!all.includes(id)) err(`unknown unit ${id}`); }); }
 Object.entries(DIALOGS).forEach(([id, d]) => {
   if (!d.title?.bn || !d.title?.en) err(`dialog ${id}: title`);
   d.lines.forEach((l, i) => { if (l.length !== 4 || l.some((x) => !x)) err(`dialog ${id} line ${i}`); if (l[0] === 'du' && l[1].split(' ').length > 12) err(`dialog ${id} line ${i}: too long to build`); });

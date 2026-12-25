@@ -5,6 +5,7 @@ const load = () => { voices = speechSynthesis.getVoices().filter((v) => /^de(-|_
 if ('speechSynthesis' in window) { load(); speechSynthesis.onvoiceschanged = load; }
 
 export const ttsAvailable = () => 'speechSynthesis' in window;
+export const hasGermanVoice = () => voices.length > 0;
 
 // speak(text) or speak([{t, s}]) for dialogues; alternates voice/pitch per speaker.
 export function speak(input, { onend } = {}) {

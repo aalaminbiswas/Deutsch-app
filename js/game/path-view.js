@@ -1,0 +1,90 @@
+// Home screen: the learning path, and the guide page of a unit.
+import { store } from '../store.js';
+import { t, L, lang } from '../i18n.js';
+import { dueIds } from '../srs.js';
+import { esc, say, bar, artClass } from '../ui.js';
+import { unitsOf, unitById } from './units.js';
+import { stepState, stepResult, unitOpen, unitPassed, currentStep, xpToday, gameLevel, setGameLevel } from './progress.js';
+
+const ICON = {
+  words: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>',
+  grammar: '<path d="M4 6h7v5H4zM13 13h7v5h-7zM13 6h7v5h-7zM4 13h7v5H4z"/>',
+  talk: '<path d="M4 5h11v8H9l-3 3v-3H4z"/><path d="M18 9h2v8h-2v3l-3-3h-4"/>',
+  boss: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3 5M17 6h3c0 3-1 5-3 5M12 14v4M8 20h8"/>',
+  lock: '<path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z"/>',
+};
+const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[name]}</svg>`;
+const stepTitle = (unit, step) => {
+  const base = t('step_' + step.kind);
+  if (step.kind === 'words') return `${base} ${step.key.slice(1)}`;
+  if (step.kind === 'grammar') return `${base}: ${step.topic.de}`;
+  return base;
+};
+const stars = (n) => `<span class="stars" aria-label="${n}/3">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}">★</i>`).join('')}</span>`;
+
+// Horizontal offset of the nodes, so the path winds from side to side.
+const BEND = [0, 34, 52, 34, 0, -34, -52, -34];
+
+function nodeHTML(unit, step, i, here) {
+  const state = stepState(unit, step);
+  const res = stepResult(unit, step);
+  return `<li class="node-row" style="--x:${BEND[i % BEND.length]}px">
+    <button class="node ${step.kind} ${state} ${here ? 'here' : ''}" data-node="${unit.id}/${step.key}" aria-label="${esc(stepTitle(unit, step))}">
+      ${here ? `<span class="node-flag">${t('start')}</span>` : ''}${icon(state === 'locked' ? 'lock' : step.kind)}</button>
+    ${res ? stars(res.stars) : ''}</li>`;
+}
+
+export function viewPath() {
+  const lvl = gameLevel();
+  const cur = currentStep(lvl);
+  const units = unitsOf(lvl);
+  const passed = units.filter(unitPassed).length;
+  let i = 0;
+  return `<section class="path lv-${lvl}">
+    <div class="path-top">
+      <div class="seg lvl-seg">${['a2', 'b1', 'b2'].map((l) => `<button data-glvl="${l}" class="${l === lvl ? 'on' : ''}">${l.toUpperCase()}</button>`).join('')}</div>
+      <div class="path-stats"><span title="${t('streak')}">🔥 ${store.streakNow()}</span><span title="XP">⚡ ${xpToday()} XP</span><a href="#/play/review" title="${t('review')}">🔁 ${dueIds().length}</a></div>
+      ${bar((passed / units.length) * 100, 'lvl-' + lvl)}
+    </div>
+    ${cur ? '' : `<div class="card empty">${t('level_done')}</div>`}
+    ${units.map((u) => `<div class="unit ${unitOpen(u) ? '' : 'locked'} ${unitPassed(u) ? 'passed' : ''}">
+      <a class="unit-head" href="#/unit/${u.id}"><div class="grow"><div class="unit-no">${t('unit')} ${u.n} / ${units.length}${unitPassed(u) ? ' ✓' : ''}</div><div class="unit-title">${esc(u.de)}</div><div class="unit-sub">${esc(L(u.title))}</div></div><span class="unit-guide">${t('guide')}</span></a>
+      <ol class="nodes">${u.steps.map((s) => nodeHTML(u, s, i++, cur && cur.unit === u && cur.step === s)).join('')}</ol></div>`).join('')}
+  </section>
+  <div class="sheet" id="stepSheet" hidden></div>`;
+}
+
+function openSheet(root, unit, step) {
+  const state = stepState(unit, step);
+  const sheet = root.querySelector('#stepSheet');
+  const words = step.kind === 'words' ? step.words.map((w) => w.head).join(' · ') : '';
+  const about = state === 'locked' ? t(unitOpen(unit) ? 'locked_step' : 'locked_unit') : step.kind === 'boss' ? t('boss_info') : step.kind === 'talk' ? L(step.dialog.title) : words;
+  sheet.className = `sheet lv-${unit.lvl}`;
+  sheet.innerHTML = `<div class="sheet-body"><div class="muted small">${t('unit')} ${unit.n} · ${esc(unit.de)}</div><h2>${esc(stepTitle(unit, step))}</h2><p>${esc(about)}</p>
+    ${state === 'locked' ? `<button class="btn ghost block" data-close>OK</button>` : `<a class="btn game block" href="#/play/${unit.id}/${step.key}">${state === 'done' ? t('play_again') : t('start')}</a>`}</div>`;
+  sheet.hidden = false;
+}
+
+export function bindPath(root, rerender) {
+  root.querySelector('.node.here')?.scrollIntoView({ block: 'center' });
+  root.querySelector('.path').addEventListener('click', (e) => {
+    const l = e.target.closest('[data-glvl]');
+    if (l) { setGameLevel(l.dataset.glvl); rerender(); return; }
+    const n = e.target.closest('[data-node]');
+    if (!n) return;
+    const [uid, key] = n.dataset.node.split('/');
+    const unit = unitById(uid);
+    openSheet(root, unit, unit.steps.find((s) => s.key === key));
+  });
+  root.querySelector('#stepSheet').addEventListener('click', (e) => { if (e.target.id === 'stepSheet' || e.target.closest('[data-close]')) e.currentTarget.hidden = true; });
+}
+
+export function viewUnit(id) {
+  const u = unitById(id);
+  if (!u) return `<div class="card empty">404</div>`;
+  const tr = (x) => (lang() === 'bn' ? x.bn : x.en);
+  return `<section class="fade-in lesson lv-${u.lvl}"><div class="muted small">${u.lvl.toUpperCase()} · ${t('unit')} ${u.n}</div><h1>${esc(u.de)}</h1><p class="muted">${esc(L(u.title))}</p>
+    ${u.topics.map((g) => `<a class="card row" style="margin-bottom:10px" href="#/level/${u.lvl}/grammar/${g.id}"><div class="grow"><div class="title">${esc(g.de)}</div><div class="sub">${t('grammar')} · ${esc(L(g.title))}</div></div><span class="chev">›</span></a>`).join('')}
+    ${u.phrases ? `<h2>${t('redemittel')}</h2><div class="card">${u.phrases.phrases.map((p) => `<div class="ex-line">${say(p[0].replace(/…/g, ''))}<div><div class="de">${esc(p[0])}</div><div class="tr">${esc(lang() === 'bn' ? p[2] : p[1])}</div></div></div>`).join('')}</div>` : ''}
+    <h2>${t('vocab')}</h2><div class="list">${u.words.map((w) => `<div class="card word-row">${say(w.head)}<div class="grow"><div class="w ${artClass(w.de)}">${esc(w.de)}</div><div class="m">${esc(tr(w))}</div></div></div>`).join('')}</div></section>`;
+}
