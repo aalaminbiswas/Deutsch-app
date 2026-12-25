@@ -52,7 +52,7 @@ export function finishStep(unit, step, { stars, firstTry }) {
   const id = key(unit, step);
   const xp = 5 + firstTry + (step.kind === 'boss' ? 20 : 0);
   g.steps[id] = { stars: Math.max(stars, g.steps[id]?.stars || 0), at: Date.now() };
-  if (step.kind === 'words') learnWords(step.words);
+  if (step.kind === 'words' || step.kind === 'story') learnWords(step.words);
   if (step.kind === 'boss') learnWords(unit.words);
   addXp(xp);
   store.touch(); store.save();

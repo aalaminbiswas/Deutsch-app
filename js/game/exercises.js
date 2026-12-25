@@ -1,5 +1,5 @@
 // Builds the list of exercises for a step. No DOM here, so it can be tested in Node.
-const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+export const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const sample = (a, n) => shuffle(a).slice(0, n);
 
 export const bare = (head) => head.replace(/^(der|die|das)\s/, '');
@@ -9,6 +9,30 @@ const canBuild = (s) => { const n = tokens(s).length; return n >= 3 && n <= MAX_
 
 // Accepts ae/oe/ue/ss, any capitalisation and extra spaces.
 export const norm = (s) => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ').trim();
+
+function distance(a, b) {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(row[j] + 1, cur[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    row = cur;
+  }
+  return row[b.length];
+}
+// Checks a written sentence against all accepted ones. One slip per word in at most two longer
+// words counts as a typo; a wrong ending on a short word (ein/einen, mich/mir) does not.
+export function compare(text, accepted) {
+  const got = norm(text).split(' ');
+  let typo = null;
+  for (const match of accepted) {
+    const want = norm(match).split(' ');
+    if (got.join(' ') === want.join(' ')) return { ok: true, match };
+    if (got.length !== want.length) continue;
+    const off = want.map((w, i) => [w, got[i]]).filter(([w, g]) => w !== g);
+    if (off.length <= 2 && off.every(([w, g]) => w.length > 5 && distance(w, g) === 1)) typo = typo || { ok: true, typo: true, match };
+  }
+  return typo || { ok: false };
+}
 
 // The example sentence with the word itself blanked out, or null if it appears in another form.
 export function gap(w) {
@@ -80,6 +104,13 @@ export function talkLesson(dialog) {
   const mine = [];
   dialog.lines.forEach((l, i) => { if (l[0] === 'du') mine.push(build([l[1], l[2], l[3]], { partner: dialog.lines[i - 1] || null, say: true })); });
   return [{ type: 'dialog', dialog }, ...dialog.q.map(question), ...mine.filter(Boolean)];
+}
+// After a scene: a short test on its words, with older words that are due mixed in.
+export function sceneTest(words, pool, { due = [], audio = false } = {}) {
+  const make = [cloze, wordFor, meaningOf, ...(audio ? [listen] : [])];
+  const first = shuffle(words).map((w, i) => make[i % make.length](w, pool) || wordFor(w, pool));
+  const typed = shuffle(words).map(type).filter(Boolean).slice(0, 1);
+  return [...shuffle([...first, ...due]), ...typed];
 }
 export function challenge(unit, { audio = false } = {}) {
   const pool = unit.words; const left = shuffle(pool); const out = [];

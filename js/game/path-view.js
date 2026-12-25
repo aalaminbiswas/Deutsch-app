@@ -8,6 +8,7 @@ import { stepState, stepResult, unitOpen, unitPassed, currentStep, xpToday, game
 
 const ICON = {
   words: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>',
+  story: '<path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/>',
   grammar: '<path d="M4 6h7v5H4zM13 13h7v5h-7zM13 6h7v5h-7zM4 13h7v5H4z"/>',
   talk: '<path d="M4 5h11v8H9l-3 3v-3H4z"/><path d="M18 9h2v8h-2v3l-3-3h-4"/>',
   boss: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3 5M17 6h3c0 3-1 5-3 5M12 14v4M8 20h8"/>',
@@ -17,6 +18,7 @@ const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[name]
 const stepTitle = (unit, step) => {
   const base = t('step_' + step.kind);
   if (step.kind === 'words') return `${base} ${step.key.slice(1)}`;
+  if (step.kind === 'story') return L(step.scene.title);
   if (step.kind === 'grammar') return `${base}: ${step.topic.de}`;
   return base;
 };
@@ -48,7 +50,7 @@ export function viewPath() {
     </div>
     ${cur ? '' : `<div class="card empty">${t('level_done')}</div>`}
     ${units.map((u) => `<div class="unit ${unitOpen(u) ? '' : 'locked'} ${unitPassed(u) ? 'passed' : ''}">
-      <a class="unit-head" href="#/unit/${u.id}"><div class="grow"><div class="unit-no">${t('unit')} ${u.n} / ${units.length}${unitPassed(u) ? ' ✓' : ''}</div><div class="unit-title">${esc(u.de)}</div><div class="unit-sub">${esc(L(u.title))}</div></div><span class="unit-guide">${t('guide')}</span></a>
+      <a class="unit-head" href="#/unit/${u.id}"><div class="grow"><div class="unit-no">${t('unit')} ${u.n} / ${units.length}${unitPassed(u) ? ' ✓' : ''}</div><div class="unit-title">${esc(u.de)}</div><div class="unit-sub">${esc(L(u.story ? u.story.title : u.title))}</div></div><span class="unit-guide">${t('guide')}</span></a>
       <ol class="nodes">${u.steps.map((s) => nodeHTML(u, s, i++, cur && cur.unit === u && cur.step === s)).join('')}</ol></div>`).join('')}
   </section>
   <div class="sheet" id="stepSheet" hidden></div>`;
@@ -57,10 +59,10 @@ export function viewPath() {
 function openSheet(root, unit, step) {
   const state = stepState(unit, step);
   const sheet = root.querySelector('#stepSheet');
-  const words = step.kind === 'words' ? step.words.map((w) => w.head).join(' · ') : '';
+  const words = step.words ? step.words.map((w) => w.head).join(' · ') : '';
   const about = state === 'locked' ? t(unitOpen(unit) ? 'locked_step' : 'locked_unit') : step.kind === 'boss' ? t('boss_info') : step.kind === 'talk' ? L(step.dialog.title) : words;
   sheet.className = `sheet lv-${unit.lvl}`;
-  sheet.innerHTML = `<div class="sheet-body"><div class="muted small">${t('unit')} ${unit.n} · ${esc(unit.de)}</div><h2>${esc(stepTitle(unit, step))}</h2><p>${esc(about)}</p>
+  sheet.innerHTML = `<div class="sheet-body"><div class="muted small">${t('unit')} ${unit.n} · ${esc(unit.de)}</div><h2>${esc(stepTitle(unit, step))}</h2>${step.kind === 'story' && step.key === 's1' && state !== 'locked' ? `<p>${esc(L(unit.story.about))}</p>` : ''}<p>${esc(about)}</p>
     ${state === 'locked' ? `<button class="btn ghost block" data-close>OK</button>` : `<a class="btn game block" href="#/play/${unit.id}/${step.key}">${state === 'done' ? t('play_again') : t('start')}</a>`}</div>`;
   sheet.hidden = false;
 }
@@ -84,6 +86,7 @@ export function viewUnit(id) {
   if (!u) return `<div class="card empty">404</div>`;
   const tr = (x) => (lang() === 'bn' ? x.bn : x.en);
   return `<section class="fade-in lesson lv-${u.lvl}"><div class="muted small">${u.lvl.toUpperCase()} · ${t('unit')} ${u.n}</div><h1>${esc(u.de)}</h1><p class="muted">${esc(L(u.title))}</p>
+    ${u.story ? `<div class="card" style="margin-bottom:12px"><h2>${esc(L(u.story.title))}</h2><p style="margin:0">${esc(L(u.story.about))}</p></div>` : ''}
     ${u.topics.map((g) => `<a class="card row" style="margin-bottom:10px" href="#/level/${u.lvl}/grammar/${g.id}"><div class="grow"><div class="title">${esc(g.de)}</div><div class="sub">${t('grammar')} · ${esc(L(g.title))}</div></div><span class="chev">›</span></a>`).join('')}
     ${u.phrases ? `<h2>${t('redemittel')}</h2><div class="card">${u.phrases.phrases.map((p) => `<div class="ex-line">${say(p[0].replace(/…/g, ''))}<div><div class="de">${esc(p[0])}</div><div class="tr">${esc(lang() === 'bn' ? p[2] : p[1])}</div></div></div>`).join('')}</div>` : ''}
     <h2>${t('vocab')}</h2><div class="list">${u.words.map((w) => `<div class="card word-row">${say(w.head)}<div class="grow"><div class="w ${artClass(w.de)}">${esc(w.de)}</div><div class="m">${esc(tr(w))}</div></div></div>`).join('')}</div></section>`;

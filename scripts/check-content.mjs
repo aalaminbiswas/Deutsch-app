@@ -4,6 +4,7 @@ import VERBS from '../data/verbs.js';
 import INFO from '../data/info.js';
 import { PATH, PHRASES } from '../data/path.js';
 import DIALOGS from '../data/dialogs/index.js';
+import STORIES from '../data/stories/index.js';
 import { WORDS } from '../data/words/index.js';
 let errors = 0; const ids = new Set();
 const err = (m) => { errors++; console.error('✗', m); };
@@ -42,6 +43,24 @@ Object.entries(DIALOGS).forEach(([id, d]) => {
   d.lines.forEach((l, i) => { if (l.length !== 4 || l.some((x) => !x)) err(`dialog ${id} line ${i}`); if (l[0] === 'du' && l[1].split(' ').length > 12) err(`dialog ${id} line ${i}: too long to build`); });
   if (d.lines.filter((l) => l[0] === 'du').length < 3) err(`dialog ${id}: learner needs 3+ lines`);
   checkQs(`dialog ${id}`, d.q);
+});
+Object.entries(STORIES).forEach(([id, st]) => {
+  const theme = LEVELS.flatMap((l) => l.data.vocab).find((v) => v.id === id);
+  if (!theme) { err(`story ${id}: unknown unit`); return; }
+  const heads = theme.words.map((w) => w[0].split(',')[0].trim());
+  const taught = st.scenes.flatMap((s) => s.words);
+  if ([...taught].sort().join() !== [...heads].sort().join()) err(`story ${id}: scenes must teach each word of the unit once`);
+  st.scenes.forEach((sc, n) => {
+    const at = `story ${id} scene ${n + 1}`;
+    if (sc.beats.filter((b) => b.word).map((b) => b.word).sort().join() !== [...sc.words].sort().join()) err(`${at}: word cards and word list differ`);
+    ['write', 'speak'].forEach((k) => { if (!sc.beats.some((b) => b[k] || (k === 'write' && b.free))) console.log(`note: ${at} has no ${k} task`); });
+    sc.beats.forEach((b, i) => {
+      const text = b.tell || b.line || b.build || b.write || b.speak || b.model;
+      if (text && (text.length !== 3 || text.some((x) => !x))) err(`${at} beat ${i}: needs German, Bengali and English`);
+      if (b.options && !(b.answer < b.options.length)) err(`${at} beat ${i}: answer`);
+      if (b.options && !b.ask && b.options.some((o) => o.length !== 3)) err(`${at} beat ${i}: options need three languages`);
+    });
+  });
 });
 const count = (k) => LEVELS.reduce((n, l) => n + l.data[k].length, 0);
 console.log(`grammar ${count('grammar')}, vocab themes ${count('vocab')} (${LEVELS.reduce((n, l) => n + l.data.vocab.reduce((m, t) => m + t.words.length, 0), 0)} words), reading ${count('reading')}, listening ${count('listening')}, writing ${count('writing')}, redemittel ${count('redemittel')}, exams ${count('exams')}, verbs ${VERBS.length}, info ${INFO.length}`);
