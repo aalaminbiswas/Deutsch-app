@@ -6,16 +6,16 @@ import STORIES from '../../data/stories/index.js';
 import fs from 'node:fs';
 import { audioKey, spokenText } from '../../js/audio-key.js';
 
-// Listening scenes: { unit: { lines: [{ s, v, t, say }] } }, with the voice chosen per line.
-const listen = new URL('../../data/listen/index.js', import.meta.url);
-const SCENES = fs.existsSync(listen) ? (await import(listen)).default : {};
+// Everyday scenes; every line names its voice.
+const scenes = new URL('../../data/scenes/index.js', import.meta.url);
+const SCENES = fs.existsSync(scenes) ? (await import(scenes)).default : {};
 
 // lena tells the stories and reads words and examples; jonas is the learner ("du", Rafi);
 // tom and mia are the other people. Everyone not named in MEN is a woman.
 const MEN = new Set(['Kellner', 'Herr Klein', 'Mitarbeiter', 'Paul', 'Tom', 'Reisender', 'Verkäufer', 'Ben', 'Nachbar', 'Beamter',
   'Felix', 'Jan', 'Omar', 'Arzt', 'Tim', 'Jonas', 'Leon', 'Partner', 'Chef', 'Moderator', 'Personaler', 'Berater', 'Kollege', 'Tobias',
   'Kunde', 'Mann', 'Herr Demir', 'Herr Schulz', 'Dr. Berg', 'Herr Yilmaz', 'Herr Lang', 'Referent', 'Herr Becker', 'Dr. Yilmaz',
-  'Malik', 'Sprecher', 'Reporter', 'Herr Nowak', 'B', 'Kundendienst', 'IT-Hotline', 'Schalter']);
+  'Malik', 'Herr Krause', 'Herr Vogel', 'Sprecher', 'Reporter', 'Herr Nowak', 'B', 'Kundendienst', 'IT-Hotline', 'Schalter']);
 const LEARNER = new Set(['du', 'ich']);
 
 // One voice per person; two men or two women in one conversation get different voices.
@@ -40,11 +40,14 @@ export function collectTexts() {
   const conversation = (lines) => { const who = cast([...new Set(lines.map((l) => l.s))]); lines.forEach((l) => add(l.t, who[l.s])); };
 
   // Conversations first: a line that also appears elsewhere keeps its speaker's voice.
-  for (const scene of Object.values(SCENES)) scene.lines.forEach((l) => add(l.t, l.v, l.say));
+  for (const scene of Object.values(SCENES)) {
+    scene.lines.forEach((l) => add(l.t, l.v, l.say));
+    for (const own of [scene.say, ...(scene.reply?.options || []), ...(scene.turns || []).flatMap((x) => [x.model, ...(x.options || [])])]) if (own) add(own[0], 'jonas');
+  }
   for (const chapter of Object.values(STORIES)) for (const scene of chapter.scenes) for (const b of scene.beats) {
     if (b.line) add(b.line[0], cast([b.who, 'ich'])[b.who]);
     for (const own of ['speak', 'model']) if (b[own]) add(b[own][0], 'jonas');
-    for (const told of ['tell', 'truth']) if (b[told]) add(b[told][0]);
+    for (const told of ['tell', 'truth', 'real']) if (b[told]) add(b[told][0]);
     if (b.reply) add(b.options[b.answer][0], 'jonas');
     if (b.build) add(b.build[0], 'jonas');
     if (b.write) [b.write[0], ...(b.also || [])].forEach((s) => add(s, 'jonas'));
