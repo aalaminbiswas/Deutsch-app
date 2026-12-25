@@ -1,0 +1,25 @@
+# Runs on every pull request and on main: is the content complete, do the tests pass,
+# and was sw.js rebuilt so that installed phones get the update?
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Content is complete and consistent
+        run: node scripts/check-content.mjs
+      - name: Tests
+        run: node --test tests/*.test.mjs
+      - name: sw.js is up to date
+        run: |
+          node scripts/build-sw.mjs
+          git diff --exit-code --stat sw.js || { echo "::error::Run 'node scripts/build-sw.mjs' and commit sw.js, otherwise installed phones do not get this change."; exit 1; }

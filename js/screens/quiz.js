@@ -1,0 +1,47 @@
+// Multiple-choice quiz used on grammar, reading and listening pages.
+import { t, L } from '../i18n.js';
+import { esc } from '../ui.js';
+
+// questions: [{q, options, answer, explain?}]
+export function quizHTML(id, questions) {
+  if (!questions?.length) return '';
+  return `<div class="quiz" data-quiz="${esc(id)}">
+    ${questions.map((q, qi) => `<div class="q" data-q="${qi}">
+      <div class="qtext">${qi + 1}. ${esc(q.q)}</div>
+      <div class="opts">${q.options.map((o, oi) => `<button class="opt" data-o="${oi}">${esc(o)}</button>`).join('')}</div>
+      <div class="fb"></div></div>`).join('')}
+    <button class="btn primary block" data-check>${t('check')}</button>
+    <div class="quiz-result"></div>
+  </div>`;
+}
+export function bindQuiz(root, id, questions, { onScore, onRetry }) {
+  const quiz = root.querySelector(`[data-quiz="${CSS.escape(id)}"]`);
+  if (!quiz) return;
+  const picks = {};
+  let checked = false;
+  quiz.addEventListener('click', (e) => {
+    const o = e.target.closest('.opt');
+    if (o && !checked) {
+      const qEl = o.closest('.q'); const qi = +qEl.dataset.q;
+      qEl.querySelectorAll('.opt').forEach((b) => b.classList.remove('sel'));
+      o.classList.add('sel'); picks[qi] = +o.dataset.o;
+    }
+    if (e.target.closest('[data-check]') && !checked) {
+      checked = true;
+      let score = 0;
+      questions.forEach((q, qi) => {
+        const qEl = quiz.querySelector(`[data-q="${qi}"]`);
+        const opts = qEl.querySelectorAll('.opt');
+        opts[q.answer].classList.add('correct');
+        if (picks[qi] === q.answer) score++;
+        else if (picks[qi] != null) opts[picks[qi]].classList.add('wrong');
+        if (q.explain) qEl.querySelector('.fb').innerHTML = `<div class="feedback">${esc(L(q.explain))}</div>`;
+      });
+      const btn = quiz.querySelector('[data-check]'); btn.textContent = '↻'; btn.dataset.retry = '1';
+      quiz.querySelector('.quiz-result').innerHTML = `<p class="muted" style="text-align:center;margin-top:10px"><b>${score} / ${questions.length}</b></p>`;
+      onScore(score, questions.length);
+      return;
+    }
+    if (e.target.closest('[data-retry]')) { onRetry(); }
+  });
+}

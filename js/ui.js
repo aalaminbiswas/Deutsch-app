@@ -8,3 +8,5 @@ export const bar = (pct, cls = '') => `<div class="bar ${cls}"><i style="width:$
 export const artClass = (w) => { const m = /^(der|die|das)\s/.exec(w); return m ? `art-${m[1]}` : ''; };
 export const plainWord = (w) => w.split(',')[0].trim();
 export const table = (tb) => (tb ? `<div class="tbl-wrap" style="margin-top:12px"><table class="tbl"><thead><tr>${tb.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${tb.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '');
+export const toast = (msg) => { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 1800); };
+export const notFound = () => `<div class="card empty"><div class="big">🤔</div>404</div>`;

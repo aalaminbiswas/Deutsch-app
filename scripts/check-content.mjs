@@ -1,6 +1,6 @@
 // Sanity checks for content files: node scripts/check-content.mjs
 import { LEVELS } from '../data/levels.js';
-import VERBS from '../data/verbs.js';
+import VERBS from '../data/words/verbs.js';
 import INFO from '../data/info.js';
 import { PATH, PHRASES } from '../data/path.js';
 import DIALOGS from '../data/dialogs/index.js';

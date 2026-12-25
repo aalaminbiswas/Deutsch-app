@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 const { conjugate, partizip } = await import('../js/conjugate.js');
-const { default: VERBS } = await import('../data/verbs.js');
+const { default: VERBS } = await import('../data/words/verbs.js');
 const { store } = await import('../js/store.js');
 const { mergeCards, renameLearned } = await import('../js/migrate.js');
 const { UNITS, unitsOf } = await import('../js/game/units.js');
