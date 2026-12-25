@@ -21,10 +21,15 @@ export function gap(w) {
   return { form, before: w.ex[0].slice(0, at), after: w.ex[0].slice(at + form.length) };
 }
 
-function distractors(w, pool, n, same) {
-  const usable = pool.filter((x) => x.head !== w.head && x.bn !== w.bn && x.en !== w.en && !(same && same(x)));
+function distractors(w, pool, n) {
+  const usable = pool.filter((x) => x.head !== w.head && x.bn !== w.bn && x.en !== w.en);
   const sameType = shuffle(usable.filter((x) => x.t === w.t));
-  return [...sameType, ...shuffle(usable.filter((x) => x.t !== w.t))].slice(0, n);
+  const out = [];
+  for (const x of [...sameType, ...shuffle(usable.filter((y) => y.t !== w.t))]) {
+    if (out.length === n) break;
+    if (!out.some((o) => o.bn === x.bn || o.en === x.en || o.head === x.head)) out.push(x);
+  }
+  return out;
 }
 const choice = (type, w, pool, n, extra = {}) => ({ type, w, options: shuffle([w, ...distractors(w, pool, n)]), ...extra });
 

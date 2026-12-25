@@ -116,3 +116,8 @@ body.playing main { padding: 0; }
 .finish-stats span { font-size: .8rem; color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { .node-flag, .fade-in, .bubble, .sheet-body { animation: none; } }
+
+/* Long German compounds must fit a narrow phone. */
+.player .big-word { min-width: 0; max-width: 100%; font-size: clamp(1.45rem, 7.4vw, 2rem); overflow-wrap: anywhere; hyphens: auto; }
+.ask .big-word { flex: 0 1 auto; }
+.ask:has(.say) .big-word { max-width: calc(100% - 52px); }
