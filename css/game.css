@@ -121,3 +121,38 @@ body.playing main { padding: 0; }
 .player .big-word { min-width: 0; max-width: 100%; font-size: clamp(1.45rem, 7.4vw, 2rem); overflow-wrap: anywhere; hyphens: auto; }
 .ask .big-word { flex: 0 1 auto; }
 .ask:has(.say) .big-word { max-width: calc(100% - 52px); }
+
+/* ===== Story ===== */
+.story { display: grid; gap: 14px; }
+.story-place { font-weight: 700; color: var(--lv); }
+.story-hint { margin: 0; font-size: .88rem; color: var(--muted); }
+[data-feed] { display: grid; gap: 14px; padding-bottom: 12px; }
+[data-feed] > * { animation: fade .25s ease; }
+.story .de { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.story .de > span { padding-top: 6px; }
+.story .tr { font-size: .95rem; color: var(--muted); margin-top: 4px; }
+.story-tell { font-size: 1.08rem; line-height: 1.6; }
+.story-line { display: flex; gap: 10px; align-items: flex-end; }
+.story-line.mine { flex-direction: row-reverse; }
+.story-line .bubble { flex: 0 1 auto; min-width: 45%; animation: none; }
+.story-line.mine .bubble { background: var(--lv-soft); border-color: transparent; border-radius: 16px 16px 4px 16px; }
+.avatar { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; background: #475569; }
+.av-tom { background: #0f766e; } .av-lina { background: #a21caf; } .av-ich { background: var(--lv); }
+.story-word { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--c-vocab) 13%, var(--bg-elev)); }
+.story-word .grow { flex: 1; min-width: 0; }
+.story-word .w { font-size: 1.2rem; font-weight: 800; }
+.task-label { font-size: .82rem; font-weight: 700; color: var(--muted); }
+.story-tip p { margin: 0; }
+.story-task { border: 2px solid var(--lv); border-radius: 18px; padding: 14px; background: var(--bg-elev); display: grid; gap: 12px; }
+.story-task.answered { pointer-events: none; border-color: var(--line); }
+.story-task .task-label { color: var(--lv); font-size: .92rem; }
+.task-q { font-weight: 700; font-size: 1.05rem; }
+.story-task .opt { min-height: 50px; font-weight: 600; }
+.story-task .slots { min-height: 104px; margin: 0; }
+.story-task textarea.input { min-height: 84px; }
+.speak-line { font-size: 1.12rem; }
+.story-task audio { width: 100%; }
+.recording { background: var(--bad); color: #fff; }
+.story-model { border-left: 4px solid var(--ok); padding: 6px 0 6px 12px; }
+.finish p { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { [data-feed] > * { animation: none; } }

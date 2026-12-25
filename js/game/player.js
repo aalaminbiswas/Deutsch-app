@@ -8,6 +8,7 @@ import { WORDS, wordById } from '../../data/words/index.js';
 import { esc, md, say, artClass, table } from '../ui.js';
 import { unitById } from './units.js';
 import * as X from './exercises.js';
+import { playScene, leaveScene, taskCount } from './story.js';
 import { PASS, stepState, starsFor, finishStep, finishReview, gameLevel } from './progress.js';
 
 const REVIEW_SIZE = 15;
@@ -37,6 +38,7 @@ function dueExercises(n, except = []) {
 function exercisesFor(unit, step) {
   const audio = hasGermanVoice();
   if (step.kind === 'words') return X.wordLesson(step.words, unit.words, { due: dueExercises(3, unit.words.map((w) => w.card)), audio });
+  if (step.kind === 'story') return [{ type: 'story', scene: step.scene }, ...X.sceneTest(step.words, unit.words, { due: dueExercises(2, unit.words.map((w) => w.card)), audio })];
   if (step.kind === 'grammar') return X.grammarLesson(step.topic);
   if (step.kind === 'talk') return X.talkLesson(step.dialog);
   return X.challenge(unit, { audio });
@@ -65,7 +67,8 @@ const SCREENS = {
   match: { title: 'ex_match', html: (e) => `<div class="pairs"><div>${e.left.map((w) => `<button class="opt" data-l="${esc(w.id)}">${esc(w.head)}</button>`).join('')}</div><div>${e.right.map((w) => `<button class="opt" data-r="${esc(w.id)}">${esc(tr(w))}</button>`).join('')}</div></div>` },
   question: { title: 'ex_question', html: (e) => `<h2 class="q-text">${esc(e.q)}</h2>${optionList(e.options)}`, answer: (e) => `${e.options[e.answer]}${e.explain ? ` – ${L(e.explain)}` : ''}` },
 };
-const passive = (type) => ['intro', 'rule', 'dialog'].includes(type);
+const passive = (type) => ['intro', 'rule', 'dialog', 'story'].includes(type);
+const scored = (e) => (e.type === 'story' ? taskCount(e.scene) : passive(e.type) ? 0 : 1);
 
 // ---------- frame ----------
 export function mountPlayer(root, unitId, stepKey) {
@@ -79,10 +82,10 @@ export function mountPlayer(root, unitId, stepKey) {
   if (!step || stepState(unit, step) === 'locked') { location.hash = '#/'; return; }
   start(root, { queue: exercisesFor(unit, step), unit, step });
 }
-export function unmountPlayer() { run = null; }
+export function unmountPlayer() { leaveScene(); run = null; }
 
 function start(root, setup) {
-  run = { ...setup, root, at: 0, base: setup.queue.length, wrong: 0, firstTry: 0, asked: setup.queue.filter((e) => !passive(e.type)).length };
+  run = { ...setup, root, at: 0, base: setup.queue.length, wrong: 0, firstTry: 0, asked: setup.queue.reduce((n, e) => n + scored(e), 0) };
   if (!run.queue.length) {
     root.innerHTML = `<div class="player"><div class="finish"><div class="finish-mark">✓</div><h1>${t('no_due')}</h1></div><div class="player-foot"><a class="btn game block" href="#/">${t('to_path')}</a></div></div>`;
     return;
@@ -93,15 +96,16 @@ function start(root, setup) {
     <div class="player-foot" data-foot></div>
     <div class="sheet" data-leave hidden><div class="sheet-body"><p>${t('leave_q')}</p><button class="btn game block" data-stay>${t('stay')}</button><a class="btn ghost block" style="margin-top:10px" href="#/">${t('leave')}</a></div></div></div>`;
   const leave = root.querySelector('[data-leave]');
-  root.querySelector('[data-quit]').onclick = () => { if (run.at === 0) location.hash = '#/'; else leave.hidden = false; };
+  root.querySelector('[data-quit]').onclick = () => { if (run.at === 0 && run.queue[0]?.type !== 'story') location.hash = '#/'; else leave.hidden = false; };
   root.querySelector('[data-stay]').onclick = () => { leave.hidden = true; };
   show();
 }
 const $ = (sel) => run.root.querySelector(sel);
 const $$ = (sel) => [...run.root.querySelectorAll(sel)];
 
-function foot(label, onClick, { disabled = false, extra = '', cls = '' } = {}) {
+function foot(label, onClick, { disabled = false, extra = '', cls = '', hide = false } = {}) {
   const el = $('[data-foot]');
+  if (hide) { el.innerHTML = ''; el.className = 'player-foot idle'; return null; }
   el.className = `player-foot ${cls}`;
   el.innerHTML = `${extra}<button class="btn game block" data-go ${disabled ? 'disabled' : ''}>${label}</button>`;
   el.querySelector('[data-go]').onclick = onClick;
@@ -112,8 +116,11 @@ function show() {
   stop();
   if (run.at >= run.queue.length) { finish(); return; }
   const e = run.queue[run.at];
+  if (e.type === 'story') { showScene(e.scene); return; }
   const screen = SCREENS[e.type];
-  $('.bar > i').style.width = `${(run.at / run.queue.length) * 100}%`;
+  // A scene takes longer than the test after it, so it fills more than half of the bar.
+  const story = run.queue[0].type === 'story';
+  setBar(story ? 0.6 + 0.4 * ((run.at - 1) / (run.queue.length - 1)) : run.at / run.queue.length);
   $('[data-stage]').innerHTML = `<div class="fade-in"><div class="ex-title">${t(e.say ? 'ex_say' : screen.title)}</div>${screen.html(e)}</div>`;
   window.scrollTo(0, 0);
   if (e.type === 'dialog') playDialog(e.dialog);
@@ -121,6 +128,20 @@ function show() {
   else BIND[e.type]?.(e) ?? bindOptions(e);
 }
 function next() { run.at++; show(); }
+const setBar = (share) => { $('.bar > i').style.width = `${share * 100}%`; };
+
+function showScene(scene) {
+  playScene({
+    stage: $('[data-stage]'), foot, scene, words: run.step.words,
+    onProgress: (share) => setBar(share * 0.6),
+    onScore: (ok) => { if (ok) run.firstTry++; else run.wrong++; },
+    onDone: () => {
+      $('[data-stage]').innerHTML = `<div class="finish fade-in"><h1>${t('test_title')}</h1><p>${t('test_info')}</p></div>`;
+      window.scrollTo(0, 0);
+      foot(t('start'), next);
+    },
+  });
+}
 
 // ---------- answers ----------
 function answered(e, ok, { note = '', heading = '' } = {}) {
