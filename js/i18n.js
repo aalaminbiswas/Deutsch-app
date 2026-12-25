@@ -159,6 +159,8 @@ const S = {
   back_tomorrow: { bn: 'কাল রিভিউতে আবার আসবে', en: 'Back in your review tomorrow' },
   review_today: { bn: 'আজকের রিভিউ', en: "Today's review" },
   review_why: { bn: 'ভুলে যাওয়ার আগেই একবার মনে করে নাও', en: 'Recall them before you forget' },
+  make_own: { bn: 'শব্দটা দিয়ে নিজের একটা বাক্য লেখো', en: 'Write your own sentence with this word' },
+  truth_word: { bn: 'অর্থটা কি ঠিক?', en: 'Is this meaning right?' },
   story_reply: { bn: 'তুমি কী বলবে?', en: 'What do you say?' },
   story_build: { bn: 'তোমার কথাটা সাজাও', en: 'Put your line together' },
   story_write: { bn: 'এবার জার্মানে লেখো', en: 'Now write it in German' },

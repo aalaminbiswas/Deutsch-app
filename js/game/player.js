@@ -37,7 +37,7 @@ function dueExercises(n, except = []) {
 
 function exercisesFor(unit, step) {
   const audio = hasGermanVoice();
-  if (step.kind === 'words') return X.wordLesson(step.words, unit.words, { due: dueExercises(3, unit.words.map((w) => w.card)), audio });
+  if (step.kind === 'words') return X.wordLesson(step.words, unit.words, { warm: step.warm, due: dueExercises(3, unit.words.map((w) => w.card)), audio });
   if (step.kind === 'story') return [{ type: 'story', scene: { ...step.scene, beats: [...step.warm.map((w) => ({ recall: w.head, warm: true })), ...step.scene.beats] } }, ...X.sceneTest(step.words, unit.words, { due: dueExercises(2, unit.words.map((w) => w.card)), audio })];
   if (step.kind === 'grammar') return X.grammarLesson(step.topic);
   if (step.kind === 'talk') return X.talkLesson(step.dialog);
@@ -64,11 +64,14 @@ const SCREENS = {
   type: { title: 'ex_type', html: (e) => `<div class="card">${gapLine(e.gap, `<span class="gap hint">${esc(e.gap.form[0])}</span>`)}<div class="tr muted">${esc(tr({ bn: e.w.ex[1], en: e.w.ex[2] }))}</div></div><p class="muted">${esc(tr(e.w))}</p>
     <form data-type><input class="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></form>`, answer: (e) => e.w.ex[0] },
   recall: { title: 'ex_recall', html: ({ w }) => `<div class="ask"><div class="big-word">${esc(tr(w))}</div></div><form data-type><input class="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></form>`, answer: (e) => e.w.head },
+  guess: { title: 'story_guess', html: (e) => `<div class="card"><div class="guess-line"><p class="gap-line">${esc(X.gap(e.w).before)}<mark>${esc(X.gap(e.w).form)}</mark>${esc(X.gap(e.w).after)}</p>${say(e.w.ex[0])}</div></div>${optionList(e.options.map(tr))}` },
+  truth: { title: 'truth_word', html: (e) => `<div class="card"><div class="guess-line"><p class="gap-line">${esc(e.w.ex[0])}</p>${say(e.w.ex[0])}</div></div><p class="claim"><b lang="de">${esc(e.w.head)}</b> = ${esc(tr(e.claim))}</p><div class="truth"><button class="opt" data-truth="1">${t('truth_yes')}</button><button class="opt" data-truth="0">${t('truth_no')}</button></div>`, answer: (e) => `${e.w.head} = ${tr(e.w)}` },
+  make: { title: 'make_own', html: ({ w }) => `<div class="ask"><div class="big-word ${artClass(w.de)}">${esc(w.head)}</div>${say(w.head)}</div><p class="muted">${esc(tr(w))}</p>${X.mustUse(w) ? `<p class="use-word">${t('use_word')} <b lang="de">${esc(X.mustUse(w))}</b></p>` : ''}<textarea class="input" rows="3" lang="de" autocapitalize="sentences" spellcheck="false" data-own></textarea><div data-model></div>` },
   build: { title: 'ex_build', html: (e) => `${e.partner ? bubble(e.partner) : ''}<div class="prompt ${e.say ? 'mine' : ''}">${esc(tr(e))}</div>${tileBoard(e.tiles)}`, answer: (e) => e.de },
   match: { title: 'ex_match', html: (e) => `<div class="pairs"><div>${e.left.map((w) => `<button class="opt" data-l="${esc(w.id)}">${esc(w.head)}</button>`).join('')}</div><div>${e.right.map((w) => `<button class="opt" data-r="${esc(w.id)}">${esc(tr(w))}</button>`).join('')}</div></div>` },
   question: { title: 'ex_question', html: (e) => `<h2 class="q-text">${esc(e.q)}</h2>${optionList(e.options)}`, answer: (e) => `${e.options[e.answer]}${e.explain ? ` – ${L(e.explain)}` : ''}` },
 };
-const passive = (type) => ['intro', 'rule', 'dialog', 'story'].includes(type);
+const passive = (type) => ['intro', 'rule', 'dialog', 'story', 'guess', 'make'].includes(type);
 const scored = (e) => (e.type === 'story' ? taskCount(e.scene) : passive(e.type) ? 0 : 1);
 
 // ---------- frame ----------
@@ -122,11 +125,12 @@ function show() {
   // A scene takes longer than the test after it, so it fills more than half of the bar.
   const story = run.queue[0].type === 'story';
   setBar(story ? 0.6 + 0.4 * ((run.at - 1) / (run.queue.length - 1)) : run.at / run.queue.length);
-  $('[data-stage]').innerHTML = `<div class="fade-in"><div class="ex-title">${t(e.say ? 'ex_say' : e.type === 'intro' && X.isPhrase(e.w.head) ? 'ex_new_phrase' : screen.title)}</div>${screen.html(e)}</div>`;
+  $('[data-stage]').innerHTML = `<div class="fade-in"><div class="ex-title">${t(e.say ? 'ex_say' : e.warm ? 'story_warm' : e.type === 'intro' && X.isPhrase(e.w.head) ? 'ex_new_phrase' : screen.title)}</div>${screen.html(e)}</div>`;
   window.scrollTo(0, 0);
   if (e.type === 'dialog') playDialog(e.dialog);
+  else if (BIND[e.type]) BIND[e.type](e);
   else if (passive(e.type)) foot(t('go_on'), next);
-  else BIND[e.type]?.(e) ?? bindOptions(e);
+  else bindOptions(e);
 }
 function next() { run.at++; show(); }
 const setBar = (share) => { $('.bar > i').style.width = `${share * 100}%`; };
@@ -170,6 +174,35 @@ function bindOptions(e) {
   }; });
 }
 const BIND = {
+  guess(e) {
+    foot('', null, { hide: true });
+    $$('[data-pick]').forEach((b) => { b.onclick = () => {
+      const right = e.options.indexOf(e.w); const ok = +b.dataset.pick === right;
+      $$('[data-pick]')[right].classList.add('correct');
+      if (!ok) b.classList.add('wrong');
+      $('[data-stage]').classList.add('locked');
+      foot(t('go_on'), () => { $('[data-stage]').classList.remove('locked'); next(); }, { cls: ok ? 'ok' : 'calm', extra: `<div class="verdict"><b>${t(ok ? 'guess_right' : 'guess_wrong')}</b></div>` });
+    }; });
+  },
+  truth(e) {
+    foot('', null, { hide: true });
+    $$('[data-truth]').forEach((b) => { b.onclick = () => {
+      const ok = (b.dataset.truth === '1') === e.right;
+      $(`[data-truth="${e.right ? 1 : 0}"]`).classList.add('correct');
+      if (!ok) b.classList.add('wrong');
+      answered(e, ok);
+    }; });
+  },
+  make(e) {
+    const input = $('[data-own]'); const must = X.mustUse(e.w);
+    const go = foot(t('story_compare'), () => {
+      if (must && !X.usesWord(input.value, must)) { $('.use-word').classList.add('missing'); return; }
+      input.readOnly = true;
+      $('[data-model]').innerHTML = `<div class="story-model"><div class="task-label">${t('story_model')}</div><div class="guess-line"><b>${esc(e.w.ex[0])}</b>${say(e.w.ex[0])}</div><div class="muted">${esc(tr({ bn: e.w.ex[1], en: e.w.ex[2] }))}</div></div>`;
+      foot(t('go_on'), next);
+    }, { disabled: true });
+    input.oninput = () => { go.disabled = input.value.trim().split(/\s+/).length < 3; };
+  },
   recall(e) { return BIND.type(e); },
   article(e) {
     $('[data-foot]').innerHTML = ''; $('[data-foot]').className = 'player-foot idle';
@@ -259,7 +292,7 @@ function finish() {
     ${won ? `<div class="finish-stars">${step ? [1, 2, 3].map((i) => `<i class="${i <= stars ? 'on' : ''}">★</i>`).join('') : '✓'}</div>` : '<div class="finish-mark">↻</div>'}
     <h1>${boss ? t(won ? 'boss_won' : 'boss_lost') : t('lesson_done')}</h1>
     <div class="finish-stats"><div><b>${Math.round(share * 100)}%</b><span>${t('first_try')}</span></div><div><b>+${xp}</b><span>XP</span></div><div><b>${store.streakNow()}</b><span>${t('streak')}</span></div></div>
-    ${won && step?.kind === 'story' ? `<div class="finish-words"><b>${t('back_tomorrow')}</b><div>${step.words.map((w) => `<span>${esc(w.head)}</span>`).join('')}</div></div>` : ''}</div>`;
+    ${won && ['story', 'words'].includes(step?.kind) ? `<div class="finish-words"><b>${t('back_tomorrow')}</b><div>${step.words.map((w) => `<span>${esc(w.head)}</span>`).join('')}</div></div>` : ''}</div>`;
   if (won) foot(t('go_on'), () => { location.hash = '#/'; });
   else {
     foot(t('try_again'), () => { const { root: r, unit: u, step: s } = run; mountPlayer(r, u.id, s.key); });

@@ -2,9 +2,10 @@
 export const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const sample = (a, n) => shuffle(a).slice(0, n);
 
-export const bare = (head) => head.replace(/^(der|die|das|sich)\s/, '');
+const whole = (head) => head.replace(/\s\(Pl\.\)$/, '');
+export const bare = (head) => whole(head).replace(/^(der|die|das|sich)\s/, '');
 // Whole phrases ("Wie läuft's?") are taught and labelled differently from single words.
-export const isPhrase = (head) => /[.!?…]$|[/(]/.test(head) || /\s/.test(bare(head));
+export const isPhrase = (head) => /[.!?…]$|[/(]/.test(whole(head)) || /\s/.test(bare(head));
 export const tokens = (s) => s.replace(/[„“"]/g, '').split(/\s+/).map((x) => x.replace(/[.,!?;:]+$/, '')).filter((x) => x && !/^[–-]$/.test(x));
 const MAX_TILES = 10;
 const canBuild = (s) => { const n = tokens(s).length; return n >= 3 && n <= MAX_TILES && !/…/.test(s); };
@@ -38,7 +39,7 @@ export function compare(text, accepted) {
 
 // Checks a word written from memory. A missing der/die/das or sich is pointed out, not punished.
 export function checkRecall(text, w) {
-  const got = compare(text, [w.head]);
+  const got = compare(text, [whole(w.head), w.head]);
   if (got.ok) return { ok: true, note: got.typo ? 'small_typo' : '' };
   const short = compare(text, [bare(w.head)]);
   return short.ok ? { ok: true, note: isNoun(w) ? 'article_off' : 'whole_form' } : { ok: false, note: '' };
@@ -95,18 +96,39 @@ export function reviewExercise(w, pool, reps = 0, audio = false) {
   return { ...meaningOf(w, pool), review: w.card };
 }
 
-export function wordLesson(words, pool, { due = [], audio = false } = {}) {
+// Meaning first guessed from the example sentence; not scored, the word card follows.
+export const guess = (w, pool) => (w.ex && gap(w) ? choice('guess', w, pool, 2) : null);
+// "In this sentence the word means …": right, or the meaning of a similar word.
+export function truth(w, pool) {
+  if (!w.ex) return null;
+  const right = Math.random() < 0.5;
+  const other = right ? w : distractors(w, pool, 1)[0];
+  return other ? { type: 'truth', w, claim: other, right } : null;
+}
+// The learner's own sentence, compared with the example.
+export const make = (w) => (w.ex ? { type: 'make', w } : null);
+const isVerb = (w) => !isPhrase(w.head) && !isNoun(w) && /(en|ern|eln)$/.test(w.head);
+// Verbs change too much to look for (sage … ab), so only other words are checked.
+export const mustUse = (w) => (isVerb(w) || isPhrase(w.head) || !gap(w) ? null : bare(w.head));
+
+// New words in small groups: guess, see the card, then recall. Later the words come back mixed,
+// in sentences, and one goes into a sentence of the learner's own.
+export function wordLesson(words, pool, { warm = [], due = [], audio = false } = {}) {
+  const meet = (w) => [isPhrase(w.head) ? null : guess(w, pool), intro(w)];
+  const fromMemory = (w) => (isPhrase(w.head) ? wordFor(w, pool) : recall(w));
   const [a, b, ...rest] = words;
-  const first = [intro(a), intro(b), meaningOf(a, pool), wordFor(b, pool), ...rest.map(intro), ...shuffle(rest).map((w, i) => (i % 2 ? wordFor : meaningOf)(w, pool)), match(words)];
-  const clozes = sample(words.map((w) => cloze(w, pool)).filter(Boolean), 3);
+  const groups = [[a, b], rest].flatMap((g) => [...g.flatMap(meet), ...shuffle(g).map((w, i) => (i % 2 ? truth(w, pool) || meaningOf(w, pool) : fromMemory(w)))]);
   const practice = [
     ...sample(words.filter(isNoun), 2).map(article),
-    ...clozes,
-    ...(audio ? sample(words, 2).map((w) => listen(w, pool)) : []),
+    ...sample(words.map((w) => cloze(w, pool)).filter(Boolean), 2),
+    ...sample(words, 1).map((w) => truth(w, pool)),
+    ...sample(words.filter((w) => !isPhrase(w.head)), 1).map(recall),
+    ...(audio ? sample(words, 1).map((w) => listen(w, pool)) : []),
     ...due,
   ];
-  const sentences = sample(words.filter((w) => w.ex).map((w) => build(w.ex, { w })).filter(Boolean), 3);
-  return [...first, ...shuffle(practice), ...sentences];
+  const sentences = sample(words.filter((w) => w.ex).map((w) => build(w.ex, { w })).filter(Boolean), 2);
+  const own = shuffle(words).sort((x, y) => !mustUse(x) - !mustUse(y)).map(make).find(Boolean);
+  return [...warm.map((w) => ({ ...fromMemory(w), warm: true })), ...groups, match(words), ...shuffle(practice), ...sentences, own].filter(Boolean);
 }
 export function grammarLesson(topic) {
   const examples = topic.examples.map((e) => build([e.de, e.bn, e.en])).filter(Boolean);

@@ -23,6 +23,7 @@ function makeUnit(lv, [themeId, ...topicIds], index) {
   const dialog = DIALOGS[themeId] || null;
   const lessons = [];
   for (let i = 0; i < words.length; i += WORDS_PER_LESSON) lessons.push({ key: `w${lessons.length + 1}`, kind: 'words', words: words.slice(i, i + WORDS_PER_LESSON) });
+  lessons.forEach((s, i) => { s.warm = lessons.slice(0, i).reverse().flatMap((x) => x.words.filter((w) => !isPhrase(w.head)).slice(0, 2)).slice(0, 3); });
   const grammar = topics.map((g, i) => ({ key: `g${i + 1}`, kind: 'grammar', topic: g }));
   // Grammar comes between the word lessons, so new words and rules alternate.
   const story = STORIES[themeId] || null;

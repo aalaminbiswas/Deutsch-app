@@ -38,7 +38,7 @@ test('60 units with 15 or more words, a conversation and a challenge', () => {
 test('every step yields valid exercises', () => {
   for (const u of UNITS) for (const s of u.steps) for (let i = 0; i < 5; i++) {
     if (s.kind === 'story') { X.sceneTest(s.words, u.words, { audio: true }).forEach((e) => assert.ok(e && e.options?.length !== 1)); continue; }
-    const list = s.kind === 'words' ? X.wordLesson(s.words, u.words, { audio: true }) : s.kind === 'grammar' ? X.grammarLesson(s.topic) : s.kind === 'talk' ? X.talkLesson(s.dialog) : X.challenge(u);
+    const list = s.kind === 'words' ? X.wordLesson(s.words, u.words, { warm: s.warm, audio: true }) : s.kind === 'grammar' ? X.grammarLesson(s.topic) : s.kind === 'talk' ? X.talkLesson(s.dialog) : X.challenge(u);
     if (s.kind === 'boss') assert.equal(list.length, 12, u.id);
     if (s.kind === 'talk') assert.equal(list.filter((e) => e.say).length, u.dialog.lines.filter((l) => l[0] === 'du').length, u.id);
     list.forEach((e) => {
@@ -87,4 +87,15 @@ test('later scenes start with words from earlier ones', () => {
   assert.deepEqual(first.warm, []);
   assert.deepEqual(second.warm.map((w) => w.head), ['sich verlaufen', 'zufällig']);
   assert.equal(third.warm[0].head, 'gemütlich');
+});
+
+test('word lessons show every word first, and start with words from the lesson before', () => {
+  const unit = UNITS.find((u) => !u.story);
+  const [w1, w2] = unit.steps.filter((s) => s.kind === 'words');
+  const list = X.wordLesson(w2.words, unit.words, { warm: w2.warm });
+  assert.ok(list[0].warm && w1.words.includes(list[0].w));
+  w2.words.forEach((w) => {
+    const at = list.findIndex((e) => e.type === 'intro' && e.w === w);
+    assert.ok(at > 0 && !list.slice(0, at).some((e) => e.w === w && e.type !== 'guess'), w.head);
+  });
 });
