@@ -3,6 +3,11 @@
 import VERBS from './verbs.js';
 import { NOUNS, ADJECTIVES } from './others.js';
 import { LEVELS } from '../levels.js';
+import exA2 from '../a2/vocab-examples.js';
+import exB1 from '../b1/vocab-examples.js';
+import exB2 from '../b2/vocab-examples.js';
+
+const EXAMPLES = { ...exA2, ...exB1, ...exB2 };
 
 // Curated words (verbs with all tenses, nouns, adjectives) in a v,n,v,a,n rhythm.
 const curated = [];
@@ -22,7 +27,7 @@ const queues = LEVELS.map((lv) => {
     if (seen.has(head)) continue; seen.add(head);
     const m = /^(der|die|das)\s/.test(head);
     q.push({ t: m ? 'n' : 'x', id: 'lv:' + head, de: head, pl: m && de.includes(',') ? de.split(',').slice(1).join(',').trim() : '', en: w[1], bn: w[2], lvl: lv.id,
-      ex: w[3] ? [[w[3], '', '']] : [], theme: th.de });
+      ex: w[3] ? [[w[3], ...(EXAMPLES[w[3]] || ['', ''])]] : [], theme: th.de });
   }
   return q;
 });
@@ -38,4 +43,9 @@ while (curated.length || level.length) {
 }
 export const LEVEL_WORDS = levelAll;
 export const WORDS = order;
-export const wordById = (id) => order.find((w) => w.id === id);
+const byId = new Map(order.map((w) => [w.id, w]));
+const byHead = new Map(order.map((w) => [w.de, w]));
+export const wordById = (id) => byId.get(id);
+export const wordByHead = (head) => byHead.get(head);
+// Words of one vocabulary theme, as word objects.
+export const themeWords = (th) => th.words.map((w) => wordByHead(w[0].split(',')[0].trim())).filter(Boolean);

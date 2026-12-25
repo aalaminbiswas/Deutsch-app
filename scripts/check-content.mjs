@@ -2,6 +2,9 @@
 import { LEVELS } from '../data/levels.js';
 import VERBS from '../data/verbs.js';
 import INFO from '../data/info.js';
+import { PATH } from '../data/path.js';
+import DIALOGS from '../data/dialogs/index.js';
+import { WORDS } from '../data/words/index.js';
 let errors = 0; const ids = new Set();
 const err = (m) => { errors++; console.error('✗', m); };
 const checkQs = (where, qs = []) => qs.forEach((q, i) => {
@@ -24,6 +27,19 @@ for (const lv of LEVELS) {
 }
 const inf = new Set(); VERBS.forEach((v) => { if (inf.has(v.inf)) err(`dup verb ${v.inf}`); inf.add(v.inf); if (!v.en || !v.bn) err(`verb ${v.inf} meaning`); });
 INFO.forEach((p) => { if (!p.id || !p.md) err(`info page ${p.id}`); });
+WORDS.forEach((w) => { if (Array.isArray(w.ex)) w.ex.forEach((e) => { if (!e[1] || !e[2]) err(`word ${w.id}: example not translated`); }); });
+for (const lv of LEVELS) {
+  const themes = PATH[lv.id].map((u) => u[0]); const topics = PATH[lv.id].flatMap((u) => u.slice(1));
+  lv.data.vocab.forEach((th) => { if (themes.filter((x) => x === th.id).length !== 1) err(`path: theme ${th.id} must appear once`); });
+  lv.data.grammar.forEach((g) => { if (topics.filter((x) => x === g.id).length !== 1) err(`path: grammar ${g.id} must appear once`); });
+  if (themes.length !== lv.data.vocab.length || topics.length !== lv.data.grammar.length) err(`path ${lv.id}: unknown id`);
+}
+Object.entries(DIALOGS).forEach(([id, d]) => {
+  if (!d.title?.bn || !d.title?.en) err(`dialog ${id}: title`);
+  d.lines.forEach((l, i) => { if (l.length !== 4 || l.some((x) => !x)) err(`dialog ${id} line ${i}`); if (l[0] === 'du' && l[1].split(' ').length > 12) err(`dialog ${id} line ${i}: too long to build`); });
+  if (d.lines.filter((l) => l[0] === 'du').length < 3) err(`dialog ${id}: learner needs 3+ lines`);
+  checkQs(`dialog ${id}`, d.q);
+});
 const count = (k) => LEVELS.reduce((n, l) => n + l.data[k].length, 0);
 console.log(`grammar ${count('grammar')}, vocab themes ${count('vocab')} (${LEVELS.reduce((n, l) => n + l.data.vocab.reduce((m, t) => m + t.words.length, 0), 0)} words), reading ${count('reading')}, listening ${count('listening')}, writing ${count('writing')}, redemittel ${count('redemittel')}, exams ${count('exams')}, verbs ${VERBS.length}, info ${INFO.length}`);
 if (errors) { console.error(`${errors} problem(s)`); process.exit(1); } else console.log('✓ content OK');
