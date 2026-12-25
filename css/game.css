@@ -174,3 +174,8 @@ body.playing main { padding: 0; }
 .finish-words span { padding: 6px 12px; border-radius: 999px; background: var(--chip); font-weight: 600; }
 [data-feed] > * { scroll-margin-block: 84px 190px; }
 .player-foot.calm .verdict b { color: inherit; }
+.guess-line { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.guess-line .gap-line { margin: 0; }
+.gap-line mark { background: none; color: var(--lv); font-weight: 800; }
+.claim { font-size: 1.15rem; margin: 18px 0; }
+[data-model] { margin-top: 16px; }
