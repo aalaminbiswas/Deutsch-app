@@ -26,9 +26,9 @@ export default {
     say: ['Geht so. Bin total platt.', 'চলছে আরকি। একদম শেষ আমি।', "So-so. I'm totally exhausted."],
   },
   'b1-v-verben-alltag': {
-    mode: 'read', after: 3,
+    mode: 'read',
     title: { bn: 'একটু সাহায্য করবে?', en: 'Can you give me a hand?' },
-    where: { bn: 'ক্যান্টিনে দুপুরের বিরতি। সারা টমের কাছে কিছু চায়।', en: 'Lunch break in the canteen. Sara wants something from Tom.' },
+    where: { bn: 'টমের অফিস, দুপুরের বিরতি। সহকর্মী সারা টমের কাছে কিছু চায়।', en: "Lunch break at Tom's work. His colleague Sara wants something from him." },
     lines: [
       { s: 'Sara', v: 'lena', t: 'Sag mal, haste am Samstag schon was vor?', std: 'Sag mal, hast du am Samstag schon etwas vor?', bn: 'আচ্ছা শোনো, শনিবার কি তোমার কোনো প্ল্যান আছে?', en: 'Hey, have you got any plans for Saturday?' },
       { s: 'Tom', v: 'tom', t: 'Nö, eigentlich nicht. Wieso?', std: 'Nein, eigentlich nicht. Warum?', bn: 'না, তেমন কিছু না। কেন?', en: 'Nope, not really. Why?' },
@@ -82,9 +82,9 @@ export default {
     say: ["Hey, ich bin's. Ich komm 'ne halbe Stunde später.", 'হেই, আমি। আমার আধা ঘণ্টা দেরি হবে।', "Hey, it's me. I'll be half an hour late."],
   },
   'b1-v-einladung': {
-    mode: 'chat', after: 4,
+    mode: 'chat',
     title: { bn: 'গ্রিল পার্টির চ্যাট', en: 'The barbecue chat' },
-    where: { bn: 'হোয়াটসঅ্যাপ, শুক্রবার সন্ধ্যা। নোরা তোমাকে লিখছে।', en: 'WhatsApp, Friday evening. Nora is writing to you.' },
+    where: { bn: 'হোয়াটসঅ্যাপ। বিরিয়ানির সন্ধ্যায় লিনার বোন নোরার সাথে পরিচয় হয়েছিল। এবার সে তোমাকে লিখছে।', en: "WhatsApp. You met Lina's sister Nora at the biryani dinner. Now she is writing to you." },
     lines: [
       { s: 'Nora', v: 'mia', t: 'Hey! Wir grillen morgen im Park. Biste dabei?', std: 'Hallo! Wir grillen morgen im Park. Kommst du auch?', bn: 'হেই! আমরা কাল পার্কে গ্রিল করছি। তুমি আছ তো?', en: "Hey! We're having a barbecue in the park tomorrow. Are you in?" },
       { s: 'Nora', v: 'mia', t: 'Cool, freu mich! Bringste was zu trinken mit?', std: 'Schön, ich freue mich! Bringst du etwas zu trinken mit?', bn: 'দারুণ, খুশি হলাম! কিছু পানীয় নিয়ে আসবে?', en: 'Cool, looking forward to it! Will you bring something to drink?' },

@@ -1,5 +1,5 @@
-// Plays one scene of the story. Everything stays on one page: lines appear one after the
-// other, and tasks come up between them as part of the conversation.
+// Plays one scene. The story comes first and runs without a break: lines appear one after the
+// other and the learner speaks for Rafi. Words and exercises follow on a page of their own.
 import { t, L, lang } from '../i18n.js';
 import { md, esc, say, artClass } from '../ui.js';
 import * as X from './exercises.js';
@@ -7,11 +7,11 @@ import { canRecord, discardRecording } from './recorder.js';
 import { bindRecorder } from './scenes.js';
 
 const tr = ([, bn, en]) => (lang() === 'bn' ? bn : en);
-const TASKS = ['ask', 'reply', 'build', 'write', 'truth', 'recall'];
-const kindOf = (beat) => ['guess', 'loud', 'hear', 'real', 'truth', 'recall', 'tell', 'line', 'word', 'tip', 'ask', 'reply', 'build', 'write', 'speak', 'free'].find((k) => k in beat);
+const TASKS = ['order', 'ask', 'reply', 'build', 'write', 'truth', 'recall'];
+const kindOf = (beat) => ['guess', 'loud', 'hear', 'real', 'truth', 'recall', 'tell', 'line', 'word', 'tip', 'order', 'ask', 'reply', 'build', 'write', 'speak', 'free'].find((k) => k in beat);
 
 // Number of scored tasks in a scene.
-export const taskCount = (scene) => scene.beats.filter((b) => TASKS.includes(kindOf(b))).length;
+export const taskCount = (scene) => [...(scene.warm || []), ...scene.beats, ...scene.practice].filter((b) => TASKS.includes(kindOf(b))).length;
 
 const avatar = (who) => `<span class="avatar av-${who.toLowerCase()}" aria-hidden="true">${who === 'ich' ? 'R' : esc(who[0])}</span>`;
 const lineHTML = (who, l) => `<div class="story-line ${who === 'ich' ? 'mine' : ''}">${avatar(who)}<div class="bubble" data-tr><div class="who">${who === 'ich' ? `Rafi (${t('you')})` : esc(who)}</div><div class="de"><span>${esc(l[0])}</span>${say(l[0])}</div><div class="tr" hidden>${esc(tr(l))}</div></div></div>`;
@@ -20,12 +20,20 @@ const task = (label, body) => `<div class="story-task" data-task><div class="tas
 const options = (list) => `<div class="opts">${list.map(([i, text]) => `<button class="opt" data-pick="${i}">${esc(text)}</button>`).join('')}</div>`;
 
 export function playScene({ stage, foot, scene, words, onProgress, onScore, onMiss, onDone }) {
-  stage.innerHTML = `<div class="story"><div class="story-place">${esc(scene.place)}</div><p class="story-hint">${t('story_hint')}</p><div data-feed></div></div>`;
+  const recap = scene.recap ? `<div class="story-recap" data-tr><div class="task-label">${t('story_before')}</div><div class="de"><span>${esc(scene.recap[0])}</span>${say(scene.recap[0])}</div><div class="tr" hidden>${esc(tr(scene.recap))}</div></div>` : '';
+  const parts = [
+    { beats: scene.warm || [], head: '' },
+    { beats: scene.beats, head: `<div class="story-place">${esc(scene.place)}</div><p class="story-hint">${t('story_hint')}</p>${recap}`, story: true },
+    { beats: scene.practice, head: `<h2>${t('practice_title')}</h2><p class="story-hint">${t('practice_info')}</p>` },
+  ].filter((p) => p.beats.length);
+  const total = parts.reduce((n, p) => n + p.beats.length, 0);
+  let part = 0; let done = 0;
+  stage.innerHTML = '<div class="story"><div data-head></div><div data-feed></div></div>';
   const feed = stage.querySelector('[data-feed]');
   let at = 0;
 
   // A tap on a line shows or hides its translation.
-  feed.onclick = (e) => {
+  stage.firstChild.onclick = (e) => {
     if (e.target.closest('.say')) return;
     const line = e.target.closest('[data-tr]');
     if (line) { const el = line.querySelector('.tr'); el.hidden = !el.hidden; }
@@ -40,9 +48,14 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
   const go = (label = t('go_on')) => foot(label, next);
   function next() {
     discardRecording();
-    onProgress(at / scene.beats.length);
-    if (at >= scene.beats.length) { onDone(); return; }
-    const beat = scene.beats[at++];
+    onProgress(done / total);
+    if (at >= parts[part].beats.length) {
+      if (++part >= parts.length) { onDone(); return; }
+      open();
+      return;
+    }
+    done++;
+    const beat = parts[part].beats[at++];
     PLAY[kindOf(beat)](beat);
   }
   // Shows the verdict in the footer; the learner's own line then joins the conversation.
@@ -50,9 +63,9 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
   const verdict = (el, ok, answer, line, note) => {
     onScore(ok);
     el.classList.add('answered');
-    if (line) { el.remove(); add(lineHTML('ich', line)); }
+    if (line && parts[part].story) { el.remove(); add(lineHTML('ich', line)); }
     foot(t('go_on'), next, { cls: ok ? 'ok' : 'bad', extra: `<div class="verdict"><b>${ok ? 'Richtig!' : t('not_quite')}</b></div>${ok && !note ? '' : `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>`}` });
-    if (!line) reveal(el);
+    if (!line || !parts[part].story) reveal(el);
   };
   const choose = (el, answer, done) => {
     foot('', null, { hide: true });
@@ -130,6 +143,22 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
       input.onkeydown = (e) => { if (e.key === 'Enter') check(); };
       hint.onclick = () => { const x = X.bare(w.head); hint.outerHTML = `<div class="muted">${esc(x.slice(0, 2))}${' _'.repeat(x.length - 2)}</div>`; };
     },
+    // Bring the events of the story into the right order.
+    order(b) {
+      const items = X.shuffle(b.order.map((text, i) => ({ text, i }))); const picked = [];
+      const el = add(task(t('story_order'), `<div class="opts">${items.map((x, i) => `<button class="opt order-opt" data-item="${i}"><b></b><span>${esc(x.text)}</span></button>`).join('')}</div>`));
+      const btn = foot(t('check_one'), () => {
+        const ok = picked.every((p, i) => items[p].i === i);
+        verdict(el, ok, b.order.map((x, i) => `${i + 1}. ${x}`).join(' '));
+      }, { disabled: true });
+      el.querySelectorAll('[data-item]').forEach((x) => { x.onclick = () => {
+        if (el.classList.contains('answered')) return;
+        const i = +x.dataset.item;
+        if (picked.includes(i)) picked.splice(picked.indexOf(i), 1); else picked.push(i);
+        el.querySelectorAll('[data-item]').forEach((o) => { const n = picked.indexOf(+o.dataset.item); o.firstChild.textContent = n < 0 ? '' : n + 1; o.classList.toggle('sel', n >= 0); });
+        btn.disabled = picked.length !== items.length;
+      }; });
+    },
     ask(b) {
       const el = add(task(t('ex_question'), `<div class="task-q">${esc(b.ask)}</div>${options(X.shuffle(b.options.map((o, i) => [i, o])))}`));
       choose(el, b.answer, (ok) => verdict(el, ok, b.options[b.answer]));
@@ -180,6 +209,13 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
       foot(t('said_it'), () => { el.classList.add('answered'); el.querySelectorAll('[data-rec], audio').forEach((x) => x.remove()); next(); });
     },
   };
-  next();
+  function open() {
+    at = 0;
+    feed.innerHTML = '';
+    stage.querySelector('[data-head]').innerHTML = parts[part].head;
+    window.scrollTo(0, 0);
+    next();
+  }
+  open();
 }
 export const leaveScene = () => discardRecording();

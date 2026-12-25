@@ -1,10 +1,9 @@
 // Scenes from everyday life: how people really talk, call and write. Keyed by vocabulary theme id.
-// Neighbouring units use different kinds, so that no two lessons in a row feel the same.
+// A scene comes after the story of the unit, so that it does not interrupt it. Neighbouring units use different kinds, so that no two lessons in a row feel the same.
 //   mode: 'listen'   hear people first, without text; questions; the exact words
 //         'read'     lines appear one by one and the learner reads them aloud before hearing them
 //         'phone'    the learner is on the phone: hears a line, picks an answer
 //         'chat'     messages arrive and the learner types the replies
-//   after: 3                          place among the steps of the unit; without it, before the challenge
 //   title, where: { bn, en }
 //   lines: [{ s, v, t, std, bn, en }] s: speaker ('du' = the learner), v: voice (lena | mia | jonas | tom),
 //                                     t: as spoken ("Kommste mit?"), std: in textbook German, if different

@@ -73,9 +73,14 @@ Object.entries(STORIES).forEach(([id, st]) => {
   if ([...taught].sort().join() !== [...heads].sort().join()) err(`story ${id}: scenes must teach each word of the unit once`);
   st.scenes.forEach((sc, n) => {
     const at = `story ${id} scene ${n + 1}`;
-    if (sc.beats.filter((b) => b.word).map((b) => b.word).sort().join() !== [...sc.words].sort().join()) err(`${at}: word cards and word list differ`);
-    ['write', 'speak'].forEach((k) => { if (!sc.beats.some((b) => b[k] || (k === 'write' && b.free))) console.log(`note: ${at} has no ${k} task`); });
-    sc.beats.forEach((b, i) => {
+    if (n && sc.recap?.length !== 3) err(`${at}: needs a recap`);
+    const told = sc.beats.flatMap((b) => [b.tell, b.line, b.build, b.write, b.options?.[0]]).filter(Array.isArray).map((x) => x[0]);
+    sc.beats.forEach((b, i) => { if (['word', 'guess', 'truth', 'recall', 'free', 'speak', 'real', 'tip', 'order'].some((k) => k in b)) err(`${at} beat ${i}: exercises belong into practice, they interrupt the story`); });
+    sc.practice.forEach((b, i) => { if (b.guess && !told.includes(b.tell[0])) err(`${at} practice ${i}: the sentence is not in the story`); });
+    const all = [...sc.beats, ...sc.practice];
+    if (all.filter((b) => b.word).map((b) => b.word).sort().join() !== [...sc.words].sort().join()) err(`${at}: word cards and word list differ`);
+    ['write', 'speak'].forEach((k) => { if (!all.some((b) => b[k] || (k === 'write' && b.free))) console.log(`note: ${at} has no ${k} task`); });
+    all.forEach((b, i) => {
       const text = b.tell || b.line || b.build || b.write || b.speak || b.model || b.truth;
       if (text && (text.length !== 3 || text.some((x) => !x))) err(`${at} beat ${i}: needs German, Bengali and English`);
       if (b.options && !(b.answer < b.options.length)) err(`${at} beat ${i}: answer`);

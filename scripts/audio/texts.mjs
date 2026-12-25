@@ -44,7 +44,7 @@ export function collectTexts() {
     scene.lines.forEach((l) => add(l.t, l.v, l.say));
     for (const own of [scene.say, ...(scene.reply?.options || []), ...(scene.turns || []).flatMap((x) => [x.model, ...(x.options || [])])]) if (own) add(own[0], 'jonas');
   }
-  for (const chapter of Object.values(STORIES)) for (const scene of chapter.scenes) for (const b of scene.beats) {
+  for (const chapter of Object.values(STORIES)) for (const scene of chapter.scenes) for (const b of [{ tell: scene.recap }, ...scene.beats, ...(scene.practice || [])]) {
     if (b.line) add(b.line[0], cast([b.who, 'ich'])[b.who]);
     for (const own of ['speak', 'model']) if (b[own]) add(b[own][0], 'jonas');
     for (const told of ['tell', 'truth', 'real']) if (b[told]) add(b[told][0]);
