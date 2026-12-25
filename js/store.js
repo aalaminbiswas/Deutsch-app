@@ -21,6 +21,7 @@ function fresh() {
     exams: {},       // examId -> [{ at, score, max, sections }]
     streak: { last: null, count: 0, best: 0, days: {} }, // days: date -> activity count
     daily: { goal: 5, learned: {}, levels: ['b1', 'b2'] }, // word trainer: wordId -> date learned; levels = which levels give new words
+    game: { level: null, xp: 0, days: {}, steps: {} }, // path: days = date -> XP, steps = "unit/step" -> { stars, at }
   };
 }
 
@@ -31,6 +32,7 @@ function migrate(s) {
   out.srs = { ...f.srs, ...(s.srs || {}) };
   out.streak = { ...f.streak, ...(s.streak || {}) };
   out.daily = { ...f.daily, ...(s.daily || {}) };
+  out.game = { ...f.game, ...(s.game || {}) };
   out.schema = SCHEMA;
   return out;
 }
@@ -89,11 +91,15 @@ export const store = {
   },
 
   // ---- backup ----
-  exportJSON: () => JSON.stringify(state, null, 2),
+  // Texts the learner wrote live under their own keys; a backup carries them too.
+  exportJSON: () => JSON.stringify({ ...state, texts: Object.fromEntries(Object.entries(localStorage).filter(([k]) => /^(draft|sent):/.test(k))) }, null, 2),
+  snapshot(name) { try { localStorage.setItem(`${KEY}:${name}`, JSON.stringify(state)); } catch (e) { console.warn(e); } },
   importJSON(text) {
     const data = JSON.parse(text);
     if (typeof data !== 'object' || !data.settings) throw new Error('invalid');
-    state = migrate(data);
+    const { texts, ...rest } = data;
+    Object.entries(texts || {}).forEach(([k, v]) => { if (/^(draft|sent):/.test(k)) localStorage.setItem(k, String(v)); });
+    state = migrate(rest);
     this.save();
   },
   reset() { state = fresh(); this.save(); },

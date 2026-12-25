@@ -3,7 +3,8 @@
 export const PERSONS = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie'];
 
 const stemOf = (inf) => inf.replace(/(e?n)$/, '');
-const needsE = (stem) => /([td]|[^aeiouhlr][mn])$/.test(stem);   // arbeit-est, öffn-est
+// arbeit-est, öffn-est, atm-est; but komm-st, beginn-st, wohn-st
+const needsE = (stem) => /[td]$/.test(stem) || (/[^aeiouäöühlrmn][mn]$/.test(stem));
 const sibilant = (stem) => /(s|ß|z|x)$/.test(stem);
 
 function base(v) { return v.sep ? v.inf.slice(v.sep.length) : v.inf; }
@@ -14,7 +15,8 @@ export function praesens(v) {
   const st = stemOf(b);
   const e = needsE(st) ? 'e' : '';
   const p3 = v.p3 ? (v.sep ? v.p3.slice(v.sep.length) : v.p3) : null;  // stored with prefix stripped if given joined
-  const st3 = p3 ? p3.replace(/t$/, '') : st;
+  // er fährt -> fähr-; er unterhält -> unterhält- (the stem's own t stays: du unterhältst)
+  const st3 = p3 ? (/[td]$/.test(st) && p3.endsWith('t') && !p3.endsWith('dt') ? p3 : p3.replace(/t$/, '')) : st;
   const duEnd = sibilant(st3) ? 't' : (p3 ? 'st' : e + 'st');
   const forms = [
     st + 'e',
@@ -57,12 +59,23 @@ export function konjunktiv2(v) {
   if (v.k2Forms) return v.k2Forms;
   if (v.k2) {
     const k = v.k2; const e = k.endsWith('e') ? '' : 'e';
-    return [k, k + (e ? 'est' : 'st'), k, k + (e ? 'en' : 'n'), k + (e ? 'et' : 't'), k + (e ? 'en' : 'n')];
+    return withSep([k, k + (e ? 'est' : 'st'), k, k + (e ? 'en' : 'n'), k + (e ? 'et' : 't'), k + (e ? 'en' : 'n')], v);
   }
   return WUERDE.map((w) => `${w} ${v.inf}`);
 }
 
+// sich-verbs: ich freue mich, ich habe mich gefreut, ich würde mich freuen, ich stelle mich vor
+const SICH = ['mich', 'dich', 'sich', 'uns', 'euch', 'sich'];
+const isReflexive = (v) => /^sich\s/.test(v.de || '');
+const reflexive = (forms) => forms.map((f, i) => { const [verb, ...rest] = f.split(' '); return [verb, SICH[i], ...rest].join(' '); });
+
 export function conjugate(v) {
+  const c = tenses(v);
+  if (isReflexive(v)) for (const k of Object.keys(c)) c[k] = reflexive(c[k]);
+  return c;
+}
+
+function tenses(v) {
   const aux = v.aux === 'sein' ? SEIN : HABEN;
   const pp = partizip(v);
   return {

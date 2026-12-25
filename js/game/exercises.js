@@ -1,0 +1,97 @@
+// Builds the list of exercises for a step. No DOM here, so it can be tested in Node.
+const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const sample = (a, n) => shuffle(a).slice(0, n);
+
+export const bare = (head) => head.replace(/^(der|die|das)\s/, '');
+export const tokens = (s) => s.replace(/[„“"]/g, '').split(/\s+/).map((x) => x.replace(/[.,!?;:]+$/, '')).filter((x) => x && !/^[–-]$/.test(x));
+const MAX_TILES = 10;
+const canBuild = (s) => { const n = tokens(s).length; return n >= 3 && n <= MAX_TILES && !/…/.test(s); };
+
+// Accepts ae/oe/ue/ss, any capitalisation and extra spaces.
+export const norm = (s) => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ').trim();
+
+// The example sentence with the word itself blanked out, or null if it appears in another form.
+export function gap(w) {
+  if (!w.ex) return null;
+  const form = bare(w.head);
+  const esc = form.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const m = new RegExp(`(^|[^\\p{L}])(${esc})(?![\\p{L}])`, 'u').exec(w.ex[0]);
+  if (!m) return null;
+  const at = m.index + m[1].length;
+  return { form, before: w.ex[0].slice(0, at), after: w.ex[0].slice(at + form.length) };
+}
+
+function distractors(w, pool, n) {
+  const usable = pool.filter((x) => x.head !== w.head && x.bn !== w.bn && x.en !== w.en);
+  const sameType = shuffle(usable.filter((x) => x.t === w.t));
+  const out = [];
+  for (const x of [...sameType, ...shuffle(usable.filter((y) => y.t !== w.t))]) {
+    if (out.length === n) break;
+    if (!out.some((o) => o.bn === x.bn || o.en === x.en || o.head === x.head)) out.push(x);
+  }
+  return out;
+}
+const choice = (type, w, pool, n, extra = {}) => ({ type, w, options: shuffle([w, ...distractors(w, pool, n)]), ...extra });
+
+export const intro = (w) => ({ type: 'intro', w });
+export const meaningOf = (w, pool) => choice('meaning', w, pool, 3);
+export const wordFor = (w, pool) => choice('word', w, pool, 3);
+export const listen = (w, pool) => choice('listen', w, pool, 3);
+export const article = (w) => ({ type: 'article', w });
+export const cloze = (w, pool) => {
+  const g = gap(w); if (!g) return null;
+  const e = choice('cloze', w, pool.filter((x) => x.t === w.t), 2);
+  return e.options.length === 3 ? { ...e, gap: g } : null; // too few words of the same kind to choose from
+};
+export const type = (w) => { const g = gap(w); return g ? { type: 'type', w, gap: g } : null; };
+export const build = ([de, bn, en], extra = {}) => (canBuild(de) ? { type: 'build', de, bn, en, tiles: shuffle(tokens(de)), ...extra } : null);
+export const match = (words) => ({ type: 'match', words, left: shuffle(words), right: shuffle(words) });
+export const question = (q) => { const order = shuffle(q.options.map((_, i) => i)); return { type: 'question', q: q.q, explain: q.explain, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) }; };
+
+const isNoun = (w) => /^(der|die|das)\s/.test(w.head);
+
+// One review question; it gets harder as the word becomes better known.
+export function reviewExercise(w, pool, reps = 0, audio = false) {
+  const kinds = reps <= 1 ? [meaningOf, wordFor] : [wordFor, cloze, type, ...(isNoun(w) ? [article] : []), ...(audio ? [listen] : [])];
+  for (const make of shuffle(kinds)) { const e = make(w, pool); if (e) return { ...e, review: w.card }; }
+  return { ...meaningOf(w, pool), review: w.card };
+}
+
+export function wordLesson(words, pool, { due = [], audio = false } = {}) {
+  const [a, b, ...rest] = words;
+  const first = [intro(a), intro(b), meaningOf(a, pool), wordFor(b, pool), ...rest.map(intro), ...shuffle(rest).map((w, i) => (i % 2 ? wordFor : meaningOf)(w, pool)), match(words)];
+  const clozes = sample(words.map((w) => cloze(w, pool)).filter(Boolean), 3);
+  const practice = [
+    ...sample(words.filter(isNoun), 2).map(article),
+    ...clozes,
+    ...(audio ? sample(words, 2).map((w) => listen(w, pool)) : []),
+    ...due,
+  ];
+  const sentences = sample(words.filter((w) => w.ex).map((w) => build(w.ex, { w })).filter(Boolean), 3);
+  return [...first, ...shuffle(practice), ...sentences];
+}
+export function grammarLesson(topic) {
+  const examples = topic.examples.map((e) => build([e.de, e.bn, e.en])).filter(Boolean);
+  const qs = topic.exercises.map(question);
+  const half = Math.ceil(qs.length / 2);
+  return [{ type: 'rule', topic }, ...qs.slice(0, half), ...examples.slice(0, 1), ...qs.slice(half), ...examples.slice(1, 3)];
+}
+export function talkLesson(dialog) {
+  const mine = [];
+  dialog.lines.forEach((l, i) => { if (l[0] === 'du') mine.push(build([l[1], l[2], l[3]], { partner: dialog.lines[i - 1] || null, say: true })); });
+  return [{ type: 'dialog', dialog }, ...dialog.q.map(question), ...mine.filter(Boolean)];
+}
+export function challenge(unit, { audio = false } = {}) {
+  const pool = unit.words; const left = shuffle(pool); const out = [];
+  const take = (n, make) => { for (let i = 0; i < left.length && n > 0;) { const e = make(left[i], pool); if (e) { out.push(e); left.splice(i, 1); n--; } else i++; } };
+  take(3, type);
+  take(2, cloze);
+  take(2, (w) => (w.ex ? build(w.ex, { w }) : null));
+  take(audio ? 1 : 2, wordFor);
+  if (audio) take(1, listen);
+  const talk = unit.dialog ? talkLesson(unit.dialog).filter((e) => e.type === 'build') : [];
+  const rules = unit.topics.flatMap((g) => g.exercises.map(question));
+  out.push(...sample(rules, 2), ...sample(talk, 1));
+  take(12 - out.length, meaningOf);
+  return shuffle(out);
+}

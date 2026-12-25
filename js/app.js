@@ -1,18 +1,20 @@
 import { store } from './store.js';
 import { t, L, lang } from './i18n.js';
-import { speak, stop, ttsAvailable } from './tts.js';
+import { speak, stop, ttsAvailable, hasGermanVoice } from './tts.js';
 import { addCard, addCustom, dueIds, review, nextLabel } from './srs.js';
-import { conjugate, PERSONS } from './conjugate.js';
+import { conjugate, partizip, PERSONS } from './conjugate.js';
 import { LEVELS, SECTIONS, level } from '../data/levels.js';
 import VERBS from '../data/verbs.js';
 import INFO from '../data/info.js';
-import { WORDS, CURATED, LEVEL_WORDS, wordById } from '../data/words/index.js';
+import { WORDS, CURATED, LEVEL_WORDS, EXAMPLES, wordById, wordByHead } from '../data/words/index.js';
+import { esc, md, say, bar, artClass, plainWord, table } from './ui.js';
+import { migrateProgress } from './migrate.js';
+import { viewPath, bindPath, viewUnit } from './game/path-view.js';
+import { mountPlayer, unmountPlayer } from './game/player.js';
 
 const app = document.getElementById('app');
 
 // ---------- helpers ----------
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const md = (s) => esc(s).split(/\n{2,}/).map((p) => `<p>${p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</p>`).join('');
 const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a class="lnk" href="$2" target="_blank" rel="noopener">$1</a>');
 // Small Markdown renderer for info pages: ##, ###, -, 1., | tables |, **bold**, [links](url)
 function mdPage(src) {
@@ -40,11 +42,7 @@ function mdPage(src) {
   }
   return out.join('');
 }
-const say = (text) => (ttsAvailable() ? `<button class="say" data-say="${esc(text)}" aria-label="Anhören">🔊</button>` : '');
-const bar = (pct, cls = '') => `<div class="bar ${cls}"><i style="width:${Math.round(pct)}%"></i></div>`;
 const toast = (msg) => { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 1800); };
-const artClass = (w) => { const m = /^(der|die|das)\s/.exec(w); return m ? `art-${m[1]}` : ''; };
-const plainWord = (w) => w.split(',')[0].trim();
 const secTitle = (id) => t(id);
 const itemsOf = (lv, sec) => (sec === 'exam' ? lv.data.exams : lv.data[sec]) || [];
 
@@ -113,28 +111,10 @@ function bindQuiz(root, id, questions, onScore) {
 }
 
 // ---------- views ----------
-function homeDailyCard() {
-  const done = learnedToday(); const goal = store.get().daily.goal; const due = dueWordIds().length;
-  const w = nextNewWord();
-  return `<a class="card daily-home" href="#/daily" style="margin-top:12px">
-    <div class="row" style="padding:0"><div class="grow"><div class="muted small">📚 ${t('daily')} · ${done}/${goal}</div>
-    ${w && done < goal ? `<div class="big-word ${artClass(w.de)}" style="font-size:1.4rem">${esc(w.de)}</div><div class="muted small">${t('word_of_day')} →</div>` : `<div class="title" style="font-weight:800">${done >= goal ? t('goal_done') : t('start_learning')}</div>`}
-    </div>${due ? `<span class="chip">🔁 ${due}</span>` : ''}</div>${bar(Math.min(100, (done / goal) * 100))}</a>`;
-}
-function viewHome() {
+function viewLibrary() {
   const s = store.get();
-  const due = dueIds().length;
   return `<section class="fade-in">
-    <div class="card hero">
-      <div class="muted small">Hallo! 👋</div>
-      <h1>${t('home_hello')}</h1>
-      <div class="hero-stats">
-        <div class="stat"><b>🔥 ${store.streakNow()}</b><span>${t('streak')}</span></div>
-        <div class="stat"><b>🃏 ${due}</b><span>${t('due')}</span></div>
-        <div class="stat"><b>✅ ${store.todayCount()}</b><span>${t('today_done')}</span></div>
-      </div>
-    </div>
-    ${homeDailyCard()}
+    <h1>${t('library')}</h1><p class="muted">${t('library_sub')}</p>
     <div class="section-title"><h2>${t('levels')}</h2></div>
     <div class="grid">
       ${LEVELS.map((lv) => {
@@ -217,7 +197,7 @@ function viewItem(lid, sec, iid) {
   let body = '';
   if (sec === 'grammar') {
     body = `<div class="card explain">${md(L(it.explain))}</div>
-      ${it.table ? `<div class="tbl-wrap" style="margin-top:12px"><table class="tbl"><thead><tr>${it.table.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${it.table.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+      ${table(it.table)}
       <h2>${t('examples')}</h2>
       <div class="card">${it.examples.map((e) => `<div class="ex-line">${say(e.de)}<div><div class="de">${esc(e.de)}</div><div class="tr">${esc(L(e))}</div></div></div>`).join('')}</div>
       ${it.tip ? `<div class="tip" style="margin-top:12px">💡 ${esc(L(it.tip))}</div>` : ''}
@@ -225,7 +205,7 @@ function viewItem(lid, sec, iid) {
   } else if (sec === 'vocab') {
     body = `<button class="btn ghost block" data-addall="${esc(it.id)}">＋ ${t('add_cards')}</button>
       <div class="list" style="margin-top:12px">${it.words.map((w) => `<div class="card word-row">${say(plainWord(w[0]))}
-        <div class="grow"><div class="w ${artClass(w[0])}">${esc(w[0])}</div><div class="m">${esc(lang() === 'bn' ? w[2] : w[1])}</div>${w[3] ? `<div class="m">„${esc(w[3])}" ${say(w[3])}</div>` : ''}</div></div>`).join('')}</div>`;
+        <div class="grow"><div class="w ${artClass(w[0])}">${esc(w[0])}</div><div class="m">${esc(lang() === 'bn' ? w[2] : w[1])}</div>${w[3] ? `<div class="m">„${esc(w[3])}“ ${say(w[3])}<br>${esc((EXAMPLES[w[3]] || [])[lang() === 'bn' ? 0 : 1] || '')}</div>` : ''}</div></div>`).join('')}</div>`;
   } else if (sec === 'reading') {
     body = `<div class="card"><div class="text-block">${esc(it.text)}</div><div class="btn-row">${ttsAvailable() ? `<button class="btn ghost" data-say="${esc(it.text)}">🔊 ${t('play')}</button>` : ''}</div></div>
       <h2>${t('practice')}</h2>${quizHTML(it.id, it.questions)}`;
@@ -307,7 +287,6 @@ function startTimer(minutes, onEnd) {
 // ---------- flashcards ----------
 function allWords() {
   const map = {};
-  LEVELS.forEach((lv) => lv.data.vocab.forEach((th) => th.words.forEach((w) => { map['v:' + plainWord(w[0])] = { de: w[0], en: w[1], bn: w[2], ex: w[3], lvl: lv.name }; })));
   WORDS.forEach((w) => { map['w:' + w.id] = { de: w.de, en: w.en, bn: w.bn, ex: w.ex?.[0]?.[0] || (w.ex && w.ex['Präsens'] ? w.ex['Präsens'][0] : ''), lvl: (w.lvl || '').toUpperCase() }; });
   store.get().srs.custom.forEach((c) => { map[c.id] = { de: c.de, en: c.meaning, bn: c.meaning, ex: c.ex, lvl: '★' }; });
   return map;
@@ -341,7 +320,7 @@ function viewVerbs(q = '') {
   const list = VERBS.filter((v) => !q || v.inf.includes(q.toLowerCase()) || v.en.includes(q) || v.bn.includes(q));
   return `<section class="fade-in"><h1>${t('verbs')}</h1>
     <input class="input search-box" id="verbQ" placeholder="z. B. fahren" value="${esc(q)}">
-    <div class="list" style="margin-top:12px">${list.map((v) => `<a class="card row" href="#/verbs/${encodeURIComponent(v.inf)}"><div class="grow"><div class="title">${esc(v.inf)}</div><div class="sub">${esc(lang() === 'bn' ? v.bn : v.en)} · ${v.aux === 'sein' ? 'ist' : 'hat'} ${esc(conjugate(v)['Perfekt'][2].split(' ')[1])}</div></div><span class="chip">${(v.lvl || '').toUpperCase()}</span><span class="chev">›</span></a>`).join('')}</div></section>`;
+    <div class="list" style="margin-top:12px">${list.map((v) => `<a class="card row" href="#/verbs/${encodeURIComponent(v.inf)}"><div class="grow"><div class="title">${esc(v.inf)}</div><div class="sub">${esc(lang() === 'bn' ? v.bn : v.en)} · ${v.aux === 'sein' ? 'ist' : 'hat'} ${esc(partizip(v))}</div></div><span class="chip">${(v.lvl || '').toUpperCase()}</span><span class="chev">›</span></a>`).join('')}</div></section>`;
 }
 function viewVerb(inf) {
   const v = VERBS.find((x) => x.inf === inf); if (!v) return notFound();
@@ -369,7 +348,7 @@ function buildIndex() {
   VERBS.forEach((v) => idx.push({ k: `${v.inf} ${v.en} ${v.bn}`, title: v.inf, sub: t('verbs'), href: `#/verbs/${encodeURIComponent(v.inf)}` }));
   return idx;
 }
-const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
+const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/([aou])e/g, '$1');
 function searchResults(q) {
   if (!q.trim()) return '';
   searchIndex = searchIndex || buildIndex();
@@ -390,12 +369,12 @@ function viewSettings() {
     <div class="card"><label class="lbl">${t('language')}</label>${seg('lang', [['bn', 'বাংলা'], ['en', 'English']])}
       <label class="lbl">${t('theme')}</label>${seg('theme', [['light', t('light')], ['dark', t('dark')], ['auto', t('auto')]])}
       <label class="lbl">${t('speech_rate')}</label>${seg('rate', [[0.7, '0.7×'], [0.9, '0.9×'], [1, '1×']])}
-      ${ttsAvailable() ? `<div class="btn-row"><button class="btn ghost" data-say="Guten Tag! Ich lerne Deutsch.">🔊 Test</button></div>` : ''}</div>
+      ${ttsAvailable() ? `<div class="btn-row"><button class="btn ghost" data-say="Guten Tag! Ich lerne Deutsch.">🔊 Test</button></div>` : ''}${hasGermanVoice() ? '' : `<p class="muted small" style="margin:10px 0 0">${t('no_voice')}</p>`}</div>
     <div class="section-title"><h2>${t('backup')}</h2></div>
     <div class="card"><p class="muted small">${lang() === 'bn' ? 'তোমার প্রোগ্রেস শুধু এই ফোনে সেভ থাকে। ফোন বদলানোর আগে ব্যাকআপ ফাইল ডাউনলোড করে রাখো।' : 'Your progress is stored only on this device. Download a backup before switching phones.'}</p>
       <div class="btn-row"><button class="btn ghost" data-export>⬇ ${t('export')}</button><label class="btn ghost">⬆ ${t('import')}<input type="file" accept="application/json" data-import hidden></label></div>
       <div class="btn-row"><button class="btn ghost" style="color:var(--bad)" data-reset>${t('reset')}</button></div></div>
-    <p class="muted small" style="text-align:center;margin-top:20px">Deutsch A2–B2 · v1.0</p></section>`;
+    <p class="muted small" style="text-align:center;margin-top:20px">Deutsch A2–B2 · v2.0</p></section>`;
 }
 
 
@@ -466,7 +445,7 @@ function viewDaily() {
       ${bar(Math.min(100, (done / goal) * 100))}
       ${next ? `<a class="btn primary block" style="margin-top:14px" href="#/daily/learn">${done >= goal ? t('learn_more') : t('start_learning')} →</a>` : `<p class="muted">${t('all_learned')}</p>`}</div>
     <div class="grid grid-2" style="margin-top:12px">
-      <a class="card tile" href="#/daily/review" style="--tc:var(--c-listening)"><div class="ic">🔁</div><h3>${t('review')}</h3><div class="count">${due} ${t('review_due')}</div></a>
+      <a class="card tile" href="#/play/review" style="--tc:var(--c-listening)"><div class="ic">🔁</div><h3>${t('review')}</h3><div class="count">${due} ${t('review_due')}</div></a>
       <a class="card tile" href="#/flashcards" style="--tc:var(--c-vocab)"><div class="ic">🃏</div><h3>${t('flashcards')}</h3><div class="count">${t('all_cards')}</div></a>
     </div>
     <div class="card" style="margin-top:12px"><label class="lbl" style="margin-top:0">${t('daily_goal')}</label><div class="seg">${[5, 10, 15, 20].map((n) => `<button data-goal="${n}" class="${goal === n ? 'on' : ''}">${n}</button>`).join('')}</div>
@@ -482,57 +461,11 @@ function viewLearn() {
   if (!w) return `<section class="fade-in"><div class="card empty"><div class="big">🎓</div>${t('all_learned')}</div></section>`;
   if (done >= Math.max(goal, moreUntil) && done > 0) {
     return `<section class="fade-in"><div class="card empty"><div class="big">🎉</div><h2>${t('goal_done')}</h2><p>${done} ${t('words')}</p>
-      <div class="btn-row" style="justify-content:center"><button class="btn primary" data-more>${t('learn_more')}</button><a class="btn ghost" href="#/daily/review">🔁 ${t('review')}</a></div></div></section>`;
+      <div class="btn-row" style="justify-content:center"><button class="btn primary" data-more>${t('learn_more')}</button><a class="btn ghost" href="#/play/review">🔁 ${t('review')}</a></div></div></section>`;
   }
   return `<section class="fade-in"><div class="muted small" style="margin-bottom:8px">${t('new_today')}: ${done + 1} / ${Math.max(goal, moreUntil)}</div>
     ${wordHead(w)}${wordDetail(w)}
     <div class="sticky-cta"><button class="btn primary block" data-learned="${esc(w.id)}">${t('learned_next')}</button></div></section>`;
-}
-
-// Review with varied quiz modes: 0 flip & self-rate, 1 meaning MCQ, 2 type the word, 3 listen & choose.
-let rv = null;
-function pickOptions(w, key) {
-  const pool = WORDS.filter((x) => x.id !== w.id && x.t === w.t && (key === 'de' || meaning(x) !== meaning(w)));
-  const opts = [];
-  while (opts.length < 3 && pool.length) opts.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-  opts.splice(Math.floor(Math.random() * 4), 0, w);
-  return opts;
-}
-function viewReview() {
-  const due = dueWordIds();
-  if (!rv || rv.answered === null && !due.includes(rv.id)) {
-    const id = due[0];
-    if (!id) return `<section class="fade-in"><h1>${t('review')}</h1><div class="card empty"><div class="big">🎉</div><p>${t('no_due')}</p><a class="btn ghost" href="#/daily">←</a></div></section>`;
-    const w = wordById(id.slice(2));
-    const card = store.get().srs.cards[id];
-    const mode = ttsAvailable() ? (card.reps + Object.keys(store.get().srs.cards).length) % 4 : (card.reps % 3);
-    rv = { id, w, mode, answered: null, opts: mode === 1 || mode === 3 ? pickOptions(w, mode === 3 ? 'de' : 'm') : null };
-  }
-  const { w, mode, answered } = rv;
-  const left = dueWordIds().length;
-  let q = '';
-  if (mode === 0) q = `<div class="card flash" data-rvflip><div><div class="${artClass(w.de)}">${esc(w.de)}</div>${answered !== null ? `<div class="back">${esc(meaning(w))}</div>` : `<div class="muted small" style="margin-top:10px">${t('show_answer')}</div>`}</div></div>`;
-  if (mode === 1) q = `<div class="card"><div class="muted small">${t('choose_meaning')}</div><div class="big-word ${artClass(w.de)}" style="margin:8px 0 14px">${esc(w.de)} ${say(w.t === 'v' ? w.inf : w.de)}</div><div class="opts">${rv.opts.map((o, i) => `<button class="opt ${answered !== null ? (o.id === w.id ? 'correct' : answered === i ? 'wrong' : '') : ''}" data-rvopt="${i}">${esc(meaning(o))}</button>`).join('')}</div></div>`;
-  if (mode === 2) q = `<div class="card"><div class="muted small">${t('type_word')}</div><div class="meaning" style="margin:8px 0 14px">${esc(meaning(w))}</div>
-    <form id="rvType"><input class="input" id="rvInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${w.t === 'n' ? 'der/die/das …' : '…'}" ${answered !== null ? 'disabled' : ''} value="${esc(rv.typed || '')}"><div class="btn-row">${answered === null ? `<button class="btn primary block">${t('check')}</button>` : ''}</div></form></div>`;
-  if (mode === 3) q = `<div class="card" style="text-align:center"><div class="muted small">${t('listen_choose')}</div><button class="btn primary" style="margin:12px 0" data-say="${esc(w.t === 'v' ? w.inf : w.de)}">🔊 ${t('play')}</button><div class="opts" style="text-align:left">${rv.opts.map((o, i) => `<button class="opt ${answered !== null ? (o.id === w.id ? 'correct' : answered === i ? 'wrong' : '') : ''}" data-rvopt="${i}">${esc(o.de)}</button>`).join('')}</div></div>`;
-  let after = '';
-  if (answered !== null) {
-    const ok = rv.correct;
-    after = (mode === 0
-      ? `<div class="rate">${['again', 'hard', 'good', 'easy'].map((g, i) => `<button class="btn r-${g}" data-rvrate="${i}">${t(g)}<small>${nextLabel(rv.id, i)}</small></button>`).join('')}</div>`
-      : `<div class="feedback" style="margin-top:12px">${ok ? t('correct') : `${t('wrong')} <b>${esc(w.de)}</b> = ${esc(meaning(w))}`}</div><button class="btn primary block" style="margin-top:12px" data-rvnext>${t('next_word')}</button>`)
-      + `<div style="margin-top:14px">${wordDetail(w, { compact: true })}</div>`;
-  }
-  return `<section class="fade-in"><div class="row" style="padding:0 0 10px"><h1 class="grow" style="margin:0">${t('review')}</h1><span class="chip">${left} ${t('review_due')}</span></div>${q}${after}</section>`;
-}
-const normWord = (s) => s.toLowerCase().replace(/\s+/g, ' ').replace(/[.!?]/g, '').trim();
-function answerReview(i, typed) {
-  if (!rv || rv.answered !== null) return;
-  if (rv.mode === 2) { rv.typed = typed; const want = normWord(rv.w.de); const got = normWord(typed); rv.correct = got === want || got === normWord(rv.w.de.replace(/^(der|die|das|sich)\s/, '')) && rv.w.t !== 'n'; rv.answered = 0; }
-  else if (rv.mode === 0) { rv.answered = 0; return; }
-  else { rv.answered = i; rv.correct = rv.opts[i].id === rv.w.id; }
-  if (rv.w.t === 'n' && rv.mode === 2 && !rv.correct && normWord(typed) === normWord(rv.w.de.replace(/^(der|die|das)\s/, ''))) rv.articleOnly = true;
 }
 
 function viewWord(id) {
@@ -555,25 +488,27 @@ const notFound = () => `<div class="card empty"><div class="big">🤔</div>404</
 
 // ---------- router ----------
 function route() {
-  const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch { return p; } });
   const [a, b, c, d] = parts;
   if (a !== 'exam') { clearInterval(timerId); }
   let html, nav = 'home';
-  if (!a) html = viewHome();
-  else if (a === 'level' && d) html = viewItem(b, c, d);
-  else if (a === 'level' && c) html = viewSection(b, c);
-  else if (a === 'level') html = viewLevel(b);
-  else if (a === 'exam') html = viewExam(b, c);
+  if (!a) html = viewPath();
+  else if (a === 'unit') html = viewUnit(b);
+  else if (a === 'play') html = '';
+  else if (a === 'library') { html = viewLibrary(); nav = 'library'; }
+  else if (a === 'level' && d) { html = viewItem(b, c, d); nav = 'library'; }
+  else if (a === 'level' && c) { html = viewSection(b, c); nav = 'library'; }
+  else if (a === 'level') { html = viewLevel(b); nav = 'library'; }
+  else if (a === 'exam') { html = viewExam(b, c); nav = 'library'; }
   else if (a === 'flashcards') { html = viewFlashcards(); nav = 'daily'; }
-  else if (a === 'verbs' && b) { html = viewVerb(b); nav = 'verbs'; }
-  else if (a === 'verbs') { html = viewVerbs(); nav = 'verbs'; }
+  else if (a === 'verbs' && b) { html = viewVerb(b); nav = 'library'; }
+  else if (a === 'verbs') { html = viewVerbs(); nav = 'library'; }
   else if (a === 'search') { html = viewSearch(); nav = 'search'; }
   else if (a === 'daily' && b === 'learn') { html = viewLearn(); nav = 'daily'; }
-  else if (a === 'daily' && b === 'review') { html = viewReview(); nav = 'daily'; }
   else if (a === 'daily' && b === 'word') { html = viewWord(c); nav = 'daily'; }
   else if (a === 'daily') { html = viewDaily(); nav = 'daily'; }
-  else if (a === 'info' && b) html = viewInfo(b);
-  else if (a === 'info') html = viewInfoList();
+  else if (a === 'info' && b) { html = viewInfo(b); nav = 'library'; }
+  else if (a === 'info') { html = viewInfoList(); nav = 'library'; }
   else if (a === 'settings') { html = viewSettings(); nav = 'settings'; }
   else html = notFound();
   return { html, nav, parts };
@@ -582,7 +517,11 @@ function route() {
 function render() {
   stop();
   const { html, nav, parts } = route();
+  const playing = parts[0] === 'play';
+  document.body.classList.toggle('playing', playing);
+  unmountPlayer();
   app.innerHTML = html;
+  if (playing) mountPlayer(app, parts[1], parts[2]);
   document.querySelectorAll('.bottomnav a').forEach((el) => el.classList.toggle('active', el.dataset.nav === nav));
   document.getElementById('backBtn').hidden = parts.length === 0;
   document.getElementById('langBtn').textContent = lang() === 'bn' ? 'বাং' : 'EN';
@@ -591,6 +530,7 @@ function render() {
 
 function afterRender(parts) {
   const [a, b, c, d] = parts;
+  if (!a) bindPath(app, render);
   if (a === 'level' && d) {
     const lv = level(b); const it = itemsOf(lv, c).find((x) => x.id === d);
     if (it) {
@@ -605,10 +545,6 @@ function afterRender(parts) {
     startTimer(ex.sections[examState.sec].minutes, () => { toast('⏱ Zeit ist um!'); nextExamSection(ex); });
   }
   app.querySelectorAll('[data-sent]').forEach((ta) => { ta.oninput = () => localStorage.setItem('sent:' + ta.dataset.sent, ta.value); });
-  if (a === 'daily' && b === 'review') {
-    const f = app.querySelector('#rvType');
-    if (f) { const inp = f.querySelector('input'); if (rv.answered === null) inp.focus(); f.onsubmit = (e) => { e.preventDefault(); answerReview(null, inp.value); render(); }; }
-  }
   if (a === 'search') {
     const q = app.querySelector('#q'); const out = app.querySelector('#results');
     q.value = sessionStorage.getItem('q') || ''; out.innerHTML = searchResults(q.value);
@@ -644,7 +580,7 @@ document.addEventListener('click', (e) => {
   const addAll = e.target.closest('[data-addall]');
   if (addAll) {
     const th = LEVELS.flatMap((l) => l.data.vocab).find((x) => x.id === addAll.dataset.addall);
-    let n = 0; th.words.forEach((w) => { if (addCard('v:' + plainWord(w[0]))) n++; });
+    let n = 0; th.words.forEach((w) => { if (addCard('w:' + wordByHead(plainWord(w[0])).id)) n++; });
     store.save(); toast(`${t('added')} (+${n})`); return;
   }
   if (e.target.closest('[data-flip]')) { fcShow = true; render(); return; }
@@ -655,12 +591,6 @@ document.addEventListener('click', (e) => {
   if (dl) { const d = store.get().daily; const cur = new Set(dailyLevels()); const l = dl.dataset.dlvl; if (cur.has(l)) { if (cur.size > 1) cur.delete(l); } else cur.add(l); d.levels = ['a2', 'b1', 'b2'].filter((x) => cur.has(x)); store.save(); render(); return; }
   const goalBtn = e.target.closest('[data-goal]');
   if (goalBtn) { store.get().daily.goal = +goalBtn.dataset.goal; store.save(); render(); return; }
-  const rvo = e.target.closest('[data-rvopt]');
-  if (rvo) { answerReview(+rvo.dataset.rvopt); render(); return; }
-  if (e.target.closest('[data-rvflip]') && rv && rv.answered === null) { answerReview(); render(); return; }
-  const rvr = e.target.closest('[data-rvrate]');
-  if (rvr) { review(rv.id, +rvr.dataset.rvrate); rv = null; render(); window.scrollTo(0, 0); return; }
-  if (e.target.closest('[data-rvnext]')) { review(rv.id, rv.correct ? 2 : 0); rv = null; render(); window.scrollTo(0, 0); return; }
   const rate = e.target.closest('[data-rate]');
   if (rate) { review(rate.dataset.id, +rate.dataset.rate); fcShow = false; render(); return; }
   const set = e.target.closest('[data-set]');
@@ -672,7 +602,7 @@ document.addEventListener('click', (e) => {
     const blob = new Blob([store.exportJSON()], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `deutsch-backup-${store.today()}.json`; a.click(); return;
   }
-  if (e.target.closest('[data-reset]')) { if (confirm('?')) { store.reset(); render(); } return; }
+  if (e.target.closest('[data-reset]')) { if (confirm(t('reset_q'))) { store.reset(); render(); } return; }
   // exam
   if (e.target.closest('[data-exam-start]')) { examState.phase = 'run'; render(); window.scrollTo(0, 0); return; }
   const eo = e.target.closest('[data-eo]');
@@ -703,6 +633,7 @@ function applyTheme() {
 }
 
 window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/exam')) examState = null; fcShow = false; render(); window.scrollTo(0, 0); });
+migrateProgress();
 applyTheme();
 render();
 
@@ -718,7 +649,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   const hadController = !!navigator.serviceWorker.controller;
   let reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!hadController || reloaded || location.hash.startsWith('#/exam')) return;
+    if (!hadController || reloaded || /^#\/(exam|play)/.test(location.hash)) return;
     reloaded = true; location.reload();
   });
 }

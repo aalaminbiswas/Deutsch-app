@@ -92,7 +92,7 @@ export default [
     ['verlängern', 'to extend', 'মেয়াদ বাড়ানো', 'Ich muss mein Visum verlängern lassen.'],
     ['sich anmelden / abmelden', 'to register / deregister', 'নিবন্ধন / নিবন্ধন বাতিল', 'Nach dem Umzug muss man sich beim Bürgeramt anmelden.'],
     ['die Unterschrift, -en', 'signature', 'স্বাক্ষর', 'Hier fehlt noch Ihre Unterschrift.'],
-    ['der Termin online buchen', 'to book an appointment online', 'অনলাইনে অ্যাপয়েন্টমেন্ট নেওয়া', 'Beim Bürgeramt muss man den Termin online buchen.'],
+    ['einen Termin online buchen', 'to book an appointment online', 'অনলাইনে অ্যাপয়েন্টমেন্ট নেওয়া', 'Beim Bürgeramt muss man den Termin online buchen.'],
     ['der Vertrag, ¨e', 'contract', 'চুক্তি', 'Lies den Vertrag genau, bevor du unterschreibst.'],
     ['kündigen (einen Vertrag)', 'to cancel (a contract)', 'চুক্তি বাতিল করা', 'Ich möchte meinen Handyvertrag kündigen.'],
     ['die Bescheinigung, -en', 'certificate, confirmation', 'প্রত্যয়নপত্র', 'Ich brauche eine Bescheinigung vom Arbeitgeber.'],

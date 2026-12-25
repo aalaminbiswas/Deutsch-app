@@ -1,0 +1,65 @@
+// Run with: node --test tests/*.test.mjs
+import './setup.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+const { conjugate, partizip } = await import('../js/conjugate.js');
+const { default: VERBS } = await import('../data/verbs.js');
+const { store } = await import('../js/store.js');
+const { mergeCards, renameLearned } = await import('../js/migrate.js');
+const { UNITS, unitsOf } = await import('../js/game/units.js');
+const P = await import('../js/game/progress.js');
+const X = await import('../js/game/exercises.js');
+
+const verb = (inf) => VERBS.find((v) => v.inf === inf);
+const card = (reps, interval = reps) => ({ ease: 2.5, reps, interval, lapses: 0, due: 0, at: 0 });
+
+test('present tense of irregular stems', () => {
+  const du = (inf) => conjugate(verb(inf))['Präsens'][1];
+  for (const [inf, form] of [['kommen', 'kommst'], ['beginnen', 'beginnst'], ['arbeiten', 'arbeitest'], ['finden', 'findest'], ['fahren', 'fährst']]) if (verb(inf)) assert.equal(du(inf), form);
+  VERBS.forEach((v) => { assert.doesNotMatch(conjugate(v)['Präsens'][1], /(mm|nn)est\b/, v.inf); assert.ok(partizip(v), v.inf); });
+});
+
+test('old double cards become one and keep the better progress', () => {
+  const out = mergeCards({ 'v:die Miete': card(1), 'w:lv:die Miete': card(4), 'u:x': card(2) });
+  assert.deepEqual(Object.keys(out).sort(), ['u:x', 'w:lv:die Miete']);
+  assert.equal(out['w:lv:die Miete'].reps, 4);
+});
+test('a renamed word keeps its card and learned date', () => {
+  assert.equal(mergeCards({ 'v:der Termin online buchen': card(3) })['w:lv:einen Termin online buchen'].reps, 3);
+  assert.deepEqual(renameLearned({ 'lv:der Termin online buchen': '2026-12-20' }), { 'lv:einen Termin online buchen': '2026-12-20' });
+});
+
+test('60 units with 15 words, a conversation and a challenge', () => {
+  assert.equal(UNITS.length, 60);
+  UNITS.forEach((u) => { assert.equal(u.words.length, 15, u.id); assert.ok(u.dialog, u.id); assert.equal(u.steps.at(-1).kind, 'boss'); });
+});
+
+test('every step yields valid exercises', () => {
+  for (const u of UNITS) for (const s of u.steps) for (let i = 0; i < 5; i++) {
+    const list = s.kind === 'words' ? X.wordLesson(s.words, u.words, { audio: true }) : s.kind === 'grammar' ? X.grammarLesson(s.topic) : s.kind === 'talk' ? X.talkLesson(s.dialog) : X.challenge(u);
+    if (s.kind === 'boss') assert.equal(list.length, 12, u.id);
+    if (s.kind === 'talk') assert.equal(list.filter((e) => e.say).length, u.dialog.lines.filter((l) => l[0] === 'du').length, u.id);
+    list.forEach((e) => {
+      assert.ok(e, `${u.id}/${s.key}`);
+      if (e.w && e.options) { const names = e.options.map((o) => o.bn); assert.ok(e.options.includes(e.w)); assert.equal(new Set(names).size, names.length, `${u.id}/${s.key}`); assert.ok(names.length >= 3, `${u.id}/${s.key} ${e.type}`); }
+      if (e.type === 'build') assert.deepEqual([...e.tiles].sort(), X.tokens(e.de).sort());
+    });
+  }
+});
+
+test('typing accepts ae/oe/ue/ss and any capitals', () => { assert.equal(X.norm('Die  STRASSE für'), X.norm('die Straße fuer')); });
+
+test('steps open in order and the challenge opens the next unit', () => {
+  const [u1, u2] = unitsOf('b1');
+  assert.equal(P.stepState(u1, u1.steps[0]), 'open');
+  assert.equal(P.stepState(u1, u1.steps[1]), 'locked');
+  assert.equal(P.stepState(u2, u2.steps.at(-1)), 'locked');
+  P.finishStep(u1, u1.steps[0], { stars: 3, firstTry: 10 });
+  assert.equal(P.stepState(u1, u1.steps[1]), 'open');
+  const { srs } = store.get();
+  assert.equal(srs.cards[u1.words[0].card].interval, 1);
+  P.finishStep(u1, u1.steps.at(-1), { stars: 1, firstTry: 10 });
+  assert.equal(P.stepState(u2, u2.steps[0]), 'open');
+  assert.equal(P.currentStep('b1').unit, u2);
+});

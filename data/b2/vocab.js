@@ -53,7 +53,7 @@ export default [
   ] },
   { id: 'b2-v-gesellschaft', de: 'Gesellschaft & Politik', title: { bn: 'সমাজ ও রাজনীতি', en: 'Society & politics' }, words: [
     ['die Gerechtigkeit', 'justice', 'ন্যায়বিচার', 'Soziale Gerechtigkeit ist ein wichtiges Thema.'],
-    ['die Teilhabe', 'participation', 'অংশগ্রহণ', 'Jeder soll gleiche Teilhabe haben.'],
+    ['die Teilhabe', 'participation', 'অংশগ্রহণ', 'Teilhabe bedeutet, dass alle in der Gesellschaft mitmachen können.'],
     ['die Diskriminierung', 'discrimination', 'বৈষম্য', 'Diskriminierung am Arbeitsplatz ist verboten.'],
     ['die Wahl, -en / wählen', 'election / to vote', 'নির্বাচন / ভোট দেওয়া', 'Ab 18 darf man in Deutschland wählen.'],
     ['die Regierung, -en', 'government', 'সরকার', 'Die Regierung hat ein neues Gesetz beschlossen.'],
@@ -86,7 +86,7 @@ export default [
     ['die Achtsamkeit', 'mindfulness', 'মনোযোগী সচেতনতা', 'Achtsamkeit kann helfen, Stress zu reduzieren.'],
   ] },
   { id: 'b2-v-bildung', de: 'Bildung & Wissenschaft', title: { bn: 'শিক্ষা ও বিজ্ঞান', en: 'Education & science' }, words: [
-    ['das Bildungssystem, -e', 'education system', 'শিক্ষাব্যবস্থা', 'Das deutsche Bildungssystem ist sehr föderal.'],
+    ['das Bildungssystem, -e', 'education system', 'শিক্ষাব্যবস্থা', 'In Deutschland hat jedes Bundesland ein eigenes Bildungssystem.'],
     ['die Chancengleichheit', 'equal opportunity', 'সমান সুযোগ', 'Chancengleichheit in der Schule ist ein wichtiges Ziel.'],
     ['die duale Ausbildung', 'dual vocational training', 'দ্বৈত পেশাগত প্রশিক্ষণ', 'Die duale Ausbildung verbindet Betrieb und Berufsschule.'],
     ['das Studium, Studien', 'university studies', 'বিশ্ববিদ্যালয়ে পড়াশোনা', 'Sie hat ihr Studium mit sehr gut abgeschlossen.'],

@@ -1,0 +1,245 @@
+// Lesson player: shows one exercise at a time, gives feedback, repeats mistakes at the end.
+import { store } from '../store.js';
+import { t, L, lang } from '../i18n.js';
+import { speak, stop, hasGermanVoice } from '../tts.js';
+import { dueIds, review } from '../srs.js';
+import { WORDS, wordById } from '../../data/words/index.js';
+import { esc, md, say, artClass, table } from '../ui.js';
+import { unitById } from './units.js';
+import * as X from './exercises.js';
+import { PASS, stepState, starsFor, finishStep, finishReview, gameLevel } from './progress.js';
+
+const REVIEW_SIZE = 15;
+const PRAISE = ['Super!', 'Genau!', 'Prima!', 'Richtig!', 'Sehr gut!', 'Klasse!'];
+const tr = (o) => (lang() === 'bn' ? o.bn : o.en);
+
+let run = null; // the lesson being played
+
+// ---------- review words ----------
+function reviewWord(cardId) {
+  if (cardId.startsWith('u:')) {
+    const c = store.get().srs.custom.find((x) => x.id === cardId);
+    return c && { card: cardId, id: cardId, t: 'x', de: c.de, head: c.de, en: c.meaning, bn: c.meaning, ex: null };
+  }
+  const w = wordById(cardId.slice(2));
+  if (!w) return null;
+  const ex = Array.isArray(w.ex) ? w.ex[0] : w.ex?.['Präsens'];
+  return { card: cardId, id: w.id, t: w.t, de: w.de, head: w.de, en: w.en, bn: w.bn, ex: ex && ex[1] ? ex : null };
+}
+function dueExercises(n, except = []) {
+  const { cards } = store.get().srs;
+  const words = dueIds().map(reviewWord).filter((w) => w && !except.includes(w.card)).slice(0, n);
+  const pool = words.map((w) => w).concat(WORDS.filter((w) => w.lvl === gameLevel()).map((w) => ({ ...w, head: w.de })));
+  return words.map((w) => X.reviewExercise(w, pool, cards[w.card].reps, hasGermanVoice()));
+}
+
+function exercisesFor(unit, step) {
+  const audio = hasGermanVoice();
+  if (step.kind === 'words') return X.wordLesson(step.words, unit.words, { due: dueExercises(3, unit.words.map((w) => w.card)), audio });
+  if (step.kind === 'grammar') return X.grammarLesson(step.topic);
+  if (step.kind === 'talk') return X.talkLesson(step.dialog);
+  return X.challenge(unit, { audio });
+}
+
+// ---------- exercise screens ----------
+const wordBig = (w) => `<div class="big-word ${artClass(w.head)}">${esc(w.head)}</div>`;
+const optionList = (labels) => `<div class="opts game-opts">${labels.map((l, i) => `<button class="opt" data-pick="${i}">${esc(l)}</button>`).join('')}</div>`;
+const gapLine = (g, slot) => `<p class="gap-line">${esc(g.before)}${slot}${esc(g.after)}</p>`;
+const bubble = ([who, de, bn, en], tail = '') => `<div class="bubble ${who === 'du' ? 'mine' : ''}"><div class="who">${who === 'du' ? t('you') : esc(who)}</div><div class="de">${esc(de)} ${say(de)}</div><div class="tr">${esc(tr({ bn, en }))}</div>${tail}</div>`;
+const tileBoard = (tiles) => `<div class="slots" data-slots></div><div class="tiles">${tiles.map((x, i) => `<button class="tile-word" data-tile="${i}">${esc(x)}</button>`).join('')}</div>`;
+
+const SCREENS = {
+  intro: { title: 'ex_new', html: ({ w }) => `<div class="card word-hero intro-card"><div class="intro-top">${`<div class="big-word ${artClass(w.de)}">${esc(w.de)}</div>`}${say(w.head)}</div><div class="meaning">${esc(tr(w))}</div>
+    ${w.ex ? `<div class="ex-line">${say(w.ex[0])}<div><div class="de">${esc(w.ex[0])}</div><div class="tr">${esc(tr({ bn: w.ex[1], en: w.ex[2] }))}</div></div></div>` : ''}</div>`, auto: ({ w }) => w.head },
+  rule: { title: 'ex_rule', html: ({ topic }) => `<h2>${esc(topic.de)}</h2><div class="card explain">${md(L(topic.explain))}</div>${table(topic.table)}${topic.tip ? `<div class="tip" style="margin-top:12px">💡 ${esc(L(topic.tip))}</div>` : ''}` },
+  dialog: { title: 'ex_dialog', html: ({ dialog }) => `<h2>${esc(L(dialog.title))}</h2><div class="chat" data-chat></div>` },
+  meaning: { title: 'ex_meaning', html: (e) => `<div class="ask">${wordBig(e.w)}${say(e.w.head)}</div>${optionList(e.options.map(tr))}`, answer: (e) => tr(e.w) },
+  word: { title: 'ex_word', html: (e) => `<div class="ask"><div class="big-word">${esc(tr(e.w))}</div></div>${optionList(e.options.map((o) => o.head))}`, answer: (e) => e.w.head },
+  listen: { title: 'ex_listen', html: (e) => `<div class="ask"><button class="listen-btn" data-say="${esc(e.w.head)}" aria-label="${t('play')}">🔊</button></div>${optionList(e.options.map((o) => o.head))}`, answer: (e) => `${e.w.head} = ${tr(e.w)}`, auto: (e) => e.w.head },
+  article: { title: 'ex_article', html: ({ w }) => `<div class="ask"><div class="big-word">${esc(X.bare(w.head))}</div><div class="muted">${esc(tr(w))}</div></div><div class="articles">${['der', 'die', 'das'].map((a) => `<button class="opt" data-article="${a}">${a}</button>`).join('')}</div>`, answer: (e) => e.w.head },
+  cloze: { title: 'ex_cloze', html: (e) => `<div class="card">${gapLine(e.gap, '<span class="gap"></span>')}<div class="tr muted">${esc(tr({ bn: e.w.ex[1], en: e.w.ex[2] }))}</div></div>${optionList(e.options.map((o) => X.bare(o.head)))}`, answer: (e) => e.w.ex[0] },
+  type: { title: 'ex_type', html: (e) => `<div class="card">${gapLine(e.gap, `<span class="gap hint">${esc(e.gap.form[0])}</span>`)}<div class="tr muted">${esc(tr({ bn: e.w.ex[1], en: e.w.ex[2] }))}</div></div><p class="muted">${esc(tr(e.w))}</p>
+    <form data-type><input class="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></form>`, answer: (e) => e.w.ex[0] },
+  build: { title: 'ex_build', html: (e) => `${e.partner ? bubble(e.partner) : ''}<div class="prompt ${e.say ? 'mine' : ''}">${esc(tr(e))}</div>${tileBoard(e.tiles)}`, answer: (e) => e.de },
+  match: { title: 'ex_match', html: (e) => `<div class="pairs"><div>${e.left.map((w) => `<button class="opt" data-l="${esc(w.id)}">${esc(w.head)}</button>`).join('')}</div><div>${e.right.map((w) => `<button class="opt" data-r="${esc(w.id)}">${esc(tr(w))}</button>`).join('')}</div></div>` },
+  question: { title: 'ex_question', html: (e) => `<h2 class="q-text">${esc(e.q)}</h2>${optionList(e.options)}`, answer: (e) => `${e.options[e.answer]}${e.explain ? ` – ${L(e.explain)}` : ''}` },
+};
+const passive = (type) => ['intro', 'rule', 'dialog'].includes(type);
+
+// ---------- frame ----------
+export function mountPlayer(root, unitId, stepKey) {
+  if (unitId === 'review') {
+    const queue = dueExercises(REVIEW_SIZE);
+    start(root, { queue, unit: null, step: null });
+    return;
+  }
+  const unit = unitById(unitId);
+  const step = unit?.steps.find((s) => s.key === stepKey);
+  if (!step || stepState(unit, step) === 'locked') { location.hash = '#/'; return; }
+  start(root, { queue: exercisesFor(unit, step), unit, step });
+}
+export function unmountPlayer() { run = null; }
+
+function start(root, setup) {
+  run = { ...setup, root, at: 0, base: setup.queue.length, wrong: 0, firstTry: 0, asked: setup.queue.filter((e) => !passive(e.type)).length };
+  if (!run.queue.length) {
+    root.innerHTML = `<div class="player"><div class="finish"><div class="finish-mark">✓</div><h1>${t('no_due')}</h1></div><div class="player-foot"><a class="btn game block" href="#/">${t('to_path')}</a></div></div>`;
+    return;
+  }
+  root.innerHTML = `<div class="player lv-${run.unit?.lvl || gameLevel()}">
+    <div class="player-top"><button class="icon-btn" data-quit aria-label="${t('leave')}">✕</button><div class="bar"><i></i></div></div>
+    <div class="stage" data-stage></div>
+    <div class="player-foot" data-foot></div>
+    <div class="sheet" data-leave hidden><div class="sheet-body"><p>${t('leave_q')}</p><button class="btn game block" data-stay>${t('stay')}</button><a class="btn ghost block" style="margin-top:10px" href="#/">${t('leave')}</a></div></div></div>`;
+  const leave = root.querySelector('[data-leave]');
+  root.querySelector('[data-quit]').onclick = () => { if (run.at === 0) location.hash = '#/'; else leave.hidden = false; };
+  root.querySelector('[data-stay]').onclick = () => { leave.hidden = true; };
+  show();
+}
+const $ = (sel) => run.root.querySelector(sel);
+const $$ = (sel) => [...run.root.querySelectorAll(sel)];
+
+function foot(label, onClick, { disabled = false, extra = '', cls = '' } = {}) {
+  const el = $('[data-foot]');
+  el.className = `player-foot ${cls}`;
+  el.innerHTML = `${extra}<button class="btn game block" data-go ${disabled ? 'disabled' : ''}>${label}</button>`;
+  el.querySelector('[data-go]').onclick = onClick;
+  return el.querySelector('[data-go]');
+}
+
+function show() {
+  stop();
+  if (run.at >= run.queue.length) { finish(); return; }
+  const e = run.queue[run.at];
+  const screen = SCREENS[e.type];
+  $('.bar > i').style.width = `${(run.at / run.queue.length) * 100}%`;
+  $('[data-stage]').innerHTML = `<div class="fade-in"><div class="ex-title">${t(e.say ? 'ex_say' : screen.title)}</div>${screen.html(e)}</div>`;
+  window.scrollTo(0, 0);
+  if (screen.auto && hasGermanVoice()) speak(screen.auto(e));
+  if (e.type === 'dialog') playDialog(e.dialog);
+  else if (passive(e.type)) foot(t('go_on'), next);
+  else BIND[e.type]?.(e) ?? bindOptions(e);
+}
+function next() { run.at++; show(); }
+
+// ---------- answers ----------
+function answered(e, ok, { note = '', heading = '' } = {}) {
+  $('[data-stage]').classList.add('locked');
+  if (!e.again) { if (ok) run.firstTry++; else run.wrong++; }
+  if (e.review && !(e.again && ok)) review(e.review, ok ? 2 : 0);
+  if (!ok && run.step?.kind !== 'boss') run.queue.push({ ...e, again: true });
+  const answer = SCREENS[e.type].answer?.(e) || '';
+  const spoken = e.type === 'build' ? e.de : e.gap ? e.w.ex[0] : e.w?.head;
+  const showAnswer = !ok || e.type === 'question' || e.type === 'cloze' || e.type === 'type' || e.type === 'listen' || note;
+  const extra = `<div class="verdict"><b>${ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : heading || t('not_quite')}</b>${spoken ? say(spoken) : ''}</div>
+    ${showAnswer ? `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>` : ''}${ok && e.say ? `<div class="verdict-answer">${t('say_aloud')}</div>` : ''}`;
+  foot(t('go_on'), () => { $('[data-stage]').classList.remove('locked'); next(); }, { extra, cls: ok ? 'ok' : 'bad' }).focus({ preventScroll: true });
+  if (spoken && hasGermanVoice()) speak(spoken);
+}
+
+function bindOptions(e) {
+  $('[data-foot]').innerHTML = ''; $('[data-foot]').className = 'player-foot idle';
+  const correct = e.type === 'question' ? e.answer : e.options.indexOf(e.w);
+  $$('[data-pick]').forEach((b) => { b.onclick = () => {
+    const i = +b.dataset.pick;
+    $$('[data-pick]')[correct].classList.add('correct');
+    if (i !== correct) b.classList.add('wrong');
+    answered(e, i === correct);
+  }; });
+}
+const BIND = {
+  article(e) {
+    $('[data-foot]').innerHTML = ''; $('[data-foot]').className = 'player-foot idle';
+    const right = e.w.head.split(' ')[0];
+    $$('[data-article]').forEach((b) => { b.onclick = () => {
+      $(`[data-article="${right}"]`).classList.add('correct');
+      if (b.dataset.article !== right) b.classList.add('wrong');
+      answered(e, b.dataset.article === right);
+    }; });
+    return true;
+  },
+  type(e) {
+    const form = $('[data-type]'); const input = form.querySelector('input');
+    const submit = () => {
+      const got = X.norm(input.value); if (!got) return;
+      input.disabled = true;
+      answered(e, got === X.norm(e.gap.form) || got === X.norm(e.w.head));
+    };
+    const go = foot(t('check_one'), submit, { disabled: true });
+    input.oninput = () => { go.disabled = !input.value.trim(); };
+    form.onsubmit = (ev) => { ev.preventDefault(); if (!input.disabled) submit(); };
+    input.focus();
+    return true;
+  },
+  build(e) {
+    const picked = [];
+    const slots = $('[data-slots]');
+    const go = foot(t('check_one'), () => {
+      const got = picked.map((i) => e.tiles[i]);
+      const want = X.tokens(e.de);
+      const ok = got.join(' ') === want.join(' ');
+      slots.classList.add(ok ? 'correct' : 'wrong');
+      answered(e, ok, { heading: got.length === want.length ? t('order_off') : '' });
+    }, { disabled: true });
+    const draw = () => {
+      slots.innerHTML = picked.map((i) => `<button class="tile-word" data-slot="${i}">${esc(e.tiles[i])}</button>`).join('');
+      $$('[data-tile]').forEach((b) => b.classList.toggle('used', picked.includes(+b.dataset.tile)));
+      go.disabled = picked.length !== e.tiles.length;
+    };
+    $$('[data-tile]').forEach((b) => { b.onclick = () => { const i = +b.dataset.tile; if (!picked.includes(i)) { picked.push(i); draw(); } }; });
+    slots.onclick = (ev) => { const b = ev.target.closest('[data-slot]'); if (b) { picked.splice(picked.indexOf(+b.dataset.slot), 1); draw(); } };
+    draw();
+    return true;
+  },
+  match(e) {
+    $('[data-foot]').innerHTML = ''; $('[data-foot]').className = 'player-foot idle';
+    let sel = null; let done = 0; let slips = 0;
+    $$('[data-l], [data-r]').forEach((b) => { b.onclick = () => {
+      if (b.classList.contains('correct')) return;
+      const side = 'l' in b.dataset ? 'l' : 'r';
+      if (side === 'l' && hasGermanVoice()) speak(b.textContent);
+      if (!sel || sel.side === side) { sel?.b.classList.remove('sel'); sel = { b, side }; b.classList.add('sel'); return; }
+      const first = sel.b; sel = null; first.classList.remove('sel');
+      if (first.dataset[side === 'l' ? 'r' : 'l'] === b.dataset[side]) {
+        [first, b].forEach((x) => x.classList.add('correct'));
+        if (++done === e.words.length) { if (slips <= 1) run.firstTry++; else run.wrong++; foot(t('go_on'), next, { cls: 'ok', extra: `<div class="verdict"><b>${t('good_job')}</b></div>` }); }
+      } else {
+        slips++;
+        [first, b].forEach((x) => { x.classList.add('wrong'); setTimeout(() => x.classList.remove('wrong'), 500); });
+      }
+    }; });
+    return true;
+  },
+};
+
+function playDialog(dialog) {
+  let i = 0;
+  const step = () => {
+    const l = dialog.lines[i++];
+    $('[data-chat]').insertAdjacentHTML('beforeend', bubble(l));
+    if (hasGermanVoice()) speak([{ s: l[0], t: l[1] }]);
+    $('[data-chat]').lastElementChild.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    foot(i < dialog.lines.length ? t('next_line') : t('go_on'), i < dialog.lines.length ? step : next);
+  };
+  step();
+}
+
+// ---------- result ----------
+function finish() {
+  const { unit, step, wrong, firstTry, asked, root } = run;
+  const share = asked ? firstTry / asked : 1;
+  const boss = step?.kind === 'boss';
+  const won = !boss || share >= PASS;
+  const stars = boss ? (share === 1 ? 3 : share >= 0.9 ? 2 : 1) : starsFor(wrong);
+  const xp = !won ? 0 : step ? finishStep(unit, step, { stars, firstTry }) : finishReview(firstTry);
+  root.querySelector('.bar > i').style.width = '100%';
+  $('[data-stage]').innerHTML = `<div class="finish fade-in">
+    ${won ? `<div class="finish-stars">${step ? [1, 2, 3].map((i) => `<i class="${i <= stars ? 'on' : ''}">★</i>`).join('') : '✓'}</div>` : '<div class="finish-mark">↻</div>'}
+    <h1>${boss ? t(won ? 'boss_won' : 'boss_lost') : t('lesson_done')}</h1>
+    <div class="finish-stats"><div><b>${Math.round(share * 100)}%</b><span>${t('first_try')}</span></div><div><b>+${xp}</b><span>XP</span></div><div><b>${store.streakNow()}</b><span>${t('streak')}</span></div></div></div>`;
+  if (won) foot(t('go_on'), () => { location.hash = '#/'; });
+  else {
+    foot(t('try_again'), () => { const { root: r, unit: u, step: s } = run; mountPlayer(r, u.id, s.key); });
+    $('[data-foot]').insertAdjacentHTML('beforeend', `<a class="btn ghost block" style="margin-top:10px" href="#/">${t('to_path')}</a>`);
+  }
+}
