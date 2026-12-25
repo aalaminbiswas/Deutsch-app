@@ -39,7 +39,7 @@ function dueExercises(n, except = []) {
 function exercisesFor(unit, step) {
   const audio = hasGermanVoice();
   if (step.kind === 'words') return X.wordLesson(step.words, unit.words, { warm: step.warm, due: dueExercises(3, unit.words.map((w) => w.card)), audio });
-  if (step.kind === 'story') return [{ type: 'story', scene: { ...step.scene, beats: [...step.warm.map((w) => ({ recall: w.head, warm: true })), ...step.scene.beats] } }, ...X.sceneTest(step.words, unit.words, { due: dueExercises(2, unit.words.map((w) => w.card)), audio })];
+  if (step.kind === 'story') return [{ type: 'story', scene: { ...step.scene, warm: step.warm.map((w) => ({ recall: w.head, warm: true })) } }, ...X.sceneTest(step.words, unit.words, { due: dueExercises(2, unit.words.map((w) => w.card)), audio })];
   if (step.scene) return sceneLesson(step.scene, step.words, unit.words);
   if (step.kind === 'grammar') return X.grammarLesson(step.topic);
   if (step.kind === 'talk') return X.talkLesson(step.dialog);
