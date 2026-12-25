@@ -55,10 +55,14 @@ Object.entries(STORIES).forEach(([id, st]) => {
     if (sc.beats.filter((b) => b.word).map((b) => b.word).sort().join() !== [...sc.words].sort().join()) err(`${at}: word cards and word list differ`);
     ['write', 'speak'].forEach((k) => { if (!sc.beats.some((b) => b[k] || (k === 'write' && b.free))) console.log(`note: ${at} has no ${k} task`); });
     sc.beats.forEach((b, i) => {
-      const text = b.tell || b.line || b.build || b.write || b.speak || b.model;
+      const text = b.tell || b.line || b.build || b.write || b.speak || b.model || b.truth;
       if (text && (text.length !== 3 || text.some((x) => !x))) err(`${at} beat ${i}: needs German, Bengali and English`);
       if (b.options && !(b.answer < b.options.length)) err(`${at} beat ${i}: answer`);
-      if (b.options && !b.ask && b.options.some((o) => o.length !== 3)) err(`${at} beat ${i}: options need three languages`);
+      if (b.guess && (!sc.words.includes(b.guess) || !b.tell || b.options.some((o) => o.length !== 2))) err(`${at} beat ${i}: guess`);
+      if (b.recall && !sc.words.includes(b.recall)) err(`${at} beat ${i}: recall`);
+      if (b.truth && (typeof b.answer !== 'boolean' || !b.why?.bn || !b.why?.en)) err(`${at} beat ${i}: truth`);
+      if (b.use && !b.model[0].toLowerCase().includes(b.use.toLowerCase())) err(`${at} beat ${i}: model does not use ${b.use}`);
+      if (b.options && !b.ask && !b.guess && b.options.some((o) => o.length !== 3)) err(`${at} beat ${i}: options need three languages`);
     });
   });
 });

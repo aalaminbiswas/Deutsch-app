@@ -2,13 +2,15 @@
 export const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const sample = (a, n) => shuffle(a).slice(0, n);
 
-export const bare = (head) => head.replace(/^(der|die|das)\s/, '');
+export const bare = (head) => head.replace(/^(der|die|das|sich)\s/, '');
+// Whole phrases ("Wie läuft's?") are taught and labelled differently from single words.
+export const isPhrase = (head) => /[.!?…]$|[/(]/.test(head) || /\s/.test(bare(head));
 export const tokens = (s) => s.replace(/[„“"]/g, '').split(/\s+/).map((x) => x.replace(/[.,!?;:]+$/, '')).filter((x) => x && !/^[–-]$/.test(x));
 const MAX_TILES = 10;
 const canBuild = (s) => { const n = tokens(s).length; return n >= 3 && n <= MAX_TILES && !/…/.test(s); };
 
 // Accepts ae/oe/ue/ss, any capitalisation and extra spaces.
-export const norm = (s) => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ').trim();
+export const norm = (s) => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[.,!?;:'’]/g, '').replace(/\s+/g, ' ').trim();
 
 function distance(a, b) {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);
@@ -34,6 +36,16 @@ export function compare(text, accepted) {
   return typo || { ok: false };
 }
 
+// Checks a word written from memory. A missing der/die/das or sich is pointed out, not punished.
+export function checkRecall(text, w) {
+  const got = compare(text, [w.head]);
+  if (got.ok) return { ok: true, note: got.typo ? 'small_typo' : '' };
+  const short = compare(text, [bare(w.head)]);
+  return short.ok ? { ok: true, note: isNoun(w) ? 'article_off' : 'whole_form' } : { ok: false, note: '' };
+}
+// Does the learner's own sentence contain the word, in whatever form it takes?
+export const usesWord = (text, stem) => norm(text).includes(norm(stem));
+
 // The example sentence with the word itself blanked out, or null if it appears in another form.
 export function gap(w) {
   if (!w.ex) return null;
@@ -47,9 +59,10 @@ export function gap(w) {
 
 function distractors(w, pool, n) {
   const usable = pool.filter((x) => x.head !== w.head && x.bn !== w.bn && x.en !== w.en);
-  const sameType = shuffle(usable.filter((x) => x.t === w.t));
+  // Closest kind first: a phrase among phrases, a noun among nouns.
+  const far = (x) => (isPhrase(x.head) === isPhrase(w.head) ? 0 : 2) + (x.t === w.t ? 0 : 1);
   const out = [];
-  for (const x of [...sameType, ...shuffle(usable.filter((y) => y.t !== w.t))]) {
+  for (const x of shuffle(usable).sort((a, b) => far(a) - far(b))) {
     if (out.length === n) break;
     if (!out.some((o) => o.bn === x.bn || o.en === x.en || o.head === x.head)) out.push(x);
   }
@@ -67,6 +80,7 @@ export const cloze = (w, pool) => {
   const e = choice('cloze', w, pool.filter((x) => x.t === w.t), 2);
   return e.options.length === 3 ? { ...e, gap: g } : null; // too few words of the same kind to choose from
 };
+export const recall = (w) => ({ type: 'recall', w });
 export const type = (w) => { const g = gap(w); return g ? { type: 'type', w, gap: g } : null; };
 export const build = ([de, bn, en], extra = {}) => (canBuild(de) ? { type: 'build', de, bn, en, tiles: shuffle(tokens(de)), ...extra } : null);
 export const match = (words) => ({ type: 'match', words, left: shuffle(words), right: shuffle(words) });
@@ -76,7 +90,7 @@ const isNoun = (w) => /^(der|die|das)\s/.test(w.head);
 
 // One review question; it gets harder as the word becomes better known.
 export function reviewExercise(w, pool, reps = 0, audio = false) {
-  const kinds = reps <= 1 ? [meaningOf, wordFor] : [wordFor, cloze, type, ...(isNoun(w) ? [article] : []), ...(audio ? [listen] : [])];
+  const kinds = reps <= 1 ? [meaningOf, wordFor] : [cloze, type, isPhrase(w.head) ? wordFor : recall, ...(isNoun(w) ? [article] : []), ...(audio ? [listen] : [])];
   for (const make of shuffle(kinds)) { const e = make(w, pool); if (e) return { ...e, review: w.card }; }
   return { ...meaningOf(w, pool), review: w.card };
 }
@@ -108,12 +122,15 @@ export function talkLesson(dialog) {
 // After a scene: a short test on its words, with older words that are due mixed in.
 export function sceneTest(words, pool, { due = [], audio = false } = {}) {
   const make = [cloze, wordFor, meaningOf, ...(audio ? [listen] : [])];
-  const first = shuffle(words).map((w, i) => make[i % make.length](w, pool) || wordFor(w, pool));
-  const typed = shuffle(words).map(type).filter(Boolean).slice(0, 1);
-  return [...shuffle([...first, ...due]), ...typed];
+  const phrases = shuffle(words.filter((w) => isPhrase(w.head))).map((w, i) => make[i % make.length](w, pool) || wordFor(w, pool));
+  const single = shuffle(words.filter((w) => !isPhrase(w.head))).map((w) => type(w) || recall(w));
+  const sentence = sample(words.map((w) => (w.ex ? build(w.ex, { w }) : null)).filter(Boolean), 1);
+  return [...shuffle([...phrases, ...single, ...due]), ...sentence];
 }
 export function challenge(unit, { audio = false } = {}) {
-  const pool = unit.words; const left = shuffle(pool); const out = [];
+  const pool = unit.words;
+  // In a story unit the single words were practised most, so they are asked first.
+  const left = shuffle(pool).sort((a, b) => (unit.story ? isPhrase(a.head) - isPhrase(b.head) : 0)); const out = [];
   const take = (n, make) => { for (let i = 0; i < left.length && n > 0;) { const e = make(left[i], pool); if (e) { out.push(e); left.splice(i, 1); n--; } else i++; } };
   take(3, type);
   take(2, cloze);

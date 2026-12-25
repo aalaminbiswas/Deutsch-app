@@ -45,9 +45,10 @@ export function viewPath() {
   return `<section class="path lv-${lvl}">
     <div class="path-top">
       <div class="seg lvl-seg">${['a2', 'b1', 'b2'].map((l) => `<button data-glvl="${l}" class="${l === lvl ? 'on' : ''}">${l.toUpperCase()}</button>`).join('')}</div>
-      <div class="path-stats"><span title="${t('streak')}">🔥 ${store.streakNow()}</span><span title="XP">⚡ ${xpToday()} XP</span><a href="#/play/review" title="${t('review')}">🔁 ${dueIds().length}</a></div>
+      <div class="path-stats"><span title="${t('streak')}">🔥 ${store.streakNow()}</span><span title="XP">⚡ ${xpToday()} XP</span></div>
       ${bar((passed / units.length) * 100, 'lvl-' + lvl)}
     </div>
+    ${dueIds().length ? `<a class="review-card" href="#/play/review"><span class="review-icon">🔁</span><span class="grow"><b>${t('review_today')}: ${dueIds().length}</b><span>${t('review_why')}</span></span><span class="chev">›</span></a>` : ''}
     ${cur ? '' : `<div class="card empty">${t('level_done')}</div>`}
     ${units.map((u) => `<div class="unit ${unitOpen(u) ? '' : 'locked'} ${unitPassed(u) ? 'passed' : ''}">
       <a class="unit-head" href="#/unit/${u.id}"><div class="grow"><div class="unit-no">${t('unit')} ${u.n} / ${units.length}${unitPassed(u) ? ' ✓' : ''}</div><div class="unit-title">${esc(u.de)}</div><div class="unit-sub">${esc(L(u.story ? u.story.title : u.title))}</div></div><span class="unit-guide">${t('guide')}</span></a>
@@ -62,7 +63,7 @@ function openSheet(root, unit, step) {
   const words = step.words ? step.words.map((w) => w.head).join(' · ') : '';
   const about = state === 'locked' ? t(unitOpen(unit) ? 'locked_step' : 'locked_unit') : step.kind === 'boss' ? t('boss_info') : step.kind === 'talk' ? L(step.dialog.title) : words;
   sheet.className = `sheet lv-${unit.lvl}`;
-  sheet.innerHTML = `<div class="sheet-body"><div class="muted small">${t('unit')} ${unit.n} · ${esc(unit.de)}</div><h2>${esc(stepTitle(unit, step))}</h2>${step.kind === 'story' && step.key === 's1' && state !== 'locked' ? `<p>${esc(L(unit.story.about))}</p>` : ''}<p>${esc(about)}</p>
+  sheet.innerHTML = `<div class="sheet-body"><div class="muted small">${t('unit')} ${unit.n} · ${esc(unit.de)}</div><h2>${esc(stepTitle(unit, step))}</h2>${step.first && state !== 'locked' ? `<p>${esc(L(unit.story.about))}</p>` : ''}<p>${esc(about)}</p>
     ${state === 'locked' ? `<button class="btn ghost block" data-close>OK</button>` : `<a class="btn game block" href="#/play/${unit.id}/${step.key}">${state === 'done' ? t('play_again') : t('start')}</a>`}</div>`;
   sheet.hidden = false;
 }

@@ -5,6 +5,7 @@ import DIALOGS from '../../data/dialogs/index.js';
 import STORIES from '../../data/stories/index.js';
 import { EXAMPLES, wordByHead } from '../../data/words/index.js';
 import { plainWord } from '../ui.js';
+import { isPhrase } from './exercises.js';
 
 const WORDS_PER_LESSON = 5;
 
@@ -25,7 +26,9 @@ function makeUnit(lv, [themeId, ...topicIds], index) {
   const grammar = topics.map((g, i) => ({ key: `g${i + 1}`, kind: 'grammar', topic: g }));
   // Grammar comes between the word lessons, so new words and rules alternate.
   const story = STORIES[themeId] || null;
-  const scenes = (story?.scenes || []).map((scene, i) => ({ key: `s${i + 1}`, kind: 'story', scene, words: scene.words.map((head) => words.find((w) => w.head === head)) }));
+  const scenes = (story?.scenes || []).map((scene, i) => ({ key: `c${i + 1}`, kind: 'story', first: i === 0, scene, words: scene.words.map((head) => words.find((w) => w.head === head)) }));
+  // Each scene starts by recalling single words from earlier ones: the last scene first, then older ones.
+  scenes.forEach((s, i) => { s.warm = scenes.slice(0, i).reverse().flatMap((x) => x.words.filter((w) => !isPhrase(w.head))).slice(0, 2); });
   const steps = story ? [...scenes.slice(0, 2), ...grammar, ...scenes.slice(2)] : [...lessons.slice(0, 2), ...grammar, ...lessons.slice(2)];
   if (dialog && !story) steps.push({ key: 'talk', kind: 'talk', dialog });
   steps.push({ key: 'boss', kind: 'boss' });
