@@ -1,1 +1,36 @@
-{}
+{
+  "laut + Dat.": {
+    "take": 2
+  },
+  "denken an + Akk.": {
+    "take": 2
+  },
+  "zweifeln an + Dat.": {
+    "take": 2
+  },
+  "Angst haben vor + Dat.": {
+    "take": 2
+  },
+  "warten auf + Akk.": {
+    "take": 2
+  },
+  "teilnehmen an + Dat.": {
+    "take": 2
+  },
+  "satt": {
+    "take": 2
+  },
+  "scharf": {
+    "take": 2
+  },
+  "genervt": {
+    "take": 2
+  },
+  "chronisch": {
+    "take": 2
+  },
+  "der/die Vorgesetzte": {
+    "take": 2,
+    "say": "der oder die Vorgesetzte"
+  }
+}

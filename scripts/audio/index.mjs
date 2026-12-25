@@ -15,8 +15,8 @@ const texts = collectTexts();
 const known = new Set(texts.map((x) => x.text));
 for (const text of Object.keys(fixes)) if (!known.has(text)) throw new Error(`fixes.json: "${text}" is not in the app`);
 
-// "sich informieren (über)" is read without the brackets, "hell / dunkel" with a pause.
-const readAloud = (text) => text.replace(/\s*\([^)]*\)/g, (m) => (text.length > 60 ? m : '')).replace(/ \/ /g, ', ');
+// "sich informieren (über)" and "denken an + Akk." are read without the grammar note, "hell / dunkel" with a pause.
+const readAloud = (text) => text.replace(/\s*\([^)]*\)/g, (m) => (text.length > 60 ? m : '')).replace(/\s*\+ (Akk|Dat)\.?/g, '').replace(/ \/ /g, ', ');
 
 const wanted = texts.map(({ key, text, voice, say }) => {
   const fix = fixes[text] || {};
