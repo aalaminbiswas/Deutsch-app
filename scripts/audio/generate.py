@@ -17,6 +17,7 @@ from qwen_tts import Qwen3TTSModel
 HERE = Path(__file__).parent
 MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
 BATCH, TAKES, GOOD, RATE = 12, 4, 0.9, 24000
+MINUTES = 35  # then save what is there; the next run records the rest
 
 
 def pieces(text):
@@ -105,6 +106,8 @@ def main():
         open_jobs = sorted((j for j in jobs if j.get("score", 0) < GOOD), key=lambda j: (j["voice"], len(j["text"])))
         print(f"take {take + 1}: {len(open_jobs)} pieces", flush=True)
         for i in range(0, len(open_jobs), BATCH):
+            if time.time() - start > MINUTES * 60:
+                break
             batch = open_jobs[i:i + BATCH]
             groups = {}
             for j in batch:
@@ -127,7 +130,7 @@ def main():
     doubtful, seconds = [], 0
     for name, clip in clips.items():
         parts = sorted((j for j in jobs if j["clip"] == name), key=lambda j: j["n"])
-        if not parts:
+        if not parts or any("wav" not in j for j in parts):
             continue
         wav = np.concatenate([x for j in parts for x in (j["wav"], pause)][:-1])
         seconds += len(wav) / RATE
