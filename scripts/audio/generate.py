@@ -39,6 +39,25 @@ def trim(wav):
     return wav[max(0, (loud[0] - 6) * n):(loud[-1] + 15) * n]
 
 
+def lighter_decoder(tts, prompts):
+    """The model turns the reference voice into sound again before every text. Two seconds of it are
+    enough as a lead-in, and one text at a time needs far less memory: GitHub's computers have 16 GB."""
+    tokenizer = tts.model.speech_tokenizer
+    decode, lead, per_frame = tokenizer.decode, 25, 1920
+    state = {}
+
+    def decode_each(items):
+        cut = max(0, state["frames"] - lead)
+        wavs = []
+        for item in items:
+            (wav,), rate = decode([{"audio_codes": item["audio_codes"][cut:]}])
+            wavs.append(np.concatenate([np.zeros(cut * per_frame, dtype=np.float32), wav]))
+        return wavs, rate
+
+    tokenizer.decode = decode_each
+    return lambda voice: state.update(frames=len(prompts[voice][0].ref_code))
+
+
 letters = lambda s: re.sub(r"[^a-zäöüß0-9]", "", s.lower().replace("ß", "ss"))
 
 
@@ -72,10 +91,13 @@ def main():
     torch.set_num_threads(os.cpu_count())
     cpu = Path("/proc/cpuinfo").read_text()
     dtype = torch.bfloat16 if "amx_bf16" in cpu or "avx512_bf16" in cpu else torch.float32  # what this processor is fast at
-    tts = Qwen3TTSModel.from_pretrained(MODEL, device_map="cpu", dtype=dtype)
+    tts = Qwen3TTSModel.from_pretrained(MODEL, device_map="cpu", dtype=dtype, low_cpu_mem_usage=True)
     asr = WhisperModel("small", device="cpu", compute_type="int8")
     refs = json.loads((HERE / "voices/voices.json").read_text())
     prompts = {v: tts.create_voice_clone_prompt(ref_audio=str(HERE / f"voices/{v}.flac"), ref_text=t) for v, t in refs.items()}
+
+    use_voice = lighter_decoder(tts, prompts)
+    print(f"{dtype}, {len(jobs)} pieces", flush=True)
 
     start = time.time()
     for take in range(TAKES):
@@ -88,6 +110,7 @@ def main():
             for j in batch:
                 groups.setdefault(j["voice"], []).append(j)
             for voice, group in groups.items():
+                use_voice(voice)
                 torch.manual_seed(1000 * take + i)
                 wavs, rate = tts.generate_voice_clone(
                     text=[j["text"] for j in group], language=["German"] * len(group), voice_clone_prompt=prompts[voice],
