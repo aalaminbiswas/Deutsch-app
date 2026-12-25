@@ -30,9 +30,9 @@ test('a renamed word keeps its card and learned date', () => {
   assert.deepEqual(renameLearned({ 'lv:der Termin online buchen': '2026-12-20' }), { 'lv:einen Termin online buchen': '2026-12-20' });
 });
 
-test('60 units with 15 words, a conversation and a challenge', () => {
+test('60 units with 15 or more words, a conversation and a challenge', () => {
   assert.equal(UNITS.length, 60);
-  UNITS.forEach((u) => { assert.equal(u.words.length, 15, u.id); assert.ok(u.dialog, u.id); if (u.story) assert.equal(u.steps.filter((s) => s.kind === 'story').flatMap((s) => s.words).filter(Boolean).length, 15); assert.equal(u.steps.at(-1).kind, 'boss'); });
+  UNITS.forEach((u) => { assert.ok(u.words.length >= 15, u.id); assert.ok(u.dialog, u.id); if (u.story) assert.equal(u.steps.filter((s) => s.kind === 'story').flatMap((s) => s.words).filter(Boolean).length, u.words.length); assert.equal(u.steps.at(-1).kind, 'boss'); });
 });
 
 test('every step yields valid exercises', () => {
@@ -71,4 +71,20 @@ test('written answers: small typos pass, wrong grammar does not', () => {
   assert.equal(X.compare('Ich wohne im Momment in einem Hostel', ok).typo, true);
   assert.equal(X.compare('Ich wohne im Moment in einen Hostel', ok).ok, false);
   assert.equal(X.compare('Ich wohne Hostel', ok).ok, false);
+});
+
+test('words from memory: article or sich may be missing, a wrong article may not', () => {
+  const noun = { head: 'der Mitbewohner' };
+  assert.deepEqual(X.checkRecall('Der Mitbewohner', noun), { ok: true, note: '' });
+  assert.deepEqual(X.checkRecall('mitbewohner', noun), { ok: true, note: 'article_off' });
+  assert.equal(X.checkRecall('die Mitbewohner', noun).ok, false);
+  assert.equal(X.checkRecall('trauen', { head: 'sich trauen' }).note, 'whole_form');
+  assert.equal(X.isPhrase("Wie läuft's?") && X.isPhrase('ehrlich gesagt'), true);
+  assert.equal(X.isPhrase('sich trauen') || X.isPhrase('die Ausrede'), false);
+});
+test('later scenes start with words from earlier ones', () => {
+  const [first, second, third] = unitsOf('b1')[0].steps;
+  assert.deepEqual(first.warm, []);
+  assert.deepEqual(second.warm.map((w) => w.head), ['sich verlaufen', 'zufällig']);
+  assert.equal(third.warm[0].head, 'gemütlich');
 });

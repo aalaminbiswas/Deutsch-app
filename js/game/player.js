@@ -38,7 +38,7 @@ function dueExercises(n, except = []) {
 function exercisesFor(unit, step) {
   const audio = hasGermanVoice();
   if (step.kind === 'words') return X.wordLesson(step.words, unit.words, { due: dueExercises(3, unit.words.map((w) => w.card)), audio });
-  if (step.kind === 'story') return [{ type: 'story', scene: step.scene }, ...X.sceneTest(step.words, unit.words, { due: dueExercises(2, unit.words.map((w) => w.card)), audio })];
+  if (step.kind === 'story') return [{ type: 'story', scene: { ...step.scene, beats: [...step.warm.map((w) => ({ recall: w.head, warm: true })), ...step.scene.beats] } }, ...X.sceneTest(step.words, unit.words, { due: dueExercises(2, unit.words.map((w) => w.card)), audio })];
   if (step.kind === 'grammar') return X.grammarLesson(step.topic);
   if (step.kind === 'talk') return X.talkLesson(step.dialog);
   return X.challenge(unit, { audio });
@@ -63,6 +63,7 @@ const SCREENS = {
   cloze: { title: 'ex_cloze', html: (e) => `<div class="card">${gapLine(e.gap, '<span class="gap"></span>')}<div class="tr muted">${esc(tr({ bn: e.w.ex[1], en: e.w.ex[2] }))}</div></div>${optionList(e.options.map((o) => X.bare(o.head)))}`, answer: (e) => e.w.ex[0] },
   type: { title: 'ex_type', html: (e) => `<div class="card">${gapLine(e.gap, `<span class="gap hint">${esc(e.gap.form[0])}</span>`)}<div class="tr muted">${esc(tr({ bn: e.w.ex[1], en: e.w.ex[2] }))}</div></div><p class="muted">${esc(tr(e.w))}</p>
     <form data-type><input class="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></form>`, answer: (e) => e.w.ex[0] },
+  recall: { title: 'ex_recall', html: ({ w }) => `<div class="ask"><div class="big-word">${esc(tr(w))}</div></div><form data-type><input class="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></form>`, answer: (e) => e.w.head },
   build: { title: 'ex_build', html: (e) => `${e.partner ? bubble(e.partner) : ''}<div class="prompt ${e.say ? 'mine' : ''}">${esc(tr(e))}</div>${tileBoard(e.tiles)}`, answer: (e) => e.de },
   match: { title: 'ex_match', html: (e) => `<div class="pairs"><div>${e.left.map((w) => `<button class="opt" data-l="${esc(w.id)}">${esc(w.head)}</button>`).join('')}</div><div>${e.right.map((w) => `<button class="opt" data-r="${esc(w.id)}">${esc(tr(w))}</button>`).join('')}</div></div>` },
   question: { title: 'ex_question', html: (e) => `<h2 class="q-text">${esc(e.q)}</h2>${optionList(e.options)}`, answer: (e) => `${e.options[e.answer]}${e.explain ? ` – ${L(e.explain)}` : ''}` },
@@ -121,7 +122,7 @@ function show() {
   // A scene takes longer than the test after it, so it fills more than half of the bar.
   const story = run.queue[0].type === 'story';
   setBar(story ? 0.6 + 0.4 * ((run.at - 1) / (run.queue.length - 1)) : run.at / run.queue.length);
-  $('[data-stage]').innerHTML = `<div class="fade-in"><div class="ex-title">${t(e.say ? 'ex_say' : screen.title)}</div>${screen.html(e)}</div>`;
+  $('[data-stage]').innerHTML = `<div class="fade-in"><div class="ex-title">${t(e.say ? 'ex_say' : e.type === 'intro' && X.isPhrase(e.w.head) ? 'ex_new_phrase' : screen.title)}</div>${screen.html(e)}</div>`;
   window.scrollTo(0, 0);
   if (e.type === 'dialog') playDialog(e.dialog);
   else if (passive(e.type)) foot(t('go_on'), next);
@@ -132,9 +133,10 @@ const setBar = (share) => { $('.bar > i').style.width = `${share * 100}%`; };
 
 function showScene(scene) {
   playScene({
-    stage: $('[data-stage]'), foot, scene, words: run.step.words,
+    stage: $('[data-stage]'), foot, scene, words: run.unit.words,
     onProgress: (share) => setBar(share * 0.6),
     onScore: (ok) => { if (ok) run.firstTry++; else run.wrong++; },
+    onMiss: (w) => { if (!run.queue.some((e) => e.again && e.w === w)) run.queue.push({ ...X.recall(w), again: true }); },
     onDone: () => {
       $('[data-stage]').innerHTML = `<div class="finish fade-in"><h1>${t('test_title')}</h1><p>${t('test_info')}</p></div>`;
       window.scrollTo(0, 0);
@@ -168,6 +170,7 @@ function bindOptions(e) {
   }; });
 }
 const BIND = {
+  recall(e) { return BIND.type(e); },
   article(e) {
     $('[data-foot]').innerHTML = ''; $('[data-foot]').className = 'player-foot idle';
     const right = e.w.head.split(' ')[0];
@@ -183,6 +186,7 @@ const BIND = {
     const submit = () => {
       const got = X.norm(input.value); if (!got) return;
       input.disabled = true;
+      if (e.type === 'recall') { const r = X.checkRecall(input.value, e.w); answered(e, r.ok, { note: r.note && t(r.note) }); return; }
       answered(e, got === X.norm(e.gap.form) || got === X.norm(e.w.head));
     };
     const go = foot(t('check_one'), submit, { disabled: true });
@@ -254,7 +258,8 @@ function finish() {
   $('[data-stage]').innerHTML = `<div class="finish fade-in">
     ${won ? `<div class="finish-stars">${step ? [1, 2, 3].map((i) => `<i class="${i <= stars ? 'on' : ''}">★</i>`).join('') : '✓'}</div>` : '<div class="finish-mark">↻</div>'}
     <h1>${boss ? t(won ? 'boss_won' : 'boss_lost') : t('lesson_done')}</h1>
-    <div class="finish-stats"><div><b>${Math.round(share * 100)}%</b><span>${t('first_try')}</span></div><div><b>+${xp}</b><span>XP</span></div><div><b>${store.streakNow()}</b><span>${t('streak')}</span></div></div></div>`;
+    <div class="finish-stats"><div><b>${Math.round(share * 100)}%</b><span>${t('first_try')}</span></div><div><b>+${xp}</b><span>XP</span></div><div><b>${store.streakNow()}</b><span>${t('streak')}</span></div></div>
+    ${won && step?.kind === 'story' ? `<div class="finish-words"><b>${t('back_tomorrow')}</b><div>${step.words.map((w) => `<span>${esc(w.head)}</span>`).join('')}</div></div>` : ''}</div>`;
   if (won) foot(t('go_on'), () => { location.hash = '#/'; });
   else {
     foot(t('try_again'), () => { const { root: r, unit: u, step: s } = run; mountPlayer(r, u.id, s.key); });

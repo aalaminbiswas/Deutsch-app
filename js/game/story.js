@@ -6,8 +6,8 @@ import * as X from './exercises.js';
 import { canRecord, startRecording, stopRecording, discardRecording } from './recorder.js';
 
 const tr = ([, bn, en]) => (lang() === 'bn' ? bn : en);
-const TASKS = ['ask', 'reply', 'build', 'write'];
-const kindOf = (beat) => ['tell', 'line', 'word', 'tip', 'ask', 'reply', 'build', 'write', 'speak', 'free'].find((k) => k in beat);
+const TASKS = ['ask', 'reply', 'build', 'write', 'truth', 'recall'];
+const kindOf = (beat) => ['guess', 'truth', 'recall', 'tell', 'line', 'word', 'tip', 'ask', 'reply', 'build', 'write', 'speak', 'free'].find((k) => k in beat);
 
 // Number of scored tasks in a scene.
 export const taskCount = (scene) => scene.beats.filter((b) => TASKS.includes(kindOf(b))).length;
@@ -18,7 +18,7 @@ const tellHTML = (l) => `<div class="story-tell" data-tr><div class="de"><span>$
 const task = (label, body) => `<div class="story-task" data-task><div class="task-label">${label}</div>${body}</div>`;
 const options = (list) => `<div class="opts">${list.map(([i, text]) => `<button class="opt" data-pick="${i}">${esc(text)}</button>`).join('')}</div>`;
 
-export function playScene({ stage, foot, scene, words, onProgress, onScore, onDone }) {
+export function playScene({ stage, foot, scene, words, onProgress, onScore, onMiss, onDone }) {
   stage.innerHTML = `<div class="story"><div class="story-place">${esc(scene.place)}</div><p class="story-hint">${t('story_hint')}</p><div data-feed></div></div>`;
   const feed = stage.querySelector('[data-feed]');
   let at = 0;
@@ -29,10 +29,11 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onDo
     const line = e.target.closest('[data-tr]');
     if (line) { const el = line.querySelector('.tr'); el.hidden = !el.hidden; }
   };
+  const reveal = (el) => requestAnimationFrame(() => el.scrollIntoView({ block: 'center', behavior: 'smooth' }));
   const add = (html) => {
     feed.insertAdjacentHTML('beforeend', html);
     const el = feed.lastElementChild;
-    requestAnimationFrame(() => el.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+    reveal(el);
     return el;
   };
   const go = (label = t('go_on')) => foot(label, next);
@@ -44,11 +45,13 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onDo
     PLAY[kindOf(beat)](beat);
   }
   // Shows the verdict in the footer; the learner's own line then joins the conversation.
+  const wordOf = (head) => words.find((x) => x.head === head);
   const verdict = (el, ok, answer, line, note) => {
     onScore(ok);
     el.classList.add('answered');
     if (line) { el.remove(); add(lineHTML('ich', line)); }
     foot(t('go_on'), next, { cls: ok ? 'ok' : 'bad', extra: `<div class="verdict"><b>${ok ? 'Richtig!' : t('not_quite')}</b></div>${ok && !note ? '' : `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>`}` });
+    if (!line) reveal(el);
   };
   const choose = (el, answer, done) => {
     foot('', null, { hide: true });
@@ -66,9 +69,46 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onDo
     line(b) { add(lineHTML(b.who, b.line)); go(); },
     tip(b) { add(`<div class="tip story-tip">${md(L(b.tip))}</div>`); go(); },
     word(b) {
-      const w = words.find((x) => x.head === b.word);
-      add(`<div class="story-word"><div class="grow"><div class="task-label">${t('ex_new')}</div><div class="w ${artClass(w.de)}">${esc(w.de)}</div><div>${esc(lang() === 'bn' ? w.bn : w.en)}</div></div>${say(w.head)}</div>`);
+      const w = wordOf(b.word); const phrase = X.isPhrase(w.head);
+      add(`<div class="story-word ${phrase ? 'phrase' : ''}"><div class="grow"><div class="task-label">${t(phrase ? 'ex_new_phrase' : 'ex_new')}</div><div class="w ${artClass(w.de)}">${esc(w.de)}</div><div>${esc(lang() === 'bn' ? w.bn : w.en)}</div></div>${say(w.head)}${b.hook ? `<div class="hook"><span aria-hidden="true">🧠</span>${md(L(b.hook))}</div>` : ''}</div>`);
       go();
+    },
+    // The word appears in its sentence and the learner guesses first. A wrong guess costs nothing.
+    guess(b) {
+      const line = add(tellHTML(b.tell));
+      line.removeAttribute('data-tr'); // the translation would give the answer away
+      const el = add(task(t('story_guess'), `<div class="task-q">${esc(b.guess)}</div>${options(X.shuffle(b.options.map((o, i) => [i, lang() === 'bn' ? o[0] : o[1]])))}`));
+      choose(el, b.answer, (ok) => {
+        el.classList.add('answered');
+        line.setAttribute('data-tr', '');
+        foot(t('go_on'), next, { cls: ok ? 'ok' : 'calm', extra: `<div class="verdict"><b>${t(ok ? 'guess_right' : 'guess_wrong')}</b></div>` });
+        reveal(el);
+      });
+    },
+    truth(b) {
+      const el = add(task(t(b.sense ? 'story_sense' : 'story_truth'), `<div data-tr><div class="de task-q"><span>${esc(b.truth[0])}</span>${say(b.truth[0])}</div><div class="tr" hidden>${esc(tr(b.truth))}</div></div><div class="truth">${[[1, 'yes'], [0, 'no']].map(([i, k]) => `<button class="opt" data-pick="${i}">${t(`${b.sense ? 'sense' : 'truth'}_${k}`)}</button>`).join('')}</div>`));
+      choose(el, b.answer ? 1 : 0, (ok) => {
+        onScore(ok);
+        el.classList.add('answered');
+        foot(t('go_on'), next, { cls: ok ? 'ok' : 'bad', extra: `<div class="verdict"><b>${t(ok ? 'good_job' : 'not_this')}</b></div><div class="verdict-answer">${md(L(b.why))}</div>` });
+        reveal(el);
+      });
+    },
+    recall(b) {
+      const w = wordOf(b.recall);
+      const el = add(task(t(b.warm ? 'story_warm' : 'ex_recall'), `<div class="task-q">${esc(lang() === 'bn' ? w.bn : w.en)}</div><input class="input" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${t('type_ph')}"><button class="hint-btn" data-hint>${t('hint')}</button>`));
+      const input = el.querySelector('input'); const hint = el.querySelector('[data-hint]');
+      const check = () => {
+        if (!input.value.trim() || input.disabled) return;
+        const r = X.checkRecall(input.value, w);
+        input.disabled = true; el.querySelector('[data-hint]')?.remove();
+        if (!r.ok) onMiss(w);
+        verdict(el, r.ok, w.head, null, r.note && t(r.note));
+      };
+      const btn = foot(t('check_one'), check, { disabled: true });
+      input.oninput = () => { btn.disabled = !input.value.trim(); };
+      input.onkeydown = (e) => { if (e.key === 'Enter') check(); };
+      hint.onclick = () => { const x = X.bare(w.head); hint.outerHTML = `<div class="muted">${esc(x.slice(0, 2))}${' _'.repeat(x.length - 2)}</div>`; };
     },
     ask(b) {
       const el = add(task(t('ex_question'), `<div class="task-q">${esc(b.ask)}</div>${options(X.shuffle(b.options.map((o, i) => [i, o])))}`));
@@ -101,10 +141,11 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onDo
       input.oninput = () => { btn.disabled = !input.value.trim(); };
     },
     free(b) {
-      const el = add(task(t('story_free'), `<div class="task-q">${esc(L(b.free))}</div><textarea class="input" rows="3" lang="de" spellcheck="false"></textarea>`));
+      const el = add(task(t('story_free'), `<div class="task-q">${esc(L(b.free))}</div>${b.use ? `<div class="use-word">${t('use_word')} <b lang="de">${esc(b.use)}</b></div>` : ''}<textarea class="input" rows="3" lang="de" spellcheck="false"></textarea>`));
       const input = el.querySelector('textarea');
       const btn = foot(t('story_compare'), () => {
         const own = input.value.trim();
+        if (b.use && !X.usesWord(own, b.use)) { el.querySelector('.use-word').classList.add('missing'); return; }
         el.remove();
         add(lineHTML('ich', [own, '', '']).replace(/<div class="tr" hidden><\/div>/, ''));
         add(`<div class="story-model" data-tr><div class="task-label">${t('story_model')}</div><div class="de"><span>${esc(b.model[0])}</span>${say(b.model[0])}</div><div class="tr">${esc(tr(b.model))}</div></div>`);

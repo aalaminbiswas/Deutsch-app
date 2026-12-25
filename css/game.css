@@ -156,3 +156,21 @@ body.playing main { padding: 0; }
 .story-model { border-left: 4px solid var(--ok); padding: 6px 0 6px 12px; }
 .finish p { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { [data-feed] > * { animation: none; } }
+.story-word { flex-wrap: wrap; }
+.story-word.phrase { background: color-mix(in srgb, var(--ok) 11%, var(--bg-elev)); }
+.hook { flex-basis: 100%; display: flex; gap: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: .97rem; line-height: 1.55; }
+.hook p, .player-foot .verdict-answer p { margin: 0; }
+.truth { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.truth .opt { text-align: center; justify-content: center; }
+.hint-btn { justify-self: start; min-height: 44px; padding: 0 4px; background: none; border: 0; font-weight: 600; color: var(--muted); }
+.use-word { color: var(--muted); }
+.use-word.missing { color: var(--bad); font-weight: 700; }
+.review-card { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 12px 14px; border-radius: 16px; background: var(--bg-elev); border: 2px solid var(--lv); color: inherit; text-decoration: none; }
+.review-card .grow { flex: 1; min-width: 0; display: grid; }
+.review-card .grow span { font-size: .88rem; color: var(--muted); }
+.review-icon { font-size: 1.4rem; }
+.finish-words { margin-top: 24px; display: grid; gap: 10px; }
+.finish-words > div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.finish-words span { padding: 6px 12px; border-radius: 999px; background: var(--chip); font-weight: 600; }
+[data-feed] > * { scroll-margin-block: 84px 190px; }
+.player-foot.calm .verdict b { color: inherit; }
