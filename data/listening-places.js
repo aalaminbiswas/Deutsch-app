@@ -17,6 +17,9 @@ export default {
   'b2-v-bildung': 'station', 'b2-v-medizin': 'office', 'b2-v-gesundheit': 'outside', 'b2-v-nvv': 'office', 'b2-v-nachrichten': 'cafe',
   'b2-v-medien': 'home', 'b2-v-wirtschaft': 'street', 'b2-v-recht': 'phone', 'b2-v-umwelt': 'party', 'b2-v-gesellschaft': 'cafe',
 
+  'a2-s-zoo': [1, 'outside'], 'a2-s-fruehstueck': [2, 'cafe'], 'a2-s-postkarte': [1, 'home'], 'a2-s-anzug': [3, 'party'], 'a2-s-sessel': [1, 'street'],
+  'a2-s-cricket': [2, 'outside'], 'a2-s-tomaten': [1, 'office'], 'a2-s-stadttour': [1, 'street'], 'a2-s-ziege': [2, 'party'], 'a2-s-uni': [2, 'office'],
+
   'b1-s-lkw': [1, 'street'], 'b1-s-dieb': [0, 'home'], 'b1-s-flohmarkt': [1, 'outside'], 'b1-s-streik': [0, 'street'], 'b1-s-kochduell': [1, 'party'],
   'b1-s-hochzeit': [3, 'party'], 'b1-s-krimidinner': [2, 'cafe'], 'b1-s-haus': [3, 'office'], 'b1-s-schrank': [1, 'home'], 'b1-s-brief': [1, 'office'],
   'b1-s-film': [0, 'office'], 'b1-s-wette': [1, 'outside'], 'b1-s-konferenz': [1, 'party'], 'b1-s-bruecke': [2, 'outside'], 'b1-s-roman': [2, 'cafe'],

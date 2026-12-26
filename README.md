@@ -1,7 +1,7 @@
 # Deutsch: learn German from A2 to B2
 
 A German learning app for Bengali speakers, with explanations in Bengali and English.
-It works like a game: a path of 60 units (plus short side stories that teach more B1 words), each finished by practising, ending in a challenge.
+It works like a game: a path of 60 units (plus short side stories that teach more A2 and B1 words), each finished by practising, ending in a challenge.
 
 **Open the app: https://deutsch-app-opal.vercel.app** (on a phone, choose "Add to Home Screen" to install it)
 
@@ -23,7 +23,7 @@ It works like a game: a path of 60 units (plus short side stories that teach mor
 - **Live talks** (B1): phone calls, offices and talk in a group. The others speak without text, sometimes at the same time, and the learner answers at once; "Wie bitte?" gets the same in simpler words
 - **Writing** with a step-by-step check: every point of the task, verb position, verb forms, articles, spelling; the app points at a place and the learner corrects it
 - **Library**: grammar, reading, listening, writing, useful phrases and verb tables
-- **Natural German voices** for stories, conversations, words and exams
+- **Natural German voices** for stories, conversations, words and exams; a second tap on a play button stops the sound
 - Free, works offline (audio is saved as you play it, or all at once in Settings), no account. Progress stays on the phone; voice recordings are never saved or sent. Only checking your speech uses the phone's own online service (Google or Apple); it can be switched off in Settings.
 
 ## How it is organised
@@ -39,7 +39,7 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `data/report.js`, `data/report/` | Progress report (Mehr): what a learner can do after A2, B1 and B2, in everyday life and in the exam. **Update it, with its date, in every change that adds content or a feature**; `tests/report.test.mjs` fails when it is out of date |
 | `data/guide.js` | "How to use this app": the slides of the tour and what each section is for |
 | `data/stories/` | Story lessons; the format is explained in `index.js`, the tests are in `a1-tests.js` |
-| `data/stories/side/` | Side stories (units `b1-s-…`): 32 new words each, which also become a vocabulary theme; the format is explained in `build.js` |
+| `data/stories/side/` | Side stories (units `a2-s-…` and `b1-s-…`): 32 new words each, which also become a vocabulary theme; the format is explained in `build.js` |
 | `data/scenes/` | Everyday scenes: listening, reading aloud, phone calls, chats; the format is explained in `index.js`, the tests are in `a1-tests.js` |
 | `data/why/`, `data/rules.js` | The "Why?" explanations: sentences cut into parts, and the rules they follow; the format is explained in `index.js` and at the top of `rules.js` |
 | `data/glosses/` | English meanings of the words in stories and everyday scenes, shown on tap (all units); the format is explained in `index.js`, the tests are in `a1-tests.js` |

@@ -1,0 +1,16 @@
+export default {
+  '[Frau Sommer]': 'Mrs Sommer',
+  'sie [ausmachen]': 'to turn off',
+  '[machen] sie [aus]': 'ausmachen = turn off',
+  'Rafis [Antworten]': 'answers',
+  '[Sie] denken': 'you (polite)',
+  'anders [als]': 'than',
+  'wieder [wie] neu': 'like',
+  'neue [Halle]': 'hall',
+  'Frage [gestellt]': 'asked',
+  '[sehen sich an]': 'look at each other',
+  'ohne [Fehler]': 'mistakes',
+  'tausend [Stück]': 'pieces',
+  'Stück [am] Tag': 'a, per',
+  'habe [mich] sehr [gewundert]': 'sich wundern = was surprised',
+};

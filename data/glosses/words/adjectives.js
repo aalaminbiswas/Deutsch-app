@@ -34,4 +34,5 @@ export default {
   staubig: 'dusty', erfahren: 'experienced',
   // Live talks
   prima: 'great', unzufrieden: 'dissatisfied', abgeschlossen: 'completed', unklar: 'unclear', vereidigt: 'sworn', schriftlich: 'written', beschäftigt: 'busy', genial: 'brilliant', stur: 'stubborn', früher: 'earlier',
+  dunkelblau: 'dark blue', brav: 'good, well-behaved',
 };

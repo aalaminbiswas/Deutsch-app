@@ -1,0 +1,16 @@
+export default {
+  '[Paar] alte': 'pair',
+  'alte [Stiefel]': 'boots',
+  'man [vergessen]': 'forget',
+  '[zu] eng': 'too',
+  'rote [Kette]': 'necklace',
+  'überall [gesucht]': 'looked (for it)',
+  '[steht dir]': 'suits you',
+  '[erlaubt] Luca': 'erlauben = allows',
+  'Kennt [ihr] vielleicht': 'you (all)',
+  '[Kennt] ihr': 'do … know',
+  '[leiht sich]': 'borrows',
+  '[zieht] die harten Stiefel [aus]': 'ausziehen = takes off',
+  'auf die [Uhr]': 'clock, watch',
+  'ihn [am] Arm': 'by the',
+};

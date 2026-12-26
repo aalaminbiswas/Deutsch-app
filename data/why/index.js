@@ -68,6 +68,16 @@ import b2Wirtschaft from './b2/22-wirtschaft.js';
 import b2Recht from './b2/23-recht.js';
 import b2Umwelt from './b2/24-umwelt.js';
 import b2Gesellschaft from './b2/25-gesellschaft.js';
+import sideA2Zoo from './side/a2-01-zoo.js';
+import sideA2Fruehstueck from './side/a2-02-fruehstueck.js';
+import sideA2Postkarte from './side/a2-03-postkarte.js';
+import sideA2Anzug from './side/a2-04-anzug.js';
+import sideA2Sessel from './side/a2-05-sessel.js';
+import sideA2Cricket from './side/a2-06-cricket.js';
+import sideA2Tomaten from './side/a2-07-tomaten.js';
+import sideA2Stadttour from './side/a2-08-stadttour.js';
+import sideA2Ziege from './side/a2-09-ziege.js';
+import sideA2Uni from './side/a2-10-uni.js';
 import sideDieb from './side/b1-01-dieb.js';
 import sideFlohmarkt from './side/b1-02-flohmarkt.js';
 import sideKochduell from './side/b1-03-kochduell.js';
@@ -152,6 +162,16 @@ export default {
   'b2-v-recht': b2Recht,
   'b2-v-umwelt': b2Umwelt,
   'b2-v-gesellschaft': b2Gesellschaft,
+  'a2-s-zoo': sideA2Zoo,
+  'a2-s-fruehstueck': sideA2Fruehstueck,
+  'a2-s-postkarte': sideA2Postkarte,
+  'a2-s-anzug': sideA2Anzug,
+  'a2-s-sessel': sideA2Sessel,
+  'a2-s-cricket': sideA2Cricket,
+  'a2-s-tomaten': sideA2Tomaten,
+  'a2-s-stadttour': sideA2Stadttour,
+  'a2-s-ziege': sideA2Ziege,
+  'a2-s-uni': sideA2Uni,
   'b1-s-dieb': sideDieb,
   'b1-s-flohmarkt': sideFlohmarkt,
   'b1-s-kochduell': sideKochduell,

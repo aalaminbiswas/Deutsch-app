@@ -1,7 +1,8 @@
 // Library: levels, their sections and single topics (grammar, vocabulary, reading ...).
 import { store } from '../store.js';
 import { t, L, lang } from '../i18n.js';
-import { speak, ttsAvailable } from '../tts.js';
+import { ttsAvailable } from '../tts.js';
+import { playOn } from '../play-button.js';
 import { addCard } from '../srs.js';
 import { plannedTask, todayPlan } from '../game/plan.js';
 import { LEVELS, SECTIONS, level } from '../../data/levels.js';
@@ -139,7 +140,7 @@ export function bindItem(root, [, lid, sec, iid], render) {
   if (!it) return;
   const qs = it.exercises || it.questions;
   if (qs) bindQuiz(root, it.id, qs, { onScore: (score, max) => store.saveQuiz(it.id, score, max), onRetry: render });
-  const dialog = root.querySelector('[data-dialog]'); if (dialog) dialog.onclick = () => speak(it.lines);
+  const dialog = root.querySelector('[data-dialog]'); if (dialog) dialog.onclick = () => playOn(dialog, it.lines);
   const draft = root.querySelector('[data-draft]'); if (draft) draft.oninput = () => {
     localStorage.setItem('draft:' + it.id, draft.value);
     const facts = root.querySelector('[data-facts]'); if (facts) facts.innerHTML = factsHTML(draft.value, factsFor(it));

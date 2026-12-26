@@ -67,6 +67,7 @@ const S = {
   result: { bn: 'ফলাফল', en: 'Result' },
   model_answer: { bn: 'নমুনা উত্তর', en: 'Model answer' },
   play: { bn: 'শোনো', en: 'Play' },
+  stop_sound: { bn: 'থামাও', en: 'Stop' },
   your_text: { bn: 'তোমার উত্তর এখানে লেখো…', en: 'Write your answer here…' },
   start_all: { bn: 'পুরো টেস্ট দাও', en: 'Take the whole test' },
   exam_full_info: { bn: 'আসল পরীক্ষার মতো প্রশ্নসংখ্যা, সময় আর পয়েন্ট। পুরোটা একসাথে বা একটা অংশ আলাদা দিতে পারো। মাঝপথে বন্ধ করলে পরে সেখান থেকেই চলবে।', en: 'As many questions, minutes and points as in the real exam. Take it all, or tap one part. If you leave, you continue where you stopped.' },

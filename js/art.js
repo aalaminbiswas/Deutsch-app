@@ -2,6 +2,8 @@
 const UNIT_ART = {
   'a2-v-familie': 'key', 'a2-v-essen': 'pot', 'a2-v-alltag': 'form', 'a2-v-einkaufen': 'bag', 'a2-v-wohnen': 'armchair',
   'a2-v-freizeit': 'sport', 'a2-v-gesundheit': 'medicine', 'a2-v-reisen': 'train', 'a2-v-wetter': 'umbrella', 'a2-v-arbeit': 'briefcase',
+  'a2-s-zoo': 'magnifier', 'a2-s-fruehstueck': 'cake', 'a2-s-postkarte': 'letter', 'a2-s-anzug': 'suitcase', 'a2-s-sessel': 'armchair',
+  'a2-s-cricket': 'sport', 'a2-s-tomaten': 'apple', 'a2-s-stadttour': 'boat', 'a2-s-ziege': 'plant-2', 'a2-s-uni': 'books',
 
   'b1-v-smalltalk': 'dusk', 'b1-v-verben-alltag': 'boxes', 'b1-v-telefon': 'phone', 'b1-s-lkw': 'lorry', 'b1-v-einladung': 'biryani',
   'b1-s-dieb': 'magnifier', 'b1-v-arzt': 'medicine', 'b1-v-unterwegs': 'train', 'b1-s-flohmarkt': 'vase', 'b1-v-geld': 'coins',

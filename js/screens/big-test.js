@@ -7,7 +7,7 @@ import { whyLang, langSwitch } from '../game/why.js';
 import * as C from '../big-test.js';
 import { findItem } from '../library-tests.js';
 import { levelLine } from '../level-progress.js';
-import { speak } from '../tts.js';
+import { playOn } from '../play-button.js';
 import { t } from '../i18n.js';
 import { icon } from '../icons.js';
 
@@ -55,7 +55,7 @@ export function viewTest(id) {
 export function bindTest(root, id, home) {
   const stage = root.querySelector('[data-stage]');
   if (!stage) return;
-  const dialog = root.querySelector('[data-dialog]'); if (dialog) dialog.onclick = () => speak(findItem(id).item.lines);
+  const dialog = root.querySelector('[data-dialog]'); if (dialog) dialog.onclick = () => playOn(dialog, findItem(id).item.lines);
   let run = C.loadRun(id) || C.newRun(id);
   const list = () => C.testOf(id, run.seed);
   const line = (q, slot) => { let first = true; return text(q.text).replace(/___/g, () => { const s = first ? slot : '<span class="slot">&nbsp;</span>'; first = false; return s; }); };
