@@ -161,3 +161,32 @@ test('the service worker is valid JavaScript', () => {
 test('every B1 unit teaches grammar and has it written', () => {
   unitsOf('b1').forEach((u) => assert.deepEqual(['grammar', 'drill'].map((k) => u.steps.filter((s) => s.kind === k).length), [1, 1], u.id));
 });
+
+test('full exams have the size and points of the real ones', async () => {
+  const { default: exams } = await import('../data/b1/exams-full.js');
+  const { scoreExam, passed } = await import('../js/exam-score.js');
+  const allRight = (ex) => Object.fromEntries(ex.sections.flatMap((s, si) => s.parts.flatMap((p, pi) => (p.questions || []).map((q, qi) => [`${si}-${pi}-${qi}`, q.answer]))));
+  const areas = (id, answers) => { const ex = exams.find((e) => e.id === id); return scoreExam(ex, answers || allRight(ex)).map((a) => [a.name, a.count, a.points, a.max]); };
+  assert.deepEqual(areas('b1-goethe-voll'), [['Lesen', 30, 100, 100], ['Hören', 30, 100, 100]]);
+  assert.deepEqual(areas('b1-telc-voll'), [['Leseverstehen', 20, 75, 75], ['Sprachbausteine', 20, 30, 30], ['Hörverstehen', 20, 75, 75]]);
+  assert.deepEqual(areas('b1-goethe-voll', {}), [['Lesen', 30, 0, 100], ['Hören', 30, 0, 100]]);
+  const goethe = exams[0]; const onlyReading = Object.fromEntries(Object.entries(allRight(goethe)).filter(([k]) => k[0] === '0'));
+  assert.equal(passed(goethe, scoreExam(goethe, onlyReading)), false); // every module counts by itself
+  assert.equal(passed(goethe, scoreExam(goethe, onlyReading, [0])), true);
+  // An ad, a heading or a word is used once at most; only "nothing fits" may come back.
+  for (const p of exams.flatMap((e) => e.sections.flatMap((s) => s.parts)).filter((x) => x.short)) {
+    const used = p.questions.map((q) => q.options[q.answer]).filter((o) => o !== '0' && o !== 'x');
+    assert.equal(new Set(used).size, used.length, p.title);
+  }
+});
+
+test('self-check counts words, greeting, closing and linking words', async () => {
+  const { textFacts, countWords } = await import('../js/selfcheck.js');
+  const { LEVELS } = await import('../data/levels.js');
+  assert.equal(countWords('Ich komme um 18 Uhr, mein E-Mail-Programm geht nicht!'), 9);
+  assert.deepEqual(textFacts('Liebeskummer ist schlimm, weil man traurig ist.'), { words: 7, greeting: false, closing: false, links: ['weil'] });
+  const b1 = LEVELS.find((l) => l.id === 'b1').data;
+  const letters = [...b1.writing, ...b1.exams.flatMap((e) => e.sections.flatMap((s) => s.parts))].filter((x) => ['email', 'formal', 'telc'].includes(x.check));
+  assert.equal(letters.length, 6);
+  for (const x of letters) { const f = textFacts(x.model); assert.ok(f.greeting && f.closing && f.links.length > 0, x.id || x.title); if (x.words) assert.ok(f.words >= x.words * 0.9 && f.words <= x.words * 1.6, `${x.title?.en || x.title}: ${f.words}`); }
+});

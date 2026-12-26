@@ -10,6 +10,8 @@ import INFO from '../../data/info.js';
 import { EXAMPLES, wordByHead } from '../../data/words/index.js';
 import { esc, md, say, bar, artClass, plainWord, table, toast, notFound } from '../ui.js';
 import { quizHTML, bindQuiz } from './quiz.js';
+import { bindRecorder, recorderHTML } from '../game/scenes.js';
+import { factsHTML, checklistHTML, bindChecklists } from '../selfcheck.js';
 
 const secTitle = (id) => t(id);
 const itemsOf = (lv, sec) => (sec === 'exam' ? lv.data.exams : lv.data[sec]) || [];
@@ -112,6 +114,8 @@ function doneButton(id) {
   return `<button class="btn ${d ? 'ghost' : 'primary'} block" data-done="${esc(id)}">${d ? '✓ ' + t('done') : t('mark_done')}</button>`;
 }
 
+const factsFor = (it) => ({ words: it.words, kind: it.check });
+
 export function viewItem(lid, sec, iid) {
   const lv = level(lid); if (!lv) return notFound();
   const it = itemsOf(lv, sec).find((x) => x.id === iid); if (!it) return notFound();
@@ -138,10 +142,11 @@ export function viewItem(lid, sec, iid) {
       <h2>${t('practice')}</h2>${quizHTML(it.id, it.questions)}`;
   } else if (sec === 'writing') {
     body = `<div class="chips"><span class="chip ${it.exam}">${it.exam === 'telc' ? 'telc' : it.exam === 'goethe' ? 'Goethe' : 'Goethe · telc'}</span><span class="chip">${it.type === 'speak' ? '🗣️ Sprechen' : '✍️ Schreiben'}</span></div>
-      <h2>Aufgabe</h2><div class="card"><div class="de">${esc(it.task)}</div></div>
+      <h2>Aufgabe</h2><div class="card"><div class="de task">${esc(it.task)}</div></div>
       ${it.tips ? `<div class="tip" style="margin-top:12px">💡 ${esc(L(it.tips))}</div>` : ''}
-      <h2>${t('practice')}</h2><textarea class="input" placeholder="${t('your_text')}" data-draft="${esc(it.id)}">${esc(localStorage.getItem('draft:' + it.id) || '')}</textarea>
-      <h2>${t('model_answer')}</h2><details class="card"><summary><b>${t('show_answer')}</b></summary><div class="text-block" style="margin-top:10px">${esc(it.model)}</div><div class="btn-row">${ttsAvailable() ? `<button class="btn ghost" data-say="${esc(it.model)}">🔊 ${t('play')}</button>` : ''}</div></details>`;
+      <h2>${t('practice')}</h2><textarea class="input" placeholder="${t(it.type === 'speak' ? 'your_notes' : 'your_text')}" data-draft="${esc(it.id)}">${esc(localStorage.getItem('draft:' + it.id) || '')}</textarea>
+      ${it.type === 'speak' ? recorderHTML() : `<div class="chips" data-facts>${factsHTML(localStorage.getItem('draft:' + it.id) || '', factsFor(it))}</div>`}
+      <h2>${t('model_answer')}</h2><details class="card"><summary><b>${t('show_answer')}</b></summary><div class="text-block" style="margin-top:10px">${esc(it.model)}</div><div class="btn-row">${ttsAvailable() ? `<button class="btn ghost" data-say="${esc(it.model)}">🔊 ${t('play')}</button>` : ''}</div></details>${checklistHTML(it.check)}`;
   } else if (sec === 'redemittel') {
     body = `<div class="card">${it.phrases.map((p) => `<div class="ex-line">${say(p[0].replace(/…/g, ''))}<div><div class="de">${esc(p[0])}</div><div class="tr">${esc(lang() === 'bn' ? p[2] : p[1])}</div></div></div>`).join('')}</div>`;
   }
@@ -154,7 +159,11 @@ export function bindItem(root, [, lid, sec, iid], render) {
   const qs = it.exercises || it.questions;
   if (qs) bindQuiz(root, it.id, qs, { onScore: (score, max) => store.saveQuiz(it.id, score, max), onRetry: render });
   const dialog = root.querySelector('[data-dialog]'); if (dialog) dialog.onclick = () => speak(it.lines);
-  const draft = root.querySelector('[data-draft]'); if (draft) draft.oninput = () => localStorage.setItem('draft:' + it.id, draft.value);
+  const draft = root.querySelector('[data-draft]'); if (draft) draft.oninput = () => {
+    localStorage.setItem('draft:' + it.id, draft.value);
+    const facts = root.querySelector('[data-facts]'); if (facts) facts.innerHTML = factsHTML(draft.value, factsFor(it));
+  };
+  bindRecorder(root); bindChecklists(root);
 }
 
 export function clickLibrary(e, render) {

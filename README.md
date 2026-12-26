@@ -12,7 +12,7 @@ It works like a game: a path of 60 units, each finished by practising, ending in
 - **Learning path** for A2, B1 and B2: words, everyday conversation, grammar, then a challenge that opens the next unit
 - **Story lessons**: read, choose, write and speak your way through a scene (first in B1 unit 1, more to follow)
 - **Word trainer** with spaced repetition and your own words
-- **Library**: grammar, reading, listening, writing, verb tables and Goethe/telc practice exams
+- **Library**: grammar, reading, listening, writing, verb tables and Goethe/telc practice exams (B1 in full length, with self-check lists for writing and speaking)
 - **Natural German voices** for stories, conversations, words and exams
 - Free, works offline (audio is saved as you play it, or all at once in Settings), no account. Progress stays on the phone; voice recordings are never saved or sent.
 
@@ -29,6 +29,8 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `data/scenes/` | Everyday scenes: listening, reading aloud, phone calls, chats; the format is explained in `index.js` |
 | `data/glosses/` | English meanings of the words in stories and everyday scenes, shown on tap (B1 units 1 to 25); the format is explained in `index.js` |
 | `data/drills.js` | Written grammar practice per grammar topic (B1 so far); the format is explained in `drill-kinds.js` |
+| `data/b1/exams-full.js` | Full-length B1 practice exams; the format is explained at the top |
+| `data/checklists.js` | Self-check lists for writing and speaking tasks |
 | `data/dialogs/` | One conversation per unit |
 | `data/words/` | Verb tables and the combined word list |
 | `data/a2/`, `data/b1/`, `data/b2/` | Vocabulary, grammar, reading, listening, writing and exams per level |

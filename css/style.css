@@ -274,6 +274,29 @@ label.lbl { display: block; font-weight: 600; font-size: .88rem; margin: 10px 0 
 .score-ring > span { background: var(--bg-elev); width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; }
 .text-block { white-space: pre-line; background: var(--chip); border-radius: 14px; padding: 14px; font-size: .96rem; }
 
+a.card.row, button.card.row { display: flex; }
+button.card { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.opts.short { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
+.opts.short .opt { text-align: center; padding: 11px 6px; font-weight: 700; }
+.opts.short.wide { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.exam-area { padding: 8px 0; border-top: 1px solid var(--line); text-align: left; }
+.exam-part > summary { cursor: pointer; }
+.exam-part details { margin: 10px 0; }
+.exam-answer { margin-top: 14px; }
+.exam-answer .qtext { font-weight: 700; }
+.recorder { margin-top: 10px; }
+.recorder audio { width: 100%; margin-top: 8px; }
+[data-facts] { margin-top: 8px; }
+.chip.fact-ok { color: var(--ok); }
+.selfcheck { margin: 10px 0; }
+.selfcheck-head { display: flex; justify-content: space-between; align-items: center; }
+.exam-result h2 { margin-top: 26px; }
+.exam-result h3 { margin: 20px 0 8px; }
+.exam-result .card > .chips { margin-top: 10px; }
+.task { white-space: pre-line; }
+.selfcheck label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
+.selfcheck input { width: 20px; height: 20px; flex: none; margin-top: 2px; accent-color: var(--ok); }
+
 /* Bottom nav */
 .bottomnav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
