@@ -1,6 +1,6 @@
 // Finds the English meaning of every word in a sentence. No DOM here, so it can be tested in Node.
 // The format of the data is explained in data/glosses/index.js.
-import UNITS, { WORDS, PHRASES, NAMES } from '../../data/glosses/index.js';
+import UNITS, { WORDS, INFINITIVES, ADJECTIVES, PHRASES, SEPARABLE, PREFIXES, NAMES } from '../../data/glosses/index.js';
 
 const WORD = /['’]?[\p{L}\d]+(?:['’-][\p{L}\d]+)*/gu;
 const names = new Set(NAMES);
@@ -59,6 +59,98 @@ const entry = (meaning, shown) => {
   return { base, en };
 };
 
+// ---------- verbs in several parts: 'ruft … an', 'freut sich', 'melde mich … an' ----------
+const REFLEXIVE = new Set(['mich', 'dich', 'sich', 'uns', 'euch']);
+const AFTER_PREFIX = new Set(['und', 'oder', 'aber', 'als', 'wie']);
+const verbs = Object.entries(SEPARABLE).map(([base, [en, apart, whole = '']]) => {
+  const bare = base.replace('sich ', '');
+  return { base, en, reflexive: bare !== base, prefix: PREFIXES.find((p) => bare.startsWith(p)), apart: apart.split(' ').filter(Boolean), whole: whole.split(' ').filter(Boolean) };
+}).sort((a, b) => b.reflexive - a.reflexive);
+const verbsOf = new Map(); // verb form → the verbs it can belong to
+for (const v of verbs) for (const f of new Set([...v.apart, ...v.whole])) verbsOf.set(f, [...(verbsOf.get(f) || []), v]);
+
+function verbParts(words, i) {
+  const form = words[i].word.toLowerCase();
+  if (!small(words[i].word) && !words[i].first) return null;
+  const clause = words.map((_, k) => k).filter((k) => words[k].part === words[i].part && !words[k].en);
+  const isLast = (k) => words[k + 1]?.part !== words[k].part || AFTER_PREFIX.has(words[k + 1].word);
+  for (const v of verbsOf.get(form) || []) {
+    const near = clause.filter((k) => REFLEXIVE.has(words[k].word.toLowerCase())).sort((a, b) => (words[b].word === 'sich') - (words[a].word === 'sich') || Math.abs(a - i) - Math.abs(b - i));
+    if (v.reflexive && !near.length) continue;
+    const self = v.reflexive ? [near[0]] : [];
+    if (v.whole.includes(form)) return { v, at: [i, ...self] };
+    const nextVerb = clause.find((k) => k > i && (verbsOf.get(words[k].word) || []).some((x) => x.prefix === v.prefix && x.apart.includes(words[k].word))) ?? Infinity;
+    const prefix = clause.find((k) => k > i && k < nextVerb && words[k].word === v.prefix && isLast(k));
+    if (v.apart.includes(form) && prefix) return { v, at: [i, ...self, prefix] };
+  }
+  return null;
+}
+
+// ---------- small words whose meaning follows from their neighbours ----------
+const own = (list, w) => (Object.hasOwn(list, w) ? list[w] : null);
+const isVerb = (w) => INFINITIVES.has(w) || w === 'tut' || INFINITIVES.has((own(WORDS, w) || '').split(' = ')[0]);
+const isPlural = (w) => w === 'sind' || (/n$/.test(w) && !/^bin$/.test(w) && isVerb(w));
+const adjective = (w) => {
+  for (const stem of [w, w.replace(/e[nrsm]?$/, '')]) if (own(ADJECTIVES, stem)) return ADJECTIVES[stem];
+  return null;
+};
+const alone = (words, i) => words[i - 1]?.part !== words[i].part && words[i + 1]?.part !== words[i].part;
+const inPart = (words, i, form) => words.some((w) => w.part === words[i].part && form.test(w.word));
+const TOO = new Set(['spät', 'viel', 'viele', 'groß', 'klein', 'kurz', 'lange', 'laut', 'früh', 'teuer', 'schwer', 'scharf']);
+const PLACES = new Set(['Köln', 'Deutschland', 'Bangladesch']);
+const ARTICLES = new Set(['der', 'die', 'das', 'den', 'dem']);
+
+const RULES = {
+  sie: (words, i) => {
+    const clause = words.filter((w) => w.part === words[i].part);
+    const before = clause.slice(0, clause.indexOf(words[i])).filter((w) => !/^(und|aber|denn|oder)$/i.test(w.word));
+    const [prev, next] = [before.at(-1), clause[clause.indexOf(words[i]) + 1]].map((w) => w?.word.toLowerCase());
+    if (before.some((w) => /^(ich|du|er|wir|man|sie)$/i.test(w.word))) return 'her, it';
+    if (prev && isPlural(prev)) return 'they';
+    if (before.some((w) => names.has(w.word))) return 'her, it';
+    if (prev && isVerb(prev)) return 'she';
+    // At the start the verb follows, in 'weil sie … haben' it comes last.
+    return isPlural(before.length ? clause.at(-1).word : next || '') ? 'they' : 'she';
+  },
+  ihr: (words, i) => ([words[i - 1], words[i + 1]].some((w) => w && /^(seid|habt|kommt|wollt|könnt|geht|macht)$/i.test(w.word)) ? 'you (all)' : null),
+  zu: (words, i) => (TOO.has(words[i + 1]?.word) ? 'too' : null),
+  nach: (words, i) => {
+    const next = words[i + 1]?.word || '';
+    if (inPart(words, i, /^riecht$/)) return 'of';
+    if (names.has(next) || PLACES.has(next)) return 'to';
+    return /^(de[mnr]|eine[mnr]|zwei|drei|vier|fünf|fünfhundert|zehn|dreißig)$/.test(next) ? 'after' : null;
+  },
+  auf: (words, i) => (inPart(words, i, /^(schau|schaut|schauen|zeigt)$/i) ? 'at' : null),
+  wie: (words, i) => (!words[i].first && /^(ein|eine|einen|einem|zu|früher|immer)$/.test(words[i + 1]?.word) ? 'like' : null),
+  damit: (words, i) => (words[i - 1]?.part === words[i].part ? 'with it' : null),
+  doch: (words, i) => (alone(words, i) ? 'yes (after a "no")' : words[i].first ? 'but' : null),
+  so: (words, i) => (alone(words, i) ? 'right, well' : null),
+  gern: (words, i) => (alone(words, i) ? 'with pleasure' : null),
+  morgen: (words, i) => (words[i].first && words[i + 1]?.sentence !== words[i].sentence ? 'good morning' : null),
+  sein: (words, i) => (words[i + 1]?.part !== words[i].part ? 'to be' : null),
+  als: (words, i) => {
+    if (!i || words[i - 1].part !== words[i].part) return small(words[i + 1].word) || names.has(words[i + 1].word) ? 'when' : null;
+    return words.slice(0, i).some((w) => /^(mehr|lieber|besser|\p{Ll}+er)$/u.test(w.word) && w.part === words[i].part && !['immer', 'hier', 'der', 'er', 'wieder'].includes(w.word)) ? 'than' : null;
+  },
+};
+function article(words, i) {
+  let j = i + 1;
+  while (words[j]?.part === words[i].part && small(words[j].word) && !isVerb(words[j].word) && (adjective(words[j].word) || /^(beiden|ersten?|zweiten?|dritten|letzten?|nächsten?|ganzen?|vielen|langen?|vier|neun|zwölf|vierzig|anderen?|gleichen?|\d+)$/.test(words[j].word))) j++;
+  const next = words[j];
+  if (next && next.part === words[i].part && !small(next.word) && !['Sie', 'Ihnen'].includes(next.word)) return 'the';
+  if (j > i + 1 && adjective(words[i + 1].word) && words[i].word.toLowerCase() !== 'das') return 'the';
+  const after = words[i + 1];
+  if (!words[i].first && words[i - 1] && words[i - 1].part !== words[i].part && after && !isVerb(after.word)) return 'who, which, that';
+  return { das: 'that, this', die: 'she, it, they', der: 'he, it', den: 'him, it', dem: 'him, it' }[words[i].word.toLowerCase()];
+}
+function byNeighbours(words, i) {
+  const w = words[i];
+  if (!small(w.word) && !w.first) return null;
+  const word = w.word.toLowerCase();
+  if (ARTICLES.has(word)) return article(words, i);
+  return own(RULES, word)?.(words, i) || null;
+}
+
 export const hasGlosses = (unitId) => unitId in UNITS;
 
 // One item per word: { text, at, end, base, en, group }. Words of one phrase share the group;
@@ -76,10 +168,14 @@ export function glossesOf(text, unitId) {
     }
   }
   words.forEach((w, i) => {
+    const found = !w.en && verbParts(words, i);
+    if (found) found.at.forEach((k) => Object.assign(words[k], { base: found.v.base, en: found.v.en, group: i }));
+  });
+  words.forEach((w, i) => {
     if (w.en || names.has(w.word) || /^\d+$/.test(w.word)) return;
     // Only at the start of a sentence a capital letter says nothing about the word.
     const [a, b] = w.first ? [w.word.toLowerCase(), w.word] : [w.word, w.word.toLowerCase()];
-    const meaning = Object.hasOwn(WORDS, a) ? WORDS[a] : Object.hasOwn(WORDS, b) ? WORDS[b] : null;
+    const meaning = byNeighbours(words, i) || own(WORDS, a) || own(WORDS, b) || adjective(a) || adjective(b);
     if (meaning) Object.assign(w, entry(meaning, w.text), { group: i });
     else w.missing = true;
   });

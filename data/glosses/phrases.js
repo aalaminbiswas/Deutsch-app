@@ -1,5 +1,16 @@
 // Idioms and separable verbs that mean the same in every unit.
 export default {
+  'guten morgen': 'good morning',
+  'bis morgen': 'see you tomorrow',
+  'die beiden': 'the two (of them)',
+  'seit wann': 'since when, how long',
+  'heut noch': 'today (if possible)',
+  'noch mehr': 'even more',
+  'stolz [auf]': 'of',
+  "mir geht's": 'I feel, I am doing',
+  'mir geht es': 'I feel, I am doing',
+  'tut mir leid': "I'm sorry",
+  'oh mann': 'oh man!',
   'heute morgen': 'this morning',
   'heute abend': 'this evening',
   'am besten': 'best, ideally',
