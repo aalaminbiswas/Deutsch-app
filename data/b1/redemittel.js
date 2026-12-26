@@ -14,7 +14,7 @@ export default [
     ['Das sehe ich genauso.', 'I see it the same way.', 'আমিও তাই মনে করি।'],
     ['Da bin ich anderer Meinung.', 'I disagree.', 'এ ব্যাপারে আমার মত আলাদা।'],
     ['Das stimmt, aber …', 'That\'s true, but …', 'ঠিক, তবে …'],
-    ['Ich bin nicht sicher, ob …', 'I\'m not sure whether …', 'আমি নিশ্চিত নই যে …'],
+    ['Ich bin nicht sicher, ob …', 'I\'m not sure whether …', 'আমি নিশ্চিত নই, … কি না।'],
     ['Was meinst du dazu?', 'What do you think about it?', 'তুমি এ ব্যাপারে কী মনে করো?'],
   ] },
   { id: 'b1-rm-planen', de: 'Gemeinsam planen', title: { bn: 'একসাথে পরিকল্পনা', en: 'Planning together' }, phrases: [
@@ -30,7 +30,7 @@ export default [
     ['Ich schreibe Ihnen, weil …', 'I am writing to you because …', 'আমি আপনাকে লিখছি কারণ …'],
     ['Ich möchte mich über … beschweren.', 'I would like to complain about …', 'আমি … সম্পর্কে অভিযোগ জানাতে চাই।'],
     ['Ich hätte gern Informationen über …', 'I would like information about …', '… সম্পর্কে তথ্য পেতে চাই।'],
-    ['Könnten Sie mir bitte mitteilen, ob …?', 'Could you please let me know whether …?', 'আমাকে জানাবেন কি যে …?'],
+    ['Könnten Sie mir bitte mitteilen, ob …?', 'Could you please let me know whether …?', '… কি না, আমাকে একটু জানাবেন?'],
     ['Ich bitte Sie, … / Ich würde Sie bitten, …', 'I ask you to … / I would ask you to …', 'আমি আপনাকে অনুরোধ করছি …'],
     ['Ich freue mich auf Ihre baldige Antwort.', 'I look forward to your prompt reply.', 'আপনার দ্রুত উত্তরের অপেক্ষায় থাকলাম।'],
     ['Mit freundlichen Grüßen', 'Kind regards / Yours sincerely', 'বিনীত'],
