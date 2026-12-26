@@ -1,7 +1,7 @@
 // The mistake notebook and the rule book.
 import { t, lang } from '../i18n.js';
 import { esc, md, say, notFound } from '../ui.js';
-import RULES from '../../data/rules.js';
+import { SECTIONS } from '../../data/rules.js';
 import { store } from '../store.js';
 import { wordById } from '../../data/words/index.js';
 import { mistakes, openMistakes, forget } from '../game/mistakes.js';
@@ -43,7 +43,8 @@ export function viewMistakes() {
 }
 
 export const viewRules = () => `<section class="fade-in"><div class="why-top"><h1>${t('rules')}</h1>${langSwitch()}</div><p class="muted">${t('rules_sub')}</p>
-  <div class="list">${RULES.map((r) => `<a class="card row" href="#/rules/${r.id}"><div class="grow"><div class="title">${esc(inWhyLang(r.title))}</div><div class="sub">${line(r)}</div></div><span class="chev">›</span></a>`).join('')}</div></section>`;
+  ${SECTIONS.map((s) => `<div class="section-title"><h2>${esc(inWhyLang(s.title))}</h2></div>
+  <div class="list">${s.ids.map(ruleById).map((r) => `<a class="card row" href="#/rules/${r.id}"><div class="grow"><div class="title">${esc(inWhyLang(r.title))}</div><div class="sub">${line(r)}</div></div><span class="chev">›</span></a>`).join('')}</div>`).join('')}</section>`;
 
 export function viewRule(id) {
   const r = ruleById(id); if (!r) return notFound();

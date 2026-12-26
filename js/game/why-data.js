@@ -36,10 +36,10 @@ export function checkOrder(de, got) {
 
 // Which rules a mistake can come from, by the kind of mistake.
 const GROUPS = {
-  verb: ['inv', 'jn', 'wfrage', 'imp', 'v2', 'pos0'],
-  end: ['modal', 'perfekt', 'trenn', 'neben', 'indirekt', 'umzu', 'zuinf', 'konj2'],
+  verb: ['nebenvor', 'deshalb', 'jedesto', 'inv', 'jn', 'wfrage', 'imp', 'v2', 'pos0', 'denn'],
+  end: ['modal', 'perfekt', 'trenn', 'neben', 'indirekt', 'umzu', 'zuinf', 'konj2', 'nebenvor', 'obwohl', 'indem', 'jedesto', 'sodass', 'ohnezu', 'relativ', 'brauchen', 'lassen', 'futur', 'passiv', 'plusquam', 'irreal'],
   middle: ['pron', 'reflex', 'datakk', 'nicht', 'neu', 'tekamolo'],
-  form: ['akk', 'dativ', 'datakk', 'kasus', 'wechsel', 'verbprep', 'reflex', 'nomenadj', 'irgend', 'nicht'],
+  form: ['akk', 'dativ', 'datakk', 'kasus', 'wechsel', 'verbprep', 'reflex', 'nomenadj', 'irgend', 'nicht', 'komp', 'adj', 'partizip', 'genitiv', 'ndekl', 'dawo', 'praet', 'relativ', 'irreal'],
 };
 const pick = (entry, group) => entry.rules.find((r) => GROUPS[group].includes(r)) || entry.rules[0];
 const clean = (text) => text.replace(/^[–/]\s/, '').replace(/[.,!?;:]+$/, '');

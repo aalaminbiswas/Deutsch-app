@@ -12,10 +12,52 @@ import smalltalk from './b1/01-smalltalk.js';
 import verbenAlltag from './b1/02-verben-alltag.js';
 import telefon from './b1/03-telefon.js';
 import einladung from './b1/04-einladung.js';
+import arzt from './b1/05-arzt.js';
+import unterwegs from './b1/06-unterwegs.js';
+import geld from './b1/07-geld.js';
+import buero from './b1/08-buero.js';
+import familie from './b1/09-familie.js';
+import freizeit from './b1/10-freizeit.js';
+import wohnen from './b1/11-wohnen.js';
+import reparatur from './b1/12-reparatur.js';
+import behoerden from './b1/13-behoerden.js';
+import gefuehle from './b1/14-gefuehle.js';
+import gefuehle2 from './b1/15-gefuehle2.js';
+import charakter from './b1/16-charakter.js';
+import meinung from './b1/17-meinung.js';
+import konnektoren from './b1/18-konnektoren.js';
+import verbenPraep from './b1/19-verben-praep.js';
+import gesundheit from './b1/20-gesundheit.js';
+import beruf from './b1/21-beruf.js';
+import reisen from './b1/22-reisen.js';
+import medien from './b1/23-medien.js';
+import umwelt from './b1/24-umwelt.js';
+import gesellschaft from './b1/25-gesellschaft.js';
 
 export default {
   'b1-v-smalltalk': smalltalk,
   'b1-v-verben-alltag': verbenAlltag,
   'b1-v-telefon': telefon,
   'b1-v-einladung': einladung,
+  'b1-v-arzt': arzt,
+  'b1-v-unterwegs': unterwegs,
+  'b1-v-geld': geld,
+  'b1-v-buero': buero,
+  'b1-v-familie': familie,
+  'b1-v-freizeit': freizeit,
+  'b1-v-wohnen': wohnen,
+  'b1-v-reparatur': reparatur,
+  'b1-v-behoerden': behoerden,
+  'b1-v-gefuehle': gefuehle,
+  'b1-v-gefuehle2': gefuehle2,
+  'b1-v-charakter': charakter,
+  'b1-v-meinung': meinung,
+  'b1-v-konnektoren': konnektoren,
+  'b1-v-verben-praep': verbenPraep,
+  'b1-v-gesundheit': gesundheit,
+  'b1-v-beruf': beruf,
+  'b1-v-reisen': reisen,
+  'b1-v-medien': medien,
+  'b1-v-umwelt': umwelt,
+  'b1-v-gesellschaft': gesellschaft,
 };
