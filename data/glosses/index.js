@@ -47,6 +47,9 @@ import sideKochduell from './side/b1-03-kochduell.js';
 import sideKrimidinner from './side/b1-04-krimidinner.js';
 import sidePatient from './side/b1-05-patient.js';
 import sidePanne from './side/b1-06-panne.js';
+import sideHochzeit from './side/b1-07-hochzeit.js';
+import sideSchrank from './side/b1-08-schrank.js';
+import sidePraktikant from './side/b1-09-praktikant.js';
 import a2Familie from './a2/01-familie.js';
 import a2Essen from './a2/02-essen.js';
 import a2Alltag from './a2/03-alltag.js';
@@ -120,6 +123,9 @@ export default {
   'b1-s-krimidinner': sideKrimidinner,
   'b1-s-patient': sidePatient,
   'b1-s-panne': sidePanne,
+  'b1-s-hochzeit': sideHochzeit,
+  'b1-s-schrank': sideSchrank,
+  'b1-s-praktikant': sidePraktikant,
   'a2-v-familie': a2Familie,
   'a2-v-essen': a2Essen,
   'a2-v-alltag': a2Alltag,
