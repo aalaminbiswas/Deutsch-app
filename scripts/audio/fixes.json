@@ -21,7 +21,8 @@
     "take": 2
   },
   "scharf": {
-    "take": 2
+    "take": 3,
+    "say": "Scharf!"
   },
   "genervt": {
     "take": 2
@@ -32,5 +33,17 @@
   "der/die Vorgesetzte": {
     "take": 2,
     "say": "der oder die Vorgesetzte"
+  },
+  "kommen": {
+    "take": 2,
+    "say": "Kommen."
+  },
+  "teuer": {
+    "take": 2,
+    "say": "Teuer!"
+  },
+  "je … desto": {
+    "take": 2,
+    "say": "Je, desto."
   }
 }
