@@ -1,0 +1,15 @@
+export default {
+  '[der] leere stuhl': 'the',
+  '[zieht] seine jacke gar nicht erst [aus]': 'ausziehen = takes off',
+  'gar nicht erst': 'not even',
+  'lass stecken': "don't bother",
+  '[nimmt] sie [mit] nach hause': 'mitnehmen = takes along',
+  'wohin mit sich': 'what to do with himself',
+  'zwischen allen stühlen': 'caught in the middle',
+  'setzt sich durch': 'sich durchsetzen = gets his way',
+  'hast was gut bei mir': 'I owe you one',
+  'die hölle los': 'all hell will break loose',
+  '[von] meinem ersten freien tag [an]': 'from … on',
+  'selbstständig gemacht': 'started my own business',
+  'an den [anderen]': 'other',
+};

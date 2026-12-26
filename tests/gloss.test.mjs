@@ -40,6 +40,11 @@ test('the sentence decides the meaning', () => {
   assert.equal(meaning('Sie setzen sich in die Küche.', two, 'Sie'), 'Sie = they');
   assert.equal(meaning('Können Sie das bitte buchstabieren?', three, 'Sie'), 'Sie = you (polite)');
   // Rules of the program, in any unit
+  assert.equal(meaning('Das Zimmer wird heute gebucht.', one, 'wird'), 'werden = is (being)');
+  assert.equal(meaning('Bernd wird dich lieben.', one, 'wird'), 'werden = will');
+  assert.equal(meaning('Er tut so, als hätte er Zeit.', one, 'als'), 'als = as if');
+  assert.equal(meaning('Der Knopf, mit dem man den Ton einschaltet.', one, 'dem'), 'dem = which, whom');
+  assert.equal(meaning('Bis zum 31. August ist noch Zeit.', one, 'August'), 'der August = August');
   assert.equal(meaning('Um neun kommt Aylin zurück.', one, 'zurück'), 'zurückkommen = to come back');
   assert.equal(meaning('Rafi setzt sich auf das Sofa.', one, 'sich'), 'sich setzen = to sit down');
   assert.equal(meaning('Rafi steckt die Karte hinein und tippt seine PIN ein.', one, 'ein'), 'eintippen = to type in');
@@ -50,7 +55,7 @@ test('the sentence decides the meaning', () => {
 });
 
 // Guessed from the whole scene; the word itself is not in the sentence shown.
-const NOT_IN_SENTENCE = ['die Ratenzahlung', 'die Wartenummer'];
+const NOT_IN_SENTENCE = ['die Ratenzahlung', 'die Wartenummer', 'Daumen drücken', 'umziehen / der Umzug', 'die Folgen abschätzen', 'der Widerspruch'];
 test('a word that is being asked for stays locked', () => {
   for (const id of Object.keys(UNITS)) {
     useGlosses(id);
