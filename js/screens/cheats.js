@@ -44,14 +44,17 @@ export function storyLines(find) {
 const topicLink = (id) => { const lv = LEVELS.find((l) => l.data.grammar.some((g) => g.id === id)); const g = lv?.data.grammar.find((x) => x.id === id); return g && [`#/level/${lv.id}/grammar/${id}`, g.de, `${lv.name} · ${t('grammar')}`]; };
 const ruleLink = (id) => { const r = ruleById(id); return r && [`#/rules/${id}`, X(r.title), t('rules')]; };
 
+// Only levels that have sheets are shown.
+export const cheatLevels = () => ['a1', 'a2', 'b1', 'b2'].filter((l) => CHEATS.some((c) => c.lvl === l));
+
 export function viewCheats() {
-  const lid = store.get().settings.cheatLevel;
+  const levels = cheatLevels(); const saved = store.get().settings.cheatLevel;
+  const lid = levels.includes(saved) ? saved : levels[0];
   const list = CHEATS.filter((c) => c.lvl === lid);
   const card = (c) => { const q = store.get().quiz[c.id]; return `<a class="card row" href="#/cheats/${c.id}"><div class="grow"><div class="title" lang="de">${esc(c.de)}</div><div class="sub">${esc(X(c.title))}</div></div>${q ? `<span class="chip ${q.best === q.max ? 'fact-ok' : ''}">${q.best}/${q.max}</span>` : ''}<span class="chev">›</span></a>`; };
-  return `<section class="fade-in"><div class="why-top"><h1>${t('cheats')}</h1>${langSwitch()}</div><p class="muted">${t('cheats_sub')}</p>
-    <div class="seg lvl-seg">${['a1', 'a2', 'b1', 'b2'].map((l) => `<button data-cheat-level="${l}" class="${l === lid ? 'on' : ''}">${l.toUpperCase()}</button>`).join('')}</div>
-    ${list.length ? Object.entries(GROUPS).map(([id, title]) => { const own = list.filter((c) => c.group === id); return own.length ? `<div class="section-title"><h2>${esc(X(title))}</h2></div><div class="list">${own.map(card).join('')}</div>` : ''; }).join('')
-    : `<div class="card empty" style="margin-top:14px"><div class="big">📋</div>${t('cheats_coming')}</div>`}</section>`;
+  return `<section class="fade-in"><div class="why-top"><h1>${t('cheats')} <span class="chip cheat-lvl">${lid.toUpperCase()}</span></h1>${langSwitch()}</div><p class="muted">${t('cheats_sub')}</p>
+    ${levels.length > 1 ? `<div class="seg lvl-seg">${levels.map((l) => `<button data-cheat-level="${l}" class="${l === lid ? 'on' : ''}">${l.toUpperCase()}</button>`).join('')}</div>` : ''}
+    ${Object.entries(GROUPS).map(([id, title]) => { const own = list.filter((c) => c.group === id); return own.length ? `<div class="section-title"><h2>${esc(X(title))}</h2></div><div class="list">${own.map(card).join('')}</div>` : ''; }).join('')}</section>`;
 }
 
 const questions = (c) => c.quiz.map((q) => ({ ...q, explain: X(q.explain), row: q.options.every((o) => o.length <= 11) }));

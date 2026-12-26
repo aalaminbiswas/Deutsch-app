@@ -152,7 +152,6 @@ const S = {
   settings_short: { bn: 'ভাষা, সময়, ব্যাকআপ', en: 'Language, time, backup' },
   cheats: { bn: 'চিট শিট', en: 'Cheat sheets' },
   cheats_sub: { bn: 'এক পাতায় এক বিষয়: ছক, উদাহরণ আর মনে রাখার কৌশল', en: 'One topic on one page: table, examples and a memory tip' },
-  cheats_coming: { bn: 'এই লেভেলের চিট শিট তৈরি হচ্ছে', en: 'The sheets for this level are on their way' },
   // learning path
   unit: { bn: 'ইউনিট', en: 'Unit' },
   start: { bn: 'শুরু', en: 'Start' },
