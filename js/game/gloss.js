@@ -10,18 +10,22 @@ export const useGlosses = (unitId) => { unit = unitId && hasGlosses(unitId) ? un
 export const glossesOn = () => unit !== null;
 
 // The longer words of an entry such as "Bescheid sagen / geben"; short ones say too little about it.
-const keyWords = (entry) => split(entry).map((w) => w.word.toLowerCase()).filter((w) => w.length > 4);
+const keyWords = (entry) => [
+  ...split(entry).map((w) => w.word.toLowerCase()).filter((w) => w.length > 4),
+  ...(entry.includes(' / ') ? entry.split(' / ').filter((x) => !x.includes(' ')).map((x) => x.toLowerCase()) : []), // 'geil / super / mega'
+];
 
 // German text as HTML in which every word with a meaning can be tapped.
 // `secret` lists words that are being asked for: they show no meaning until unlock() is called.
 export function glossed(text, secret = []) {
   if (!unit) return esc(text);
-  const hidden = new Set(secret.flatMap((x) => [bare(x).toLowerCase(), ...keyWords(x)]));
+  const hidden = new Set(secret.map((x) => x.split(' + ')[0]).flatMap((x) => [bare(x).toLowerCase(), ...keyWords(x)])); // 'laut + Dat.'
+  const ends = [...hidden].filter((x) => x.length > 5 && !x.includes(' ')); // 'Vollnarkose' gives away 'Narkose'
   let html = ''; let at = 0;
   for (const w of glossesOf(text, unit)) {
     html += esc(text.slice(at, w.at));
     const word = w.text.toLowerCase(); // 'erneuerbare' also belongs to 'erneuerbar'
-    const locked = w.en && [bare(w.base).toLowerCase(), word, word.replace(/e[nrsm]?$/, ''), ...keyWords(w.base)].some((x) => hidden.has(x));
+    const locked = w.en && [bare(w.base).toLowerCase(), word, word.replace(/e[nrsm]?$/, ''), ...keyWords(w.base)].some((x) => hidden.has(x) || ends.some((e) => x.endsWith(e)));
     html += w.en ? `<span class="gw" data-group="${w.group}" data-base="${esc(w.base)}" data-en="${esc(w.en)}"${locked ? ' data-locked' : ''}>${esc(w.text)}</span>` : esc(w.text);
     at = w.end;
   }

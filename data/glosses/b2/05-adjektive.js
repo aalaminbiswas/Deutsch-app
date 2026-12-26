@@ -1,0 +1,17 @@
+export default {
+  'heute [wird] er': 'werden = is (being)',
+  'liegen … daneben': 'danebenliegen = are wrong',
+  '[dabei] arbeitet': 'even though',
+  'nur so ein': 'just a',
+  '[zieht] eine geschäftsfrau aus hamburg [ein]': 'einziehen = moves in',
+  'als erstes': 'first (of all)',
+  '[richten] je ein zimmer [ein]': 'einrichten = furnish',
+  '[gibt] er [zu]': 'zugeben = admits',
+  '[hängt] das bild mit dem segelboot [ab]': 'abhängen = takes down',
+  'bist [dabei]': 'in, joining us',
+  'ihnen [dabei]': 'with it',
+  'nicht so deins': 'not your thing',
+  'nicht so meins': 'not my thing',
+  'schon mal vorteilhaft': 'an advantage, for a start',
+  'ich halte den preis [für]': '(consider) to be',
+};

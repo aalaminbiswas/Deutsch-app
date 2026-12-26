@@ -5,7 +5,7 @@
 //                (at most 5 words); verbs.js, nouns.js and adjectives.js: by basic form, see the top of each file
 //   separable.js verbs in several parts ('ruft … an', 'freut sich'); the program finds the parts itself
 //   phrases.js   idioms that mean the same in every unit
-//   b1/01-….js   meanings that depend on the sentence, for one unit: idioms, separable verbs, words with
+//   a2/, b1/, b2/ meanings that depend on the sentence, for one unit: idioms, separable verbs, words with
 //                several meanings. They come before everything else, and the first one that fits is used:
 //     'na klar': 'of course'                   words that belong together
 //     'rufe … an': 'anrufen = call'            … stands for any words up to the next punctuation mark
@@ -14,7 +14,7 @@
 //     A small letter also fits a capital one, a capital letter only itself ('Sie' is not 'sie').
 //   names.js      names and sounds that need no meaning
 // What sie, ihr, der, zu, nach … mean in a sentence is worked out in js/game/gloss-lookup.js.
-// To add a unit: a file in b1/ (it may start empty), a line here, then run the test. "every word of the glossed units has a meaning" lists what is missing.
+// To add a unit: a file in its level's folder (it may start empty), a line here, then run the test. "every word of the glossed units has a meaning" lists what is missing.
 import phrases from './phrases.js';
 import smalltalk from './b1/01-smalltalk.js';
 import verbenAlltag from './b1/02-verben-alltag.js';
@@ -41,6 +41,41 @@ import reisen from './b1/22-reisen.js';
 import medien from './b1/23-medien.js';
 import umwelt from './b1/24-umwelt.js';
 import gesellschaft from './b1/25-gesellschaft.js';
+import a2Familie from './a2/01-familie.js';
+import a2Essen from './a2/02-essen.js';
+import a2Alltag from './a2/03-alltag.js';
+import a2Einkaufen from './a2/04-einkaufen.js';
+import a2Wohnen from './a2/05-wohnen.js';
+import a2Freizeit from './a2/06-freizeit.js';
+import a2Gesundheit from './a2/07-gesundheit.js';
+import a2Reisen from './a2/08-reisen.js';
+import a2Wetter from './a2/09-wetter.js';
+import a2Arbeit from './a2/10-arbeit.js';
+import b2Umgangssprache from './b2/01-umgangssprache.js';
+import b2Redewendungen from './b2/02-redewendungen.js';
+import b2Beziehungen from './b2/03-beziehungen.js';
+import b2Verben from './b2/04-verben.js';
+import b2Adjektive from './b2/05-adjektive.js';
+import b2Konnektoren from './b2/06-konnektoren.js';
+import b2Meeting from './b2/07-meeting.js';
+import b2Technik from './b2/08-technik.js';
+import b2Wohnen from './b2/09-wohnen.js';
+import b2Mobilitaet from './b2/10-mobilitaet.js';
+import b2Arbeitswelt from './b2/11-arbeitswelt.js';
+import b2VerbenPraep from './b2/12-verben-praep.js';
+import b2Abstrakt from './b2/13-abstrakt.js';
+import b2Persoenlichkeit from './b2/14-persoenlichkeit.js';
+import b2Kultur from './b2/15-kultur.js';
+import b2Bildung from './b2/16-bildung.js';
+import b2Medizin from './b2/17-medizin.js';
+import b2Gesundheit from './b2/18-gesundheit.js';
+import b2Nvv from './b2/19-nvv.js';
+import b2Nachrichten from './b2/20-nachrichten.js';
+import b2Medien from './b2/21-medien.js';
+import b2Wirtschaft from './b2/22-wirtschaft.js';
+import b2Recht from './b2/23-recht.js';
+import b2Umwelt from './b2/24-umwelt.js';
+import b2Gesellschaft from './b2/25-gesellschaft.js';
 
 export { default as WORDS, ADJECTIVES, INFINITIVES } from './words/index.js';
 export { default as SEPARABLE, PREFIXES } from './separable.js';
@@ -73,4 +108,39 @@ export default {
   'b1-v-medien': medien,
   'b1-v-umwelt': umwelt,
   'b1-v-gesellschaft': gesellschaft,
+  'a2-v-familie': a2Familie,
+  'a2-v-essen': a2Essen,
+  'a2-v-alltag': a2Alltag,
+  'a2-v-einkaufen': a2Einkaufen,
+  'a2-v-wohnen': a2Wohnen,
+  'a2-v-freizeit': a2Freizeit,
+  'a2-v-gesundheit': a2Gesundheit,
+  'a2-v-reisen': a2Reisen,
+  'a2-v-wetter': a2Wetter,
+  'a2-v-arbeit': a2Arbeit,
+  'b2-v-umgangssprache': b2Umgangssprache,
+  'b2-v-redewendungen': b2Redewendungen,
+  'b2-v-beziehungen': b2Beziehungen,
+  'b2-v-verben': b2Verben,
+  'b2-v-adjektive': b2Adjektive,
+  'b2-v-konnektoren': b2Konnektoren,
+  'b2-v-meeting': b2Meeting,
+  'b2-v-technik': b2Technik,
+  'b2-v-wohnen': b2Wohnen,
+  'b2-v-mobilitaet': b2Mobilitaet,
+  'b2-v-arbeitswelt': b2Arbeitswelt,
+  'b2-v-verben-praep': b2VerbenPraep,
+  'b2-v-abstrakt': b2Abstrakt,
+  'b2-v-persoenlichkeit': b2Persoenlichkeit,
+  'b2-v-kultur': b2Kultur,
+  'b2-v-bildung': b2Bildung,
+  'b2-v-medizin': b2Medizin,
+  'b2-v-gesundheit': b2Gesundheit,
+  'b2-v-nvv': b2Nvv,
+  'b2-v-nachrichten': b2Nachrichten,
+  'b2-v-medien': b2Medien,
+  'b2-v-wirtschaft': b2Wirtschaft,
+  'b2-v-recht': b2Recht,
+  'b2-v-umwelt': b2Umwelt,
+  'b2-v-gesellschaft': b2Gesellschaft,
 };
