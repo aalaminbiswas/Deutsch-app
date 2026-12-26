@@ -1,4 +1,4 @@
-// B1 side story "Toms Abkürzung". Format: data/why/index.js
+// B1 side story "Panne & Berge" (Tom's shortcut). Format: data/why/index.js
 export default [
   ['1q Wo | v ist | l hier | s die nächste Tankstelle?', 'wfrage adj', 'Wo ist die nächste Tankstelle hier?'],
   ['v Sind | s wir | t jetzt | p in Gefahr?', 'jn'],

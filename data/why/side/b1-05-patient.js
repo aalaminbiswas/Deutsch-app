@@ -1,4 +1,4 @@
-// B1 side story "Der schlimmste Patient der Welt". Format: data/why/index.js
+// B1 side story "Körper & Patienten" (The worst patient in the world). Format: data/why/index.js
 export default [
   ['1d Mir | v tut | s der ganze Körper | e weh.', 'trenn dativ inv', 'Der ganze Körper tut mir weh.'],
   ['v Brauche | s ich | o ein starkes Schmerzmittel?', 'jn adj akk'],

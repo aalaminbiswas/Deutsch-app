@@ -1,4 +1,4 @@
-// B1 side story "Die Leiche, die niesen musste". Format: data/why/index.js
+// B1 side story "Theater & Fantasie" (The corpse that sneezed). Format: data/why/index.js
 export default [
   ['v Kannst | s du | d mir | o den Text | e vorlesen?', 'modal trenn datakk'],
   ['1s Ich | v habe | o meinen Text | e vergessen.', 'perfekt akk', 'Meinen Text habe ich vergessen.'],
