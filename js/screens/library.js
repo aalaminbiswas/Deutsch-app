@@ -11,6 +11,7 @@ import { esc, md, say, bar, artClass, plainWord, table, toast, notFound, speedBt
 import { quizHTML, bindQuiz } from './quiz.js';
 import { bindTalk, talkHTML } from '../game/speaking.js';
 import { factsHTML, checklistHTML, bindChecklists, checklistOf, countWords } from '../selfcheck.js';
+import { startButton, runReview } from './write-check.js';
 import { hasPassed } from '../big-test.js';
 import { scoreExam, passed as examPassed } from '../exam-score.js';
 import { badge, testCard, selfCard, selfScore } from './big-test.js';
@@ -135,7 +136,7 @@ export function viewItem(lid, sec, iid) {
       <h2>Aufgabe</h2><div class="card"><div class="de task">${esc(it.task)}</div></div>
       ${it.tips ? `<div class="tip" style="margin-top:12px">💡 ${esc(L(it.tips))}</div>` : ''}
       <h2>${t('practice')}</h2><textarea class="input" placeholder="${t(it.type === 'speak' ? 'your_notes' : 'your_text')}" data-draft="${esc(it.id)}">${esc(localStorage.getItem('draft:' + it.id) || '')}</textarea>
-      ${it.type === 'speak' ? talkHTML() : `<div class="chips" data-facts>${factsHTML(localStorage.getItem('draft:' + it.id) || '', factsFor(it))}</div>`}
+      ${it.type === 'speak' ? talkHTML() : `<div class="chips" data-facts>${factsHTML(localStorage.getItem('draft:' + it.id) || '', factsFor(it))}</div><div class="text-check" data-review>${startButton(localStorage.getItem('draft:' + it.id) || '')}</div>`}
       <h2>${t('model_answer')}</h2><details class="card"><summary><b>${t('show_answer')}</b></summary><div class="text-block" style="margin-top:10px">${esc(it.model)}</div><div class="btn-row">${ttsAvailable() ? `<button class="btn ghost" data-say="${esc(it.model)}">🔊 ${t('play')}</button>` : ''}</div></details>${checklistHTML(it.check, it.id)}${selfCard(it)}`;
   } else if (sec === 'redemittel') {
     body = `<div class="card">${it.phrases.map((p) => `<div class="ex-line">${say(p[0].replace(/…/g, ''))}<div><div class="de">${esc(p[0])}</div><div class="tr">${esc(lang() === 'bn' ? p[2] : p[1])}</div></div></div>`).join('')}</div>`;
@@ -152,6 +153,12 @@ export function bindItem(root, [, lid, sec, iid], render) {
   const draft = root.querySelector('[data-draft]'); if (draft) draft.oninput = () => {
     localStorage.setItem('draft:' + it.id, draft.value);
     const facts = root.querySelector('[data-facts]'); if (facts) facts.innerHTML = factsHTML(draft.value, factsFor(it));
+    const start = root.querySelector('[data-review-start]'); if (start) start.disabled = !draft.value.trim();
+  };
+  const review = root.querySelector('[data-review]');
+  if (review) review.querySelector('[data-review-start]').onclick = () => {
+    draft.readOnly = true; // the text is corrected in the steps
+    runReview(review, { task: { task: it.task, kind: it.check }, text: draft.value, save: (text) => { draft.value = text; draft.dispatchEvent(new Event('input')); }, done: () => { draft.readOnly = false; } });
   };
   bindTalk(root);
   let ticked = 0;

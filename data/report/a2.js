@@ -24,7 +24,7 @@ export default {
   marks: list([
     ['Lesen', [55, 65], [56, 66]],
     ['Hören', [55, 65], [55, 65]],
-    ['Schreiben', [50, 65], [55, 68]],
+    ['Schreiben', [53, 67], [55, 68]],
     ['Sprechen', [55, 70], [55, 70]],
   ], mark),
   examNotes: list([
@@ -35,11 +35,11 @@ export default {
     ['একজনের সাথে সহজ আলাপ', 'Simple talk with one person', 68, 70, 'মতামত আর কারণ বলা', 'giving opinions and reasons'],
     ['ডাক্তার', 'Doctor', 62, 64, 'ডাক্তারের পরামর্শ বোঝা', "understanding the doctor's advice"],
     ['ট্রেন, পথ', 'Trains, directions', 65, 67, 'হঠাৎ বদলের ঘোষণা', 'announcements of sudden changes'],
-    ['ছোট মেসেজ আর ফর্ম', 'Short messages and forms', 58, 62, 'অফিসের চিঠি', 'official letters'],
+    ['ছোট মেসেজ আর ফর্ম', 'Short messages and forms', 60, 62, 'অফিসের চিঠি', 'official letters'],
     ['ফোনে কথা', 'On the phone', 50, 51, 'দ্রুত কথা, নাম আর নম্বর', 'fast speech, names and numbers'],
   ], situation),
   gaps: list([
-    ['doing', 'লেখার পর ধাপে ধাপে নিজে যাচাই', 'Step-by-step self-check after writing'],
+    ['planned', 'রঙিন ফ্ল্যাশকার্ড আর ছোট ছোট শব্দের খেলা', 'Colourful flashcards and small word games'],
     ['open', 'আরও শব্দ: A2 তে এখন মাত্র ১৮০টা শেখানো হয়, পরীক্ষায় প্রায় ১৩০০ শব্দ ধরা হয় (A1 সহ)', 'More words: A2 teaches only 180 now, while the exam expects about 1,300 (A1 included)'],
     ['open', 'কয়েকটা গ্রামার বিষয়, যেমন Possessivartikel, Zeitangaben (am, um, seit) আর indirekte Fragen', 'Some grammar topics, such as possessives, time phrases (am, um, seit) and indirect questions'],
     ['open', 'পুরো দৈর্ঘ্যের মক টেস্ট', 'Full-length practice exams'],

@@ -4,8 +4,8 @@ import { both, list, situation, gap, can, mark } from './shape.js';
 export default {
   basis: { words: 1162, grammar: 25, exams: 2, reading: 4, listening: 4 }, // see contentOf() in js/report.js
   exam: { now: 79, goal: 82 },
-  life: { now: 59, goal: 61 },
-  usable: { now: 62, goal: 65 },
+  life: { now: 60, goal: 61 },
+  usable: { now: 63, goal: 65 },
   grammarShare: 95, // percent of the exam syllabus
   // Words of the B1 exam lists that were compared with levels A2 and B1 of the app.
   vocabulary: { checked: 1757, met: 1698, taught: 947 },
@@ -33,7 +33,7 @@ export default {
     ['Sprachbausteine (telc)', [65, 75], [70, 80]],
     ['Lesen', [55, 65], [65, 75]],
     ['Hören', [58, 68], [65, 75]],
-    ['Schreiben', [45, 60], [50, 65]],
+    ['Schreiben', [48, 63], [50, 65]],
     ['Sprechen', [50, 65], [55, 70]],
   ], mark),
   examNotes: list([
@@ -47,13 +47,13 @@ export default {
     ['একজনের সাথে আড্ডা', 'Small talk with one person', 68, 69, 'ঠাট্টা, আঞ্চলিক কথা', 'jokes, dialect'],
     ['বাস ও ট্রেনের ঘোষণা', 'Bus and train announcements', 60, 61, 'খারাপ স্পিকার, হঠাৎ বদল', 'bad speakers, sudden changes'],
     ['কাজের জায়গা', 'At work', 58, 60, 'মিটিং, পেশার বিশেষ শব্দ', 'meetings, technical words'],
-    ['সরকারি অফিস', 'Offices and authorities', 53, 57, 'চিঠির ভাষা, নিয়মের শব্দ', 'the language of letters and rules'],
+    ['সরকারি অফিস', 'Offices and authorities', 55, 57, 'চিঠির ভাষা, নিয়মের শব্দ', 'the language of letters and rules'],
     ['ফোনে কথা', 'On the phone', 56, 57, 'মুখ দেখা যায় না, অন্যজন দ্রুত বলে', 'no face to see, fast speech'],
     ['কয়েকজনের দ্রুত আড্ডা', 'Fast talk in a group', 40, 41, 'একসাথে অনেকে বলে', 'many people talk at once'],
   ], situation),
   // state: 'doing' | 'planned' | 'open' (not decided) | 'you' (the app cannot do it)
   gaps: list([
-    ['doing', 'লেখার পর ধাপে ধাপে নিজে যাচাই', 'Step-by-step self-check after writing'],
+    ['planned', 'রঙিন ফ্ল্যাশকার্ড আর ছোট ছোট শব্দের খেলা', 'Colourful flashcards and small word games'],
     ['open', 'Goethe আর telc এর আরও পুরো মক টেস্ট', 'More full practice exams for Goethe and telc'],
     ['open', 'আরও লম্বা পড়া আর শোনার অনুশীলন', 'More long texts to read and listen to'],
     ['you', 'সপ্তাহে একবার কারও সাথে জার্মানে কথা, আর পরীক্ষার আগে ৫ থেকে ৬টা লেখা শিক্ষককে দেখানো', 'Speak German with someone once a week, and show 5 or 6 texts to a teacher before the exam'],

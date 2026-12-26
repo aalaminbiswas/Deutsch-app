@@ -19,6 +19,7 @@ export default {
   updated: '2026-12-26',
   levels: { a2, b1, b2 },
   log: [
+    ['2026-12-26', ['a2', 'b1', 'b2'], 'লেখার পর ধাপে ধাপে যাচাই: অ্যাপ সন্দেহের জায়গা দেখায়, তুমি নিজে ঠিক করো; গল্পের ছোট লেখাতেও ইঙ্গিত আসে', 'Step-by-step check after writing: the app points at doubtful places and you correct them; short texts in the stories get hints too'],
     ['2026-12-26', ['a2', 'b1', 'b2'], 'এই রিপোর্টে এখন তিনটা লেভেল আলাদা, রোজকার কথা আর পরীক্ষা পাশাপাশি', 'This report now shows all three levels, everyday life next to the exam'],
     ['2026-12-26', ['a2', 'b1', 'b2'], 'প্রতিটা ইউনিটে নতুন ধাপ "কানে শোনা": স্টেশন, ফোন বা ভিড়ের শব্দের মধ্যে কথা বোঝা, মুখের ছোট রূপ চেনা, Diktat; আর সব ভয়েসে গতি বদলানো যায়', 'A new listening step in every unit: conversations in noisy places, spoken short forms and Diktat; the speed of every recording can be changed'],
     ['2026-12-26', ['a2', 'b1', 'b2'], 'প্রতিটা ইউনিটে নতুন ধাপ "মুখে বলা": শুনে বলা, কথোপকথনে অংশ নেওয়া, নিজের কথা বলা; ফোন কতটুকু বুঝল দেখায়', 'A new speaking step in every unit: repeat, take part in a conversation, talk freely, and see what the phone understood'],

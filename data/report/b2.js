@@ -24,7 +24,7 @@ export default {
   marks: list([
     ['Lesen', [40, 52], [41, 53]],
     ['Hören', [42, 54], [42, 54]],
-    ['Schreiben', [35, 50], [40, 54]],
+    ['Schreiben', [38, 52], [40, 54]],
     ['Sprechen', [42, 56], [42, 56]],
   ], mark),
   examNotes: list([
@@ -35,12 +35,12 @@ export default {
     ['বন্ধুদের সাথে লম্বা আড্ডা', 'Long talks with friends', 62, 63, 'একসাথে অনেকে বলা, ঠাট্টা', 'many people at once, jokes'],
     ['সহকর্মী আর মিটিং', 'Colleagues and meetings', 54, 56, 'পেশার বিশেষ শব্দ', 'technical words'],
     ['ফোনে অভিযোগ আর দরাদরি', 'Complaints and negotiations on the phone', 50, 51, 'দ্রুত উত্তর দেওয়া', 'answering quickly'],
-    ['অফিস আর আইনের বিষয়', 'Offices and legal matters', 45, 48, 'চিঠির কঠিন ভাষা', 'the difficult language of letters'],
+    ['অফিস আর আইনের বিষয়', 'Offices and legal matters', 46, 48, 'চিঠির কঠিন ভাষা', 'the difficult language of letters'],
     ['মতামত নিয়ে তর্ক', 'Debates', 50, 52, 'সূক্ষ্ম পার্থক্য বোঝানো', 'fine differences'],
     ['টিভি, খবর, পডকাস্ট', 'TV, news, podcasts', 45, 48, 'স্বাভাবিক গতির লম্বা কথা', 'long speech at natural speed'],
   ], situation),
   gaps: list([
-    ['doing', 'লেখার পর ধাপে ধাপে নিজে যাচাই', 'Step-by-step self-check after writing'],
+    ['planned', 'রঙিন ফ্ল্যাশকার্ড আর ছোট ছোট শব্দের খেলা', 'Colourful flashcards and small word games'],
     ['open', 'অনেক বেশি শব্দ: B2 তে এখন ৪৫০টা শেখানো হয়, দরকার অন্তত কয়েক গুণ', 'Many more words: B2 teaches 450 now and needs several times as many'],
     ['open', 'কয়েকটা গ্রামার বিষয়, যেমন subjektive Modalverben (soll, will, dürfte), „als ob“ আর Wortbildung', 'Some grammar topics, such as modal verbs for guesses and claims (soll, will, dürfte), "als ob" and word formation'],
     ['open', 'লম্বা পড়া আর শোনা, আর পুরো দৈর্ঘ্যের মক টেস্ট', 'Long texts and recordings, and full-length practice exams'],
