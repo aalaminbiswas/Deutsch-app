@@ -7,6 +7,7 @@ import DIALOGS from '../data/dialogs/index.js';
 import STORIES from '../data/stories/index.js';
 import SCENES from '../data/scenes/index.js';
 import DRILLS from '../data/drills.js';
+import CHECKLISTS from '../data/checklists.js';
 import { WORDS } from '../data/words/index.js';
 let errors = 0; const ids = new Set();
 const err = (m) => { errors++; console.error('✗', m); };
@@ -25,7 +26,8 @@ for (const lv of LEVELS) {
     if (sec === 'listening' && !it.lines?.length) err(`${it.id}: no lines`);
     if (sec === 'writing' && (!it.task || !it.model)) err(`${it.id}: task/model`);
     if (sec === 'redemittel') it.phrases.forEach((p, i) => { if (p.length !== 3) err(`${it.id} phrase ${i}`); });
-    if (sec === 'exams') it.sections.forEach((s) => s.parts.forEach((p, pi) => { checkQs(`${it.id}/${s.id}/${pi}`, p.questions); if (!p.questions && !p.task) err(`${it.id}/${s.id}/${pi}: empty part`); }));
+    if (sec === 'exams') it.sections.forEach((s) => s.parts.forEach((p, pi) => { checkQs(`${it.id}/${s.id}/${pi}`, p.questions); if (!p.questions && !p.task) err(`${it.id}/${s.id}/${pi}: empty part`); if (p.check && !CHECKLISTS[p.check]) err(`${it.id}/${s.id}/${pi}: unknown check ${p.check}`); }));
+    if (it.check && !CHECKLISTS[it.check]) err(`${it.id}: unknown check ${it.check}`);
   }
 }
 const inf = new Set(); VERBS.forEach((v) => { if (inf.has(v.inf)) err(`dup verb ${v.inf}`); inf.add(v.inf); if (!v.en || !v.bn) err(`verb ${v.inf} meaning`); });

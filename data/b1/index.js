@@ -5,11 +5,13 @@ import vocabCore from './vocab.js';
 import vocabMore from './vocab-more.js';
 
 const grammar = [...grammarCore, ...grammarMore];
+const exams = [...examsFull, ...examsShort];
 const vocab = [...vocabCore, ...vocabMore];
 import reading from './reading.js';
 import listening from './listening.js';
 import writing from './writing.js';
 import redemittel from './redemittel.js';
-import exams from './exams.js';
+import examsShort from './exams.js';
+import examsFull from './exams-full.js';
 
 export default { grammar, vocab, reading, listening, writing, redemittel, exams };

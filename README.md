@@ -12,7 +12,7 @@ It works like a game: a path of 60 units, each finished by practising, ending in
 - **Learning path** for A2, B1 and B2: words, everyday conversation, grammar, then a challenge that opens the next unit
 - **Story lessons**: read, choose, write and speak your way through a scene (first in B1 unit 1, more to follow)
 - **Word trainer** with spaced repetition and your own words
-- **Library**: grammar, reading, listening, writing, verb tables and Goethe/telc practice exams
+- **Library**: grammar, reading, listening, writing, verb tables and Goethe/telc practice exams (B1 in full length, with self-check lists for writing and speaking)
 - **Natural German voices** for stories, conversations, words and exams
 - Free, works offline (audio is saved as you play it, or all at once in Settings), no account. Progress stays on the phone; voice recordings are never saved or sent.
 

@@ -1,96 +1,184 @@
-// Mock exams: intro, timed sections, result with explanations.
+// Practice exams: intro, timed sections, result with explanations.
+// A test in progress stays on the phone, so a call or a closed app does not lose an hour of work.
 import { store } from '../store.js';
 import { t, L } from '../i18n.js';
-import { speak } from '../tts.js';
+import { speak, stop } from '../tts.js';
 import { level } from '../../data/levels.js';
 import { esc, toast, notFound } from '../ui.js';
+import { scoreExam, total, passed } from '../exam-score.js';
+import { factsHTML, checklistHTML, bindChecklists } from '../selfcheck.js';
+import { discardRecording } from '../game/recorder.js';
+import { bindRecorder, recorderHTML } from '../game/scenes.js';
 
-let examState = null;
+// { id, lid, phase: 'run' | 'result', todo: [section numbers], at, left (ms), answers, texts, plays }
+let run = null;
+const keyOf = (id) => `draft:exam:${id}`; // "draft:" keys are part of the backup
+const keep = () => { if (run) localStorage.setItem(keyOf(run.id), JSON.stringify(run)); };
+const load = (id) => { try { return JSON.parse(localStorage.getItem(keyOf(id))); } catch { return null; } };
+const examOf = (lid, eid) => level(lid)?.data.exams.find((e) => e.id === eid);
+const points = (n) => String(Math.round(n * 10) / 10);
+const block = (text) => `<div class="text-block">${esc(text)}</div>`;
+const speaking = (section) => section.id === 'sprechen';
+
 export function viewExam(lid, eid) {
-  const lv = level(lid); const ex = lv && lv.data.exams.find((e) => e.id === eid);
+  const ex = examOf(lid, eid);
   if (!ex) return notFound();
-  if (!examState || examState.id !== eid) examState = { id: eid, lid, phase: 'intro', sec: 0, answers: {}, results: [] };
-  const st = examState;
-  if (st.phase === 'intro') {
-    return `<section class="fade-in"><div class="chips" style="margin-bottom:8px"><span class="chip ${ex.provider}">${ex.provider === 'goethe' ? 'Goethe-Institut' : 'telc'}</span><span class="chip">${lv.name}</span></div>
-      <h1>${esc(ex.de)}</h1>
-      <div class="list">${ex.sections.map((s) => `<div class="card row"><div class="num">${esc(s.name.slice(0, 2))}</div><div class="grow"><div class="title">${esc(s.name)}</div><div class="sub">${s.parts.length} Teile · ${s.minutes} ${t('minutes')}</div></div></div>`).join('')}</div>
-      <div class="btn-row"><button class="btn primary block" data-exam-start>${t('start_test')}</button></div></section>`;
-  }
-  if (st.phase === 'run') {
-    const s = ex.sections[st.sec];
-    return `<section class="fade-in">
-      <div class="timer" id="timer"><span>${esc(s.name)} · ${st.sec + 1}/${ex.sections.length}</span><span class="t" id="tleft">--:--</span></div>
-      ${s.parts.map((p, pi) => `<div style="margin-top:18px"><h2>${esc(p.title)}</h2><p class="muted">${esc(L(p.instr))}</p>
-        ${p.text ? `<div class="text-block">${esc(p.text)}</div>` : ''}
-        ${p.audio ? `<button class="btn ghost" data-exam-audio="${pi}">▶ ${t('play')}</button>` : ''}
-        ${p.task ? `<div class="card"><div class="de">${esc(p.task)}</div></div><textarea class="input" style="margin-top:10px" placeholder="${t('your_text')}"></textarea>` : ''}
-        ${(p.questions || []).map((q, qi) => `<div class="q" data-eq="${pi}-${qi}"><div class="qtext">${esc(q.q)}</div><div class="opts">${q.options.map((o, oi) => `<button class="opt ${st.answers[`${st.sec}-${pi}-${qi}`] === oi ? 'sel' : ''}" data-eo="${oi}">${esc(o)}</button>`).join('')}</div></div>`).join('')}
-      </div>`).join('')}
-      <div class="btn-row"><button class="btn primary block" data-exam-next>${st.sec < ex.sections.length - 1 ? t('next') + ' →' : t('finish')}</button></div></section>`;
-  }
-  // result
-  let score = 0, max = 0;
-  const rows = [];
-  ex.sections.forEach((s, si) => s.parts.forEach((p, pi) => (p.questions || []).forEach((q, qi) => {
-    max++; const a = st.answers[`${si}-${pi}-${qi}`]; const ok = a === q.answer; if (ok) score++;
-    rows.push(`<div class="card" style="margin-bottom:10px"><div class="chips"><span class="chip">${esc(s.name)} · ${esc(p.title)}</span></div>
-      <div class="qtext" style="margin-top:8px">${ok ? '✅' : '❌'} ${esc(q.q)}</div>
-      <div class="small">${ok ? '' : `${a != null ? `<s>${esc(q.options[a])}</s> → ` : ''}`}<b>${esc(q.options[q.answer])}</b></div>
-      ${q.explain ? `<div class="feedback">${esc(L(q.explain))}</div>` : ''}</div>`);
-  })));
-  const models = ex.sections.flatMap((s) => s.parts.filter((p) => p.model).map((p) => `<details class="card" style="margin-bottom:10px"><summary><b>${esc(s.name)} · ${esc(p.title)}</b> – ${t('model_answer')}</summary><div class="text-block" style="margin-top:10px">${esc(p.model)}</div></details>`));
-  const pct = max ? Math.round((score / max) * 100) : 0;
-  return `<section class="fade-in"><h1>${t('result')}</h1><div class="card" style="text-align:center">
-    <div class="score-ring" style="--p:${pct}"><span>${pct}%</span></div><b>${score} / ${max}</b><p class="muted">${pct >= 60 ? t('passed') : t('failed')}</p></div>
-    ${models.length ? `<h2>${t('model_answer')}</h2>${models.join('')}` : ''}
-    <h2>Lösungen</h2>${rows.join('')}
-    <div class="btn-row"><a class="btn ghost block" href="#/level/${lid}/exam">←</a></div></section>`;
+  if (run?.id !== eid) run = load(eid);
+  if (!run) return introHTML(ex, lid);
+  return run.phase === 'run' ? runHTML(ex) : resultHTML(ex);
 }
 
+function introHTML(ex, lid) {
+  const mins = ex.sections.reduce((n, s) => n + s.minutes, 0);
+  return `<section class="fade-in"><div class="chips" style="margin-bottom:8px"><span class="chip ${ex.provider}">${ex.provider === 'goethe' ? 'Goethe-Institut' : 'telc'}</span><span class="chip">${level(lid).name}</span></div>
+    <h1>${esc(ex.de)}</h1><p class="muted">${t(ex.full ? 'exam_full_info' : 'exam_part_info')}</p>
+    <div class="list">${ex.sections.map((s, i) => `<button class="card row" data-exam-start="${i}"><div class="num">${esc(s.name.slice(0, 2))}</div><div class="grow"><div class="title">${esc(s.name)}</div><div class="sub">${s.parts.length} Teile · ${s.minutes} ${t('minutes')}</div></div><span class="chev">›</span></button>`).join('')}</div>
+    <div class="btn-row"><button class="btn primary block" data-exam-start="all">${t('start_all')} · ${mins} ${t('minutes')}</button></div></section>`;
+}
+
+const playLabel = (part, key) => (part.plays ? `▶ ${t('play')} · ${Math.max(0, part.plays - (run.plays[key] || 0))}×` : `▶ ${t('play')}`);
+const playButton = (part, key) => `<button class="btn ghost" data-exam-audio="${key}" ${part.plays && (run.plays[key] || 0) >= part.plays ? 'disabled' : ''}>${playLabel(part, key)}</button>`;
+
+function questionHTML(part, q, key) {
+  return `${q.audio ? playButton(part, key) : ''}<div class="q" data-eq="${key}"><div class="qtext">${esc(q.q)}</div><div class="opts ${part.short ? `short ${q.options.some((o) => o.length > 2) ? 'wide' : ''}` : ''}">${q.options.map((o, i) => `<button class="opt ${run.answers[key] === i ? 'sel' : ''}" data-eo="${i}">${esc(o)}</button>`).join('')}</div></div>`;
+}
+function taskHTML(section, part, key) {
+  const text = run.texts[key] || '';
+  return `<div class="card"><div class="de task">${esc(part.task)}</div></div>
+    <textarea class="input" style="margin-top:10px" data-exam-text="${key}" placeholder="${t(speaking(section) ? 'your_notes' : 'your_text')}">${esc(text)}</textarea>
+    ${speaking(section) ? recorderHTML()
+    : `<div class="chips" data-facts="${key}">${factsHTML(text, { words: part.words })}</div>`}`;
+}
+function runHTML(ex) {
+  const si = run.todo[run.at]; const s = ex.sections[si];
+  return `<section class="fade-in">
+    <div class="timer" id="timer"><span>${esc(s.name)} · ${run.at + 1}/${run.todo.length}</span><span class="t" id="tleft">--:--</span></div>
+    ${s.parts.map((p, pi) => `<div style="margin-top:18px"><h2>${esc(p.title)}</h2><p class="muted">${esc(L(p.instr))}</p>
+      ${p.text ? block(p.text) : ''}${p.audio ? playButton(p, `${si}-${pi}`) : ''}
+      ${p.task ? taskHTML(s, p, `${si}-${pi}`) : ''}
+      ${(p.questions || []).map((q, qi) => questionHTML(p, q, `${si}-${pi}-${qi}`)).join('')}
+    </div>`).join('')}
+    <div class="btn-row"><button class="btn primary block" data-exam-next>${run.at < run.todo.length - 1 ? t('next') + ' →' : t('finish')}</button></div>
+    <div class="btn-row"><button class="btn ghost block" data-exam-reset>${t('exam_stop')}</button></div></section>`;
+}
+
+// ---------- result ----------
+function answersHTML(part, key) {
+  let right = 0;
+  const rows = part.questions.map((q, qi) => {
+    const a = run.answers[`${key}-${qi}`]; const ok = a === q.answer; if (ok) right++;
+    return `<div class="exam-answer"><div class="qtext">${ok ? '✅' : '❌'} ${esc(q.q)}</div>
+      <div class="small">${ok ? '' : `${a != null ? `<s>${esc(q.options[a])}</s> → ` : ''}`}<b>${esc(q.options[q.answer])}</b></div>
+      ${q.explain ? `<div class="feedback">${esc(L(q.explain))}</div>` : ''}</div>`;
+  }).join('');
+  const lines = [...(part.audio || []), ...part.questions.flatMap((q) => q.audio || [])];
+  const source = part.text ? block(part.text) : lines.length ? `<div class="text-block">${lines.map((l) => `<b>${esc(l.s)}:</b> ${esc(l.t)}`).join('\n')}</div>` : '';
+  return `<details class="card exam-part"><summary><b>${esc(part.title)}</b> <span class="chip">${right}/${part.questions.length}</span></summary>
+    ${source ? `<details><summary class="muted">${t(part.text ? 'show_text' : 'show_transcript')}</summary>${source}</details>` : ''}${rows}</details>`;
+}
+function ownTextHTML(section, part, key) {
+  const text = (run.texts[key] || '').trim();
+  return `<h3>${esc(part.title)}</h3>
+    ${text ? `<div class="card"><b>${t(speaking(section) ? 'my_notes' : 'my_text')}</b>${block(text)}${speaking(section) ? '' : `<div class="chips">${factsHTML(text, { words: part.words, kind: part.check })}</div>`}</div>` : ''}
+    <details class="card" style="margin:10px 0"><summary><b>${t('model_answer')}</b></summary>${block(part.model)}</details>${checklistHTML(part.check)}`;
+}
+function resultHTML(ex) {
+  const areas = scoreExam(ex, run.answers, run.todo); const { score, max } = total(areas);
+  const pct = max ? Math.round((score / max) * 100) : 0; const ok = passed(ex, areas);
+  const parts = (kind) => run.todo.flatMap((si) => ex.sections[si].parts.map((p, pi) => [ex.sections[si], p, `${si}-${pi}`])).filter(([, p]) => p[kind]);
+  const free = parts('task'); const asked = parts('questions');
+  return `<section class="fade-in exam-result"><h1>${t('result')}</h1>
+    ${areas.length ? `<div class="card" style="text-align:center"><div class="score-ring" style="--p:${pct}"><span>${pct}%</span></div>
+      <p class="muted">${ok ? t('passed') : t('failed')}</p>
+      ${areas.map((a) => `<div class="row exam-area"><span class="grow">${esc(a.name)}</span><span class="muted small">${a.right}/${a.count} ${t('right')}</span><b>${points(a.points)}/${a.max}</b></div>`).join('')}
+      <p class="muted small">${t(ex.provider === 'goethe' ? 'pass_goethe' : 'pass_telc')}</p></div>` : ''}
+    ${free.length ? `<h2>${t('compare_yourself')}</h2>${free.map(([s, p, key]) => ownTextHTML(s, p, key)).join('')}` : ''}
+    ${asked.length ? `<h2>Lösungen</h2><div class="list">${asked.map(([, p, key]) => answersHTML(p, key)).join('')}</div>` : ''}
+    <div class="btn-row"><button class="btn primary block" data-exam-reset>${t('exam_again')}</button></div>
+    <div class="btn-row"><a class="btn ghost block" href="#/level/${run.lid}/exam">←</a></div></section>`;
+}
+
+// ---------- running ----------
 let timerId = null;
-function startTimer(minutes, onEnd) {
+function startTimer(onEnd) {
   clearInterval(timerId);
-  const end = Date.now() + minutes * 60e3;
+  const mine = run; const end = Date.now() + run.left;
   const tick = () => {
-    const el = document.getElementById('tleft'); if (!el) { clearInterval(timerId); return; }
-    const left = Math.max(0, end - Date.now());
-    el.textContent = `${String(Math.floor(left / 60e3)).padStart(2, '0')}:${String(Math.floor((left % 60e3) / 1e3)).padStart(2, '0')}`;
+    const el = document.getElementById('tleft'); if (!el || run !== mine) { clearInterval(timerId); return; }
+    const left = Math.max(0, end - Date.now()); const sec = Math.floor(left / 1e3);
+    el.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     document.getElementById('timer').classList.toggle('low', left < 60e3);
+    run.left = left;
+    if (sec % 5 === 0) keep();
     if (!left) { clearInterval(timerId); onEnd(); }
   };
   tick(); timerId = setInterval(tick, 1000);
 }
+const leaveSection = () => { clearInterval(timerId); stop(); discardRecording(); };
 
-function nextExamSection(ex, render) {
-  clearInterval(timerId);
-  if (examState.sec < ex.sections.length - 1) { examState.sec++; render(); window.scrollTo(0, 0); return; }
-  examState.phase = 'result';
-  let score = 0, max = 0;
-  ex.sections.forEach((s, si) => s.parts.forEach((p, pi) => (p.questions || []).forEach((q, qi) => { max++; if (examState.answers[`${si}-${pi}-${qi}`] === q.answer) score++; })));
-  store.saveExam(ex.id, { score, max });
-  render(); window.scrollTo(0, 0);
+function nextSection(ex, render) {
+  leaveSection();
+  if (run.at < run.todo.length - 1) {
+    run.at++; run.left = ex.sections[run.todo[run.at]].minutes * 60e3;
+  } else {
+    run.phase = 'result';
+    const areas = scoreExam(ex, run.answers, run.todo);
+    if (areas.length) store.saveExam(ex.id, { ...total(areas), sections: areas });
+  }
+  keep(); render(); window.scrollTo(0, 0);
 }
 
-export function bindExam([, lid, eid], render) {
-  if (examState?.phase !== 'run') return;
-  const ex = level(lid).data.exams.find((e) => e.id === eid);
-  startTimer(ex.sections[examState.sec].minutes, () => { toast('⏱ Zeit ist um!'); nextExamSection(ex, render); });
+export function bindExam([, lid, eid], render, root = document) {
+  if (run?.id !== eid) return;
+  bindChecklists(root);
+  if (run.phase !== 'run') return;
+  const ex = examOf(lid, eid);
+  root.querySelectorAll('.recorder').forEach(bindRecorder);
+  root.querySelectorAll('[data-exam-text]').forEach((area) => {
+    const key = area.dataset.examText; const [si, pi] = key.split('-');
+    const facts = root.querySelector(`[data-facts="${key}"]`);
+    area.oninput = () => {
+      run.texts[key] = area.value; keep();
+      if (facts) facts.innerHTML = factsHTML(area.value, { words: ex.sections[si].parts[pi].words });
+    };
+  });
+  startTimer(() => { toast('⏱ Zeit ist um!'); nextSection(ex, render); });
 }
 export const stopTimer = () => clearInterval(timerId);
-export function leaveExam() { examState = null; }
+export function leaveExam() { if (run) { keep(); discardRecording(); } run = null; }
+
+function play(ex, button) {
+  const key = button.dataset.examAudio; const [si, pi, qi] = key.split('-');
+  const part = ex.sections[si].parts[pi]; const lines = qi === undefined ? part.audio : part.questions[qi].audio;
+  if (part.plays) { run.plays[key] = (run.plays[key] || 0) + 1; button.disabled = true; keep(); }
+  const mine = run;
+  speak(lines, { onend: () => {
+    if (run !== mine || !part.plays) return;
+    button.textContent = playLabel(part, key); button.disabled = run.plays[key] >= part.plays;
+  } });
+}
 
 export function clickExam(e, render) {
-  if (e.target.closest('[data-exam-start]')) { examState.phase = 'run'; render(); window.scrollTo(0, 0); return true; }
+  const [, lid, eid] = location.hash.slice(2).split('/'); const ex = examOf(lid, eid);
+  if (!ex) return false;
+  const start = e.target.closest('[data-exam-start]');
+  if (start) {
+    const todo = start.dataset.examStart === 'all' ? ex.sections.map((_, i) => i) : [+start.dataset.examStart];
+    run = { id: eid, lid, phase: 'run', todo, at: 0, left: ex.sections[todo[0]].minutes * 60e3, answers: {}, texts: {}, plays: {} };
+    keep(); render(); window.scrollTo(0, 0); return true;
+  }
+  if (e.target.closest('[data-exam-reset]')) {
+    if (run?.phase === 'run' && !confirm(t('exam_stop_sure'))) return true;
+    leaveSection(); run = null; localStorage.removeItem(keyOf(eid)); render(); window.scrollTo(0, 0); return true;
+  }
+  if (run?.phase !== 'run') return false;
   const option = e.target.closest('[data-eo]');
   if (option) {
-    const qEl = option.closest('[data-eq]'); qEl.querySelectorAll('.opt').forEach((x) => x.classList.remove('sel')); option.classList.add('sel');
-    examState.answers[`${examState.sec}-${qEl.dataset.eq}`] = +option.dataset.eo;
+    const qEl = option.closest('[data-eq]'); qEl.querySelectorAll('.opt').forEach((x) => x.classList.toggle('sel', x === option));
+    run.answers[qEl.dataset.eq] = +option.dataset.eo; keep();
     return true;
   }
-  const exam = () => level(examState.lid).data.exams.find((x) => x.id === examState.id);
-  const audio = e.target.closest('[data-exam-audio]');
-  if (audio) { speak(exam().sections[examState.sec].parts[+audio.dataset.examAudio].audio); return true; }
-  if (e.target.closest('[data-exam-next]')) { nextExamSection(exam(), render); return true; }
+  const audio = e.target.closest('[data-exam-audio]'); if (audio) { play(ex, audio); return true; }
+  if (e.target.closest('[data-exam-next]')) { nextSection(ex, render); return true; }
   return false;
 }

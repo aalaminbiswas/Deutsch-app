@@ -6,7 +6,7 @@ const I = (bn, en) => ({ bn, en });
 
 export default [
   {
-    id: 'b1-goethe-1', provider: 'goethe', de: 'Goethe-Zertifikat B1 · Modelltest 1',
+    id: 'b1-goethe-1', provider: 'goethe', de: 'Goethe-Zertifikat B1 · Kurztest',
     sections: [
       { id: 'lesen', name: 'Lesen', minutes: 65, parts: [
         { title: 'Teil 1 · Blog', instr: I('ব্লগটা পড়ো। বাক্যগুলো ঠিক না ভুল?', 'Read the blog. True or false?'),
@@ -99,7 +99,7 @@ export default [
     ],
   },
   {
-    id: 'b1-telc-1', provider: 'telc', de: 'telc Deutsch B1 (Zertifikat Deutsch) · Modelltest 1',
+    id: 'b1-telc-1', provider: 'telc', de: 'telc Deutsch B1 · Kurztest',
     sections: [
       { id: 'lesen', name: 'Leseverstehen + Sprachbausteine', minutes: 90, parts: [
         { title: 'Leseverstehen Teil 1 · Überschriften', instr: I('কোন শিরোনাম কোন টেক্সটের?', 'Which headline fits the text?'),

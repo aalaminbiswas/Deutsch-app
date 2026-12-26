@@ -134,6 +134,7 @@ export function bindSceneScreen(e, { stage, foot, next, answered }) {
 }
 
 // Record button and player for the learner's own voice.
+export const recorderHTML = () => (canRecord() ? `<div class="recorder"><button class="btn ghost block" data-rec>${t('rec_start')}</button><audio controls hidden></audio></div>` : '');
 export function bindRecorder(root) {
   const rec = root.querySelector('[data-rec]'); const audio = root.querySelector('audio');
   if (!rec) return;
