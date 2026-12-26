@@ -304,7 +304,7 @@ export default [
     ['die Verwandten (Pl.)', 'relatives', 'আত্মীয়স্বজন', 'Am Wochenende besuchen uns Verwandte.'],
     ['die Schwiegereltern (Pl.)', 'parents-in-law', 'শ্বশুর-শাশুড়ি', 'Meine Schwiegereltern wohnen in Dhaka.'],
     ['streiten', 'to argue', 'ঝগড়া করা', 'Die Kinder streiten ständig.'],
-    ['Das kenn ich!', 'I know what that\'s like!', 'এটা আমার জানা!', 'Ich finde nie meine Schlüssel. – Das kenn ich!'],
+    ['Das kenn ich!', 'I know what that\'s like!', 'আমারও এমন হয়!', 'Ich finde nie meine Schlüssel. – Das kenn ich!'],
     ['Das wird schon.', 'It\'ll be fine.', 'ঠিক হয়ে যাবে।', 'Ich habe Angst vor der Prüfung. – Das wird schon.'],
     ['Mal sehen.', 'We\'ll see.', 'দেখা যাক।', 'Kommst du mit? – Mal sehen.'],
   ] },

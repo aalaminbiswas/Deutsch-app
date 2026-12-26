@@ -53,7 +53,6 @@ export default {
   'vom band': 'recorded, from a tape',
   '[vor] ihnen': 'in front of',
   '[früher] hätte': 'in the past',
-  '[vor] einem jahr': 'ago',
   '[ist] die gibt': 'it',
   'kann … ersetzen': 'can replace',
   'geht kaputt': 'kaputtgehen = breaks',

@@ -89,4 +89,5 @@ export default {
   'passend': 'the exact amount',
   'das schaffen wir': "we'll manage that",
   'schönes wochenende': 'have a nice weekend',
+  'strich': 'line, stroke',
 };
