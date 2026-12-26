@@ -19,5 +19,6 @@
 //   say:     [de, bn, en]             say it aloud at full speed                            listen, read, phone
 import a2 from './a2.js';
 import b1 from './b1.js';
+import b2 from './b2.js';
 
-export default { ...a2, ...b1 };
+export default { ...a2, ...b1, ...b2 };

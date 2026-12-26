@@ -50,6 +50,9 @@ export default [
     ['in Betracht ziehen', 'to consider', 'বিবেচনা করা', 'Hast du schon in Betracht gezogen, eine Ausbildung zu machen?'],
     ['zögern', 'to hesitate', 'দ্বিধা করা', 'Zögern Sie nicht, mich anzurufen.'],
     ['verwirklichen', 'to realise (a dream)', 'বাস্তবায়ন করা', 'Er hat sich seinen Traum verwirklicht.'],
+    ['Das seh ich anders.', 'I see it differently.', 'আমি ব্যাপারটা অন্যভাবে দেখি।', 'Du findest das fair? Das seh ich anders.'],
+    ['Es geht ums Prinzip!', 'It\'s the principle of the thing!', 'ব্যাপারটা নীতির!', 'Es sind nur zwei Euro, aber es geht ums Prinzip!'],
+    ['Ganz im Gegenteil!', 'Quite the opposite!', 'একদম উল্টো!', 'Störe ich? – Ganz im Gegenteil!'],
   ] },
   { id: 'b2-v-adjektive', de: 'Adjektive zum Bewerten', title: { bn: 'মূল্যায়নের বিশেষণ', en: 'Evaluative adjectives' }, words: [
     ['sinnvoll / sinnlos', 'sensible / pointless', 'অর্থবহ / অর্থহীন', 'Ich finde die Regel sinnvoll.'],
@@ -67,6 +70,9 @@ export default [
     ['vorteilhaft', 'advantageous', 'সুবিধাজনক', 'Für Familien ist diese Lösung vorteilhaft.'],
     ['einseitig', 'one-sided', 'একপেশে', 'Der Artikel ist sehr einseitig.'],
     ['selbstverständlich', 'obvious, of course', 'স্বাভাবিক / অবশ্যই', 'Das ist doch selbstverständlich!'],
+    ['Ist nicht so meins.', 'It\'s not really my thing.', 'ওটা ঠিক আমার জিনিস না।', 'Oper? Ist nicht so meins.'],
+    ['Geschmackssache!', 'Matter of taste!', 'যার যার রুচি!', 'Ananas auf der Pizza? Geschmackssache!'],
+    ['Abgemacht!', 'It\'s a deal!', 'তাহলে কথা রইল!', 'Du kochst, ich spüle. – Abgemacht!'],
   ] },
   { id: 'b2-v-konnektoren', de: 'Konnektoren & Adverbien (B2)', title: { bn: 'উন্নত সংযোজক ও ক্রিয়াবিশেষণ', en: 'Advanced connectors & adverbs' }, words: [
     ['allerdings', 'however', 'তবে', 'Die Wohnung ist schön, allerdings etwas teuer.'],
@@ -84,6 +90,9 @@ export default [
     ['nämlich', 'namely, because', 'কারণ / মানে', 'Ich komme später, ich muss nämlich noch arbeiten.'],
     ['schließlich', 'after all; finally', 'শেষ পর্যন্ত / আসলে তো', 'Ich muss hin, schließlich ist er mein Freund.'],
     ['ohnehin', 'anyway', 'এমনিতেই', 'Ich wollte ohnehin in die Stadt.'],
+    ['Ich ahne was.', 'I can see where this is going.', 'কিছু একটা আন্দাজ করছি।', 'Du grinst so. Ich ahne was.'],
+    ['Kurz und gut:', 'To cut a long story short:', 'মোদ্দা কথা:', 'Kurz und gut: Ich komme nicht mit.'],
+    ['Du bist mir einer!', 'You\'re a right one!', 'তুমি পারোও বটে!', 'Du hast den ganzen Kuchen allein gegessen? Du bist mir einer!'],
   ] },
   { id: 'b2-v-wirtschaft', de: 'Wirtschaft & Finanzen', title: { bn: 'অর্থনীতি ও আর্থিক বিষয়', en: 'Economy & finance' }, words: [
     ['die Wirtschaft', 'economy', 'অর্থনীতি', 'Die Wirtschaft wächst nur langsam.'],
@@ -135,6 +144,9 @@ export default [
     ['die Kompromissbereitschaft', 'willingness to compromise', 'আপস করার মানসিকতা', 'Ohne Kompromissbereitschaft geht es nicht.'],
     ['jemanden enttäuschen', 'to disappoint someone', 'কাউকে হতাশ করা', 'Ich will dich nicht enttäuschen.'],
     ['die Rücksicht', 'consideration', 'বিবেচনা', 'Mehr Rücksicht würde uns allen helfen.'],
+    ['Sei mir nicht böse!', 'Don\'t be angry with me!', 'রাগ কোরো না!', 'Sei mir nicht böse, aber ich bleibe heute zu Hause.'],
+    ['Das war nicht so gemeint.', 'I didn\'t mean it like that.', 'কথাটা ওভাবে বলতে চাইনি।', 'Entschuldige, das war nicht so gemeint.'],
+    ['Schwamm drüber!', 'Let\'s forget about it!', 'বাদ দাও, ভুলে যাই!', 'Das ist doch Jahre her. Schwamm drüber!'],
   ] },
   { id: 'b2-v-meeting', de: 'Kommunikation im Beruf', title: { bn: 'কাজের জায়গায় যোগাযোগ', en: 'Communication at work' }, words: [
     ['die Tagesordnung, -en', 'agenda', 'আলোচ্যসূচি', 'Was steht heute auf der Tagesordnung?'],
@@ -186,6 +198,9 @@ export default [
     ['etwas auf die lange Bank schieben', 'to put something off', 'কাজ ফেলে রাখা', 'Schieb die Steuererklärung nicht auf die lange Bank.'],
     ['Es ist mir egal.', 'I don\'t care.', 'আমার কিছু যায় আসে না।', 'Pizza oder Pasta? – Ist mir egal.'],
     ['Alles in Butter.', 'Everything\'s fine.', 'সব ঠিকঠাক।', 'Keine Sorge, alles in Butter!'],
+    ['Jetzt mal ehrlich!', 'Be honest now!', 'সত্যি করে বলো তো!', 'Jetzt mal ehrlich! Wie findest du meine Frisur?'],
+    ['Das bleibt unter uns.', 'That stays between us.', 'কথাটা আমাদের মধ্যেই থাকবে।', 'Ich erzähl’s dir, aber das bleibt unter uns.'],
+    ['Das tu ich mir nicht an.', 'I\'m not putting myself through that.', 'ওই ঝামেলা আমি ঘাড়ে নেব না।', 'Am Samstag ins Möbelhaus? Das tu ich mir nicht an.'],
   ] },
   { id: 'b2-v-umgangssprache', de: 'Umgangssprache', title: { bn: 'কথ্য জার্মান', en: 'Colloquial German' }, words: [
     ['quatschen', 'to chat', 'গল্প করা', 'Wir haben stundenlang gequatscht.'],
@@ -203,6 +218,9 @@ export default [
     ['Passt schon.', 'It\'s fine.', 'ঠিক আছে।', 'Zu wenig Geld? Passt schon.'],
     ['Mist!', 'Damn!', 'ধুর!', 'Mist, ich habe den Bus verpasst!'],
     ['Na ja …', 'Well …', 'আচ্ছা … / মোটামুটি', 'Wie war der Film? – Na ja, ging so.'],
+    ['Kein Plan.', 'No idea.', 'কোনো ধারণা নেই।', 'Wann fährt der Bus? – Kein Plan.'],
+    ['Läuft bei dir!', 'You\'re on a roll!', 'তোমার তো কপাল খুলে গেছে!', 'Neuer Job und neue Wohnung? Läuft bei dir!'],
+    ['Ich hau mich hin.', 'I\'m going to crash. (sleep)', 'আমি শুয়ে পড়ছি।', 'Ich bin total müde. Ich hau mich hin.'],
   ] },
   { id: 'b2-v-medizin', de: 'Gesundheit & Medizin (B2)', title: { bn: 'স্বাস্থ্য ও চিকিৎসা (B2)', en: 'Health & medicine (B2)' }, words: [
     ['die Behandlung, -en', 'treatment', 'চিকিৎসা', 'Die Behandlung dauert mehrere Wochen.'],
