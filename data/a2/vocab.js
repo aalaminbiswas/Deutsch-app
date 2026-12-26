@@ -4,7 +4,7 @@ export default [
     ['die Wohnung, -en', 'flat, apartment', 'ফ্ল্যাট', 'Die Wohnung hat drei Zimmer.'],
     ['der Vermieter, -', 'landlord', 'বাড়িওয়ালা', 'Der Vermieter wohnt im Erdgeschoss.'],
     ['die Miete, -n', 'rent', 'ভাড়া', 'Die Miete beträgt 600 Euro warm.'],
-    ['die Nebenkosten (Pl.)', 'utility costs', 'ভাড়ার বাইরের খরচ (বিদ্যুৎ, পানি ইত্যাদি)', 'Die Nebenkosten sind nicht hoch.'],
+    ['die Nebenkosten (Pl.)', 'utility costs', 'ভাড়ার বাইরের খরচ (পানি, হিটিং, ময়লা ইত্যাদি)', 'Die Nebenkosten sind nicht hoch.'],
     ['die Kaution, -en', 'deposit', 'জামানত', 'Die Kaution beträgt zwei Monatsmieten.'],
     ['das Schlafzimmer, -', 'bedroom', 'শোবার ঘর', 'Das Schlafzimmer ist ruhig.'],
     ['das Badezimmer, -', 'bathroom', 'বাথরুম', 'Das Badezimmer hat eine Dusche.'],

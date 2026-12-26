@@ -146,7 +146,7 @@ export default [
     ['die Garantie, -n', 'warranty', 'গ্যারান্টি', 'Das Gerät hat zwei Jahre Garantie.'],
     ['Wer ist dran?', 'Who\'s next?', 'এবার কার পালা?', 'Guten Morgen! Wer ist dran?'],
     ['Darf\'s ein bisschen mehr sein?', 'Is a little more all right?', 'একটু বেশি হলে চলবে?', 'Das sind 220 Gramm. Darf\'s ein bisschen mehr sein?'],
-    ['Haben Sie\'s passend?', 'Do you have the exact money?', 'ভাংতি টাকা আছে?', 'Drei Euro zehn, bitte. Haben Sie\'s passend?'],
+    ['Haben Sie\'s passend?', 'Do you have the exact money?', 'হিসাব করে ঠিক টাকাটা আছে?', 'Drei Euro zehn, bitte. Haben Sie\'s passend?'],
   ] },
   { id: 'b1-v-arzt', de: 'Beim Arzt & in der Apotheke', title: { bn: 'ডাক্তার ও ফার্মেসিতে', en: 'At the doctor\'s & pharmacy' }, words: [
     ['die Beschwerden (Pl.)', 'complaints, symptoms', 'শারীরিক সমস্যা', 'Welche Beschwerden haben Sie?'],
@@ -194,7 +194,7 @@ export default [
     ['obwohl', 'although', 'যদিও', 'Obwohl ich müde bin, lerne ich noch.'],
     ['damit', 'so that', 'যাতে', 'Ich spare, damit ich nach Bangladesch fliegen kann.'],
     ['während', 'while', 'যখন / চলাকালীন', 'Während ich koche, hört er Musik.'],
-    ['sobald', 'as soon as', 'যত তাড়াতাড়ি', 'Ich rufe dich an, sobald ich zu Hause bin.'],
+    ['sobald', 'as soon as', '…-এর সাথে সাথেই', 'Ich rufe dich an, sobald ich zu Hause bin.'],
     ['bevor / nachdem', 'before / after', 'আগে / পরে', 'Nachdem ich gegessen hatte, bin ich eingeschlafen.'],
     ['seitdem', 'since then', 'তখন থেকে', 'Seitdem ich Sport mache, geht es mir besser.'],
     ['außerdem', 'besides, also', 'তাছাড়া', 'Die Wohnung ist groß. Außerdem ist sie günstig.'],

@@ -3,7 +3,7 @@
 export default {
   'Die Wohnung hat drei Zimmer.': ['বাসাটায় তিনটা রুম আছে।', 'The flat has three rooms.'],
   'Der Vermieter wohnt im Erdgeschoss.': ['বাড়িওয়ালা নিচতলায় থাকেন।', 'The landlord lives on the ground floor.'],
-  'Die Miete beträgt 600 Euro warm.': ['ভাড়া সব খরচসহ ৬০০ ইউরো।', 'The rent is 600 euros including heating.'],
+  'Die Miete beträgt 600 Euro warm.': ['ভাড়া সব খরচসহ ৬০০ ইউরো।', 'The rent is 600 euros including utilities.'],
   'Die Nebenkosten sind nicht hoch.': ['বাড়তি খরচ বেশি না।', 'The additional costs are not high.'],
   'Die Kaution beträgt zwei Monatsmieten.': ['জামানত দুই মাসের ভাড়ার সমান।', 'The deposit is two months\' rent.'],
   'Das Schlafzimmer ist ruhig.': ['শোবার ঘরটা শান্ত।', 'The bedroom is quiet.'],

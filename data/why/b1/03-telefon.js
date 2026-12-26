@@ -8,7 +8,7 @@ export default [
   ['1s Sie | v können | o mich | t am Nachmittag | e erreichen.', 'modal pron', 'Am Nachmittag können Sie mich erreichen.'],
   ['k Entschuldigung, | 1s mein Akku | v ist | t gleich | x leer.', 'pos0 v2', 'Entschuldigung, gleich ist mein Akku leer.'],
   ['1s Ich | v rufe | o Sie | t sofort | e zurück.', 'trenn pron'],
-  ['k Ja, | 1s ich | v habe | l in Dhaka | l in einem Hotel | e gearbeitet.', 'perfekt pos0 wechsel', 'Ja, ich habe in einem Hotel in Dhaka gearbeitet.', 'Ja, in Dhaka habe ich in einem Hotel gearbeitet.'],
+  ['k Nein, aber | 1s ich | v habe | l in Dhaka | l in einem Laden | e gearbeitet.', 'perfekt pos0 wechsel', 'Nein, aber ich habe in einem Laden in Dhaka gearbeitet.', 'Nein, aber in Dhaka habe ich in einem Laden gearbeitet.'],
   ['k Vielen Dank, | 1s ich | v warte | p auf Ihren Bescheid.', 'verbprep pos0'],
   ['k Guten Tag, | v könnten | s Sie | o mich | p mit Herrn Roth | e verbinden?', 'konj2 modal pron kasus'],
   ['v Kann | s ich | d ihm | o eine Nachricht | e hinterlassen?', 'modal datakk jn'],
