@@ -1,19 +1,9 @@
-// Written grammar practice for B1, keyed by grammar topic id. The app checks the answers itself.
-//   fill(sentence with ___, hint, answers, meaning, why)      type the missing word(s)
-//   turn(given sentence, task, answers, meaning, why)         write the whole new sentence
-//   own(task, pattern, model)                                 a sentence of one's own; only the pattern is checked
-// Of several answers the first is shown and recorded; the others are also right.
-// meaning, why and task are [Bengali, English].
-const both = ([bn, en]) => ({ bn, en });
-const list = (x) => (Array.isArray(x) ? x : [x]);
-const fill = (text, hint, answers, meaning, why) => ({ kind: 'fill', text, hint, answers: list(answers), de: text.replace('___', list(answers)[0]), meaning: both(meaning), why: both(why) });
-const turn = (given, task, answers, meaning, why) => ({ kind: 'turn', given, task: both(task), answers: list(answers), de: list(answers)[0], meaning: both(meaning), why: both(why) });
-const own = (task, pattern, [de, bn, en]) => ({ kind: 'own', task: both(task), pattern, model: { de, bn, en } });
-
-const startWith = (s) => [`এভাবে শুরু করো: **${s} …**`, `Start with: **${s} …**`];
-const join = (s) => [`একটা বাক্য বানাও, ব্যবহার করো: **${s}**`, `Make one sentence with **${s}**`];
+// Written grammar practice for B1, keyed by grammar topic id. Format: data/drill-kinds.js.
+import { fill, turn, own, startWith, join } from '../drill-kinds.js';
+import more from './drills-more.js';
 
 export default {
+  ...more,
   'b1-g-zu': [
     fill('Ich habe keine Lust, heute ___.', 'kochen', 'zu kochen', ['আজ রান্না করতে ইচ্ছা করছে না।', "I don't feel like cooking today."], ['Lust haben-এর পরে zu + Infinitiv।', 'After Lust haben comes zu + infinitive.']),
     fill('Vergiss nicht, Lina ___!', 'anrufen', 'anzurufen', ['Lina-কে ফোন করতে ভুলো না!', "Don't forget to call Lina!"], ['আলাদা হওয়া ক্রিয়ায় zu মাঝখানে বসে: an-zu-rufen।', 'With separable verbs zu goes in the middle: an-zu-rufen.']),
