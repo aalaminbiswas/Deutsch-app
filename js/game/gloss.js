@@ -20,7 +20,8 @@ export function glossed(text, secret = []) {
   let html = ''; let at = 0;
   for (const w of glossesOf(text, unit)) {
     html += esc(text.slice(at, w.at));
-    const locked = w.en && [bare(w.base).toLowerCase(), w.text.toLowerCase(), ...keyWords(w.base)].some((x) => hidden.has(x));
+    const word = w.text.toLowerCase(); // 'erneuerbare' also belongs to 'erneuerbar'
+    const locked = w.en && [bare(w.base).toLowerCase(), word, word.replace(/e[nrsm]?$/, ''), ...keyWords(w.base)].some((x) => hidden.has(x));
     html += w.en ? `<span class="gw" data-group="${w.group}" data-base="${esc(w.base)}" data-en="${esc(w.en)}"${locked ? ' data-locked' : ''}>${esc(w.text)}</span>` : esc(w.text);
     at = w.end;
   }

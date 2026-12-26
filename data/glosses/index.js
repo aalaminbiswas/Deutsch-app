@@ -32,6 +32,15 @@ import behoerden from './b1/13-behoerden.js';
 import gefuehle from './b1/14-gefuehle.js';
 import gefuehle2 from './b1/15-gefuehle2.js';
 import charakter from './b1/16-charakter.js';
+import meinung from './b1/17-meinung.js';
+import konnektoren from './b1/18-konnektoren.js';
+import verbenPraep from './b1/19-verben-praep.js';
+import gesundheit from './b1/20-gesundheit.js';
+import beruf from './b1/21-beruf.js';
+import reisen from './b1/22-reisen.js';
+import medien from './b1/23-medien.js';
+import umwelt from './b1/24-umwelt.js';
+import gesellschaft from './b1/25-gesellschaft.js';
 
 export { default as WORDS, ADJECTIVES, INFINITIVES } from './words/index.js';
 export { default as SEPARABLE, PREFIXES } from './separable.js';
@@ -55,4 +64,13 @@ export default {
   'b1-v-gefuehle': gefuehle,
   'b1-v-gefuehle2': gefuehle2,
   'b1-v-charakter': charakter,
+  'b1-v-meinung': meinung,
+  'b1-v-konnektoren': konnektoren,
+  'b1-v-verben-praep': verbenPraep,
+  'b1-v-gesundheit': gesundheit,
+  'b1-v-beruf': beruf,
+  'b1-v-reisen': reisen,
+  'b1-v-medien': medien,
+  'b1-v-umwelt': umwelt,
+  'b1-v-gesellschaft': gesellschaft,
 };
