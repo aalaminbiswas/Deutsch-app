@@ -67,6 +67,9 @@ export default [
     ['schwanger', 'pregnant', 'গর্ভবতী', 'Meine Frau ist schwanger.'],
     ['impfen', 'to vaccinate', 'টিকা দেওয়া', 'Haben Sie sich impfen lassen?'],
     ['die Ernährung', 'nutrition, diet', 'খাদ্যাভ্যাস', 'Eine gesunde Ernährung ist wichtig.'],
+    ['Bleiben Sie ganz ruhig!', 'Stay calm!', 'একদম শান্ত থাকুন!', 'Der Krankenwagen kommt gleich. Bleiben Sie ganz ruhig!'],
+    ['Der Reihe nach!', 'One thing at a time!', 'একটা একটা করে!', 'Nicht alle auf einmal! Der Reihe nach!'],
+    ['Wo tut’s denn weh?', 'Where does it hurt?', 'কোথায় ব্যথা?', 'Setz dich hin. Wo tut’s denn weh?'],
   ] },
   { id: 'b1-v-wohnen', de: 'Wohnen & Nachbarschaft', title: { bn: 'বসবাস ও প্রতিবেশী', en: 'Living & neighbours' }, words: [
     ['der Mietvertrag, ¨e', 'rental contract', 'ভাড়ার চুক্তি', 'Lesen Sie den Mietvertrag genau.'],

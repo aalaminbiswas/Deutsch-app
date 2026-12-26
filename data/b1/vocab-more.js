@@ -204,6 +204,9 @@ export default [
     ['neulich', 'recently, the other day', 'কিছুদিন আগে', 'Neulich habe ich deinen Bruder getroffen.'],
     ['rechtzeitig', 'in time', 'ঠিক সময়ে', 'Bitte melden Sie sich rechtzeitig an.'],
     ['endlich', 'finally', 'অবশেষে', 'Endlich ist Wochenende!'],
+    ['Lass dir Zeit!', 'Take your time!', 'ধীরেসুস্থে করো!', 'Lass dir Zeit! Wir haben es nicht eilig.'],
+    ['Wird gemacht!', 'Will do!', 'হয়ে যাবে!', 'Bringst du Brot mit? – Wird gemacht!'],
+    ['Jetzt aber los!', 'Let\'s get going!', 'এবার তাড়াতাড়ি!', 'Es ist schon acht. Jetzt aber los!'],
   ] },
   { id: 'b1-v-verben-praep', de: 'Verben mit Präpositionen', title: { bn: 'প্রিপজিশনসহ ক্রিয়া', en: 'Verbs with prepositions' }, words: [
     ['warten auf + Akk.', 'to wait for', 'অপেক্ষা করা', 'Ich warte auf den Bus.'],
@@ -221,6 +224,9 @@ export default [
     ['fragen nach', 'to ask about', 'জিজ্ঞেস করা', 'Er hat nach deiner Telefonnummer gefragt.'],
     ['sich entschuldigen für', 'to apologise for', 'ক্ষমা চাওয়া', 'Ich entschuldige mich für die Verspätung.'],
     ['sich vorbereiten auf', 'to prepare for', 'প্রস্তুতি নেওয়া', 'Ich bereite mich auf die B1-Prüfung vor.'],
+    ['Worum geht’s?', 'What\'s it about?', 'কী ব্যাপার?', 'Du wolltest mich sprechen? Worum geht’s?'],
+    ['Sag bloß!', 'You don\'t say!', 'বলো কী!', 'Sag bloß! Ihr heiratet?'],
+    ['Verlass dich drauf!', 'You can count on it!', 'ভরসা রাখো!', 'Ich bin pünktlich da. Verlass dich drauf!'],
   ] },
   { id: 'b1-v-telefon', de: 'Telefonieren & Nachrichten', title: { bn: 'ফোন ও মেসেজ', en: 'Phone calls & messages' }, words: [
     ['anrufen', 'to call', 'ফোন করা', 'Ich rufe dich heute Abend an.'],
@@ -338,5 +344,8 @@ export default [
     ['überhaupt nicht', 'not at all', 'একদমই না', 'Das finde ich überhaupt nicht gut.'],
     ['auf jeden Fall', 'definitely', 'অবশ্যই', 'Das sollten wir auf jeden Fall machen.'],
     ['es kommt darauf an', 'it depends', 'নির্ভর করে', 'Ob ich komme? Es kommt darauf an, wie lange ich arbeite.'],
+    ['Auf keinen Fall!', 'No way!', 'কোনোভাবেই না!', 'Jetzt schwimmen? Auf keinen Fall!'],
+    ['Da ist was dran.', 'You\'ve got a point.', 'কথাটায় যুক্তি আছে।', 'Zu Fuß sind wir schneller. – Stimmt, da ist was dran.'],
+    ['Von mir aus!', 'Fine by me!', 'আমার আপত্তি নেই!', 'Wollen wir Pizza bestellen? – Von mir aus!'],
   ] },
 ];

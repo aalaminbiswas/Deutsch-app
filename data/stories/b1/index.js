@@ -14,6 +14,10 @@ import behoerden from './13-behoerden.js';
 import gefuehle from './14-gefuehle.js';
 import gefuehle2 from './15-gefuehle2.js';
 import charakter from './16-charakter.js';
+import meinung from './17-meinung.js';
+import konnektoren from './18-konnektoren.js';
+import verbenPraep from './19-verben-praep.js';
+import gesundheit from './20-gesundheit.js';
 
 export default {
   'b1-v-smalltalk': smalltalk,
@@ -32,4 +36,8 @@ export default {
   'b1-v-gefuehle': gefuehle,
   'b1-v-gefuehle2': gefuehle2,
   'b1-v-charakter': charakter,
+  'b1-v-meinung': meinung,
+  'b1-v-konnektoren': konnektoren,
+  'b1-v-verben-praep': verbenPraep,
+  'b1-v-gesundheit': gesundheit,
 };
