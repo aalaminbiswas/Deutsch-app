@@ -3,10 +3,12 @@ import { store } from '../store.js';
 import { t, L, lang } from '../i18n.js';
 import { speak, ttsAvailable } from '../tts.js';
 import { addCard } from '../srs.js';
-import { isGrammarCard } from '../game/grammar.js';
+import { isWordCard } from '../game/grammar.js';
 import { LEVELS, SECTIONS, level } from '../../data/levels.js';
 import VERBS from '../../data/words/verbs.js';
 import INFO from '../../data/info.js';
+import RULES from '../../data/rules.js';
+import { openMistakes } from '../game/mistakes.js';
 import { EXAMPLES, wordByHead } from '../../data/words/index.js';
 import { esc, md, say, bar, artClass, plainWord, table, toast, notFound } from '../ui.js';
 import { quizHTML, bindQuiz } from './quiz.js';
@@ -54,8 +56,10 @@ export function viewLibrary() {
     <div class="section-title"><h2>${t('tools')}</h2></div>
     <div class="grid grid-2">
       <a class="card tile" href="#/info" style="--tc:var(--c-exam)"><div class="ic">🎓</div><h3>${t('info')}</h3><div class="count">${INFO.length} ${t('pages')}</div></a>
-      <a class="card tile" href="#/flashcards" style="--tc:var(--c-vocab)"><div class="ic">🃏</div><h3>${t('flashcards')}</h3><div class="count">${Object.keys(s.srs.cards).filter((id) => !isGrammarCard(id)).length}</div></a>
+      <a class="card tile" href="#/flashcards" style="--tc:var(--c-vocab)"><div class="ic">🃏</div><h3>${t('flashcards')}</h3><div class="count">${Object.keys(s.srs.cards).filter((id) => isWordCard(id)).length}</div></a>
       <a class="card tile" href="#/verbs" style="--tc:var(--c-grammar)"><div class="ic">🔁</div><h3>${t('verbs')}</h3><div class="count">${VERBS.length}</div></a>
+      <a class="card tile" href="#/mistakes" style="--tc:var(--c-exam)"><div class="ic">📓</div><h3>${t('mistakes')}</h3><div class="count">${openMistakes().length}</div></a>
+      <a class="card tile" href="#/rules" style="--tc:var(--c-grammar)"><div class="ic">🧩</div><h3>${t('rules')}</h3><div class="count">${RULES.length}</div></a>
       <a class="card tile" href="#/search" style="--tc:var(--c-reading)"><div class="ic">🔍</div><h3>${t('search')}</h3><div class="count">A2–B2</div></a>
     </div>
   </section>`;

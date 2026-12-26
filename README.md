@@ -12,6 +12,8 @@ It works like a game: a path of 60 units, each finished by practising, ending in
 - **Learning path** for A2, B1 and B2: words, everyday conversation, grammar, then a challenge that opens the next unit
 - **Story lessons**: read, choose, write and speak your way through a scene (first in B1 unit 1, more to follow)
 - **Word trainer** with spaced repetition and your own words
+- **"Why?" button**: after a wrong sentence, its parts in colour and the rule behind it (B1 units 1 to 4 so far)
+- **Mistake notebook**: everything that went wrong, to practise again; the rule behind it returns in the daily review
 - **Library**: grammar, reading, listening, writing, verb tables and Goethe/telc practice exams (B1 in full length, with self-check lists for writing and speaking)
 - **Natural German voices** for stories, conversations, words and exams
 - Free, works offline (audio is saved as you play it, or all at once in Settings), no account. Progress stays on the phone; voice recordings are never saved or sent.
@@ -27,6 +29,7 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `data/path.js` | Order of the 60 units, their grammar and useful phrases |
 | `data/stories/` | Story lessons; the format is explained in `index.js` |
 | `data/scenes/` | Everyday scenes: listening, reading aloud, phone calls, chats; the format is explained in `index.js` |
+| `data/why/`, `data/rules.js` | The "Why?" explanations: sentences cut into parts, and the rules they follow; the format is explained in `index.js` and at the top of `rules.js` |
 | `data/glosses/` | English meanings of the words in stories and everyday scenes, shown on tap (all units); the format is explained in `index.js` |
 | `data/drills.js` | Written grammar practice per grammar topic (A2, B1 and B2); the format is explained in `drill-kinds.js` |
 | `data/b1/exams-full.js` | Full-length B1 practice exams; the format is explained at the top |

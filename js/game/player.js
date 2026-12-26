@@ -10,12 +10,17 @@ import { unitById } from './units.js';
 import * as X from './exercises.js';
 import { playScene, leaveScene, taskCount } from './story.js';
 import { useGlosses, closeGloss } from './gloss.js';
-import { drillLesson, drillFor, checkDrill, isGrammarCard } from './grammar.js';
+import { drillLesson, drillFor, checkDrill, isGrammarCard, isRuleCard } from './grammar.js';
+import { checkOrder, whyOf } from './why-data.js';
+import { whyButton } from './why.js';
+import { wrongSentence, wrongDrill, wrongWord, wentRight, openMistakes, exerciseFor, ruleExercise } from './mistakes.js';
 import { sceneLesson, bindSceneScreen, SCENE_SCREENS, SCENE_PASSIVE } from './scenes.js';
 import { PASS, stepState, starsFor, finishStep, finishReview, gameLevel } from './progress.js';
 
 const REVIEW_SIZE = 15;
 const REVIEW_GRAMMAR = 5; // places kept for grammar, however many words are waiting
+const REVIEW_RULES = 3; // and for the rules behind wrong sentences
+const PRACTICE_SIZE = 10; // mistakes practised in one go
 const PRAISE = ['Super!', 'Genau!', 'Prima!', 'Richtig!', 'Sehr gut!', 'Klasse!'];
 const tr = (o) => (lang() === 'bn' ? o.bn : o.en);
 
@@ -42,11 +47,18 @@ function dueExercises(n, except = []) {
 function reviewQueue() {
   const { cards } = store.get().srs;
   const grammar = dueIds().filter(isGrammarCard).map((id) => drillFor(id, cards[id])).filter(Boolean).slice(0, REVIEW_GRAMMAR);
+  const rules = dueIds().filter(isRuleCard).map((id) => ruleExercise(id, cards[id])).filter(Boolean).slice(0, REVIEW_RULES);
+  grammar.push(...rules.filter((r, i) => rules.findIndex((x) => x.de === r.de) === i));
   const words = dueExercises(REVIEW_SIZE - grammar.length);
-  // Spread the written grammar between the words.
+  // Spread the grammar between the words.
   const gap = Math.ceil(words.length / (grammar.length + 1));
   return grammar.length ? [...grammar.flatMap((g, i) => [...words.slice(i * gap, (i + 1) * gap), g]), ...words.slice(grammar.length * gap)] : words;
 }
+
+const mistakeQueue = () => openMistakes().map((m) => exerciseFor(m, (card) => {
+  const w = reviewWord(card);
+  return w && X.reviewExercise(w, WORDS.filter((x) => x.lvl === gameLevel()).map((x) => ({ ...x, head: x.de })), 2, false);
+})).filter(Boolean).slice(0, PRACTICE_SIZE);
 
 function exercisesFor(unit, step) {
   const audio = hasGermanVoice();
@@ -106,6 +118,7 @@ export function mountPlayer(root, unitId, stepKey) {
     start(root, { queue, unit: null, step: null });
     return;
   }
+  if (unitId === 'mistakes') { start(root, { queue: mistakeQueue(), unit: null, step: null }); return; }
   const unit = unitById(unitId);
   const step = unit?.steps.find((s) => s.key === stepKey);
   if (!step || stepState(unit, step) === 'locked') { location.hash = '#/'; return; }
@@ -151,7 +164,7 @@ function show() {
   // A scene takes longer than the test after it, so it fills more than half of the bar.
   const story = run.queue[0].type === 'story';
   setBar(story ? 0.6 + 0.4 * ((run.at - 1) / (run.queue.length - 1)) : run.at / run.queue.length);
-  $('[data-stage]').innerHTML = `<div class="fade-in"><div class="ex-title">${t(e.say ? 'ex_say' : e.warm ? 'story_warm' : e.type === 'intro' ? X.newLabel(e.w.head) : screen.title)}</div>${screen.html(e)}</div>`;
+  $('[data-stage]').innerHTML = `<div class="fade-in"><div class="ex-title">${t(e.rule ? 'rule_again' : e.say ? 'ex_say' : e.warm ? 'story_warm' : e.type === 'intro' ? X.newLabel(e.w.head) : screen.title)}</div>${screen.html(e)}</div>`;
   window.scrollTo(0, 0);
   if (e.type === 'dialog') playDialog(e.dialog);
   else if (SCENE_SCREENS[e.type]) bindSceneScreen(e, { stage: $('[data-stage]'), foot, next, answered });
@@ -177,17 +190,31 @@ function showScene(scene) {
 }
 
 // ---------- answers ----------
-function answered(e, ok, { note = '', heading = '', answer: given = '' } = {}) {
+// Keeps the mistake notebook up to date. The repeat at the end of a lesson does not count as solved.
+function remember(e, ok, typed) {
+  if (e.again) return;
+  if (e.type === 'build') { if (ok) wentRight(`s:${e.de}`); else wrongSentence([e.de, e.bn, e.en], typed); }
+  else if (e.drill) {
+    const topic = e.topic?.id || e.topicId || e.review.split(':')[2];
+    if (ok) wentRight(`g:${topic}:${e.drill.de}`); else wrongDrill(topic, e.drill, typed);
+  } else if (e.w?.card) { if (ok) wentRight(e.w.card); else wrongWord(e.w.card); }
+}
+
+function answered(e, ok, { note = '', heading = '', answer: given = '', typed = '' } = {}) {
   $('[data-stage]').classList.add('locked');
   if (!e.again) { if (ok) run.firstTry++; else run.wrong++; }
+  remember(e, ok, typed);
   if (e.review && !(e.again && ok)) review(e.review, ok ? 2 : 0);
   if (!ok && run.step?.kind !== 'boss') run.queue.push({ ...e, again: true });
   const answer = given || SCREENS[e.type].answer?.(e) || '';
   const spoken = e.type === 'build' ? e.de : e.drill ? e.drill.de : e.gap ? e.w.ex[0] : e.w?.head;
   const why = e.drill ? `<div class="verdict-why">${bold(e.drill.meaning)}<br>💡 ${bold(e.drill.why)}</div>` : '';
+  // Only sentences the learner put together are explained as wrong; elsewhere the structure is extra.
+  const built = e.type === 'build' || e.type === 'turn';
+  const explain = spoken && whyOf(spoken) ? whyButton(spoken, { given: ok || !built ? '' : typed, wrong: !ok && built }) : '';
   const showAnswer = !ok || e.drill || e.type === 'question' || e.type === 'cloze' || e.type === 'type' || e.type === 'listen' || e.type === 'hearline' || e.type === 'written' || note;
   const extra = `<div class="verdict"><b>${ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : heading || t('not_quite')}</b>${spoken ? say(spoken) : ''}</div>
-    ${showAnswer ? `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>` : ''}${ok && e.say ? `<div class="verdict-answer">${t('say_aloud')}</div>` : ''}${why}`;
+    ${showAnswer ? `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>` : ''}${ok && e.say ? `<div class="verdict-answer">${t('say_aloud')}</div>` : ''}${why}${explain}`;
   foot(t('go_on'), () => { $('[data-stage]').classList.remove('locked'); next(); }, { extra, cls: ok ? 'ok' : 'bad' }).focus({ preventScroll: true });
 }
 
@@ -260,7 +287,7 @@ const BIND = {
     const submit = () => {
       const got = X.norm(input.value); if (!got) return;
       input.disabled = true;
-      if (e.drill) { const r = checkDrill(input.value, e.drill); answered(e, r.ok, { note: r.typo ? t('small_typo') : '', answer: r.match && e.type === 'turn' ? r.match : '' }); return; }
+      if (e.drill) { const r = checkDrill(input.value, e.drill); answered(e, r.ok, { note: r.typo ? t('small_typo') : '', answer: r.match && e.type === 'turn' ? r.match : '', typed: input.value.trim() }); return; }
       if (e.type === 'recall') { const r = X.checkRecall(input.value, e.w); answered(e, r.ok, { note: r.note && t(r.note) }); return; }
       answered(e, got === X.norm(e.gap.form) || got === X.norm(e.w.head));
     };
@@ -277,9 +304,9 @@ const BIND = {
     const go = foot(t('check_one'), () => {
       const got = picked.map((i) => e.tiles[i]);
       const want = X.tokens(e.de);
-      const ok = got.join(' ') === want.join(' ');
+      const order = checkOrder(e.de, got); const ok = !!order;
       slots.classList.add(ok ? 'correct' : 'wrong');
-      answered(e, ok, { heading: got.length === want.length ? t('order_off') : '' });
+      answered(e, ok, { heading: got.length === want.length ? t('order_off') : '', note: order === 'also' ? t('also_right') : '', typed: got.join(' ') });
     }, { disabled: true });
     const draw = () => {
       slots.innerHTML = picked.map((i) => `<button class="tile-word" data-slot="${i}">${esc(e.tiles[i])}</button>`).join('');

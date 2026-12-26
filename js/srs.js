@@ -10,6 +10,13 @@ export function addCard(id) {
   c[id] = { ease: 2.5, interval: 0, reps: 0, lapses: 0, due: startOfDay(), at: Date.now() };
   return true;
 }
+// Something went wrong outside the review: ask again tomorrow, whether the card is new or not.
+export function askTomorrow(id) {
+  const isNew = addCard(id);
+  const c = store.get().srs.cards[id];
+  if (!isNew) { c.lapses++; c.ease = Math.max(1.3, c.ease - 0.2); }
+  Object.assign(c, { reps: 1, interval: 1, due: startOfDay() + DAY, at: Date.now() });
+}
 export function addCustom(word) {
   const s = store.get().srs;
   const id = 'u:' + Date.now().toString(36);
