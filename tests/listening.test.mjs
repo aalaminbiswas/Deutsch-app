@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 const { UNITS } = await import('../js/game/units.js');
+const { LEVELS } = await import('../data/levels.js');
 const { listeningLesson, listeningParts } = await import('../js/game/listening.js');
 const { compareWritten } = await import('../js/spoken.js');
 const { PLACE_NAMES } = await import('../js/soundscape.js');
@@ -44,4 +45,8 @@ test('the speed changes in three steps', () => {
   assert.equal(speed(), 1);
   assert.deepEqual([1, 2, 3].map(() => { nextSpeed(); return speed(); }), [1.25, 0.75, 1]);
   assert.equal(store.get().settings.rate, undefined);
+});
+test('every listening text of the library has a recording', () => {
+  const clips = new Set(CLIPS.map((n) => n.split('.')[0]));
+  LEVELS.forEach((l) => l.data.listening.forEach((x) => x.lines.forEach((line) => { const text = line.t; assert.ok(clips.has(audioKey(text)), `${x.id}: ${text}`); })));
 });
