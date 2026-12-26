@@ -1,10 +1,8 @@
-// Home screen: the learning path, and the guide page of a unit.
+// The learning path, and the guide page of a unit.
 import { store } from '../store.js';
 import { t, L, lang } from '../i18n.js';
-import { dueIds } from '../srs.js';
 import { esc, say, bar, artClass } from '../ui.js';
 import { unitsOf, unitById } from './units.js';
-import { openMistakes } from './mistakes.js';
 import { stepState, stepResult, unitOpen, unitPassed, allUnitsOpen, currentStep, xpToday, gameLevel, setGameLevel } from './progress.js';
 
 const ICON = {
@@ -21,7 +19,7 @@ const ICON = {
   lock: '<path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z"/>',
 };
 const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[name]}</svg>`;
-const stepTitle = (unit, step) => {
+export const stepTitle = (unit, step) => {
   const base = t('step_' + step.kind);
   if (step.kind === 'words') return `${base} ${step.key.slice(1)}`;
   if (step.scene) return L(step.scene.title);
@@ -47,7 +45,6 @@ export function viewPath() {
   const cur = currentStep(lvl);
   const units = unitsOf(lvl);
   const passed = units.filter(unitPassed).length;
-  const wrong = openMistakes().length;
   let i = 0;
   return `<section class="path lv-${lvl}">
     <div class="path-top">
@@ -55,8 +52,6 @@ export function viewPath() {
       <div class="path-stats"><span title="${t('streak')}">🔥 ${store.streakNow()}</span><span title="XP">⚡ ${xpToday()} XP</span></div>
       ${bar((passed / units.length) * 100, 'lvl-' + lvl)}
     </div>
-    ${dueIds().length ? `<a class="review-card" href="#/play/review"><span class="review-icon">🔁</span><span class="grow"><b>${t('review_today')}: ${dueIds().length}</b><span>${t('review_why')}</span></span><span class="chev">›</span></a>` : ''}
-    ${wrong ? `<a class="review-card notebook-card" href="#/mistakes"><span class="review-icon">📓</span><span class="grow"><b>${t('mistakes')}: ${wrong}</b><span>${t('mistakes_card')}</span></span><span class="chev">›</span></a>` : ''}
     ${cur ? '' : `<div class="card empty">${t('level_done')}</div>`}
     ${units.map((u) => `<div class="unit ${unitOpen(u) ? '' : 'locked'} ${unitPassed(u) ? 'passed' : ''}">
       <a class="unit-head" href="#/unit/${u.id}"><div class="grow"><div class="unit-no">${t('unit')} ${u.n} / ${units.length}${unitPassed(u) ? ' ✓' : ''}</div><div class="unit-title">${esc(u.de)}</div><div class="unit-sub">${esc(L(u.story ? u.story.title : u.title))}</div></div><span class="unit-guide">${t('guide')}</span></a>

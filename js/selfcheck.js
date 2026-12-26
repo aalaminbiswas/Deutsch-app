@@ -3,6 +3,7 @@
 import CHECKLISTS from '../data/checklists.js';
 import { t, lang } from './i18n.js';
 import { esc } from './ui.js';
+import { store } from './store.js';
 
 const LINKS = ['weil', 'dass', 'wenn', 'obwohl', 'damit', 'deshalb', 'deswegen', 'trotzdem', 'außerdem', 'denn', 'als', 'bevor', 'nachdem',
   'während', 'falls', 'sodass', 'seitdem', 'zuerst', 'danach', 'dann', 'schließlich', 'einerseits', 'andererseits', 'zum Beispiel', 'meiner Meinung nach'];
@@ -28,15 +29,22 @@ export function factsHTML(text, { words, kind }) {
   ].join('');
 }
 
-export function checklistHTML(kind) {
+// id: where the ticks are kept; ticked: boxes that are already ticked, as numbers.
+export function checklistHTML(kind, id, ticked = []) {
   const list = checklistOf(kind);
   if (!list.length) return '';
-  return `<div class="card selfcheck"><div class="selfcheck-head"><b>${t('self_check')}</b><span class="chip" data-ticked>0/${list.length}</span></div>
+  return `<div class="card selfcheck" data-check-id="${esc(id)}"><div class="selfcheck-head"><b>${t('self_check')}</b><span class="chip" data-ticked>${ticked.length}/${list.length}</span></div>
     <p class="muted small">${t('self_check_info')}</p>
-    ${list.map(([bn, en]) => `<label><input type="checkbox"><span>${esc(lang() === 'bn' ? bn : en)}</span></label>`).join('')}</div>`;
+    ${list.map(([bn, en], i) => `<label><input type="checkbox" ${ticked.includes(i) ? 'checked' : ''}><span>${esc(lang() === 'bn' ? bn : en)}</span></label>`).join('')}</div>`;
 }
-export function bindChecklists(root) {
+export function bindChecklists(root, onTick) {
   root.querySelectorAll('.selfcheck').forEach((el) => {
-    el.onchange = () => { el.querySelector('[data-ticked]').textContent = `${el.querySelectorAll('input:checked').length}/${el.querySelectorAll('input').length}`; };
+    const boxes = [...el.querySelectorAll('input')];
+    el.onchange = () => {
+      const ticked = boxes.flatMap((b, i) => (b.checked ? [i] : []));
+      el.querySelector('[data-ticked]').textContent = `${ticked.length}/${boxes.length}`;
+      store.saveSelfcheck(el.dataset.checkId, ticked.length, boxes.length);
+      onTick?.(el.dataset.checkId, ticked);
+    };
   });
 }

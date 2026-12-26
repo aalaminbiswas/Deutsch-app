@@ -3,12 +3,14 @@ import { store } from '../store.js';
 import { t, lang } from '../i18n.js';
 import { ttsAvailable, hasGermanVoice, audioStatus, downloadAudio, AUDIO_MB } from '../tts.js';
 import { toast, bar } from '../ui.js';
+import { PLAN_MINUTES } from '../game/plan.js';
 
 export function viewSettings() {
   const s = store.get().settings;
   const seg = (name, opts) => `<div class="seg">${opts.map(([v, label]) => `<button data-set="${name}" data-val="${v}" class="${String(s[name]) === String(v) ? 'on' : ''}">${label}</button>`).join('')}</div>`;
   return `<section class="fade-in"><h1>${t('settings')}</h1>
-    <div class="card"><label class="lbl">${t('language')}</label>${seg('lang', [['bn', 'বাংলা'], ['en', 'English']])}
+    <div class="card"><label class="lbl">${t('plan_minutes')}</label>${seg('planMinutes', PLAN_MINUTES.map((n) => [n, `${n} ${t('minutes')}`]))}
+      <label class="lbl">${t('language')}</label>${seg('lang', [['bn', 'বাংলা'], ['en', 'English']])}
       <label class="lbl">${t('theme')}</label>${seg('theme', [['light', t('light')], ['dark', t('dark')], ['auto', t('auto')]])}
       <label class="lbl">${t('speech_rate')}</label>${seg('rate', [[0.7, '0.7×'], [0.9, '0.9×'], [1, '1×']])}
       <label class="lbl">${t('open_units')}</label>${seg('openUnits', [[true, t('on')], [false, t('off')]])}<p class="muted small" style="margin:8px 0 0">${t('open_units_note')}</p>
@@ -54,7 +56,7 @@ export function applyTheme() {
 export function clickSettings(e, render) {
   const set = e.target.closest('[data-set]');
   if (set) {
-    const k = set.dataset.set; const v = k === 'rate' ? +set.dataset.val : k === 'openUnits' ? set.dataset.val === 'true' : set.dataset.val;
+    const k = set.dataset.set; const v = ['rate', 'planMinutes'].includes(k) ? +set.dataset.val : k === 'openUnits' ? set.dataset.val === 'true' : set.dataset.val;
     store.setting(k, v); if (k === 'theme') applyTheme(); render(); return true;
   }
   if (e.target.closest('[data-audio-get]')) { getAudio(); return true; }

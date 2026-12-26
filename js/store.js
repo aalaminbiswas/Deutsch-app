@@ -14,13 +14,15 @@ function fresh() {
     deviceId: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()),
     createdAt: Date.now(),
     updatedAt: Date.now(),
-    settings: { lang: 'bn', theme: 'auto', rate: 0.9, dailyGoal: 20, openUnits: true },
+    settings: { lang: 'bn', theme: 'auto', rate: 0.9, dailyGoal: 20, openUnits: true, planMinutes: 30, examLevel: 'b1', cheatLevel: 'a1' },
     done: {},        // lessonId -> { at, score? }
     quiz: {},        // lessonId -> { best, last, at }
     srs: { cards: {}, custom: [] }, // cardId -> { ease, interval, due, reps, lapses, at }
     exams: {},       // examId -> [{ at, score, max, sections }]
     streak: { last: null, count: 0, best: 0, days: {} }, // days: date -> activity count
     daily: { goal: 5, learned: {}, levels: ['b1', 'b2'] }, // word trainer: wordId -> date learned; levels = which levels give new words
+    selfcheck: {},   // task id or 'exam/section-part' -> { ticked, of, at }
+    plan: null,      // today's plan: see js/game/plan.js
     mistakes: {}, // notebook: see js/game/mistakes.js
     game: { level: null, xp: 0, days: {}, steps: {} }, // path: days = date -> XP, steps = "unit/step" -> { stars, at }
   };
@@ -33,6 +35,7 @@ function migrate(s) {
   out.srs = { ...f.srs, ...(s.srs || {}) };
   out.streak = { ...f.streak, ...(s.streak || {}) };
   out.daily = { ...f.daily, ...(s.daily || {}) };
+  out.selfcheck = { ...(s.selfcheck || {}) };
   out.mistakes = { ...(s.mistakes || {}) };
   out.game = { ...f.game, ...(s.game || {}) };
   out.schema = SCHEMA;
@@ -85,6 +88,10 @@ export const store = {
     const prev = state.quiz[id];
     state.quiz[id] = { best: Math.max(prev?.best || 0, score), last: score, max, at: Date.now() };
     if (score / max >= 0.6) state.done[id] = state.done[id] || { at: Date.now() };
+    this.touch(); this.save();
+  },
+  saveSelfcheck(id, ticked, of) {
+    state.selfcheck[id] = { ticked, of, at: Date.now() };
     this.touch(); this.save();
   },
   saveExam(id, result) {

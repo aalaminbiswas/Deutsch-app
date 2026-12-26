@@ -2,6 +2,7 @@
 import { t, L, lang } from '../i18n.js';
 import { LEVELS } from '../../data/levels.js';
 import VERBS from '../../data/words/verbs.js';
+import CHEATS from '../../data/cheats/index.js';
 import INFO from '../../data/info.js';
 import { WORDS } from '../../data/words/index.js';
 import { esc } from '../ui.js';
@@ -10,6 +11,7 @@ import { meaning } from './word.js';
 let searchIndex = null;
 function buildIndex() {
   const idx = [];
+  CHEATS.forEach((c) => idx.push({ k: `${c.de} ${c.title.bn} ${c.title.en} ${c.tables.flatMap((tb) => tb.rows.flat()).join(' ')}`, title: c.de, sub: `${c.lvl.toUpperCase()} · ${t('cheats')} · ${L(c.title)}`, href: `#/cheats/${c.id}` }));
   LEVELS.forEach((lv) => {
     const d = lv.data;
     d.grammar.forEach((g) => idx.push({ k: `${g.de} ${g.title.en} ${g.title.bn}`, title: g.de, sub: `${lv.name} · ${t('grammar')}`, href: `#/level/${lv.id}/grammar/${g.id}` }));

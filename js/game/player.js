@@ -5,7 +5,7 @@ import { t, L, lang } from '../i18n.js';
 import { stop, hasGermanVoice } from '../tts.js';
 import { dueIds, review } from '../srs.js';
 import { WORDS, wordById } from '../../data/words/index.js';
-import { esc, md, say, artClass, table } from '../ui.js';
+import { esc, md, say, artClass, table, backTo } from '../ui.js';
 import { unitById } from './units.js';
 import * as X from './exercises.js';
 import { playScene, leaveScene, taskCount } from './story.js';
@@ -15,6 +15,7 @@ import { checkOrder, whyOf } from './why-data.js';
 import { whyButton } from './why.js';
 import { wrongSentence, wrongDrill, wrongWord, wentRight, openMistakes, exerciseFor, ruleExercise } from './mistakes.js';
 import { sceneLesson, bindSceneScreen, SCENE_SCREENS, SCENE_PASSIVE } from './scenes.js';
+import { planDone } from './plan.js';
 import { PASS, stepState, starsFor, finishStep, finishReview, gameLevel } from './progress.js';
 
 const REVIEW_SIZE = 15;
@@ -115,13 +116,13 @@ const scored = (e) => (e.type === 'story' ? taskCount(e.scene) : passive(e.type)
 export function mountPlayer(root, unitId, stepKey) {
   if (unitId === 'review') {
     const queue = reviewQueue();
-    start(root, { queue, unit: null, step: null });
+    start(root, { queue, unit: null, step: null, round: 'review' });
     return;
   }
-  if (unitId === 'mistakes') { start(root, { queue: mistakeQueue(), unit: null, step: null }); return; }
+  if (unitId === 'mistakes') { start(root, { queue: mistakeQueue(), unit: null, step: null, round: 'mistakes' }); return; }
   const unit = unitById(unitId);
   const step = unit?.steps.find((s) => s.key === stepKey);
-  if (!step || stepState(unit, step) === 'locked') { location.hash = '#/'; return; }
+  if (!step || stepState(unit, step) === 'locked') { location.hash = backTo(); return; }
   start(root, { queue: exercisesFor(unit, step), unit, step });
 }
 export function unmountPlayer() { leaveScene(); useGlosses(null); run = null; }
@@ -130,16 +131,16 @@ function start(root, setup) {
   useGlosses(setup.unit?.id);
   run = { ...setup, root, at: 0, base: setup.queue.length, wrong: 0, firstTry: 0, asked: setup.queue.reduce((n, e) => n + scored(e), 0) };
   if (!run.queue.length) {
-    root.innerHTML = `<div class="player"><div class="finish"><div class="finish-mark">✓</div><h1>${t('no_due')}</h1></div><div class="player-foot"><a class="btn game block" href="#/">${t('to_path')}</a></div></div>`;
+    root.innerHTML = `<div class="player"><div class="finish"><div class="finish-mark">✓</div><h1>${t('no_due')}</h1></div><div class="player-foot"><a class="btn game block" href="${backTo()}">${t('go_back')}</a></div></div>`;
     return;
   }
   root.innerHTML = `<div class="player lv-${run.unit?.lvl || gameLevel()}">
     <div class="player-top"><button class="icon-btn" data-quit aria-label="${t('leave')}">✕</button><div class="bar"><i></i></div></div>
     <div class="stage" data-stage></div>
     <div class="player-foot" data-foot></div>
-    <div class="sheet" data-leave hidden><div class="sheet-body"><p>${t('leave_q')}</p><button class="btn game block" data-stay>${t('stay')}</button><a class="btn ghost block" style="margin-top:10px" href="#/">${t('leave')}</a></div></div></div>`;
+    <div class="sheet" data-leave hidden><div class="sheet-body"><p>${t('leave_q')}</p><button class="btn game block" data-stay>${t('stay')}</button><a class="btn ghost block" style="margin-top:10px" href="${backTo()}">${t('leave')}</a></div></div></div>`;
   const leave = root.querySelector('[data-leave]');
-  root.querySelector('[data-quit]').onclick = () => { if (run.at === 0 && run.queue[0]?.type !== 'story') location.hash = '#/'; else leave.hidden = false; };
+  root.querySelector('[data-quit]').onclick = () => { if (run.at === 0 && run.queue[0]?.type !== 'story') location.hash = backTo(); else leave.hidden = false; };
   root.querySelector('[data-stay]').onclick = () => { leave.hidden = true; };
   show();
 }
@@ -357,15 +358,16 @@ function finish() {
   const won = !boss || share >= PASS;
   const stars = boss ? (share === 1 ? 3 : share >= 0.9 ? 2 : 1) : starsFor(wrong);
   const xp = !won ? 0 : step ? finishStep(unit, step, { stars, firstTry }) : finishReview(firstTry);
+  if (run.round) planDone(run.round);
   root.querySelector('.bar > i').style.width = '100%';
   $('[data-stage]').innerHTML = `<div class="finish fade-in">
     ${won ? `<div class="finish-stars">${step ? [1, 2, 3].map((i) => `<i class="${i <= stars ? 'on' : ''}">★</i>`).join('') : '✓'}</div>` : '<div class="finish-mark">↻</div>'}
     <h1>${boss ? t(won ? 'boss_won' : 'boss_lost') : t('lesson_done')}</h1>
     <div class="finish-stats"><div><b>${Math.round(share * 100)}%</b><span>${t('first_try')}</span></div><div><b>+${xp}</b><span>XP</span></div><div><b>${store.streakNow()}</b><span>${t('streak')}</span></div></div>
     ${won && step?.words ? `<div class="finish-words"><b>${t('back_tomorrow')}</b><div>${step.words.map((w) => `<span>${esc(w.head)}</span>`).join('')}</div></div>` : ''}</div>`;
-  if (won) foot(t('go_on'), () => { location.hash = '#/'; });
+  if (won) foot(t('go_on'), () => { location.hash = backTo(); });
   else {
     foot(t('try_again'), () => { const { root: r, unit: u, step: s } = run; mountPlayer(r, u.id, s.key); });
-    $('[data-foot]').insertAdjacentHTML('beforeend', `<a class="btn ghost block" style="margin-top:10px" href="#/">${t('to_path')}</a>`);
+    $('[data-foot]').insertAdjacentHTML('beforeend', `<a class="btn ghost block" style="margin-top:10px" href="${backTo()}">${t('go_back')}</a>`);
   }
 }

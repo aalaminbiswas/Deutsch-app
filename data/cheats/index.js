@@ -1,0 +1,21 @@
+// Cheat sheets: one grammar topic at a glance, shown under Mehr. Listed per level (A1 too, for the basics).
+//   id, lvl, group (id from GROUPS), de, title { bn, en }
+//   tables: [{ title?, heads: [head, ...], rows: [[label, cell, ...], ...], c?: [colour, ...], by?: 'row' }]
+//           head, label and cell are 'German|Bengali|English'; every German form shows its meaning under it.
+//           c gives the colour of each column (without the label column), or of each row with by: 'row':
+//           'nom' | 'akk' | 'dat' | 'gen' | 'verb' | ''
+//   diff { bn, en }   what tells two forms apart that look the same in Bengali (optional)
+//   examples: [[de, bn, en] x 3]   [akk|mich] in the German sentence is coloured
+//   tip { bn, en }    a memory hook
+//   quiz: 5 questions { q, options, answer, explain }
+//   more: grammar topics (ids of data/*/grammar.js) and rules (ids of data/rules.js), both optional
+//   find: RegExp      finds sentences of the A2 story that use the form
+import a1 from './a1.js';
+
+export const GROUPS = {
+  wer: { bn: 'কে, কাকে, কার', en: 'Who, whom, whose' },
+  verb: { bn: 'ক্রিয়া', en: 'Verbs' },
+  satz: { bn: 'বাক্য গঠন', en: 'Building sentences' },
+  wort: { bn: 'সময়, জায়গা, সংখ্যা', en: 'Time, place, numbers' },
+};
+export default [...a1];

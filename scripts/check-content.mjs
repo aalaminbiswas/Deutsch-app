@@ -8,6 +8,8 @@ import STORIES from '../data/stories/index.js';
 import SCENES from '../data/scenes/index.js';
 import DRILLS from '../data/drills.js';
 import CHECKLISTS from '../data/checklists.js';
+import CHEATS, { GROUPS } from '../data/cheats/index.js';
+import RULES from '../data/rules.js';
 import { WORDS } from '../data/words/index.js';
 let errors = 0; const ids = new Set();
 const err = (m) => { errors++; console.error('✗', m); };
@@ -30,6 +32,21 @@ for (const lv of LEVELS) {
     if (it.check && !CHECKLISTS[it.check]) err(`${it.id}: unknown check ${it.check}`);
   }
 }
+CHEATS.forEach((c) => {
+  if (ids.has(c.id)) err(`duplicate id ${c.id}`); ids.add(c.id);
+  if (!GROUPS[c.group] || !['a1', 'a2', 'b1', 'b2'].includes(c.lvl)) err(`cheat ${c.id}: group or level`);
+  [c.title, c.tip, ...(c.diff ? [c.diff] : [])].forEach((x) => { if (!x?.bn || !x?.en) err(`cheat ${c.id}: text not in both languages`); });
+  c.tables.forEach((tb, i) => {
+    if (tb.c.length !== (tb.by === 'row' ? tb.rows : tb.heads).length) err(`cheat ${c.id} table ${i}: colours`);
+    tb.rows.forEach((r, k) => { if (r.length !== tb.heads.length + 1) err(`cheat ${c.id} table ${i} row ${k}: cells`); });
+    [...tb.heads, ...tb.rows.flat()].forEach((x) => { if (![1, 3].includes(x.split('|').length)) err(`cheat ${c.id} table ${i}: "${x}"`); });
+  });
+  if (c.examples.length !== 3 || c.examples.some((e) => e.length !== 3)) err(`cheat ${c.id}: 3 examples`);
+  if (c.quiz.length !== 5) err(`cheat ${c.id}: 5 questions`);
+  checkQs(`cheat ${c.id}`, c.quiz);
+  (c.more?.rules || []).forEach((id) => { if (!RULES.some((r) => r.id === id)) err(`cheat ${c.id}: unknown rule ${id}`); });
+  (c.more?.topics || []).forEach((id) => { if (!ids.has(id)) err(`cheat ${c.id}: unknown topic ${id}`); });
+});
 const inf = new Set(); VERBS.forEach((v) => { if (inf.has(v.inf)) err(`dup verb ${v.inf}`); inf.add(v.inf); if (!v.en || !v.bn) err(`verb ${v.inf} meaning`); });
 INFO.forEach((p) => { if (!p.id || !p.md) err(`info page ${p.id}`); });
 WORDS.forEach((w) => { if (Array.isArray(w.ex)) w.ex.forEach((e) => { if (!e[1] || !e[2]) err(`word ${w.id}: example not translated`); }); });

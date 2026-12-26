@@ -364,3 +364,74 @@ a.lnk { color: #2563eb; text-decoration: underline; text-underline-offset: 2px; 
 .daily-home { background: linear-gradient(120deg, color-mix(in srgb, var(--c-vocab) 12%, var(--bg-elev)), var(--bg-elev) 70%); }
 .daily-home .bar { margin-top: 10px; }
 a.chip { text-decoration: none; }
+
+/* Cheat sheets: one colour per case */
+.k-nom { --k: #2563eb; } .k-akk { --k: #15803d; } .k-dat { --k: #b45309; } .k-gen { --k: #7c3aed; } .k-verb { --k: #dc2626; }
+.k-der { --k: #2563eb; } .k-die { --k: #db2777; } .k-das { --k: #15803d; }
+[data-theme="dark"] .k-nom, [data-theme="dark"] .k-der { --k: #7aa7ff; } [data-theme="dark"] .k-akk, [data-theme="dark"] .k-das { --k: #4ade80; } [data-theme="dark"] .k-dat { --k: #fbbf24; }
+[data-theme="dark"] .k-gen { --k: #b79bff; } [data-theme="dark"] .k-verb { --k: #f98080; } [data-theme="dark"] .k-die { --k: #f472b6; }
+.cheat-page h2 { margin: 22px 0 10px; }
+.cheat-lvl { background: var(--accent); color: #fff; }
+.cheat-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); background: var(--bg-elev); }
+table.cheat { width: 100%; border-collapse: collapse; line-height: 1.3; }
+.cheat th, .cheat td { padding: 9px 7px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.cheat th:first-child, .cheat td:first-child { padding-left: 12px; }
+.cheat tbody tr:last-child > * { border-bottom: none; }
+.cheat b { display: block; font-size: 1rem; color: var(--k, var(--text)); }
+.cheat thead b { font-size: .84rem; } .cheat tbody th b { font-size: .92rem; }
+.cheat small { display: block; font-size: .78rem; font-weight: 500; color: var(--muted); margin-top: 1px; }
+.cheat [class^="k-"] { background: color-mix(in srgb, var(--k) 8%, transparent); }
+.cheat th[class^="k-"] { background: color-mix(in srgb, var(--k) 16%, transparent); }
+.de b[class^="k-"] { color: var(--k); }
+.cheat-diff { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--chip); }
+.cheat-diff p { margin: 4px 0 0; }
+.cheat-page mark { background: color-mix(in srgb, var(--de-gold) 45%, transparent); color: inherit; border-radius: 5px; padding: 0 3px; }
+.cheat-page .ex-line .chev { align-self: center; margin-left: auto; color: var(--muted); }
+
+/* Today */
+.today-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.today-head h1 { margin: 0; }
+.plan-top { display: flex; align-items: center; gap: 14px; }
+.plan-ring { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--de-gold) calc(var(--p) * 1%), rgba(255, 255, 255, .16) 0); }
+.plan-ring span { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: #161d2a; font-weight: 800; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); margin: 16px 0 12px; }
+.week span { display: grid; justify-items: center; gap: 4px; font-size: .78rem; color: #cbd2df; }
+.week i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .1); font-style: normal; font-weight: 800; color: #3a2c00; }
+.week .on i { background: var(--de-gold); }
+.week .today { color: #fff; font-weight: 700; } .week .today i { outline: 2px solid var(--de-gold); outline-offset: 2px; }
+.today-stats { display: flex; gap: 18px; font-weight: 700; margin-bottom: 14px; }
+.hero > * { position: relative; z-index: 1; }
+.plan-change { min-height: 40px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+.plan { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
+.plan-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--bg-elev); border: 2px solid var(--line); }
+.plan-item .grow { flex: 1; min-width: 0; display: grid; }
+.plan-item .grow span { font-size: .88rem; color: var(--muted); }
+.plan-item.now { border-color: var(--lv); }
+.plan-item.waiting { opacity: .7; }
+.plan-item.done b { color: var(--muted); }
+.plan-mark { flex: none; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; font-size: 1.2rem; background: var(--chip); }
+.done .plan-mark { background: var(--ok); color: #fff; font-weight: 800; }
+.plan-min { flex: none; font-size: .8rem; font-weight: 600; color: var(--muted); }
+
+/* Exam tab */
+.ready { padding: 12px; }
+.ready-row { display: grid; grid-template-columns: 5.4rem 1fr 1fr; gap: 8px; align-items: stretch; margin-bottom: 8px; }
+.ready-top .chip { justify-content: center; padding: 4px 6px; }
+.ready-skill { align-self: center; font-weight: 700; font-size: .9rem; line-height: 1.25; }
+.ready-cell { min-height: 48px; padding: 7px 10px; border-radius: 12px; background: var(--chip); display: grid; align-content: center; gap: 6px; }
+.ready-cell.ok b { color: #15803d; } .ready-cell.low b { color: #b45309; }
+[data-theme="dark"] .ready-cell.ok b { color: #4ade80; } [data-theme="dark"] .ready-cell.low b { color: #fbbf24; }
+.ready-cell.empty b { font-size: .8rem; font-weight: 600; color: var(--muted); }
+.ready-cell.none { background: none; border: 1px dashed var(--line); font-size: .78rem; color: var(--muted); }
+.ready-bar { position: relative; height: 6px; border-radius: 6px; background: var(--line); }
+.ready-bar::after { content: ''; position: absolute; left: 60%; top: -2px; width: 2px; height: 10px; background: var(--text); }
+.ready-bar i { display: block; height: 100%; border-radius: 6px; background: #d97706; } .ok .ready-bar i { background: var(--ok); }
+.ready p { margin: 4px 2px 0; }
+.chip.running { background: var(--de-gold); color: #3a2c00; }
+@media (max-width: 400px) { #backBtn:not([hidden]) + .brand .brand-text { display: none; } }
+
+.opts.side { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opts.side .opt { text-align: center; padding: 11px 4px; overflow-wrap: anywhere; }
+.cheat-wrap + .cheat-wrap { margin-top: 14px; }
+.cheat.dense th, .cheat.dense td { padding: 8px 4px; } .cheat.dense th:first-child { padding-left: 8px; }
+.cheat.dense b { font-size: .88rem; } .cheat.dense thead b, .cheat.dense tbody th b { font-size: .74rem; } .cheat.dense small { font-size: .7rem; }
