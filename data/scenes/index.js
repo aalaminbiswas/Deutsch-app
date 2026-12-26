@@ -17,6 +17,7 @@
 //            [{ line, task, use, model }]  reply to a message; `use` must appear in it     chat
 //   reply:   { to, options }          answer line number `to`; options [[de, bn, en], ...]  listen, read
 //   say:     [de, bn, en]             say it aloud at full speed                            listen, read, phone
+import a2 from './a2.js';
 import b1 from './b1.js';
 
-export default { ...b1 };
+export default { ...a2, ...b1 };
