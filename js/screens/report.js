@@ -11,6 +11,7 @@ const PASS = 60;
 const mid = (x) => (Array.isArray(x) ? (x[0] + x[1]) / 2 : x);
 const range = (x) => (Array.isArray(x) ? `${x[0]}–${x[1]}%` : `${x}%`);
 const share = (a, b) => Math.round((a / b) * 100);
+const time = (d) => d.slice(11); // Berlin time, wherever the phone is
 const date = (d, o) => new Date(d).toLocaleDateString('de-DE', o);
 const title = (key) => `<div class="section-title"><h2>${t(key)}</h2></div>`;
 const legend = () => `<div class="rep-legend"><span class="now">${t('rep_now')}</span><span class="goal">${t('rep_goal')}</span></div>`;
@@ -29,7 +30,7 @@ export function viewReport(id) {
   const has = contentOf(lid); const me = progressOf(lid);
   const v = r.vocabulary;
   return `<section class="fade-in report lv-${lid}"><h1>${t('report')}</h1>
-    <p class="rep-date">🗓️ ${t('rep_updated')}: <b>${date(REPORT.updated, { day: '2-digit', month: '2-digit', year: 'numeric' })}</b></p>
+    <p class="rep-date">🗓️ ${t('rep_updated')}: <b>${date(REPORT.updated, { day: '2-digit', month: '2-digit', year: 'numeric' })}, ${time(REPORT.updated)} Uhr</b></p>
     <p class="muted small">${t('rep_estimate')}</p>
     ${compare(lid)}
     <h2 class="rep-level-title">${t('rep_title').replace('{l}', name)}</h2>
@@ -61,6 +62,6 @@ export function viewReport(id) {
     <div class="card rep-gaps">${r.gaps.map((g) => `<div><span class="chip ${g.state}">${t(`rep_${g.state}`)}</span><span>${esc(L(g))}</span></div>`).join('')}</div>
 
     ${title('rep_log')}
-    <div class="card rep-gaps">${REPORT.log.map((x) => `<div><span class="chip">${date(x.date, { day: '2-digit', month: '2-digit' })}</span><span class="rep-tags">${x.levels.map((l) => `<i class="lv-${l}">${l.toUpperCase()}</i>`).join('')}</span><span>${esc(L(x))}</span></div>`).join('')}</div>
+    <div class="card rep-gaps">${REPORT.log.map((x) => `<div><span class="chip">${date(x.date, { day: '2-digit', month: '2-digit' })} · ${time(x.date)}</span><span class="rep-tags">${x.levels.map((l) => `<i class="lv-${l}">${l.toUpperCase()}</i>`).join('')}</span><span>${esc(L(x))}</span></div>`).join('')}</div>
     <p class="muted small" style="margin-top:16px">${t('rep_terms')}</p></section>`;
 }
