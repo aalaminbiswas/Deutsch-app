@@ -231,24 +231,6 @@ table.tbl tr:last-child td { border-bottom: none; }
 .opt.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--bg-elev)); }
 .feedback { font-size: .9rem; margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: var(--chip); }
 
-/* Flashcard */
-.flash {
-  min-height: 240px; display: grid; place-items: center; text-align: center;
-  font-size: 1.6rem; font-weight: 800; cursor: pointer; padding: 26px;
-}
-.flash .back { font-size: 1.1rem; font-weight: 500; margin-top: 10px; }
-.rate { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
-.rate .btn { padding: 10px 6px; font-size: .85rem; flex-direction: column; gap: 0; }
-.rate .btn small { font-weight: 500; opacity: .8; font-size: .72rem; }
-.r-again { background: #fee2e2; color: #991b1b; }
-.r-hard { background: #ffedd5; color: #9a3412; }
-.r-good { background: #dcfce7; color: #166534; }
-.r-easy { background: #dbeafe; color: #1e40af; }
-[data-theme="dark"] .r-again { background: #3f1515; color: #fca5a5; }
-[data-theme="dark"] .r-hard { background: #3f2410; color: #fdba74; }
-[data-theme="dark"] .r-good { background: #12301c; color: #86efac; }
-[data-theme="dark"] .r-easy { background: #142447; color: #93c5fd; }
-
 /* Forms */
 .input, select.input, textarea.input {
   width: 100%; border: 1.5px solid var(--line); background: var(--bg-elev); color: var(--text);
@@ -372,11 +354,6 @@ a.lnk { color: #2563eb; text-decoration: underline; text-underline-offset: 2px; 
 .forms > div { display: flex; flex-direction: column; } .forms .muted { font-size: .75rem; }
 .tense-card .ex-line { border-top: 1px dashed var(--line); margin-top: 8px; border-bottom: none; }
 .small-ta { min-height: 70px; }
-.sticky-cta { position: sticky; bottom: calc(70px + env(safe-area-inset-bottom)); padding-top: 12px; z-index: 4; }
-.daily-count { font-size: 2.2rem; font-weight: 900; } .daily-count span { font-size: 1.1rem; color: var(--muted); }
-.daily-hero { background: linear-gradient(140deg, color-mix(in srgb, var(--de-gold) 18%, var(--bg-elev)), var(--bg-elev) 60%); }
-.daily-home { background: linear-gradient(120deg, color-mix(in srgb, var(--c-vocab) 12%, var(--bg-elev)), var(--bg-elev) 70%); }
-.daily-home .bar { margin-top: 10px; }
 a.chip { text-decoration: none; }
 
 /* Cheat sheets: one colour per case */
@@ -515,6 +492,8 @@ table.cheat { width: 100%; border-collapse: collapse; line-height: 1.3; }
 .how-why { margin-top: 38px; padding: 8px 12px; border-radius: 12px; background: var(--chip); font-size: .82rem; font-weight: 700; }
 .how-card { padding: 16px; border-radius: 16px; background: var(--bg-elev); box-shadow: var(--shadow); text-align: center; } .how-card b, .how-card span { display: block; } .how-card b { font-size: 1.15rem; color: #2563eb; } [data-theme="dark"] .how-card b { color: #8ab4ff; }
 .how-days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: .7rem; text-align: center; } .how-days i { display: block; margin-top: 4px; font-size: 1.1rem; }
+.how-swipe { align-self: center; width: 116px; padding: 16px 8px; border-radius: 16px; background: #1d4ed8; color: #fff; text-align: center; animation: how-swipe 1.4s .5s ease-in-out both; } .how-swipe i { display: block; font-size: 1.8rem; } .how-days.three { grid-template-columns: repeat(3, 1fr); } .how-days.three i { font-size: 1.7rem; }
+@keyframes how-swipe { from { transform: none; } 60% { transform: translateX(46px) rotate(9deg); } }
 .how-test { display: grid; gap: 6px; } .how-bar { position: relative; height: 18px; border-radius: 9px; background: var(--chip); overflow: hidden; } .how-bar i { position: absolute; inset: 0 8% 0 0; border-radius: 9px; background: var(--ok); transform-origin: left; animation: how-grow 1.6s .4s ease-out both; } .how-bar em { position: absolute; left: 90%; top: 0; width: 2px; height: 100%; background: var(--text); } .how-mark { padding-left: calc(90% - 16px); font-size: .75rem; font-weight: 700; } .how-test > b { justify-self: center; padding: 8px 16px; border-radius: 99px; background: var(--ok); color: #fff; font-size: 1.1rem; }
 .how-skill { display: grid; grid-template-columns: 5rem 1fr; align-items: center; font-size: .82rem; font-weight: 700; } .how-skill div { position: relative; height: 12px; border-radius: 6px; background: var(--chip); } .how-skill div::after { content: ''; position: absolute; left: 60%; top: -3px; width: 2px; height: 18px; background: var(--text); } .how-skill i { display: block; width: var(--w); height: 100%; border-radius: 6px; background: var(--ok); transform-origin: left; animation: how-grow .9s ease-out both; animation-delay: var(--at); }
 .how-when { margin-top: 4px; font-size: .8rem; font-weight: 600; }

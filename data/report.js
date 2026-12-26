@@ -18,6 +18,7 @@ import b2 from './report/b2.js';
 
 // Newest first: [date and time in Berlin, levels, Bengali, English].
 const log = [
+  ['2026-12-26T20:22', ['a2', 'b1', 'b2'], 'Wörter নতুন করে সাজানো: রঙিন কার্ড আর ছোট খেলার রাউন্ড, ক্রিয়ার কাল একটা একটা করে, আর শব্দের বাগান', 'The word tab is new: rounds of colourful cards and small games, verb tenses one at a time, and a word garden'],
   ['2026-12-26T20:20', ['a2', 'b1', 'b2'], 'রিপোর্টে এখন তারিখের সাথে সময়ও থাকে', 'The report now shows the time as well as the date'],
   ['2026-12-26T20:14', ['a2', 'b1', 'b2'], 'লেখার পর ধাপে ধাপে যাচাই: অ্যাপ সন্দেহের জায়গা দেখায়, তুমি নিজে ঠিক করো; গল্পের ছোট লেখাতেও ইঙ্গিত আসে', 'Step-by-step check after writing: the app points at doubtful places and you correct them; short texts in the stories get hints too'],
   ['2026-12-26T20:02', ['a2', 'b1', 'b2'], 'এই রিপোর্টে এখন তিনটা লেভেল আলাদা, রোজকার কথা আর পরীক্ষা পাশাপাশি', 'This report now shows all three levels, everyday life next to the exam'],
