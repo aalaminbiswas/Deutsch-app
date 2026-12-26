@@ -17,7 +17,7 @@ const MEN = new Set(['Herr Dornbusch', 'Stimme im Video', 'Kapitän', 'Herr Thie
   'Felix', 'Jan', 'Omar', 'Arzt', 'Tim', 'Jonas', 'Leon', 'Partner', 'Chef', 'Moderator', 'Personaler', 'Berater', 'Kollege', 'Tobias',
   'Kunde', 'Mann', 'Herr Demir', 'Herr Schulz', 'Dr. Berg', 'Herr Yilmaz', 'Herr Lang', 'Referent', 'Herr Becker', 'Dr. Yilmaz',
   'Malik', 'Apotheker', 'Bankberater', 'Koch', 'Herr Krause', 'Herr Vogel', 'Sprecher', 'Reporter', 'Herr Nowak', 'B', 'Kundendienst', 'IT-Hotline', 'Schalter',
-  'Emil', 'Handwerker', 'Hausmeister', 'Herr Albers', 'Herr Aydin', 'Herr Brandt', 'Herr Lohmann', 'Herr Stein', 'Jannis', 'Kassierer',
+  'Emil', 'Handwerker', 'Hausmeister', 'Herr Albers', 'Herr Aydin', 'Herr Brandt', 'Herr Lohmann', 'Herr Stein', 'Jannis', 'Kassierer', 'Händler',
   'Fahrgast', 'Rezeptionist', 'Zollbeamter', 'Samir', 'Dieter', 'Lukas', 'Mehmet', 'Uwe']);
 const LEARNER = new Set(['du', 'ich']);
 

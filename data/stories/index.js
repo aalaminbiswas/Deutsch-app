@@ -29,5 +29,6 @@
 import a2 from './a2/index.js';
 import b1 from './b1/index.js';
 import b2 from './b2/index.js';
+import side from './side/index.js'; // side stories: see side/build.js
 
-export default { ...a2, ...b1, ...b2 };
+export default { ...a2, ...b1, ...b2, ...side };

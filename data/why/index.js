@@ -68,6 +68,9 @@ import b2Wirtschaft from './b2/22-wirtschaft.js';
 import b2Recht from './b2/23-recht.js';
 import b2Umwelt from './b2/24-umwelt.js';
 import b2Gesellschaft from './b2/25-gesellschaft.js';
+import sideDieb from './side/b1-01-dieb.js';
+import sideFlohmarkt from './side/b1-02-flohmarkt.js';
+import sideKochduell from './side/b1-03-kochduell.js';
 
 export default {
   'b1-v-smalltalk': smalltalk,
@@ -130,4 +133,7 @@ export default {
   'b2-v-recht': b2Recht,
   'b2-v-umwelt': b2Umwelt,
   'b2-v-gesellschaft': b2Gesellschaft,
+  'b1-s-dieb': sideDieb,
+  'b1-s-flohmarkt': sideFlohmarkt,
+  'b1-s-kochduell': sideKochduell,
 };

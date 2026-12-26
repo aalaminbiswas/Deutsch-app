@@ -6,8 +6,9 @@ import { LEVELS } from '../levels.js';
 import exA2 from '../a2/vocab-examples.js';
 import exB1 from '../b1/vocab-examples.js';
 import exB2 from '../b2/vocab-examples.js';
+import { SIDE_EXAMPLES } from '../stories/side/index.js';
 
-export const EXAMPLES = { ...exA2, ...exB1, ...exB2 };
+export const EXAMPLES = { ...exA2, ...exB1, ...exB2, ...SIDE_EXAMPLES };
 
 // Curated words (verbs with all tenses, nouns, adjectives) in a v,n,v,a,n rhythm.
 const curated = [];

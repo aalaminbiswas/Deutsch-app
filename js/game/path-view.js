@@ -26,6 +26,7 @@ export const stepTitle = (unit, step) => {
   if (step.kind === 'grammar' || step.kind === 'drill') return `${base}: ${step.topic.de}`;
   return base;
 };
+export const unitLabel = (unit) => (unit.side ? t('side_story') : `${t('unit')} ${unit.n}`);
 const stars = (n) => `<span class="stars" aria-label="${n}/3">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}">★</i>`).join('')}</span>`;
 
 // Horizontal offset of the nodes, so the path winds from side to side.
@@ -54,7 +55,7 @@ export function viewPath() {
     </div>
     ${cur ? '' : `<div class="card empty">${t('level_done')}</div>`}
     ${units.map((u) => `<div class="unit ${unitOpen(u) ? '' : 'locked'} ${unitPassed(u) ? 'passed' : ''}">
-      <a class="unit-head" href="#/unit/${u.id}"><div class="grow"><div class="unit-no">${t('unit')} ${u.n} / ${units.length}${unitPassed(u) ? ' ✓' : ''}</div><div class="unit-title">${esc(u.de)}</div><div class="unit-sub">${esc(L(u.story ? u.story.title : u.title))}</div></div><span class="unit-guide">${t('guide')}</span></a>
+      <a class="unit-head" href="#/unit/${u.id}"><div class="grow"><div class="unit-no">${unitLabel(u)}${u.side ? '' : ` / ${u.of}`}${unitPassed(u) ? ' ✓' : ''}</div><div class="unit-title">${esc(u.de)}</div><div class="unit-sub">${esc(L(u.story ? u.story.title : u.title))}</div></div><span class="unit-guide">${t('guide')}</span></a>
       <ol class="nodes">${u.steps.map((s) => nodeHTML(u, s, i++, cur && cur.unit === u && cur.step === s)).join('')}</ol></div>`).join('')}
   </section>
   <div class="sheet" id="stepSheet" hidden></div>`;
@@ -62,8 +63,8 @@ export function viewPath() {
 
 // For a chapter that is started before the one ahead of it: what happened there. Its own first scene goes on from here.
 function storySoFar(unit) {
-  const before = unitsOf(unit.lvl)[unit.n - 2];
-  if (!before?.story || unitPassed(before)) return '';
+  const before = unitsOf(unit.lvl).slice(0, unit.place).reverse().find((u) => !u.side);
+  if (unit.side || !before?.story || unitPassed(before)) return '';
   const [, bn, en] = before.story.scenes[0].recap || [];
   return `<p class="muted small"><b>${t('story_so_far')}:</b> ${esc(L(bn ? { bn, en } : before.story.about))}</p>`;
 }
@@ -74,7 +75,7 @@ function openSheet(root, unit, step) {
   const words = step.words ? step.words.map((w) => w.head).join(' · ') : '';
   const about = state === 'locked' ? t(unitOpen(unit) ? 'locked_step' : 'locked_unit') : step.kind === 'boss' ? t(allUnitsOpen() ? 'boss_info_open' : 'boss_info') : step.kind === 'drill' ? t('drill_info') : step.kind === 'talk' ? L(step.dialog.title) : step.scene?.where ? L(step.scene.where) : words;
   sheet.className = `sheet lv-${unit.lvl}`;
-  sheet.innerHTML = `<div class="sheet-body"><div class="muted small">${t('unit')} ${unit.n} · ${esc(unit.de)}</div><h2>${esc(stepTitle(unit, step))}</h2>${step.first && state !== 'locked' ? `${storySoFar(unit)}<p>${esc(L(unit.story.about))}</p>` : ''}<p>${esc(about)}</p>
+  sheet.innerHTML = `<div class="sheet-body"><div class="muted small">${unitLabel(unit)} · ${esc(unit.de)}</div><h2>${esc(stepTitle(unit, step))}</h2>${step.first && state !== 'locked' ? `${storySoFar(unit)}<p>${esc(L(unit.story.about))}</p>` : ''}<p>${esc(about)}</p>
     ${state === 'locked' ? `<button class="btn ghost block" data-close>OK</button>` : `<a class="btn game block" href="#/play/${unit.id}/${step.key}">${state === 'done' ? t('play_again') : t('start')}</a>`}</div>`;
   sheet.hidden = false;
 }
@@ -97,7 +98,7 @@ export function viewUnit(id) {
   const u = unitById(id);
   if (!u) return `<div class="card empty">404</div>`;
   const tr = (x) => (lang() === 'bn' ? x.bn : x.en);
-  return `<section class="fade-in lesson lv-${u.lvl}"><div class="muted small">${u.lvl.toUpperCase()} · ${t('unit')} ${u.n}</div><h1>${esc(u.de)}</h1><p class="muted">${esc(L(u.title))}</p>
+  return `<section class="fade-in lesson lv-${u.lvl}"><div class="muted small">${u.lvl.toUpperCase()} · ${unitLabel(u)}</div><h1>${esc(u.de)}</h1><p class="muted">${esc(L(u.title))}</p>
     ${u.story ? `<div class="card" style="margin-bottom:12px"><h2>${esc(L(u.story.title))}</h2><p style="margin:0">${esc(L(u.story.about))}</p></div>` : ''}
     ${u.topics.map((g) => `<a class="card row" style="margin-bottom:10px" href="#/level/${u.lvl}/grammar/${g.id}"><div class="grow"><div class="title">${esc(g.de)}</div><div class="sub">${t('grammar')} · ${esc(L(g.title))}</div></div><span class="chev">›</span></a>`).join('')}
     ${u.phrases ? `<h2>${t('redemittel')}</h2><div class="card">${u.phrases.phrases.map((p) => `<div class="ex-line">${say(p[0].replace(/…/g, ''))}<div><div class="de">${esc(p[0])}</div><div class="tr">${esc(lang() === 'bn' ? p[2] : p[1])}</div></div></div>`).join('')}</div>` : ''}

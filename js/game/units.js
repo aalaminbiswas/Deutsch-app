@@ -18,6 +18,9 @@ function gameWord([de, en, bn, ex]) {
   return { card: 'w:' + w.id, id: w.id, t: w.t, de, head, en, bn, ex: ex ? [ex, ...(EXAMPLES[ex] || ['', ''])] : null };
 }
 
+// A side story stands between two numbered units and has no number itself.
+export const isSide = (themeId) => /-s-/.test(themeId);
+
 function makeUnit(lv, [themeId, ...topicIds], index) {
   const theme = lv.data.vocab.find((v) => v.id === themeId);
   const words = theme.words.map(gameWord);
@@ -41,7 +44,8 @@ function makeUnit(lv, [themeId, ...topicIds], index) {
   if (dialog && !story) steps.push({ key: 'talk', kind: 'talk', dialog });
   if (daily) steps.push({ key: 'l1', kind: daily.mode, scene: daily, words: dailyWords });
   steps.push({ key: 'boss', kind: 'boss' });
-  return { id: themeId, lvl: lv.id, n: index + 1, de: theme.de, title: theme.title, words, topics, dialog, story, steps,
+  const numbered = PATH[lv.id].filter(([id]) => !isSide(id));
+  return { id: themeId, lvl: lv.id, place: index, side: isSide(themeId), n: numbered.findIndex(([id]) => id === themeId) + 1, of: numbered.length, de: theme.de, title: theme.title, words, topics, dialog, story, steps,
     phrases: lv.data.redemittel.find((r) => r.id === PHRASES[themeId]) || null };
 }
 

@@ -157,6 +157,7 @@ const S = {
   cheats_sub: { bn: 'এক পাতায় এক বিষয়: ছক, উদাহরণ আর মনে রাখার কৌশল', en: 'One topic on one page: table, examples and a memory tip' },
   // learning path
   unit: { bn: 'ইউনিট', en: 'Unit' },
+  side_story: { bn: 'পার্শ্বগল্প', en: 'Side story' },
   start: { bn: 'শুরু', en: 'Start' },
   guide: { bn: 'গাইড', en: 'Guide' },
   locked_step: { bn: 'আগের ধাপটা শেষ করলে এটা খুলবে', en: 'Finish the step before to open this one' },

@@ -16,7 +16,7 @@ export const unitPassed = (unit) => !!game().steps[`${unit.id}/boss`];
 export const allUnitsOpen = () => store.get().settings.openUnits;
 export function unitOpen(unit) {
   const list = unitsOf(unit.lvl);
-  return allUnitsOpen() || unit.n === 1 || unitPassed(list[unit.n - 2]) || unit.steps.some((s) => stepResult(unit, s));
+  return allUnitsOpen() || unit.place === 0 || unitPassed(list[unit.place - 1]) || unit.steps.some((s) => stepResult(unit, s));
 }
 export function stepState(unit, step) {
   if (stepResult(unit, step)) return 'done';
@@ -32,7 +32,7 @@ export function currentStep(lvl) {
   const playedAt = (u) => Math.max(0, ...u.steps.map((s) => stepResult(u, s)?.at || 0));
   const last = units.reduce((a, b) => (playedAt(b) > playedAt(a) ? b : a));
   const open = units.filter((u) => !unitPassed(u) && unitOpen(u));
-  const unit = open.find((u) => u.n >= last.n) || open[0];
+  const unit = open.find((u) => u.place >= last.place) || open[0];
   if (!unit) return null;
   return { unit, step: unit.steps.find((s) => !stepResult(unit, s)) };
 }
