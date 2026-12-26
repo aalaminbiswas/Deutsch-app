@@ -11,11 +11,11 @@ const list = (rows, f) => rows.map(f);
 export default {
   b1: {
     updated: '2026-12-26',
-    basis: { words: 554, grammar: 25, exams: 2, reading: 4, listening: 4 }, // see contentOf() in js/report.js
-    covered: { now: 67, goal: 80 },
-    usable: { now: 50, goal: 65 },
+    basis: { words: 650, grammar: 25, exams: 2, reading: 4, listening: 4 }, // see contentOf() in js/report.js
+    covered: { now: 69, goal: 80 },
+    usable: { now: 51, goal: 65 },
     // Words of the B1 exam lists that were compared with levels A2 and B1 of the app.
-    vocabulary: { checked: 1757, met: 1069, taught: 343 },
+    vocabulary: { checked: 1757, met: 1172, taught: 439 },
     summary: both([
       'A2 আর B1 মন দিয়ে শেষ করলে চেনা পরিস্থিতিতে নিজের কথা বলতে আর অন্যের কথা বুঝতে পারবে। পরীক্ষায় পাস সম্ভব, তবে এখনো নিশ্চিত নয়। গ্রামার প্রায় পুরোটা আছে, সবচেয়ে বড় ফাঁক শব্দ, আর সেটাই এখন ভরা হচ্ছে।',
       'If you finish A2 and B1 with care, you can speak for yourself and understand others in familiar situations. Passing the exam is possible, but not certain yet. Grammar is almost complete. The biggest gap is vocabulary, and it is being filled right now.',
@@ -60,7 +60,7 @@ export default {
     ], ([bn, en, now, goal, hardBn, hardEn]) => ({ title: { bn, en }, now, goal, hard: { bn: hardBn, en: hardEn } })),
     // state: 'doing' | 'planned' | 'open' (not decided) | 'you' (the app cannot do it)
     gaps: list([
-      ['doing', 'আরও প্রায় ৬০০ থেকে ৭০০ পরীক্ষার শব্দ, ছোট পার্শ্বগল্পে', 'About 600 to 700 more exam words, in short side stories'],
+      ['doing', 'আরও প্রায় ৫০০ থেকে ৬০০ পরীক্ষার শব্দ, ছোট পার্শ্বগল্পে', 'About 500 to 600 more exam words, in short side stories'],
       ['planned', 'বলার অনুশীলন: অ্যাপ শুনে শব্দ মেলাবে, সাথে ছোট রোল-প্লে', 'Speaking: the app listens and checks your words, with short role-plays'],
       ['planned', 'শোনার অনুশীলন: Diktat, গতি বদলানো, শব্দভরা পরিবেশ', 'Listening: dictation, speed control, noisy places'],
       ['planned', 'লেখার পর ধাপে ধাপে নিজে যাচাই', 'Step-by-step self-check after writing'],
@@ -69,6 +69,7 @@ export default {
       ['you', 'সপ্তাহে একবার কারও সাথে জার্মানে কথা, আর পরীক্ষার আগে ৫ থেকে ৬টা লেখা শিক্ষককে দেখানো', 'Speak German with someone once a week, and show 5 or 6 texts to a teacher before the exam'],
     ], ([state, bn, en]) => ({ state, bn, en })),
     log: list([
+      ['2026-12-26', 'আরও ৩টা পার্শ্বগল্পে ৯৬টা শব্দ: নাটক, শরীর ও চিকিৎসা, গাড়ি ও প্রকৃতি', '96 more words in 3 more side stories: theatre, body and health, cars and nature'],
       ['2026-12-26', '৩টা পার্শ্বগল্পে ৯৬টা নতুন পরীক্ষার শব্দ যোগ হলো', '96 new exam words in 3 side stories'],
       ['2026-12-26', 'লাইব্রেরির প্রতিটা বিষয়ে ৯০% পাসের টেস্ট এলো', 'A test with a 90% pass line for every library topic'],
       ['2026-12-26', 'Goethe আর telc এর পুরো দৈর্ঘ্যের মক আর চেকলিস্ট এলো', 'Full-length Goethe and telc practice exams, and checklists'],

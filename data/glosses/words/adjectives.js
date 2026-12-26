@@ -26,4 +26,7 @@ export default {
   unerwartet: 'unexpected', unfreundlich: 'unfriendly', ungerecht: 'unfair', unterst: 'lowest', unverzichtbar: 'indispensable', vergangen: 'past, last', vergessen: 'forgotten', verkehrt: 'wrong, the wrong way round', verloren: 'lost', verpflichtet: 'obliged', verschieden: 'different',
   verschränkt: 'crossed, folded', verwandt: 'related', vielseitig: 'versatile', vollständig: 'complete', vorbereitet: 'prepared', vorteilhaft: 'advantageous', weichst: 'softest', weiter: 'further', willkommen: 'welcome', willkommener: 'more welcome', wirtschaftlicher: 'economic', witzig: 'funny',
   wortlos: 'without a word', würdevoll: 'dignified', zeitaufwendig: 'time-consuming', zielstrebig: 'determined', überragend: 'outstanding', überraschend: 'surprising', überzeugend: 'convincing', absolut: 'absolute', aktuell: 'current',
+
+  // side stories
+  dicht: 'thick', gemein: 'mean',
 };
