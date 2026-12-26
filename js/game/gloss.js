@@ -1,9 +1,11 @@
 // Tap a word in a story or everyday scene to see its English meaning in a small bubble above it.
 // The meanings are in data/glosses/; units without them are shown as plain text.
 import { t } from '../i18n.js';
-import { esc } from '../ui.js';
+import { esc, toast } from '../ui.js';
 import { hasGlosses, glossesOf, split } from './gloss-lookup.js';
 import { bare } from './exercises.js';
+import { canKeep, isKept, keepWord, dropWord } from './keep.js';
+import { sentencesOf } from '../german-checks.js';
 
 let unit = null;
 export const useGlosses = (unitId) => { unit = unitId && hasGlosses(unitId) ? unitId : null; closeGloss(); };
@@ -43,6 +45,30 @@ export function closeGloss() {
   open = null;
 }
 
+// The sentence a tapped word stands in.
+function sentenceOf(word) {
+  const text = word.parentElement.textContent;
+  const before = document.createRange(); before.setStart(word.parentElement, 0); before.setEndBefore(word);
+  const at = before.toString().length;
+  return sentencesOf(text).find((s) => at >= s.from && at < s.to)?.text || '';
+}
+
+// '+' keeps the word for the review; a second tap takes a word back that was kept just now.
+function bindKeep(button, word) {
+  const { base, en } = word.dataset; let mine = false;
+  const draw = () => {
+    const kept = isKept(base);
+    button.textContent = kept ? '✓' : '+';
+    button.setAttribute('aria-label', t(kept ? 'gloss_kept' : 'gloss_keep'));
+    button.classList.toggle('kept', kept);
+  };
+  button.onclick = () => {
+    if (!isKept(base)) { keepWord({ base, en, sentence: sentenceOf(word) }); mine = true; toast(t('gloss_kept')); } else if (mine) { dropWord(base); mine = false; toast(t('gloss_dropped')); } else toast(t('gloss_kept'));
+    draw();
+  };
+  draw();
+}
+
 function show(word) {
   const words = [...word.parentElement.querySelectorAll(`.gw[data-group="${word.dataset.group}"]`)];
   const line = word.closest('[data-tr]')?.querySelector('.tr');
@@ -51,9 +77,11 @@ function show(word) {
   el.setAttribute('role', 'status');
   el.innerHTML = 'locked' in word.dataset
     ? `<div class="gloss-text">${t('gloss_locked')}</div>`
-    : `<div class="gloss-text"><span lang="de">${esc(word.dataset.base)}</span><b lang="en">${esc(word.dataset.en)}</b></div>${line ? `<button data-line>${t(line.hidden ? 'gloss_line' : 'gloss_line_hide')}</button>` : ''}`;
+    : `<div class="gloss-text"><span lang="de">${esc(word.dataset.base)}</span><b lang="en">${esc(word.dataset.en)}</b></div>${canKeep(word.dataset.base) ? '<button class="gloss-keep" data-keep></button>' : ''}${line ? `<button data-line>${t(line.hidden ? 'gloss_line' : 'gloss_line_hide')}</button>` : ''}`;
   const button = el.querySelector('[data-line]');
   if (button) button.onclick = () => { line.hidden = !line.hidden; closeGloss(); };
+  const keep = el.querySelector('[data-keep]');
+  if (keep) bindKeep(keep, word);
   document.body.append(el);
   words.forEach((w) => w.classList.add('on'));
   open = { el, words, word };

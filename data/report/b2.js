@@ -3,9 +3,9 @@ import { both, list, situation, gap, can, mark } from './shape.js';
 
 export default {
   basis: { words: 450, grammar: 10, exams: 0, reading: 4, listening: 4 }, // see contentOf() in js/report.js
-  exam: { now: 45, goal: 47 },
-  life: { now: 51, goal: 53 },
-  usable: { now: 41, goal: 42 },
+  exam: { now: 45, goal: 60 },
+  life: { now: 51, goal: 58 },
+  usable: { now: 42, goal: 50 },
   grammarShare: 65, // percent of the exam syllabus
   summary: both([
     'B2 এর ২৫টা গল্প তোমাকে কাজ, খবর আর আলোচনার ভাষা চেনাবে, আর কথা অনেক স্বাভাবিক হবে। কিন্তু পুরো B2 এর অর্ধেকের মতো কভার হয়। শুধু অ্যাপ দিয়ে B2 পরীক্ষায় পাস আশা করা ঠিক হবে না।',
@@ -22,28 +22,27 @@ export default {
     ['পক্ষে আর বিপক্ষে যুক্তি দেওয়া', 'argue for and against something', 'b2-v-umwelt'],
   ], can),
   marks: list([
-    ['Lesen', [40, 52], [41, 53]],
-    ['Hören', [42, 54], [42, 54]],
-    ['Schreiben', [38, 52], [40, 54]],
-    ['Sprechen', [42, 56], [42, 56]],
+    ['Lesen', [40, 52], [50, 62]],
+    ['Hören', [42, 54], [50, 62]],
+    ['Schreiben', [38, 52], [46, 60]],
+    ['Sprechen', [42, 56], [48, 62]],
   ], mark),
   examNotes: list([
     ['**এখনো পাসের সীমার নিচে।** B2 পরীক্ষার লেখা আর অডিও লম্বা, আর অনেক বেশি শব্দ লাগে।', '**Still below the pass line.** Texts and recordings in B2 exams are long and need many more words.'],
     ['**মক টেস্ট এখনো ছোট।** Goethe আর telc এর একটা করে আছে।', '**The practice exams are still short.** There is one for Goethe and one for telc.'],
   ], both),
   situations: list([
-    ['বন্ধুদের সাথে লম্বা আড্ডা', 'Long talks with friends', 62, 63, 'একসাথে অনেকে বলা, ঠাট্টা', 'many people at once, jokes'],
-    ['সহকর্মী আর মিটিং', 'Colleagues and meetings', 54, 56, 'পেশার বিশেষ শব্দ', 'technical words'],
-    ['ফোনে অভিযোগ আর দরাদরি', 'Complaints and negotiations on the phone', 50, 51, 'দ্রুত উত্তর দেওয়া', 'answering quickly'],
-    ['অফিস আর আইনের বিষয়', 'Offices and legal matters', 46, 48, 'চিঠির কঠিন ভাষা', 'the difficult language of letters'],
-    ['মতামত নিয়ে তর্ক', 'Debates', 50, 52, 'সূক্ষ্ম পার্থক্য বোঝানো', 'fine differences'],
-    ['টিভি, খবর, পডকাস্ট', 'TV, news, podcasts', 45, 48, 'স্বাভাবিক গতির লম্বা কথা', 'long speech at natural speed'],
+    ['বন্ধুদের সাথে লম্বা আড্ডা', 'Long talks with friends', 62, 66, 'একসাথে অনেকে বলা, ঠাট্টা', 'many people at once, jokes'],
+    ['সহকর্মী আর মিটিং', 'Colleagues and meetings', 54, 60, 'পেশার বিশেষ শব্দ', 'technical words'],
+    ['ফোনে অভিযোগ আর দরাদরি', 'Complaints and negotiations on the phone', 50, 55, 'দ্রুত উত্তর দেওয়া', 'answering quickly'],
+    ['অফিস আর আইনের বিষয়', 'Offices and legal matters', 46, 53, 'চিঠির কঠিন ভাষা', 'the difficult language of letters'],
+    ['মতামত নিয়ে তর্ক', 'Debates', 50, 58, 'সূক্ষ্ম পার্থক্য বোঝানো', 'fine differences'],
+    ['টিভি, খবর, পডকাস্ট', 'TV, news, podcasts', 45, 54, 'স্বাভাবিক গতির লম্বা কথা', 'long speech at natural speed'],
   ], situation),
   gaps: list([
-    ['planned', 'গল্পে চাপ দেওয়া শব্দ "+" দিয়ে নিজের রিভিউতে রাখা', 'A "+" to keep a tapped story word for your own review'],
-    ['open', 'অনেক বেশি শব্দ: B2 তে এখন ৪৫০টা শেখানো হয়, দরকার অন্তত কয়েক গুণ', 'Many more words: B2 teaches 450 now and needs several times as many'],
-    ['open', 'কয়েকটা গ্রামার বিষয়, যেমন subjektive Modalverben (soll, will, dürfte), „als ob“ আর Wortbildung', 'Some grammar topics, such as modal verbs for guesses and claims (soll, will, dürfte), "als ob" and word formation'],
-    ['open', 'লম্বা পড়া আর শোনা, আর পুরো দৈর্ঘ্যের মক টেস্ট', 'Long texts and recordings, and full-length practice exams'],
+    ['planned', 'অনেক বেশি শব্দ: B2 তে এখন ৪৫০টা শেখানো হয়, দরকার অন্তত কয়েক গুণ', 'Many more words: B2 teaches 450 now and needs several times as many'],
+    ['planned', 'কয়েকটা গ্রামার বিষয়, যেমন subjektive Modalverben (soll, will, dürfte), „als ob“ আর Wortbildung', 'Some grammar topics, such as modal verbs for guesses and claims (soll, will, dürfte), "als ob" and word formation'],
+    ['planned', 'লম্বা পড়া আর শোনা, আর পুরো দৈর্ঘ্যের মক টেস্ট', 'Long texts and recordings, and full-length practice exams'],
     ['you', 'জার্মান খবর আর পডকাস্ট নিয়মিত শোনা, আর লেখা শিক্ষককে দেখানো', 'Listen to German news and podcasts regularly, and show your texts to a teacher'],
   ], gap),
 };

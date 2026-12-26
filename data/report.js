@@ -17,6 +17,6 @@ import b1 from './report/b1.js';
 import b2 from './report/b2.js';
 
 export default {
-  updated: '2026-12-26T20:25', // Berlin time
+  updated: '2026-12-26T20:27', // Berlin time
   levels: { a2, b1, b2 },
 };
