@@ -16,6 +16,9 @@ export default [
     ['die Führungskraft, ¨e', 'manager, executive', 'নেতৃস্থানীয় কর্মকর্তা', 'Führungskräfte tragen viel Verantwortung.'],
     ['sich durchsetzen', 'to assert oneself', 'নিজের মত প্রতিষ্ঠা করা', 'Im Team muss man sich manchmal durchsetzen.'],
     ['der Arbeitsmarkt, ¨e', 'labour market', 'শ্রমবাজার', 'Die Lage auf dem Arbeitsmarkt hat sich verbessert.'],
+    ['Kannst du einspringen?', 'Can you fill in?', 'তুমি কি বদলি করতে পারবে?', 'Tim ist krank. Kannst du einspringen?'],
+    ['Du rettest mir den Tag!', 'You\'re a lifesaver!', 'তুমি আমাকে বাঁচালে!', 'Du hast noch Kaffee? Du rettest mir den Tag!'],
+    ['Du hast was gut bei mir!', 'I owe you one!', 'তোমার একটা পাওনা রইল!', 'Danke fürs Tragen! Du hast was gut bei mir!'],
   ] },
   { id: 'b2-v-umwelt', de: 'Umwelt & Klima', title: { bn: 'পরিবেশ ও জলবায়ু', en: 'Environment & climate' }, words: [
     ['die Klimaneutralität', 'climate neutrality', 'জলবায়ু নিরপেক্ষতা', 'Bis 2045 will Deutschland klimaneutral werden.'],
@@ -33,6 +36,9 @@ export default [
     ['das Artensterben', 'species extinction', 'প্রজাতি বিলুপ্তি', 'Das Artensterben bedroht das Gleichgewicht der Natur.'],
     ['umweltbewusst', 'environmentally conscious', 'পরিবেশ-সচেতন', 'Junge Menschen leben oft umweltbewusster.'],
     ['die Maßnahme, -n', 'measure', 'পদক্ষেপ', 'Die Regierung plant neue Maßnahmen zum Klimaschutz.'],
+    ['Das ist doch noch gut!', 'There\'s nothing wrong with it!', 'এটা তো এখনো ভালো আছে!', 'Wirf das Brot nicht weg, das ist doch noch gut!'],
+    ['Kannst du was damit anfangen?', 'Is that any use to you?', 'এটা তোমার কোনো কাজে লাগবে?', 'Ich habe zu viele Gläser. Kannst du was damit anfangen?'],
+    ['Ich nehm’s dir ab.', 'I\'ll take it off your hands.', 'আমি নিয়ে নেব।', 'Willst du das Regal nicht mehr? Ich nehm’s dir ab.'],
   ] },
   { id: 'b2-v-medien', de: 'Medien & Digitalisierung', title: { bn: 'মিডিয়া ও ডিজিটালাইজেশন', en: 'Media & digitalisation' }, words: [
     ['die Digitalisierung', 'digitalisation', 'ডিজিটালাইজেশন', 'Die Digitalisierung verändert die Arbeitswelt.'],
@@ -50,6 +56,9 @@ export default [
     ['veröffentlichen', 'to publish', 'প্রকাশ করা', 'Die Studie wurde letzte Woche veröffentlicht.'],
     ['die Meinungsfreiheit', 'freedom of opinion', 'মত প্রকাশের স্বাধীনতা', 'Meinungsfreiheit ist ein Grundrecht.'],
     ['überwachen', 'to monitor, survey', 'নজরদারি করা', 'Viele Menschen haben Angst, überwacht zu werden.'],
+    ['Ich steh auf dem Schlauch.', 'I\'m drawing a blank.', 'মাথায় কিছুই ঢুকছে না।', 'Wie hieß der Film noch? Ich steh auf dem Schlauch.'],
+    ['Das sagt mir gar nichts.', 'That doesn\'t ring a bell.', 'নামই শুনিনি।', 'Kennst du die Band? – Nein, das sagt mir gar nichts.'],
+    ['Mach mal leiser!', 'Turn it down!', 'একটু কমাও তো!', 'Mach mal leiser! Das Baby schläft.'],
   ] },
   { id: 'b2-v-gesellschaft', de: 'Gesellschaft & Politik', title: { bn: 'সমাজ ও রাজনীতি', en: 'Society & politics' }, words: [
     ['die Gerechtigkeit', 'justice', 'ন্যায়বিচার', 'Soziale Gerechtigkeit ist ein wichtiges Thema.'],
@@ -67,6 +76,9 @@ export default [
     ['der demografische Wandel', 'demographic change', 'জনসংখ্যাগত পরিবর্তন', 'Der demografische Wandel belastet das Rentensystem.'],
     ['die Einwanderung', 'immigration', 'অভিবাসন', 'Deutschland braucht Einwanderung, um Fachkräfte zu gewinnen.'],
     ['sich engagieren (für + Akk.)', 'to get involved', 'সক্রিয়ভাবে যুক্ত হওয়া', 'Er engagiert sich für Flüchtlinge.'],
+    ['Rutschen Sie mal ein Stück?', 'Could you budge up a bit?', 'একটু সরে বসবেন?', 'Rutschen Sie mal ein Stück? Danke!'],
+    ['Da sagen Sie was!', 'You\'re telling me!', 'একদম মনের কথা বললেন!', 'Alles wird teurer. – Da sagen Sie was!'],
+    ['Hat mich gefreut!', 'It was nice talking to you!', 'কথা বলে ভালো লাগল!', 'Ich muss hier aussteigen. Hat mich gefreut!'],
   ] },
   { id: 'b2-v-gesundheit', de: 'Gesundheit & Psyche', title: { bn: 'স্বাস্থ্য ও মন', en: 'Health & mind' }, words: [
     ['die Vorsorgeuntersuchung, -en', 'check-up', 'প্রতিরোধমূলক পরীক্ষা', 'Ab 35 zahlt die Kasse alle drei Jahre eine Vorsorgeuntersuchung.'],
@@ -84,6 +96,9 @@ export default [
     ['ansteckend', 'contagious', 'ছোঁয়াচে', 'Die Grippe ist sehr ansteckend.'],
     ['das Wohlbefinden', 'well-being', 'সুস্থতা / ভালো থাকা', 'Schlaf ist wichtig für unser Wohlbefinden.'],
     ['die Achtsamkeit', 'mindfulness', 'মনোযোগী সচেতনতা', 'Achtsamkeit kann helfen, Stress zu reduzieren.'],
+    ['Ich bin total platt.', 'I\'m completely worn out.', 'আমি একদম কাহিল।', 'Zehn Kilometer gelaufen! Ich bin total platt.'],
+    ['Übertreib’s nicht!', 'Don\'t overdo it!', 'বাড়াবাড়ি কোরো না!', 'Du warst gerade krank. Übertreib’s nicht!'],
+    ['Gönn dir mal was!', 'Treat yourself!', 'নিজেকে একটু আদর করো!', 'Du arbeitest nur noch. Gönn dir mal was!'],
   ] },
   { id: 'b2-v-bildung', de: 'Bildung & Wissenschaft', title: { bn: 'শিক্ষা ও বিজ্ঞান', en: 'Education & science' }, words: [
     ['das Bildungssystem, -e', 'education system', 'শিক্ষাব্যবস্থা', 'In Deutschland hat jedes Bundesland ein eigenes Bildungssystem.'],
@@ -101,6 +116,9 @@ export default [
     ['der Leistungsdruck', 'pressure to perform', 'ভালো করার চাপ', 'Viele Schüler leiden unter Leistungsdruck.'],
     ['fördern', 'to support, promote', 'উৎসাহিত/সহায়তা করা', 'Begabte Kinder sollten besonders gefördert werden.'],
     ['der Fortschritt, -e', 'progress', 'অগ্রগতি', 'Ich mache im Deutschkurs gute Fortschritte.'],
+    ['Ich blick da nicht durch.', 'I can\'t make head or tail of it.', 'আমার মাথায় ঢুকছে না।', 'Das Formular hat zehn Seiten. Ich blick da nicht durch.'],
+    ['Jetzt hat’s klick gemacht!', 'Now the penny has dropped!', 'এবার মাথায় ঢুকেছে!', 'Ach so geht das! Jetzt hat’s klick gemacht!'],
+    ['Das ist kein Hexenwerk!', 'It\'s not rocket science!', 'এটা কোনো জাদুবিদ্যা না!', 'Brot backen kannst du auch. Das ist kein Hexenwerk!'],
   ] },
   { id: 'b2-v-wohnen', de: 'Wohnen & Stadtleben', title: { bn: 'বাসস্থান ও শহরের জীবন', en: 'Housing & city life' }, words: [
     ['der Wohnungsmangel', 'housing shortage', 'বাসস্থানের অভাব', 'In Großstädten herrscht Wohnungsmangel.'],
@@ -118,6 +136,9 @@ export default [
     ['die Eigentumswohnung, -en', 'owned flat', 'নিজের কেনা ফ্ল্যাট', 'Sie haben eine Eigentumswohnung gekauft.'],
     ['die Ruhezeit, -en', 'quiet hours', 'নীরবতার সময়', 'Zwischen 13 und 15 Uhr ist Ruhezeit.'],
     ['umziehen / der Umzug, ¨e', 'to move / move', 'বাসা বদলানো', 'Der Umzug nach Koblenz war anstrengend.'],
+    ['Halb so wild!', 'It\'s not that bad!', 'অত খারাপ কিছু না!', 'Ich habe deine Tasse zerbrochen. – Halb so wild!'],
+    ['Haut das hin?', 'Does that work?', 'চলবে?', 'Wir treffen uns um acht. Haut das hin?'],
+    ['Sag einfach Bescheid!', 'Just let me know!', 'শুধু জানিয়ে দিও!', 'Wenn du Hilfe brauchst, sag einfach Bescheid!'],
   ] },
   { id: 'b2-v-abstrakt', de: 'Abstrakte Wörter für Argumente', title: { bn: 'যুক্তি দেওয়ার বিমূর্ত শব্দ', en: 'Abstract words for arguments' }, words: [
     ['der Aspekt, -e', 'aspect', 'দিক', 'Ein wichtiger Aspekt wurde nicht erwähnt.'],
@@ -135,5 +156,8 @@ export default [
     ['der Zusammenhang, ¨e', 'connection, context', 'সম্পর্ক / প্রসঙ্গ', 'In diesem Zusammenhang möchte ich betonen, …'],
     ['betonen', 'to emphasise', 'জোর দেওয়া', 'Ich möchte betonen, dass das nur meine Meinung ist.'],
     ['ablehnen', 'to reject', 'প্রত্যাখ্যান করা', 'Viele lehnen den Vorschlag ab.'],
+    ['Das leuchtet mir ein.', 'That makes sense to me.', 'সেটা আমার কাছে পরিষ্কার।', 'Früh buchen ist billiger. Das leuchtet mir ein.'],
+    ['Worauf willst du hinaus?', 'What are you getting at?', 'আসলে কী বলতে চাইছ?', 'Du redest seit zehn Minuten. Worauf willst du hinaus?'],
+    ['So hab ich das noch nie gesehen.', 'I\'ve never looked at it that way.', 'আমি এভাবে কখনো ভাবিনি।', 'Regen ist gut für den Garten? So hab ich das noch nie gesehen.'],
   ] },
 ];

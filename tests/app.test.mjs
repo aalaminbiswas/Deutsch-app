@@ -112,8 +112,9 @@ test('every recording belongs to a text and is listed', async () => {
 });
 
 test('word lessons show every word first, and start with words from the lesson before', () => {
-  const unit = UNITS.find((u) => !u.story);
-  const [w1, w2] = unit.steps.filter((s) => s.kind === 'words');
+  const unit = UNITS[0]; // every unit has a story by now, so the two lessons are made here
+  const w1 = { words: unit.words.slice(0, 5) };
+  const w2 = { words: unit.words.slice(5, 10), warm: w1.words.slice(0, 2) };
   const list = X.wordLesson(w2.words, unit.words, { warm: w2.warm });
   assert.ok(list[0].warm && w1.words.includes(list[0].w));
   w2.words.forEach((w) => {
