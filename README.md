@@ -27,7 +27,7 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `data/path.js` | Order of the 60 units, their grammar and useful phrases |
 | `data/stories/` | Story lessons; the format is explained in `index.js` |
 | `data/scenes/` | Everyday scenes: listening, reading aloud, phone calls, chats; the format is explained in `index.js` |
-| `data/glosses/` | English meanings of the words in stories and everyday scenes, shown on tap (B1 units 1 to 4 so far); the format is explained in `index.js` |
+| `data/glosses/` | English meanings of the words in stories and everyday scenes, shown on tap (B1 units 1 to 16 so far); the format is explained in `index.js` |
 | `data/dialogs/` | One conversation per unit |
 | `data/words/` | Verb tables and the combined word list |
 | `data/a2/`, `data/b1/`, `data/b2/` | Vocabulary, grammar, reading, listening, writing and exams per level |
