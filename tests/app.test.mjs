@@ -87,6 +87,8 @@ test('words from memory: article or sich may be missing, a wrong article may not
   assert.equal(X.checkRecall('Vorgesetzte', { head: 'der/die Vorgesetzte' }).note, 'article_off');
   assert.equal(X.checkRecall('die Überweisung', { head: 'die Überweisung (zum Facharzt)' }).ok, true);
   assert.equal(X.checkRecall('warten auf', { head: 'warten auf + Akk.' }).ok, true);
+  assert.equal(X.checkRecall('dunkel', { head: 'hell / dunkel' }).note, 'whole_form');
+  assert.equal(X.checkRecall('die Behörde', { head: 'das Amt / die Behörde' }).ok, true);
   assert.equal(X.isPhrase("Wie läuft's?") && X.isPhrase('ehrlich gesagt'), true);
   assert.equal(X.isPhrase('sich trauen') || X.isPhrase('die Ausrede'), false);
 });
