@@ -2,6 +2,8 @@
 import './setup.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
 
 const { conjugate, partizip } = await import('../js/conjugate.js');
 const { default: VERBS } = await import('../data/words/verbs.js');
@@ -114,4 +116,9 @@ test('word lessons show every word first, and start with words from the lesson b
     const at = list.findIndex((e) => e.type === 'intro' && e.w === w);
     assert.ok(at > 0 && !list.slice(0, at).some((e) => e.w === w && e.type !== 'guess'), w.head);
   });
+});
+
+test('the service worker is valid JavaScript', () => {
+  // A merge can leave conflict markers behind that build-sw.mjs keeps.
+  assert.doesNotThrow(() => new vm.Script(fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8')));
 });
