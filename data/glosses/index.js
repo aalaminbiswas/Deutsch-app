@@ -50,6 +50,12 @@ import sidePanne from './side/b1-06-panne.js';
 import sideHochzeit from './side/b1-07-hochzeit.js';
 import sideSchrank from './side/b1-08-schrank.js';
 import sidePraktikant from './side/b1-09-praktikant.js';
+import sideBruecke from './side/b1-10-bruecke.js';
+import sideBrief from './side/b1-11-brief.js';
+import sideErfindung from './side/b1-12-erfindung.js';
+import sideInsel from './side/b1-13-insel.js';
+import sideRoman from './side/b1-14-roman.js';
+import sideWette from './side/b1-15-wette.js';
 import a2Familie from './a2/01-familie.js';
 import a2Essen from './a2/02-essen.js';
 import a2Alltag from './a2/03-alltag.js';
@@ -126,6 +132,12 @@ export default {
   'b1-s-hochzeit': sideHochzeit,
   'b1-s-schrank': sideSchrank,
   'b1-s-praktikant': sidePraktikant,
+  'b1-s-bruecke': sideBruecke,
+  'b1-s-brief': sideBrief,
+  'b1-s-erfindung': sideErfindung,
+  'b1-s-insel': sideInsel,
+  'b1-s-roman': sideRoman,
+  'b1-s-wette': sideWette,
   'a2-v-familie': a2Familie,
   'a2-v-essen': a2Essen,
   'a2-v-alltag': a2Alltag,

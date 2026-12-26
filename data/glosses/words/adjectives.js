@@ -28,5 +28,6 @@ export default {
   wortlos: 'without a word', würdevoll: 'dignified', zeitaufwendig: 'time-consuming', zielstrebig: 'determined', überragend: 'outstanding', überraschend: 'surprising', überzeugend: 'convincing', absolut: 'absolute', aktuell: 'current',
 
   // side stories
-  dicht: 'thick', gemein: 'mean',
+  dicht: 'thick', gemein: 'mean', reich: 'rich',
+  leer: 'empty',
 };

@@ -10,8 +10,14 @@ import panne from './b1-06-panne.js';
 import hochzeit from './b1-07-hochzeit.js';
 import schrank from './b1-08-schrank.js';
 import praktikant from './b1-09-praktikant.js';
+import bruecke from './b1-10-bruecke.js';
+import brief from './b1-11-brief.js';
+import erfindung from './b1-12-erfindung.js';
+import insel from './b1-13-insel.js';
+import roman from './b1-14-roman.js';
+import wette from './b1-15-wette.js';
 
-const B1 = [dieb, flohmarkt, kochduell, krimidinner, patient, panne, hochzeit, schrank, praktikant].map(sideStory);
+const B1 = [dieb, flohmarkt, kochduell, krimidinner, patient, panne, hochzeit, schrank, praktikant, bruecke, brief, erfindung, insel, roman, wette].map(sideStory);
 
 export const B1_THEMES = B1.map((s) => s.theme);
 export const SIDE_EXAMPLES = Object.assign({}, ...B1.map((s) => s.examples));
