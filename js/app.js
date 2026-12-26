@@ -4,6 +4,7 @@ import { t, lang } from './i18n.js';
 import { speak, stop } from './tts.js';
 import { migrateProgress } from './migrate.js';
 import { toast, notFound } from './ui.js';
+import { listenForTaps } from './game/gloss.js';
 import { viewPath, bindPath, viewUnit } from './game/path-view.js';
 import { mountPlayer, unmountPlayer } from './game/player.js';
 import { viewLibrary, viewLevel, viewSection, viewItem, bindItem, clickLibrary } from './screens/library.js';
@@ -87,6 +88,7 @@ document.getElementById('themeBtn').onclick = () => {
 };
 window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/exam')) leaveExam(); leaveFlashcards(); render(); window.scrollTo(0, 0); });
 migrateProgress();
+listenForTaps();
 applyTheme();
 render();
 
