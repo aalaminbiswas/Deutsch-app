@@ -77,10 +77,10 @@ export default [
       ] },
       { id: 'schreiben', name: 'Schreiben', minutes: 30, parts: [
         { title: 'Teil 1 · SMS', instr: I('২০–৩০ শব্দে SMS লেখো। নিজের লেখা নমুনার সাথে মিলিয়ে দেখো।', 'Write a text message (20–30 words) and compare with the model.'),
-          task: 'Sie sind krank und können heute nicht zum Deutschkurs kommen. Schreiben Sie Ihrer Kurskollegin Julia eine SMS:\n– Warum kommen Sie nicht?\n– Bitten Sie Julia um die Hausaufgaben.\n– Wann sehen Sie sich wieder?',
+          check: 'note', task: 'Sie sind krank und können heute nicht zum Deutschkurs kommen. Schreiben Sie Ihrer Kurskollegin Julia eine SMS:\n– Warum kommen Sie nicht?\n– Bitten Sie Julia um die Hausaufgaben.\n– Wann sehen Sie sich wieder?',
           model: 'Hallo Julia,\nich bin krank und kann heute leider nicht zum Kurs kommen. Ich habe Fieber. Kannst du mir bitte die Hausaufgaben schicken? Am Donnerstag bin ich wieder da.\nDanke und liebe Grüße\nAmin' },
         { title: 'Teil 2 · E-Mail', instr: I('৩০–৪০ শব্দে ইমেইল লেখো।', 'Write an email (30–40 words).'),
-          task: 'Ihr Vermieter, Herr Wolf, möchte am Montag um 10 Uhr die Heizung in Ihrer Wohnung reparieren lassen. Sie haben keine Zeit. Schreiben Sie Herrn Wolf:\n– Danken Sie für die Information.\n– Warum haben Sie am Montag keine Zeit?\n– Schlagen Sie einen anderen Termin vor.',
+          check: 'request', task: 'Ihr Vermieter, Herr Wolf, möchte am Montag um 10 Uhr die Heizung in Ihrer Wohnung reparieren lassen. Sie haben keine Zeit. Schreiben Sie Herrn Wolf:\n– Danken Sie für die Information.\n– Warum haben Sie am Montag keine Zeit?\n– Schlagen Sie einen anderen Termin vor.',
           model: 'Sehr geehrter Herr Wolf,\nvielen Dank für Ihre Information. Leider bin ich am Montag nicht zu Hause, weil ich bis 16 Uhr arbeiten muss. Geht es auch am Dienstag ab 17 Uhr oder am Samstagvormittag?\nMit freundlichen Grüßen\nAmin Rahman' },
       ] },
       { id: 'sprechen', name: 'Sprechen', minutes: 15, parts: [
@@ -132,7 +132,7 @@ export default [
           task: 'Anmeldung Sprachkurs – Name, Vorname / Straße, Hausnummer / PLZ, Wohnort / Geburtsdatum / Kurs (z. B. Deutsch B1 Intensiv) / Zahlung: bar oder Überweisung?',
           model: 'Name, Vorname: Rahman, Amin\nStraße, Hausnummer: Löhrstraße 25\nPLZ, Wohnort: 56068 Koblenz\nGeburtsdatum: 12.03.1995\nKurs: Deutsch B1 Intensiv\nZahlung: Überweisung' },
         { title: 'Teil 2 · Kurze Mitteilung', instr: I('ছোট ইমেইল লেখো (চারটা পয়েন্ট)।', 'Write a short email (four points).'),
-          task: 'Sie können am Hoffest Ihrer Nachbarn nicht teilnehmen. Schreiben Sie: Dank – Grund – Glückwunsch/gute Wünsche – Vorschlag für ein Treffen.',
+          check: 'telc', task: 'Sie können am Hoffest Ihrer Nachbarn nicht teilnehmen. Schreiben Sie: Dank – Grund – Glückwunsch/gute Wünsche – Vorschlag für ein Treffen.',
           model: 'Liebe Nachbarn,\nvielen Dank für die Einladung zum Hoffest! Leider kann ich am Samstag nicht kommen, denn ich arbeite bis 22 Uhr. Ich wünsche Ihnen viel Spaß und gutes Wetter! Vielleicht können wir bald zusammen einen Kaffee trinken?\nViele Grüße\nAmin Rahman (2. Stock)' },
       ] },
       { id: 'sprechen', name: 'Sprechen', minutes: 15, parts: [

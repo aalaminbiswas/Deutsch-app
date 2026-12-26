@@ -20,6 +20,7 @@ It works like a game: a path of 60 units (plus short side stories that teach mor
 - **Cheat sheets**: one grammar topic per page, with the Bengali or English meaning under every form (A1 so far), and a test on every form and rule that is passed with 90 percent
 - **Listening** in every unit: conversations in noisy places (mixed on the phone), spoken short forms and dictation, with adjustable speed
 - **Speaking** in every unit: repeat lines, take part in a conversation, talk freely, and see which words the phone understood
+- **Writing** with a step-by-step check: every point of the task, verb position, verb forms, articles, spelling; the app points at a place and the learner corrects it
 - **Library**: grammar, reading, listening, writing, useful phrases and verb tables
 - **Natural German voices** for stories, conversations, words and exams
 - Free, works offline (audio is saved as you play it, or all at once in Settings), no account. Progress stays on the phone; voice recordings are never saved or sent. Only checking your speech uses the phone's own online service (Google or Apple); it can be switched off in Settings.
@@ -57,6 +58,9 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `js/tts.js` | Plays the recording of a text, or the phone's own voice if there is none |
 | `js/soundscape.js`, `data/listening-places.js` | Background noise for the listening steps, and which unit takes place where |
 | `js/speech.js`, `js/spoken.js` | Speech recognition of the phone, and the kind comparison of what it understood |
+| `js/german-checks.js`, `data/writing-hints.js` | Finds typical mistakes in an own German text, and the hints for them; steps in `js/screens/write-check.js` |
+| `js/reviewers.js` | Who looks over a text; an AI could be added here later |
+| `data/noun-genders.js` | Articles of everyday nouns that the vocabulary lists do not teach |
 | `js/store.js`, `js/migrate.js` | Saved progress, and moving old progress to a new version |
 | `sw.js` | Offline use and updates. Generated, do not edit the file list by hand |
 | `scripts/`, `tests/` | Content check, `sw.js` generator and tests |
