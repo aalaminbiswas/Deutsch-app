@@ -3,10 +3,11 @@ import grammarCore from './grammar.js';
 import grammarMore from './grammar-more.js';
 import vocabCore from './vocab.js';
 import vocabMore from './vocab-more.js';
+import { B1_THEMES } from '../stories/side/index.js';
 
 const grammar = [...grammarCore, ...grammarMore];
 const exams = [...examsFull, ...examsShort];
-const vocab = [...vocabCore, ...vocabMore];
+const vocab = [...vocabCore, ...vocabMore, ...B1_THEMES];
 import reading from './reading.js';
 import listening from './listening.js';
 import writing from './writing.js';

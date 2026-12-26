@@ -41,6 +41,9 @@ import reisen from './b1/22-reisen.js';
 import medien from './b1/23-medien.js';
 import umwelt from './b1/24-umwelt.js';
 import gesellschaft from './b1/25-gesellschaft.js';
+import sideDieb from './side/b1-01-dieb.js';
+import sideFlohmarkt from './side/b1-02-flohmarkt.js';
+import sideKochduell from './side/b1-03-kochduell.js';
 import a2Familie from './a2/01-familie.js';
 import a2Essen from './a2/02-essen.js';
 import a2Alltag from './a2/03-alltag.js';
@@ -108,6 +111,9 @@ export default {
   'b1-v-medien': medien,
   'b1-v-umwelt': umwelt,
   'b1-v-gesellschaft': gesellschaft,
+  'b1-s-dieb': sideDieb,
+  'b1-s-flohmarkt': sideFlohmarkt,
+  'b1-s-kochduell': sideKochduell,
   'a2-v-familie': a2Familie,
   'a2-v-essen': a2Essen,
   'a2-v-alltag': a2Alltag,

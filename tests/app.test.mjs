@@ -35,9 +35,10 @@ test('a renamed word keeps its card and learned date', () => {
   assert.deepEqual(renameLearned({ 'lv:der Termin online buchen': '2026-12-20' }), { 'lv:einen Termin online buchen': '2026-12-20' });
 });
 
-test('60 units with 15 or more words, a conversation and a challenge', () => {
-  assert.equal(UNITS.length, 60);
-  UNITS.forEach((u) => { assert.ok(u.words.length >= 15, u.id); assert.ok(u.dialog, u.id); if (u.story) assert.equal(u.steps.filter((s) => s.scene).flatMap((s) => s.words).filter(Boolean).length, u.words.length); assert.equal(u.steps.at(-1).kind, 'boss'); });
+test('60 numbered units with 15 or more words, a conversation and a challenge, and side stories between them', () => {
+  assert.equal(UNITS.filter((u) => !u.side).length, 60);
+  assert.deepEqual(unitsOf('b1').filter((u) => !u.side).map((u) => u.n), Array.from({ length: 25 }, (_, i) => i + 1));
+  UNITS.forEach((u) => { assert.ok(u.words.length >= 15, u.id); assert.ok(u.dialog || u.side, u.id); if (u.story) assert.equal(u.steps.filter((s) => s.scene).flatMap((s) => s.words).filter(Boolean).length, u.words.length); assert.equal(u.steps.at(-1).kind, 'boss'); });
 });
 
 test('every step yields valid exercises', () => {
@@ -176,7 +177,7 @@ test('the service worker is valid JavaScript', () => {
   assert.doesNotThrow(() => new vm.Script(fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8')));
 });
 test('every B1 unit teaches grammar and has it written', () => {
-  unitsOf('b1').forEach((u) => assert.deepEqual(['grammar', 'drill'].map((k) => u.steps.filter((s) => s.kind === k).length), [1, 1], u.id));
+  unitsOf('b1').filter((u) => !u.side).forEach((u) => assert.deepEqual(['grammar', 'drill'].map((k) => u.steps.filter((s) => s.kind === k).length), [1, 1], u.id));
 });
 
 test('full exams have the size and points of the real ones', async () => {

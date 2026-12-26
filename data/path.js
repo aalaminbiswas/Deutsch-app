@@ -1,5 +1,6 @@
 // The learning path: every vocabulary theme is one unit, in teaching order.
 // Entry: [vocabulary theme id, ...grammar topic ids taught in this unit]
+// Ids with -s- are side stories (data/stories/side/). They have no number of their own on the path.
 export const PATH = {
   a2: [
     ['a2-v-familie', 'a2-g-praeteritum'],
@@ -18,10 +19,13 @@ export const PATH = {
     ['b1-v-verben-alltag', 'b1-g-zu'],
     ['b1-v-telefon', 'b1-g-indirekt'],
     ['b1-v-einladung', 'b1-g-irgend'],
+    ['b1-s-dieb'],
     ['b1-v-arzt', 'b1-g-konj2'],
     ['b1-v-unterwegs', 'b1-g-temporal'],
+    ['b1-s-flohmarkt'],
     ['b1-v-geld', 'b1-g-steigerung'],
     ['b1-v-buero', 'b1-g-futur'],
+    ['b1-s-kochduell'],
     ['b1-v-familie', 'b1-g-relativ'],
     ['b1-v-freizeit', 'b1-g-falls'],
     ['b1-v-wohnen', 'b1-g-passiv'],

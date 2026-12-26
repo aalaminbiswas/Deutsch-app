@@ -6,7 +6,7 @@ import { level } from '../../data/levels.js';
 import { esc } from '../ui.js';
 import { todayPlan, itemHref, itemLocked, itemStep } from '../game/plan.js';
 import { openMistakes, mistakes } from '../game/mistakes.js';
-import { stepTitle } from '../game/path-view.js';
+import { stepTitle, unitLabel } from '../game/path-view.js';
 import { xpToday, gameLevel } from '../game/progress.js';
 
 const KIND_ICON = { review: '🔁', mistakes: '📓', lesson: '📖', listen: '🎧', speak: '🗣️' };
@@ -17,7 +17,7 @@ function titles(item) {
   if (item.sec) { const x = level(item.lvl).data[item.sec].find((i) => i.id === item.id); return [t('plan_' + item.skill), x.de]; }
   const { unit, step } = itemStep(item);
   if (item.kind === 'task') return [t('plan_' + item.skill), L(step.scene.title)];
-  return [`${t('plan_lesson')} · ${t('unit')} ${unit.n}`, stepTitle(unit, step)];
+  return [`${t('plan_lesson')} · ${unitLabel(unit)}`, stepTitle(unit, step)];
 }
 
 function itemHTML(item, now) {
@@ -49,6 +49,7 @@ export function viewToday() {
   const date = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
   return `<section class="fade-in today lv-${gameLevel()}">
     <div class="today-head"><div><div class="muted small" lang="de">${date}</div><h1>${t(next ? 'home_hello' : 'plan_all_done')}</h1></div><span class="chip">${gameLevel().toUpperCase()}</span></div>
+    ${store.get().settings.howtoSeen ? '' : `<a class="review-card howto-card" href="#/howto"><span class="review-icon">🧭</span><span class="grow"><b>${t('howto')}</b><span>${t('howto_hint')}</span></span><span class="chev">›</span></a>`}
     <div class="card hero">
       <div class="plan-top"><div class="plan-ring" style="--p:${total ? Math.round((done / total) * 100) : 100}"><span>${plan.items.filter((i) => i.done).length}/${plan.items.length}</span></div>
         <div class="grow"><b>${t('plan')}</b><div class="muted">${next ? t('plan_left').replace('{n}', total - done) : t('plan_done_sub')}</div></div></div>

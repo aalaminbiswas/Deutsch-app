@@ -21,6 +21,8 @@ import { viewMistakes, viewRules, viewRule, clickMistakes } from './screens/mist
 import { viewToday } from './screens/today.js';
 import { viewExamHome, clickExamHome } from './screens/exam-home.js';
 import { viewMore } from './screens/more.js';
+import { viewReport } from './screens/report.js';
+import { viewHowto, bindHowto, clickHowto } from './screens/howto.js';
 import { viewCheats, viewCheat, bindCheat, clickCheats } from './screens/cheats.js';
 import { viewTest, bindTest } from './screens/big-test.js';
 import { viewInfoList, viewInfo } from './screens/info.js';
@@ -57,6 +59,8 @@ function route() {
   else if (a === 'rules') html = b ? viewRule(b) : viewRules();
   else if (a === 'settings') html = viewSettings();
   else if (a === 'more') html = viewMore();
+  else if (a === 'report') html = viewReport();
+  else if (a === 'howto') html = viewHowto(b);
   else if (a === 'cheats') html = c === 'test' ? viewTest(b) : b ? viewCheat(b) : viewCheats();
   else html = notFound();
   if (TABS[a || '']) setBackTo(a ? `#/${a}` : '#/');
@@ -87,6 +91,7 @@ function afterRender(parts) {
   else if (a === 'level' && d) bindItem(app, parts, render);
   if (a === 'exam') bindExam(parts, render);
   if (a === 'search') bindSearch(app);
+  if (a === 'howto') bindHowto();
   if (a === 'settings') bindSettings();
   if (a === 'verbs' && !b) bindVerbs(app);
   if (a === 'flashcards') bindFlashcards(app, render);
@@ -94,7 +99,7 @@ function afterRender(parts) {
 }
 
 // ---------- events ----------
-const CLICKS = [clickLibrary, clickFlashcards, clickDaily, clickSettings, clickExam, clickExamHome, clickMistakes, clickCheats];
+const CLICKS = [clickLibrary, clickFlashcards, clickDaily, clickSettings, clickExam, clickExamHome, clickMistakes, clickCheats, clickHowto];
 document.addEventListener('click', (e) => {
   const sayBtn = e.target.closest('[data-say]');
   if (sayBtn) { sayBtn.classList.add('playing'); speak(sayBtn.dataset.say, { onend: () => sayBtn.classList.remove('playing') }); return; }
