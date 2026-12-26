@@ -57,7 +57,22 @@ test('every step yields valid exercises', () => {
 
 test('typing accepts ae/oe/ue/ss and any capitals', () => { assert.equal(X.norm('Die  STRASSE für'), X.norm('die Straße fuer')); });
 
-test('steps open in order and the challenge opens the next unit', () => {
+test('any unit can be started, and its steps open in order', () => {
+  assert.equal(store.get().settings.openUnits, true);
+  const units = unitsOf('b2');
+  const u = units[6];
+  units.forEach((x) => { assert.equal(P.stepState(x, x.steps[0]), 'open'); x.steps.slice(1).forEach((s) => assert.equal(P.stepState(x, s), 'locked')); });
+  assert.equal(P.currentStep('b2').unit, units[0]);
+  P.finishStep(u, u.steps[0], { stars: 3, firstTry: 1 });
+  assert.equal(P.stepState(u, u.steps[1]), 'open');
+  assert.equal(P.stepState(u, u.steps.at(-1)), 'locked');
+  assert.deepEqual(P.currentStep('b2'), { unit: u, step: u.steps[1] });
+  u.steps.slice(1).forEach((s) => { assert.equal(P.stepState(u, s), 'open'); P.finishStep(u, s, { stars: 3, firstTry: 1 }); });
+  assert.equal(P.currentStep('b2').unit, units[7]);
+});
+
+test('with the setting off, the challenge opens the next unit', () => {
+  store.setting('openUnits', false);
   const [u1, u2] = unitsOf('b1');
   assert.equal(P.stepState(u1, u1.steps[0]), 'open');
   assert.equal(P.stepState(u1, u1.steps[1]), 'locked');
@@ -69,6 +84,7 @@ test('steps open in order and the challenge opens the next unit', () => {
   P.finishStep(u1, u1.steps.at(-1), { stars: 1, firstTry: 10 });
   assert.equal(P.stepState(u2, u2.steps[0]), 'open');
   assert.equal(P.currentStep('b1').unit, u2);
+  store.setting('openUnits', true);
 });
 
 test('written answers: small typos pass, wrong grammar does not', () => {

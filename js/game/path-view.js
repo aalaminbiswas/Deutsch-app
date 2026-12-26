@@ -5,7 +5,7 @@ import { dueIds } from '../srs.js';
 import { esc, say, bar, artClass } from '../ui.js';
 import { unitsOf, unitById } from './units.js';
 import { openMistakes } from './mistakes.js';
-import { stepState, stepResult, unitOpen, unitPassed, currentStep, xpToday, gameLevel, setGameLevel } from './progress.js';
+import { stepState, stepResult, unitOpen, unitPassed, allUnitsOpen, currentStep, xpToday, gameLevel, setGameLevel } from './progress.js';
 
 const ICON = {
   words: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>',
@@ -65,13 +65,21 @@ export function viewPath() {
   <div class="sheet" id="stepSheet" hidden></div>`;
 }
 
+// For a chapter that is started before the one ahead of it: what happened there. Its own first scene goes on from here.
+function storySoFar(unit) {
+  const before = unitsOf(unit.lvl)[unit.n - 2];
+  if (!before?.story || unitPassed(before)) return '';
+  const [, bn, en] = before.story.scenes[0].recap || [];
+  return `<p class="muted small"><b>${t('story_so_far')}:</b> ${esc(L(bn ? { bn, en } : before.story.about))}</p>`;
+}
+
 function openSheet(root, unit, step) {
   const state = stepState(unit, step);
   const sheet = root.querySelector('#stepSheet');
   const words = step.words ? step.words.map((w) => w.head).join(' · ') : '';
-  const about = state === 'locked' ? t(unitOpen(unit) ? 'locked_step' : 'locked_unit') : step.kind === 'boss' ? t('boss_info') : step.kind === 'drill' ? t('drill_info') : step.kind === 'talk' ? L(step.dialog.title) : step.scene?.where ? L(step.scene.where) : words;
+  const about = state === 'locked' ? t(unitOpen(unit) ? 'locked_step' : 'locked_unit') : step.kind === 'boss' ? t(allUnitsOpen() ? 'boss_info_open' : 'boss_info') : step.kind === 'drill' ? t('drill_info') : step.kind === 'talk' ? L(step.dialog.title) : step.scene?.where ? L(step.scene.where) : words;
   sheet.className = `sheet lv-${unit.lvl}`;
-  sheet.innerHTML = `<div class="sheet-body"><div class="muted small">${t('unit')} ${unit.n} · ${esc(unit.de)}</div><h2>${esc(stepTitle(unit, step))}</h2>${step.first && state !== 'locked' ? `<p>${esc(L(unit.story.about))}</p>` : ''}<p>${esc(about)}</p>
+  sheet.innerHTML = `<div class="sheet-body"><div class="muted small">${t('unit')} ${unit.n} · ${esc(unit.de)}</div><h2>${esc(stepTitle(unit, step))}</h2>${step.first && state !== 'locked' ? `${storySoFar(unit)}<p>${esc(L(unit.story.about))}</p>` : ''}<p>${esc(about)}</p>
     ${state === 'locked' ? `<button class="btn ghost block" data-close>OK</button>` : `<a class="btn game block" href="#/play/${unit.id}/${step.key}">${state === 'done' ? t('play_again') : t('start')}</a>`}</div>`;
   sheet.hidden = false;
 }
