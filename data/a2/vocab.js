@@ -16,6 +16,9 @@ export default [
     ['der Nachbar, -n', 'neighbour', 'প্রতিবেশী', 'Unsere Nachbarn sind sehr nett.'],
     ['die Heizung, -en', 'heating', 'হিটিং', 'Die Heizung funktioniert nicht.'],
     ['hell / dunkel', 'bright / dark', 'আলোকিত / অন্ধকার', 'Das Wohnzimmer ist sehr hell.'],
+    ['Hier lang!', 'This way!', 'এদিকে!', 'Die Küche ist hinten. Hier lang!'],
+    ['Vorsicht!', 'Careful!', 'সাবধান!', 'Vorsicht! Die Treppe ist nass.'],
+    ['Herein mit euch!', 'In you come!', 'ভেতরে এসো সবাই!', 'Da seid ihr ja! Herein mit euch!'],
   ] },
   { id: 'a2-v-familie', de: 'Familie & Freunde', title: { bn: 'পরিবার ও বন্ধু', en: 'Family & friends' }, words: [
     ['die Eltern (Pl.)', 'parents', 'বাবা-মা', 'Meine Eltern wohnen in Dhaka.'],
@@ -33,6 +36,9 @@ export default [
     ['sich verstehen (mit)', 'to get along (with)', 'মিল থাকা', 'Ich verstehe mich gut mit meiner Schwester.'],
     ['der Freund, -e / die Freundin, -nen', 'friend / boyfriend, girlfriend', 'বন্ধু / প্রেমিক, প্রেমিকা', 'Das ist meine Freundin Lisa.'],
     ['kennenlernen', 'to get to know', 'পরিচিত হওয়া', 'Wir haben uns im Deutschkurs kennengelernt.'],
+    ['Freut mich!', 'Pleased to meet you!', 'পরিচিত হয়ে ভালো লাগল!', 'Ich bin Anna, die Schwester von Leo. – Freut mich!'],
+    ['Komm rein!', 'Come in!', 'ভেতরে এসো!', 'Komm rein! Es ist kalt draußen.'],
+    ['Setz dich!', 'Sit down!', 'বসো!', 'Setz dich! Möchtest du einen Tee?'],
   ] },
   { id: 'a2-v-einkaufen', de: 'Einkaufen & Kleidung', title: { bn: 'কেনাকাটা ও জামাকাপড়', en: 'Shopping & clothes' }, words: [
     ['das Angebot, -e', 'special offer', 'অফার', 'Äpfel sind heute im Angebot.'],
@@ -50,6 +56,9 @@ export default [
     ['die Tüte, -n', 'bag', 'ব্যাগ', 'Brauchen Sie eine Tüte?'],
     ['der Mantel, ¨', 'coat', 'কোট', 'Im Winter trage ich einen dicken Mantel.'],
     ['das Kleid, -er', 'dress', 'ফ্রক / জামা', 'Das Kleid ist zu kurz.'],
+    ['Schau mal!', 'Have a look!', 'দেখো তো!', 'Schau mal! Die Schuhe sind im Angebot.'],
+    ['Steht dir gut!', 'It suits you!', 'তোমাকে মানিয়েছে!', 'Ist die Jacke neu? Steht dir gut!'],
+    ['Sieht gut aus!', 'Looks good!', 'দেখতে ভালো!', 'Wie findest du die Hose? – Sieht gut aus!'],
   ] },
   { id: 'a2-v-gesundheit', de: 'Gesundheit & Körper', title: { bn: 'স্বাস্থ্য ও শরীর', en: 'Health & body' }, words: [
     ['der Termin, -e', 'appointment', 'অ্যাপয়েন্টমেন্ট', 'Ich brauche einen Termin beim Arzt.'],
@@ -67,6 +76,9 @@ export default [
     ['krankschreiben', 'to give a sick note', 'অসুস্থতার সনদ দেওয়া', 'Die Ärztin schreibt mich drei Tage krank.'],
     ['sich ausruhen', 'to rest', 'বিশ্রাম নেওয়া', 'Sie müssen sich ausruhen.'],
     ['gute Besserung!', 'get well soon!', 'তাড়াতাড়ি সুস্থ হয়ে ওঠো!', 'Gute Besserung, Maria!'],
+    ['Kein Problem!', 'No problem!', 'সমস্যা নেই!', 'Ich komme fünf Minuten später. – Kein Problem!'],
+    ['Noch einmal bitte!', 'Once more, please!', 'আরেকবার বলুন!', 'Das war zu schnell. Noch einmal bitte!'],
+    ['Oje!', 'Oh dear!', 'আহা রে!', 'Oje! Du siehst gar nicht gut aus.'],
   ] },
   { id: 'a2-v-arbeit', de: 'Arbeit & Beruf', title: { bn: 'কাজ ও পেশা', en: 'Work & jobs' }, words: [
     ['der Beruf, -e', 'profession', 'পেশা', 'Was sind Sie von Beruf?'],
@@ -84,6 +96,9 @@ export default [
     ['die Überstunde, -n', 'overtime hour', 'অতিরিক্ত সময়ের কাজ', 'Gestern habe ich zwei Überstunden gemacht.'],
     ['der Urlaub', 'holiday, leave', 'ছুটি', 'Ich habe 28 Tage Urlaub im Jahr.'],
     ['die Schicht, -en', 'shift', 'শিফট', 'Diese Woche habe ich Nachtschicht.'],
+    ['Mahlzeit!', 'Hello! (at lunchtime)', 'দুপুরের শুভেচ্ছা!', 'Mahlzeit! Ist hier noch frei?'],
+    ['Darf ich vorstellen?', 'May I introduce you?', 'পরিচয় করিয়ে দিই?', 'Darf ich vorstellen? Das ist mein Chef.'],
+    ['Herzlich willkommen im Team!', 'Welcome to the team!', 'দলে স্বাগতম!', 'Heute ist dein erster Tag. Herzlich willkommen im Team!'],
   ] },
   { id: 'a2-v-reisen', de: 'Reisen & Verkehr', title: { bn: 'ভ্রমণ ও যাতায়াত', en: 'Travel & transport' }, words: [
     ['der Bahnhof, ¨e', 'train station', 'রেলস্টেশন', 'Wir treffen uns am Bahnhof.'],
@@ -101,6 +116,9 @@ export default [
     ['der Ausflug, ¨e', 'trip, excursion', 'বেড়াতে যাওয়া', 'Am Samstag machen wir einen Ausflug.'],
     ['geradeaus / links / rechts', 'straight on / left / right', 'সোজা / বাঁয়ে / ডানে', 'Gehen Sie geradeaus und dann links.'],
     ['die Ampel, -n', 'traffic light', 'ট্রাফিক লাইট', 'An der Ampel biegen Sie rechts ab.'],
+    ['Gute Reise!', 'Have a good trip!', 'যাত্রা শুভ হোক!', 'Ihr fahrt morgen nach Wien? Gute Reise!'],
+    ['Pass auf!', 'Watch out!', 'সাবধান!', 'Pass auf! Da kommt ein Auto.'],
+    ['Das war knapp!', 'That was close!', 'অল্পের জন্য বাঁচলাম!', 'Wir haben den Bus noch bekommen. Das war knapp!'],
   ] },
   { id: 'a2-v-freizeit', de: 'Freizeit & Hobbys', title: { bn: 'অবসর ও শখ', en: 'Free time & hobbies' }, words: [
     ['die Freizeit', 'free time', 'অবসর', 'Was machst du in deiner Freizeit?'],
@@ -118,6 +136,9 @@ export default [
     ['gewinnen / verlieren', 'to win / lose', 'জেতা / হারা', 'Wir haben leider verloren.'],
     ['kochen / backen', 'to cook / bake', 'রান্না করা / বেক করা', 'Am Sonntag backe ich einen Kuchen.'],
     ['das Musikinstrument, -e', 'musical instrument', 'বাদ্যযন্ত্র', 'Spielst du ein Musikinstrument?'],
+    ['Bis gleich!', 'See you in a minute!', 'একটু পরেই দেখা হচ্ছে!', 'Ich bin in zehn Minuten da. Bis gleich!'],
+    ['Los geht’s!', 'Let\'s go!', 'চলো শুরু করি!', 'Sind alle da? Los geht’s!'],
+    ['Haste Lust?', 'Do you fancy it?', 'ইচ্ছে আছে?', 'Wir spielen gleich Karten. Haste Lust?'],
   ] },
   { id: 'a2-v-essen', de: 'Essen & Restaurant', title: { bn: 'খাবার ও রেস্টুরেন্ট', en: 'Food & restaurant' }, words: [
     ['die Speisekarte, -n', 'menu', 'মেনু', 'Könnten wir bitte die Speisekarte haben?'],
@@ -135,6 +156,9 @@ export default [
     ['das Trinkgeld', 'tip', 'বখশিশ', 'In Deutschland gibt man etwa 10 % Trinkgeld.'],
     ['reservieren', 'to reserve', 'রিজার্ভ করা', 'Ich möchte einen Tisch für vier Personen reservieren.'],
     ['satt', 'full (after eating)', 'পেট ভরা', 'Danke, ich bin satt.'],
+    ['Guten Appetit!', 'Enjoy your meal!', 'মজা করে খাও!', 'Das Essen ist fertig. Guten Appetit!'],
+    ['Hat’s geschmeckt?', 'Did you enjoy it?', 'খেতে ভালো লেগেছে?', 'Hat’s geschmeckt? – Ja, es war sehr lecker!'],
+    ['Für mich das Gleiche!', 'Same for me!', 'আমার জন্যও একই!', 'Einen Kaffee, bitte. – Für mich das Gleiche!'],
   ] },
   { id: 'a2-v-wetter', de: 'Wetter & Jahreszeiten', title: { bn: 'আবহাওয়া ও ঋতু', en: 'Weather & seasons' }, words: [
     ['das Wetter', 'weather', 'আবহাওয়া', 'Wie ist das Wetter heute?'],
@@ -152,6 +176,9 @@ export default [
     ['der Winter', 'winter', 'শীত', 'Der Winter in Deutschland ist lang.'],
     ['die Wettervorhersage, -n', 'weather forecast', 'আবহাওয়ার পূর্বাভাস', 'Die Wettervorhersage sagt Regen.'],
     ['nass / trocken', 'wet / dry', 'ভেজা / শুকনো', 'Die Straße ist nass.'],
+    ['Was für ein Wetter!', 'What weather!', 'কী আবহাওয়া!', 'Es regnet seit drei Tagen. Was für ein Wetter!'],
+    ['Zieh dich warm an!', 'Wrap up warm!', 'গরম কাপড় পরো!', 'Draußen schneit es. Zieh dich warm an!'],
+    ['Mir ist kalt.', 'I\'m cold.', 'আমার ঠান্ডা লাগছে।', 'Mir ist kalt. Kannst du das Fenster zumachen?'],
   ] },
   { id: 'a2-v-alltag', de: 'Alltag & Behörden', title: { bn: 'দৈনন্দিন জীবন ও অফিস-আদালত', en: 'Daily life & authorities' }, words: [
     ['das Amt, ¨er / die Behörde, -n', 'office / authority', 'সরকারি অফিস', 'Ich muss morgen zum Amt.'],
@@ -169,5 +196,8 @@ export default [
     ['der Müll / trennen', 'rubbish / to separate', 'ময়লা / আলাদা করা', 'In Deutschland trennt man den Müll.'],
     ['die Gebühr, -en', 'fee', 'ফি', 'Die Gebühr beträgt 30 Euro.'],
     ['die Wartenummer, -n', 'queue number', 'সিরিয়াল নম্বর', 'Ziehen Sie bitte eine Wartenummer.'],
+    ['Einen Moment bitte!', 'One moment, please!', 'একটু অপেক্ষা করুন!', 'Einen Moment bitte! Ich suche Ihren Namen.'],
+    ['Ich verbinde Sie.', 'I\'ll put you through.', 'আমি লাইনটা দিচ্ছি।', 'Frau Berg ist im Büro. Ich verbinde Sie.'],
+    ['Schönen Tag noch!', 'Have a nice day!', 'দিনটা ভালো কাটুক!', 'Hier ist Ihr Brot. Schönen Tag noch!'],
   ] },
 ];

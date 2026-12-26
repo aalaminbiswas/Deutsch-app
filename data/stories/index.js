@@ -26,6 +26,8 @@
 //   { free: { bn, en }, use, model: [de, bn, en] }  own words (must contain `use`), then compare with a model
 // Single words go through all stages: guess, hook, true or false, recall, own sentence or line.
 // Later scenes start by recalling words from earlier ones; that is added automatically.
+import a2 from './a2/index.js';
 import b1 from './b1/index.js';
+import b2 from './b2/index.js';
 
-export default { ...b1 };
+export default { ...a2, ...b1, ...b2 };

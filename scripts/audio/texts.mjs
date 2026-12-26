@@ -13,7 +13,7 @@ const SCENES = fs.existsSync(scenes) ? (await import(scenes)).default : {};
 
 // lena tells the stories and reads words and examples; jonas is the learner ("du", Rafi);
 // tom and mia are the other people. Everyone not named in MEN is a woman.
-const MEN = new Set(['Kellner', 'Herr Klein', 'Mitarbeiter', 'Paul', 'Tom', 'Reisender', 'Verkäufer', 'Ben', 'Nachbar', 'Beamter',
+const MEN = new Set(['Herr Dornbusch', 'Stimme im Video', 'Kapitän', 'Herr Thiele', 'Jonte', 'Till', 'Herr Wendt', 'Herr Lüders', 'Ole', 'Fabian', 'Bademeister', 'Nils', 'Sven', 'Herr Özkan', 'Makler', 'Herr Falk', 'Peter', 'Max', 'Kai', 'Herr Kunz', 'Leo', 'Robert', 'Luca', 'Herr Schramm', 'Dr. Haas', 'Polizist', 'Horst', 'Kellner', 'Herr Klein', 'Mitarbeiter', 'Paul', 'Tom', 'Reisender', 'Verkäufer', 'Ben', 'Nachbar', 'Beamter',
   'Felix', 'Jan', 'Omar', 'Arzt', 'Tim', 'Jonas', 'Leon', 'Partner', 'Chef', 'Moderator', 'Personaler', 'Berater', 'Kollege', 'Tobias',
   'Kunde', 'Mann', 'Herr Demir', 'Herr Schulz', 'Dr. Berg', 'Herr Yilmaz', 'Herr Lang', 'Referent', 'Herr Becker', 'Dr. Yilmaz',
   'Malik', 'Apotheker', 'Bankberater', 'Koch', 'Herr Krause', 'Herr Vogel', 'Sprecher', 'Reporter', 'Herr Nowak', 'B', 'Kundendienst', 'IT-Hotline', 'Schalter',

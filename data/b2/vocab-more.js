@@ -16,6 +16,9 @@ export default [
     ['Wert legen auf', 'to attach importance to', 'গুরুত্ব দেওয়া', 'Ich lege großen Wert auf Pünktlichkeit.'],
     ['in Kontakt bleiben', 'to stay in touch', 'যোগাযোগ রাখা', 'Lass uns in Kontakt bleiben!'],
     ['einen Beitrag leisten', 'to make a contribution', 'অবদান রাখা', 'Jeder kann einen Beitrag zum Klimaschutz leisten.'],
+    ['Das kommt nicht in die Tüte!', 'No way!', 'প্রশ্নই ওঠে না!', 'Zelten im Februar? Das kommt nicht in die Tüte!'],
+    ['Jetzt mach mal halblang!', 'Hang on a minute!', 'আরে, একটু রয়েসয়ে!', 'Ich putze immer allein! – Jetzt mach mal halblang!'],
+    ['Meinetwegen.', 'If you like.', 'আচ্ছা, তা-ই হোক।', 'Können wir Pizza bestellen? – Meinetwegen.'],
   ] },
   { id: 'b2-v-verben-praep', de: 'Verben mit Präpositionen (B2)', title: { bn: 'প্রিপজিশনসহ ক্রিয়া (B2)', en: 'Verbs with prepositions (B2)' }, words: [
     ['sich auseinandersetzen mit', 'to deal with, grapple with', 'গভীরভাবে মোকাবিলা করা', 'Man muss sich mit dem Problem auseinandersetzen.'],
@@ -33,6 +36,9 @@ export default [
     ['sich handeln um', 'to be a matter of', 'বিষয়টা হলো', 'Es handelt sich um ein Missverständnis.'],
     ['hinweisen auf', 'to point out', 'দৃষ্টি আকর্ষণ করা', 'Ich möchte darauf hinweisen, dass die Frist bald endet.'],
     ['sich durchsetzen gegen', 'to prevail against', 'বিপক্ষে জিতে যাওয়া', 'Sie hat sich gegen 50 Bewerber durchgesetzt.'],
+    ['Worauf wartest du noch?', 'What are you waiting for?', 'আর কীসের অপেক্ষা?', 'Ruf sie an! Worauf wartest du noch?'],
+    ['Das hängt ganz davon ab.', 'That all depends.', 'সেটা পুরোটাই নির্ভর করে।', 'Kommst du mit? – Das hängt ganz davon ab.'],
+    ['Da kannst du Gift drauf nehmen!', 'You can bet your life on it!', 'এ নিয়ে বাজি ধরতে পারো!', 'Morgen regnet es, da kannst du Gift drauf nehmen!'],
   ] },
   { id: 'b2-v-verben', de: 'Starke Verben für Gespräche', title: { bn: 'কথায় দরকারি উন্নত ক্রিয়া', en: 'Strong verbs for conversation' }, words: [
     ['bewältigen', 'to cope with', 'সামলানো', 'Wie bewältigst du den Stress?'],
@@ -50,6 +56,9 @@ export default [
     ['in Betracht ziehen', 'to consider', 'বিবেচনা করা', 'Hast du schon in Betracht gezogen, eine Ausbildung zu machen?'],
     ['zögern', 'to hesitate', 'দ্বিধা করা', 'Zögern Sie nicht, mich anzurufen.'],
     ['verwirklichen', 'to realise (a dream)', 'বাস্তবায়ন করা', 'Er hat sich seinen Traum verwirklicht.'],
+    ['Das seh ich anders.', 'I see it differently.', 'আমি ব্যাপারটা অন্যভাবে দেখি।', 'Du findest das fair? Das seh ich anders.'],
+    ['Es geht ums Prinzip!', 'It\'s the principle of the thing!', 'ব্যাপারটা নীতির!', 'Es sind nur zwei Euro, aber es geht ums Prinzip!'],
+    ['Ganz im Gegenteil!', 'Quite the opposite!', 'একদম উল্টো!', 'Störe ich? – Ganz im Gegenteil!'],
   ] },
   { id: 'b2-v-adjektive', de: 'Adjektive zum Bewerten', title: { bn: 'মূল্যায়নের বিশেষণ', en: 'Evaluative adjectives' }, words: [
     ['sinnvoll / sinnlos', 'sensible / pointless', 'অর্থবহ / অর্থহীন', 'Ich finde die Regel sinnvoll.'],
@@ -67,6 +76,9 @@ export default [
     ['vorteilhaft', 'advantageous', 'সুবিধাজনক', 'Für Familien ist diese Lösung vorteilhaft.'],
     ['einseitig', 'one-sided', 'একপেশে', 'Der Artikel ist sehr einseitig.'],
     ['selbstverständlich', 'obvious, of course', 'স্বাভাবিক / অবশ্যই', 'Das ist doch selbstverständlich!'],
+    ['Ist nicht so meins.', 'It\'s not really my thing.', 'ওটা ঠিক আমার জিনিস না।', 'Oper? Ist nicht so meins.'],
+    ['Geschmackssache!', 'Matter of taste!', 'যার যার রুচি!', 'Ananas auf der Pizza? Geschmackssache!'],
+    ['Abgemacht!', 'It\'s a deal!', 'তাহলে কথা রইল!', 'Du kochst, ich spüle. – Abgemacht!'],
   ] },
   { id: 'b2-v-konnektoren', de: 'Konnektoren & Adverbien (B2)', title: { bn: 'উন্নত সংযোজক ও ক্রিয়াবিশেষণ', en: 'Advanced connectors & adverbs' }, words: [
     ['allerdings', 'however', 'তবে', 'Die Wohnung ist schön, allerdings etwas teuer.'],
@@ -84,6 +96,9 @@ export default [
     ['nämlich', 'namely, because', 'কারণ / মানে', 'Ich komme später, ich muss nämlich noch arbeiten.'],
     ['schließlich', 'after all; finally', 'শেষ পর্যন্ত / আসলে তো', 'Ich muss hin, schließlich ist er mein Freund.'],
     ['ohnehin', 'anyway', 'এমনিতেই', 'Ich wollte ohnehin in die Stadt.'],
+    ['Ich ahne was.', 'I can see where this is going.', 'কিছু একটা আন্দাজ করছি।', 'Du grinst so. Ich ahne was.'],
+    ['Kurz und gut:', 'To cut a long story short:', 'মোদ্দা কথা:', 'Kurz und gut: Ich komme nicht mit.'],
+    ['Du bist mir einer!', 'You\'re a right one!', 'তুমি পারোও বটে!', 'Du hast den ganzen Kuchen allein gegessen? Du bist mir einer!'],
   ] },
   { id: 'b2-v-wirtschaft', de: 'Wirtschaft & Finanzen', title: { bn: 'অর্থনীতি ও আর্থিক বিষয়', en: 'Economy & finance' }, words: [
     ['die Wirtschaft', 'economy', 'অর্থনীতি', 'Die Wirtschaft wächst nur langsam.'],
@@ -101,6 +116,9 @@ export default [
     ['der Verbraucher, -', 'consumer', 'ভোক্তা', 'Verbraucher sollten Preise vergleichen.'],
     ['die Steuererklärung, -en', 'tax return', 'আয়কর রিটার্ন', 'Hast du deine Steuererklärung schon gemacht?'],
     ['sich lohnen', 'to be worth it', 'লাভজনক হওয়া', 'Die Fahrt lohnt sich auf jeden Fall.'],
+    ['Was soll der Spaß kosten?', 'What\'s the damage?', 'তা দাম কত পড়বে?', 'Schönes Rad! Was soll der Spaß kosten?'],
+    ['Da lässt sich was machen.', 'I\'m sure we can work something out.', 'একটা ব্যবস্থা করা যাবে।', 'Gibt es Rabatt? – Da lässt sich was machen.'],
+    ['Überleg’s dir!', 'Think it over!', 'ভেবে দেখো!', 'Das Angebot gilt bis Freitag. Überleg’s dir!'],
   ] },
   { id: 'b2-v-recht', de: 'Recht & Verwaltung', title: { bn: 'আইন ও প্রশাসন', en: 'Law & administration' }, words: [
     ['gesetzlich', 'legal, statutory', 'আইনগত', 'Der gesetzliche Mindestlohn ist gestiegen.'],
@@ -118,6 +136,9 @@ export default [
     ['die Klage, -n', 'lawsuit', 'মামলা', 'Er hat Klage gegen seinen Arbeitgeber erhoben.'],
     ['der Datenschutz-Hinweis', 'privacy notice', 'তথ্য সুরক্ষা নোটিশ', 'Bitte lesen Sie den Datenschutz-Hinweis.'],
     ['zuständig sein', 'to be in charge', 'দায়িত্বে থাকা', 'Für Ihren Antrag ist eine andere Abteilung zuständig.'],
+    ['So geht das aber nicht!', 'That\'s just not on!', 'এভাবে তো চলবে না!', 'Sie parken in meiner Einfahrt. So geht das aber nicht!'],
+    ['Das steht mir zu.', 'I\'m entitled to it.', 'এটা আমার প্রাপ্য।', 'Ich nehme heute Urlaub. Das steht mir zu.'],
+    ['Wir finden schon eine Lösung.', 'We\'ll work it out.', 'একটা উপায় ঠিকই বের করব।', 'Keine Angst, wir finden schon eine Lösung.'],
   ] },
   { id: 'b2-v-beziehungen', de: 'Beziehungen & Konflikte', title: { bn: 'সম্পর্ক ও দ্বন্দ্ব', en: 'Relationships & conflicts' }, words: [
     ['die Auseinandersetzung, -en', 'dispute', 'বিবাদ', 'Es gab eine heftige Auseinandersetzung.'],
@@ -135,6 +156,9 @@ export default [
     ['die Kompromissbereitschaft', 'willingness to compromise', 'আপস করার মানসিকতা', 'Ohne Kompromissbereitschaft geht es nicht.'],
     ['jemanden enttäuschen', 'to disappoint someone', 'কাউকে হতাশ করা', 'Ich will dich nicht enttäuschen.'],
     ['die Rücksicht', 'consideration', 'বিবেচনা', 'Mehr Rücksicht würde uns allen helfen.'],
+    ['Sei mir nicht böse!', 'Don\'t be angry with me!', 'রাগ কোরো না!', 'Sei mir nicht böse, aber ich bleibe heute zu Hause.'],
+    ['Das war nicht so gemeint.', 'I didn\'t mean it like that.', 'কথাটা ওভাবে বলতে চাইনি।', 'Entschuldige, das war nicht so gemeint.'],
+    ['Schwamm drüber!', 'Let\'s forget about it!', 'বাদ দাও, ভুলে যাই!', 'Das ist doch Jahre her. Schwamm drüber!'],
   ] },
   { id: 'b2-v-meeting', de: 'Kommunikation im Beruf', title: { bn: 'কাজের জায়গায় যোগাযোগ', en: 'Communication at work' }, words: [
     ['die Tagesordnung, -en', 'agenda', 'আলোচ্যসূচি', 'Was steht heute auf der Tagesordnung?'],
@@ -152,6 +176,9 @@ export default [
     ['die Herausforderung meistern', 'to master a challenge', 'চ্যালেঞ্জ সামলানো', 'Wir haben die Herausforderung gemeistert.'],
     ['im Homeoffice', 'working from home', 'বাসা থেকে কাজ', 'Freitags bin ich im Homeoffice.'],
     ['die Teambesprechung, -en', 'team meeting', 'দলীয় সভা', 'Die Teambesprechung fällt heute aus.'],
+    ['Machen wir’s kurz.', 'Let\'s keep it short.', 'অল্প কথায় সারি।', 'Machen wir’s kurz: Der Termin fällt aus.'],
+    ['Da ist der Wurm drin!', 'It\'s jinxed!', 'এতে কোনো গণ্ডগোল আছে!', 'Schon wieder kaputt? Da ist der Wurm drin!'],
+    ['Ich bin ganz Ohr!', 'I\'m all ears!', 'আমি কান খাড়া করে আছি!', 'Du hast Neuigkeiten? Ich bin ganz Ohr!'],
   ] },
   { id: 'b2-v-technik', de: 'Technik im Alltag', title: { bn: 'দৈনন্দিন প্রযুক্তি', en: 'Everyday technology' }, words: [
     ['installieren', 'to install', 'ইনস্টল করা', 'Ich muss das Programm erst installieren.'],
@@ -169,6 +196,9 @@ export default [
     ['der Drucker, -', 'printer', 'প্রিন্টার', 'Der Drucker hat kein Papier mehr.'],
     ['scannen', 'to scan', 'স্ক্যান করা', 'Kannst du den Vertrag scannen?'],
     ['die Videokonferenz, -en', 'video call', 'ভিডিও মিটিং', 'Die Videokonferenz beginnt um neun.'],
+    ['Wo klemmt’s denn?', 'What\'s the trouble?', 'আটকাচ্ছে কোথায়?', 'Du siehst gestresst aus. Wo klemmt’s denn?'],
+    ['Da tut sich nichts.', 'Nothing\'s happening.', 'কিছুই হচ্ছে না।', 'Ich drücke auf den Knopf, aber da tut sich nichts.'],
+    ['Jetzt läuft’s wieder!', 'It\'s working again!', 'আবার চলছে!', 'Danke für die Hilfe! Jetzt läuft’s wieder!'],
   ] },
   { id: 'b2-v-redewendungen', de: 'Redewendungen (häufig)', title: { bn: 'প্রচলিত বাগধারা', en: 'Common idioms' }, words: [
     ['Daumen drücken', 'to keep fingers crossed', 'শুভকামনা করা', 'Ich drücke dir die Daumen für die Prüfung!'],
@@ -186,6 +216,9 @@ export default [
     ['etwas auf die lange Bank schieben', 'to put something off', 'কাজ ফেলে রাখা', 'Schieb die Steuererklärung nicht auf die lange Bank.'],
     ['Es ist mir egal.', 'I don\'t care.', 'আমার কিছু যায় আসে না।', 'Pizza oder Pasta? – Ist mir egal.'],
     ['Alles in Butter.', 'Everything\'s fine.', 'সব ঠিকঠাক।', 'Keine Sorge, alles in Butter!'],
+    ['Jetzt mal ehrlich!', 'Be honest now!', 'সত্যি করে বলো তো!', 'Jetzt mal ehrlich! Wie findest du meine Frisur?'],
+    ['Das bleibt unter uns.', 'That stays between us.', 'কথাটা আমাদের মধ্যেই থাকবে।', 'Ich erzähl’s dir, aber das bleibt unter uns.'],
+    ['Das tu ich mir nicht an.', 'I\'m not putting myself through that.', 'ওই ঝামেলা আমি ঘাড়ে নেব না।', 'Am Samstag ins Möbelhaus? Das tu ich mir nicht an.'],
   ] },
   { id: 'b2-v-umgangssprache', de: 'Umgangssprache', title: { bn: 'কথ্য জার্মান', en: 'Colloquial German' }, words: [
     ['quatschen', 'to chat', 'গল্প করা', 'Wir haben stundenlang gequatscht.'],
@@ -203,6 +236,9 @@ export default [
     ['Passt schon.', 'It\'s fine.', 'ঠিক আছে।', 'Zu wenig Geld? Passt schon.'],
     ['Mist!', 'Damn!', 'ধুর!', 'Mist, ich habe den Bus verpasst!'],
     ['Na ja …', 'Well …', 'আচ্ছা … / মোটামুটি', 'Wie war der Film? – Na ja, ging so.'],
+    ['Kein Plan.', 'No idea.', 'কোনো ধারণা নেই।', 'Wann fährt der Bus? – Kein Plan.'],
+    ['Läuft bei dir!', 'You\'re on a roll!', 'তোমার তো কপাল খুলে গেছে!', 'Neuer Job und neue Wohnung? Läuft bei dir!'],
+    ['Ich hau mich hin.', 'I\'m going to crash. (sleep)', 'আমি শুয়ে পড়ছি।', 'Ich bin total müde. Ich hau mich hin.'],
   ] },
   { id: 'b2-v-medizin', de: 'Gesundheit & Medizin (B2)', title: { bn: 'স্বাস্থ্য ও চিকিৎসা (B2)', en: 'Health & medicine (B2)' }, words: [
     ['die Behandlung, -en', 'treatment', 'চিকিৎসা', 'Die Behandlung dauert mehrere Wochen.'],
@@ -220,6 +256,9 @@ export default [
     ['genesen', 'to recover', 'সেরে ওঠা', 'Er ist vollständig genesen.'],
     ['die Psyche', 'psyche, mind', 'মন', 'Stress belastet die Psyche.'],
     ['erschöpft', 'exhausted', 'অবসন্ন', 'Nach der Nachtschicht bin ich völlig erschöpft.'],
+    ['Geht’s wieder?', 'Feeling better now?', 'এখন একটু ভালো লাগছে?', 'Setz dich kurz hin. – Danke. – Und, geht’s wieder?'],
+    ['Damit ist nicht zu spaßen.', 'That\'s nothing to joke about.', 'এটা হেলাফেলার জিনিস না।', 'Ein Zeckenbiss? Damit ist nicht zu spaßen.'],
+    ['Sicher ist sicher!', 'Better safe than sorry!', 'সাবধানের মার নেই!', 'Ich nehme den Schirm mit. Sicher ist sicher!'],
   ] },
   { id: 'b2-v-nachrichten', de: 'Nachrichten & Ereignisse', title: { bn: 'খবর ও ঘটনা', en: 'News & events' }, words: [
     ['die Schlagzeile, -n', 'headline', 'শিরোনাম', 'Die Schlagzeile hat mich schockiert.'],
@@ -237,6 +276,9 @@ export default [
     ['sich ereignen', 'to happen', 'ঘটা', 'Der Unfall ereignete sich gegen 8 Uhr.'],
     ['die Folgen abschätzen', 'to assess the consequences', 'পরিণতি আন্দাজ করা', 'Die Folgen sind noch nicht abzuschätzen.'],
     ['laut + Dat.', 'according to', 'অনুযায়ী', 'Laut Polizei gab es drei Verletzte.'],
+    ['Halt dich fest!', 'Brace yourself!', 'শুনে চমকে যেয়ো না!', 'Halt dich fest! Unsere Straße kommt ins Fernsehen.'],
+    ['Wer’s glaubt!', 'Yeah, right!', 'কে বিশ্বাস করবে!', 'Er hat angeblich drei Millionen gewonnen. – Wer’s glaubt!'],
+    ['Da ist nichts dran.', 'There\'s no truth in it.', 'কথাটার কোনো ভিত্তি নেই।', 'Die Bäckerei schließt? – Nein, da ist nichts dran.'],
   ] },
   { id: 'b2-v-persoenlichkeit', de: 'Persönlichkeit & Entwicklung', title: { bn: 'ব্যক্তিত্ব ও নিজের উন্নতি', en: 'Personality & growth' }, words: [
     ['das Selbstvertrauen', 'self-confidence', 'আত্মবিশ্বাস', 'Durch den Job habe ich mehr Selbstvertrauen.'],
@@ -254,6 +296,9 @@ export default [
     ['die Geduld', 'patience', 'ধৈর্য', 'Sprachen lernen braucht Geduld.'],
     ['zielstrebig', 'determined', 'লক্ষ্যে অটল', 'Er ist zielstrebig und gibt nie auf.'],
     ['aufgeben', 'to give up', 'হাল ছেড়ে দেওয়া', 'Gib nicht auf!'],
+    ['Trau dich!', 'Go on, be brave!', 'সাহস করো!', 'Das Wasser ist nicht kalt. Trau dich!'],
+    ['Ich krieg kalte Füße.', 'I\'m getting cold feet.', 'আমার সাহস উবে যাচ্ছে।', 'Morgen heirate ich, und ich krieg kalte Füße.'],
+    ['Ich bin stolz auf dich!', 'I\'m proud of you!', 'তোমাকে নিয়ে আমি গর্বিত!', 'Du hast die Prüfung bestanden? Ich bin stolz auf dich!'],
   ] },
   { id: 'b2-v-mobilitaet', de: 'Reisen & Mobilität (B2)', title: { bn: 'ভ্রমণ ও যাতায়াত (B2)', en: 'Travel & mobility (B2)' }, words: [
     ['die Ferienwohnung, -en', 'holiday flat', 'ছুটির ফ্ল্যাট', 'Wir haben eine Ferienwohnung an der Ostsee gemietet.'],
@@ -271,6 +316,9 @@ export default [
     ['ausgebucht', 'fully booked', 'সব বুকিং শেষ', 'Das Hotel ist leider ausgebucht.'],
     ['der Aufenthalt, -e', 'stay', 'অবস্থান', 'Wir wünschen Ihnen einen angenehmen Aufenthalt.'],
     ['die Rundreise, -n', 'round trip, tour', 'ঘুরে বেড়ানো ভ্রমণ', 'Wir machen eine Rundreise durch Norwegen.'],
+    ['Das darf doch nicht wahr sein!', 'I don\'t believe it!', 'এ হতে পারে না!', 'Der Schlüssel ist weg? Das darf doch nicht wahr sein!'],
+    ['Das kann dauern.', 'This could take a while.', 'সময় লাগতে পারে।', 'Vor uns sind zwanzig Leute. Das kann dauern.'],
+    ['Nützt ja nichts.', 'There\'s nothing for it.', 'কী আর করা।', 'Es regnet, aber der Hund muss raus. Nützt ja nichts.'],
   ] },
   { id: 'b2-v-kultur', de: 'Kultur & Gesellschaftsleben', title: { bn: 'সংস্কৃতি ও সামাজিক জীবন', en: 'Culture & social life' }, words: [
     ['die Tradition, -en', 'tradition', 'ঐতিহ্য', 'In meiner Familie ist das eine alte Tradition.'],
@@ -288,5 +336,8 @@ export default [
     ['pünktlich sein', 'to be punctual', 'সময় মেনে চলা', 'In Deutschland erwartet man, dass man pünktlich ist.'],
     ['die Gastfreundschaft', 'hospitality', 'আতিথেয়তা', 'Die Gastfreundschaft in Bangladesch ist berühmt.'],
     ['das Klischee, -s', 'cliché, stereotype', 'গৎবাঁধা ধারণা', 'Nicht jedes Klischee über Deutsche stimmt.'],
+    ['Wir würden uns freuen!', 'We\'d be delighted!', 'আমরা খুব খুশি হব!', 'Kommen Sie doch am Sonntag. Wir würden uns freuen!'],
+    ['Machen Sie sich keine Umstände!', 'Please don\'t go to any trouble!', 'কষ্ট করবেন না!', 'Ein Glas Wasser reicht mir. Machen Sie sich keine Umstände!'],
+    ['Ich komme gern!', 'I\'d love to come!', 'আমি সানন্দে আসব!', 'Danke für die Einladung, ich komme gern!'],
   ] },
 ];
