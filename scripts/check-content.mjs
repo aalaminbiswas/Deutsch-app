@@ -35,6 +35,7 @@ for (const lv of LEVELS) {
 CHEATS.forEach((c) => {
   if (ids.has(c.id)) err(`duplicate id ${c.id}`); ids.add(c.id);
   if (!GROUPS[c.group] || !['a1', 'a2', 'b1', 'b2'].includes(c.lvl)) err(`cheat ${c.id}: group or level`);
+  if (!c.forms) err(`cheat ${c.id}: forms missing`);
   [c.title, c.tip, ...(c.diff ? [c.diff] : [])].forEach((x) => { if (!x?.bn || !x?.en) err(`cheat ${c.id}: text not in both languages`); });
   c.tables.forEach((tb, i) => {
     if (tb.c.length !== (tb.by === 'row' ? tb.rows : tb.heads).length) err(`cheat ${c.id} table ${i}: colours`);

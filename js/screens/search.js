@@ -11,7 +11,7 @@ import { meaning } from './word.js';
 let searchIndex = null;
 function buildIndex() {
   const idx = [];
-  CHEATS.forEach((c) => idx.push({ k: `${c.de} ${c.title.bn} ${c.title.en} ${c.tables.flatMap((tb) => tb.rows.flat()).join(' ')}`, title: c.de, sub: `${c.lvl.toUpperCase()} · ${t('cheats')} · ${L(c.title)}`, href: `#/cheats/${c.id}` }));
+  CHEATS.forEach((c) => idx.push({ k: `${c.de} ${c.forms} ${c.title.bn} ${c.title.en} ${c.tables.flatMap((tb) => tb.rows.flat()).join(' ')}`, title: c.de, sub: `${c.lvl.toUpperCase()} · ${t('cheats')} · ${L(c.title)}`, href: `#/cheats/${c.id}` }));
   LEVELS.forEach((lv) => {
     const d = lv.data;
     d.grammar.forEach((g) => idx.push({ k: `${g.de} ${g.title.en} ${g.title.bn}`, title: g.de, sub: `${lv.name} · ${t('grammar')}`, href: `#/level/${lv.id}/grammar/${g.id}` }));
