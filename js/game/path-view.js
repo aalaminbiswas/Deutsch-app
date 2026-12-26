@@ -1,7 +1,8 @@
 // The learning path, and the guide page of a unit.
 import { store } from '../store.js';
 import { t, L, lang } from '../i18n.js';
-import { esc, say, bar, artClass } from '../ui.js';
+import { esc, say, artClass } from '../ui.js';
+import { levelLine } from '../level-progress.js';
 import { unitsOf, unitById } from './units.js';
 import { stepState, stepResult, unitOpen, unitPassed, allUnitsOpen, currentStep, xpToday, gameLevel, setGameLevel } from './progress.js';
 
@@ -49,13 +50,12 @@ export function viewPath() {
   const lvl = gameLevel();
   const cur = currentStep(lvl);
   const units = unitsOf(lvl);
-  const passed = units.filter(unitPassed).length;
   let i = 0;
   return `<section class="path lv-${lvl}">
     <div class="path-top">
       <div class="seg lvl-seg">${['a2', 'b1', 'b2'].map((l) => `<button data-glvl="${l}" class="${l === lvl ? 'on' : ''}">${l.toUpperCase()}</button>`).join('')}</div>
       <div class="path-stats"><span title="${t('streak')}">🔥 ${store.streakNow()}</span><span title="XP">⚡ ${xpToday()} XP</span></div>
-      ${bar((passed / units.length) * 100, 'lvl-' + lvl)}
+      ${levelLine(lvl)}
     </div>
     ${cur ? '' : `<div class="card empty">${t('level_done')}</div>`}
     ${units.map((u) => `<div class="unit ${unitOpen(u) ? '' : 'locked'} ${unitPassed(u) ? 'passed' : ''}">

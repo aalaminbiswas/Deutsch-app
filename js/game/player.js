@@ -22,6 +22,7 @@ import { stopListening } from '../speech.js';
 import { planDone } from './plan.js';
 import { reviewWord, buildRound } from './round.js';
 import { FLIP_SCREENS, bindFlip, stagesOf, roundResult } from './flip.js';
+import { levelLine } from '../level-progress.js';
 import { PASS, stepState, starsFor, finishStep, finishReview, gameLevel } from './progress.js';
 
 const REVIEW_SIZE = 15;
@@ -392,6 +393,7 @@ function finish() {
     ${won ? `<div class="finish-stars">${step ? [1, 2, 3].map((i) => `<i class="${i <= stars ? 'on' : ''}">★</i>`).join('') : '✓'}</div>` : '<div class="finish-mark">↻</div>'}
     <h1>${boss ? t(won ? 'boss_won' : 'boss_lost') : t('lesson_done')}</h1>
     <div class="finish-stats">${step?.kind === 'say' ? (asked ? `<div><b>${firstTry}/${asked}</b><span>${t('say_clear')}</span></div>` : '') : `<div><b>${Math.round(share * 100)}%</b><span>${t('first_try')}</span></div>`}<div><b>+${xp}</b><span>XP</span></div><div><b>${store.streakNow()}</b><span>${t('streak')}</span></div></div>
+    ${won && step ? levelLine(unit.lvl) : ''}
     ${won && step?.words ? `<div class="finish-words"><b>${t('back_tomorrow')}</b><div>${step.words.map((w) => `<span>${esc(w.head)}</span>`).join('')}</div></div>` : ''}</div>`;
   if (won) foot(t('go_on'), () => { location.hash = backTo(); });
   else {

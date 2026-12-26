@@ -16,7 +16,7 @@ It works like a game: a path of 60 units (plus short side stories that teach mor
 - **"Why?" button**: after a wrong sentence, its parts in colour and the rule behind it
 - **Mistake notebook**: everything that went wrong, to practise again; the rule behind it returns in the daily review
 - **Exam**: Goethe and telc practice exams (B1 in full length), self-check lists for writing and speaking, and how ready you are per skill for both exams
-- **Big test for every library topic**: grammar, words (listening, gaps, choice, writing), texts and phrases, passed with 90 percent; writing and speaking with a self-check list. The level page shows the total
+- **Big test for every library topic**: grammar, words (listening, gaps, choice, writing), texts and phrases, passed with 90 percent; writing and speaking with a self-check list. The level page shows the total: every path step, topic, test and practice exam counts
 - **Cheat sheets**: one grammar topic per page, with the Bengali or English meaning under every form (A1 so far), and a test on every form and rule that is passed with 90 percent
 - **Listening** in every unit: conversations in noisy places (mixed on the phone), spoken short forms and dictation, with adjustable speed
 - **Speaking** in every unit: repeat lines, take part in a conversation, talk freely, and see which words the phone understood

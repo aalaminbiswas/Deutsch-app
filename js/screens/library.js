@@ -12,24 +12,13 @@ import { quizHTML, bindQuiz } from './quiz.js';
 import { bindTalk, talkHTML } from '../game/speaking.js';
 import { factsHTML, checklistHTML, bindChecklists, checklistOf, countWords } from '../selfcheck.js';
 import { startButton, runReview } from './write-check.js';
-import { hasPassed } from '../big-test.js';
-import { scoreExam, passed as examPassed } from '../exam-score.js';
+import { isFinished, isPassed, itemsOf, levelProgress, percent, sectionProgress } from '../level-progress.js';
 import { badge, testCard, selfCard, selfScore } from './big-test.js';
 
 const secTitle = (id) => t(id);
-const itemsOf = (lv, sec) => (sec === 'exam' ? lv.data.exams : lv.data[sec]) || [];
 
-// A topic counts when its big test is passed, a practice exam when a complete run reached the real pass mark.
-const passedExam = (ex) => (store.get().exams[ex.id] || []).some((r) => r.sections?.length === scoreExam(ex, {}).length && examPassed(ex, r.sections));
-const isPassed = (sec, item) => (sec === 'exam' ? passedExam(item) : hasPassed(item.id));
-function progress(lv, sections = SECTIONS.map((s) => s.id)) {
-  const all = sections.flatMap((sec) => itemsOf(lv, sec).map((i) => isPassed(sec, i)));
-  const passed = all.filter(Boolean).length;
-  return { passed, of: all.length, pct: all.length ? (passed / all.length) * 100 : 0 };
-}
-const passedLabel = ({ passed, of }) => `${t('passed_short')}: ${passed}/${of}`;
-// One passed topic must not read as 0 %.
-const percent = (p) => (p > 0 && p < 1 ? '<1' : Math.floor(p));
+const finishedLabel = ({ done, of }) => `${t('done')}: ${done}/${of}`;
+const sectionLabel = ({ finished, passed }) => `${t('done')}: ${finished.done}/${finished.of} · ${t('passed_short')}: ${passed.done}/${passed.of}`;
 function countLabel(lv, sec) {
   const items = itemsOf(lv, sec);
   if (sec === 'vocab') return `${items.reduce((n, th) => n + th.words.length, 0)} ${t('words')}`;
@@ -42,12 +31,12 @@ export function viewLibrary() {
     <div class="section-title"><h2>${t('levels')}</h2></div>
     <div class="grid">
       ${LEVELS.map((lv) => {
-        const p = progress(lv);
+        const p = levelProgress(lv);
         return `<a class="card level-card ${lv.id}" href="#/level/${lv.id}">
           <span class="chip tag">${percent(p.pct)}%</span>
           <div class="lvl">${lv.name}</div>
           <div class="lvl-sub"><b>${esc(lv.de)}</b> · ${esc(L(lv.desc))}</div>
-          <div class="small muted">${passedLabel(p)}</div>${bar(p.pct, 'lvl-' + lv.id)}
+          <div class="small muted">${finishedLabel(p)}</div>${bar(p.pct, 'lvl-' + lv.id)}
         </a>`;
       }).join('')}
     </div>
@@ -56,26 +45,27 @@ export function viewLibrary() {
 
 export function viewLevel(id) {
   const lv = level(id); if (!lv) return notFound();
-  const total = progress(lv);
+  const total = levelProgress(lv);
   return `<section class="fade-in">
     <div class="card level-card ${lv.id}">
       <div class="lvl">${lv.name}</div>
       <div class="lvl-sub"><b>${esc(lv.de)}</b> · ${esc(L(lv.title))}</div>
-      <div class="level-total"><b>${t('level_progress')}: ${percent(total.pct)}%</b><span>${passedLabel(total)}</span></div>
+      <div class="level-total"><b>${t('level_progress')}: ${percent(total.pct)}%</b><span>${finishedLabel(total)}</span></div>
       ${bar(total.pct, 'lvl-' + lv.id)}
+      <div class="level-parts">${Object.entries(total.parts).map(([id, p]) => `<div><span>${t(`part_${id}`)}</span><b>${p.done}/${p.of}</b>${bar(p.pct, 'lvl-' + lv.id)}</div>`).join('')}</div>
       <p class="muted small">${t('level_progress_info')}</p>
     </div>
     <div class="section-title"><h2>${t('syllabus')}</h2></div>
     <div class="grid grid-auto">
       ${SECTIONS.map((sec) => sec.id === 'exam' ? `<a class="card tile wide" href="#/pruefung/${lv.id}" style="--tc:${sec.color}">
         <div class="ic">${sec.icon}</div>
-        <div class="grow"><h3>${secTitle(sec.id)}</h3><div class="chips" style="margin:4px 0 8px"><span class="chip goethe">Goethe</span><span class="chip telc">telc</span><span class="chip">${countLabel(lv, sec.id)}</span><span class="chip">${passedLabel(progress(lv, [sec.id]))}</span></div>
-        ${bar(progress(lv, [sec.id]).pct, 'lvl-' + lv.id)}</div><span class="chev">›</span>
+        <div class="grow"><h3>${secTitle(sec.id)}</h3><div class="chips" style="margin:4px 0 8px"><span class="chip goethe">Goethe</span><span class="chip telc">telc</span><span class="chip">${countLabel(lv, sec.id)}</span><span class="chip">${sectionLabel(sectionProgress(lv, sec.id))}</span></div>
+        ${bar(sectionProgress(lv, sec.id).pct, 'lvl-' + lv.id)}</div><span class="chev">›</span>
       </a>` : `<a class="card tile" href="#/level/${lv.id}/${sec.id}" style="--tc:${sec.color}">
         <div class="ic">${sec.icon}</div>
         <h3>${secTitle(sec.id)}</h3>
-        <div class="count">${countLabel(lv, sec.id)}<br>${passedLabel(progress(lv, [sec.id]))}</div>
-        ${bar(progress(lv, [sec.id]).pct, 'lvl-' + lv.id)}
+        <div class="count">${countLabel(lv, sec.id)}<br>${sectionLabel(sectionProgress(lv, sec.id))}</div>
+        ${bar(sectionProgress(lv, sec.id).pct, 'lvl-' + lv.id)}
       </a>`).join('')}
     </div>
   </section>`;
@@ -84,17 +74,16 @@ export function viewLevel(id) {
 export function viewSection(lid, sec) {
   const lv = level(lid); if (!lv) return notFound();
   const items = itemsOf(lv, sec);
-  const s = store.get();
   const head = `<h1>${lv.name} · ${secTitle(sec)}</h1>`;
   if (!items.length) return `<section class="fade-in">${head}<div class="card empty"><div class="big">🛠️</div>${t('coming')}</div></section>`;
-  const total = progress(lv, [sec]);
-  return `<section class="fade-in">${head}<div class="card cheat-sum"><b>${passedLabel(total)}</b>${bar(total.pct)}</div><div class="list" style="margin-top:12px">${items.map((it, i) => {
+  const total = sectionProgress(lv, sec);
+  return `<section class="fade-in">${head}<div class="card cheat-sum"><b>${sectionLabel(total)}</b>${bar(total.pct)}</div><div class="list" style="margin-top:12px">${items.map((it, i) => {
     const sub = sec === 'vocab' ? `${it.words.length} ${t('words')} · ${L(it.title)}` : L(it.title);
     const chips = sec === 'writing' ? `<span class="chip">${it.type === 'speak' ? '🗣️ Sprechen' : '✍️ Schreiben'}</span> ` : '';
     const ok = isPassed(sec, it);
     return `<a class="card row ${ok ? 'cheat-passed' : ''}" href="#/level/${lid}/${sec}/${it.id}">
       <div class="num ${ok ? 'done' : ''}">${ok ? '✓' : i + 1}</div>
-      <div class="grow"><div class="title">${esc(it.de)}</div><div class="sub">${chips}${esc(sub)}</div></div>${badge(it.id) || (s.done[it.id] ? `<span class="chip">${t('done')}</span>` : '')}<span class="chev">›</span></a>`;
+      <div class="grow"><div class="title">${esc(it.de)}</div><div class="sub">${chips}${esc(sub)}</div></div>${badge(it.id) || (isFinished(lv, sec, it) ? `<span class="chip">${t('done')}</span>` : '')}<span class="chev">›</span></a>`;
   }).join('')}</div></section>`;
 }
 
@@ -169,7 +158,12 @@ export function bindItem(root, [, lid, sec, iid], render) {
 
 export function clickLibrary(e, render) {
   const done = e.target.closest('[data-done]');
-  if (done) { store.markDone(done.dataset.done, !!done.dataset.to); todayPlan(); render(); return true; }
+  if (done) {
+    store.markDone(done.dataset.done, !!done.dataset.to); todayPlan(); render();
+    const lv = LEVELS.find((l) => SECTIONS.some((sec) => itemsOf(l, sec.id).some((i) => i.id === done.dataset.done)));
+    if (lv && done.dataset.to) toast(`${lv.name}: ${percent(levelProgress(lv).pct)}% ${t('complete')}`);
+    return true;
+  }
   const addAll = e.target.closest('[data-addall]');
   if (!addAll) return false;
   const th = LEVELS.flatMap((l) => l.data.vocab).find((x) => x.id === addAll.dataset.addall);

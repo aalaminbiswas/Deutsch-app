@@ -5,6 +5,7 @@ import { t, L } from '../i18n.js';
 import { speak, stop } from '../tts.js';
 import { level } from '../../data/levels.js';
 import { esc, toast, notFound } from '../ui.js';
+import { levelLine } from '../level-progress.js';
 import { scoreExam, total, passed } from '../exam-score.js';
 import { startButton, runReview } from './write-check.js';
 import { factsHTML, checklistHTML, bindChecklists } from '../selfcheck.js';
@@ -93,7 +94,7 @@ function resultHTML(ex) {
     ${areas.length ? `<div class="card" style="text-align:center"><div class="score-ring" style="--p:${pct}"><span>${pct}%</span></div>
       <p class="muted">${ok ? t('passed') : t('failed')}</p>
       ${areas.map((a) => `<div class="row exam-area"><span class="grow">${esc(a.name)}</span><span class="muted small">${a.right}/${a.count} ${t('right')}</span><b>${points(a.points)}/${a.max}</b></div>`).join('')}
-      <p class="muted small">${t(ex.provider === 'goethe' ? 'pass_goethe' : 'pass_telc')}</p></div>` : ''}
+      <p class="muted small">${t(ex.provider === 'goethe' ? 'pass_goethe' : 'pass_telc')}</p>${levelLine(['a2', 'b1', 'b2'].find((l) => examOf(l, ex.id)))}</div>` : ''}
     ${free.length ? `<h2>${t('compare_yourself')}</h2>${free.map(([s, p, key]) => ownTextHTML(s, p, key)).join('')}` : ''}
     ${asked.length ? `<h2>Lösungen</h2><div class="list">${asked.map(([, p, key]) => answersHTML(p, key)).join('')}</div>` : ''}
     <div class="btn-row"><button class="btn primary block" data-exam-reset>${t('exam_again')}</button></div>

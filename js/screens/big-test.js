@@ -6,6 +6,7 @@ import { shuffle } from '../game/exercises.js';
 import { whyLang, langSwitch } from '../game/why.js';
 import * as C from '../big-test.js';
 import { findItem } from '../library-tests.js';
+import { levelLine } from '../level-progress.js';
 import { speak } from '../tts.js';
 import { t } from '../i18n.js';
 
@@ -99,7 +100,7 @@ export function bindTest(root, id, home) {
     const good = r.practice ? !r.wrong.length : r.passed;
     const button = (action, label, main) => `<button class="btn ${main ? 'primary' : ''} block" data-go="${action}">${label}</button>`;
     stage.innerHTML = `<div class="card result"><div class="score-big ${good ? 'good' : ''}">${r.practice ? `${num(r.right)}/${num(r.of)}` : `${num(r.pct)}%`}</div>
-        <p><b>${r.practice ? w('drilled') : `${num(r.right)} / ${num(r.of)}`}</b></p>${r.practice ? '' : `<p>${r.passed ? `🎉 ${w('won')}` : w('lost')}</p>`}</div>
+        <p><b>${r.practice ? w('drilled') : `${num(r.right)} / ${num(r.of)}`}</b></p>${r.practice ? '' : `<p>${r.passed ? `🎉 ${w('won')}` : w('lost')}</p>`}${r.passed && findItem(id) ? levelLine(findItem(id).lv.id) : ''}</div>
       ${r.wrong.length ? button('practice', `${w('practise')} (${num(r.wrong.length)})`, true) : ''}${r.practice || !r.passed ? button('again', w('again'), !r.wrong.length) : ''}
       <a class="btn block" href="${home}">${w('back')}</a>
       ${r.wrong.length ? `<h2 style="margin-top:22px">${w('mistakes')}</h2><div class="wrong-list">${r.wrong.map((qi) => { const q = list()[qi]; return `<div class="card"><b lang="de">${text(C.solved(q))}</b><div class="muted">${w('yours')}: <span lang="de">${text(given[qi])}</span></div><div class="muted">${esc(pick(q.why))}</div></div>`; }).join('')}</div>` : ''}`;
