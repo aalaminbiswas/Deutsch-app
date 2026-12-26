@@ -93,6 +93,16 @@ test('later scenes start with words from earlier ones', () => {
   assert.deepEqual(second.warm.map((w) => w.head), ['sich verlaufen', 'zufällig']);
   assert.equal(third.warm[0].head, 'gemütlich');
 });
+test('every recording belongs to a text and is listed', async () => {
+  const fs = await import('node:fs');
+  const { collectTexts } = await import('../scripts/audio/texts.mjs');
+  const { default: CLIPS } = await import('../data/audio-index.js');
+  const { audioKey } = await import('../js/audio-key.js');
+  const texts = collectTexts(); // throws if two texts share a key
+  assert.ok(texts.every((x) => ['lena', 'jonas', 'tom', 'mia'].includes(x.voice)));
+  assert.equal(audioKey(' Guten  Tag! '), audioKey('Guten Tag!'));
+  assert.ok(CLIPS.every((name) => fs.existsSync(new URL(`../audio/${name}.mp3`, import.meta.url))));
+});
 
 test('word lessons show every word first, and start with words from the lesson before', () => {
   const unit = UNITS.find((u) => !u.story);
