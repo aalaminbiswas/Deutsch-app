@@ -3,6 +3,7 @@ import { LEVELS } from '../../data/levels.js';
 import { WORDS } from '../../data/words/index.js';
 import DIALOGS from '../../data/dialogs/index.js';
 import STORIES from '../../data/stories/index.js';
+import DRILLS from '../../data/drills.js';
 import fs from 'node:fs';
 import { audioKey, spokenText } from '../../js/audio-key.js';
 
@@ -71,6 +72,7 @@ export function collectTexts() {
     data.writing.forEach((w) => add(w.model));
     for (const r of data.redemittel) for (const p of r.phrases) add(p[0].replace(/…/g, ''));
   }
+  for (const d of Object.values(DRILLS).flat()) add(d.model ? d.model.de : d.de);
   add('Guten Tag! Ich lerne Deutsch.');
   return [...out.values()];
 }

@@ -10,10 +10,12 @@ import { unitById } from './units.js';
 import * as X from './exercises.js';
 import { playScene, leaveScene, taskCount } from './story.js';
 import { useGlosses, closeGloss } from './gloss.js';
+import { drillLesson, drillFor, checkDrill, isGrammarCard } from './grammar.js';
 import { sceneLesson, bindSceneScreen, SCENE_SCREENS, SCENE_PASSIVE } from './scenes.js';
 import { PASS, stepState, starsFor, finishStep, finishReview, gameLevel } from './progress.js';
 
 const REVIEW_SIZE = 15;
+const REVIEW_GRAMMAR = 5; // places kept for grammar, however many words are waiting
 const PRAISE = ['Super!', 'Genau!', 'Prima!', 'Richtig!', 'Sehr gut!', 'Klasse!'];
 const tr = (o) => (lang() === 'bn' ? o.bn : o.en);
 
@@ -37,12 +39,22 @@ function dueExercises(n, except = []) {
   return words.map((w) => X.reviewExercise(w, pool, cards[w.card].reps, hasGermanVoice()));
 }
 
+function reviewQueue() {
+  const { cards } = store.get().srs;
+  const grammar = dueIds().filter(isGrammarCard).map((id) => drillFor(id, cards[id])).filter(Boolean).slice(0, REVIEW_GRAMMAR);
+  const words = dueExercises(REVIEW_SIZE - grammar.length);
+  // Spread the written grammar between the words.
+  const gap = Math.ceil(words.length / (grammar.length + 1));
+  return grammar.length ? [...grammar.flatMap((g, i) => [...words.slice(i * gap, (i + 1) * gap), g]), ...words.slice(grammar.length * gap)] : words;
+}
+
 function exercisesFor(unit, step) {
   const audio = hasGermanVoice();
   if (step.kind === 'words') return X.wordLesson(step.words, unit.words, { warm: step.warm, due: dueExercises(3, unit.words.map((w) => w.card)), audio });
   if (step.kind === 'story') return [{ type: 'story', scene: { ...step.scene, warm: step.warm.map((w) => ({ recall: w.head, warm: true })) } }, ...X.sceneTest(step.words, unit.words, { due: dueExercises(2, unit.words.map((w) => w.card)), audio })];
   if (step.scene) return sceneLesson(step.scene, step.words, unit.words);
   if (step.kind === 'grammar') return X.grammarLesson(step.topic);
+  if (step.kind === 'drill') return drillLesson(step.topic);
   if (step.kind === 'talk') return X.talkLesson(step.dialog);
   return X.challenge(unit, { audio });
 }
@@ -53,6 +65,10 @@ const optionList = (labels) => `<div class="opts game-opts">${labels.map((l, i) 
 const gapLine = (g, slot) => `<p class="gap-line">${esc(g.before)}${slot}${esc(g.after)}</p>`;
 const bubble = ([who, de, bn, en], tail = '') => `<div class="bubble ${who === 'du' ? 'mine' : ''}"><div class="who">${who === 'du' ? t('you') : esc(who)}</div><div class="de">${esc(de)} ${say(de)}</div><div class="tr">${esc(tr({ bn, en }))}</div>${tail}</div>`;
 const tileBoard = (tiles) => `<div class="slots" data-slots></div><div class="tiles">${tiles.map((x, i) => `<button class="tile-word" data-tile="${i}">${esc(x)}</button>`).join('')}</div>`;
+
+// The rule can be opened while writing, but not in the challenge.
+const ruleHelp = (topic) => (topic && run.step?.kind !== 'boss' ? `<details class="rule-help"><summary>${t('show_rule')}</summary>${table(topic.table)}</details>` : '');
+const bold = (o) => md(L(o)).replace(/^<p>|<\/p>$/g, '');
 
 const SCREENS = {
   ...SCENE_SCREENS,
@@ -73,15 +89,20 @@ const SCREENS = {
   make: { title: 'make_own', html: ({ w }) => `<div class="ask"><div class="big-word ${artClass(w.de)}">${esc(w.head)}</div>${say(w.head)}</div><p class="muted">${esc(tr(w))}</p>${X.mustUse(w) ? `<p class="use-word">${t('use_word')} <b lang="de">${esc(X.mustUse(w))}</b></p>` : ''}<textarea class="input" rows="3" lang="de" autocapitalize="sentences" spellcheck="false" data-own></textarea><div data-model></div>` },
   build: { title: 'ex_build', html: (e) => `${e.partner ? bubble(e.partner) : ''}<div class="prompt ${e.say ? 'mine' : ''}">${esc(tr(e))}</div>${tileBoard(e.tiles)}`, answer: (e) => e.de },
   match: { title: 'ex_match', html: (e) => `<div class="pairs"><div>${e.left.map((w) => `<button class="opt" data-l="${esc(w.id)}">${esc(w.head)}</button>`).join('')}</div><div>${e.right.map((w) => `<button class="opt" data-r="${esc(w.id)}">${esc(tr(w))}</button>`).join('')}</div></div>` },
+  fill: { title: 'ex_fill', html: ({ drill: d, topic }) => `<div class="card"><p class="gap-line">${esc(d.text).replace('___', '<span class="gap"></span>')}</p><p class="muted">(${esc(d.hint)})</p><div class="tr muted">${esc(L(d.meaning))}</div></div>
+    <form data-type><input class="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></form>${ruleHelp(topic)}`, answer: (e) => e.drill.de },
+  turn: { title: 'ex_turn', html: ({ drill: d, topic }) => `<div class="card"><p class="gap-line">${esc(d.given)}</p></div><p class="drill-task">${bold(d.task)}</p>
+    <form data-type><textarea class="input" rows="2" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></textarea></form>${ruleHelp(topic)}`, answer: (e) => e.drill.de },
+  own: { title: 'ex_own', html: ({ drill: d, topic }) => `<p class="drill-task" data-task>${bold(d.task)}</p><textarea class="input" rows="3" lang="de" autocapitalize="sentences" spellcheck="false" data-own></textarea><div data-model></div>${ruleHelp(topic)}` },
   question: { title: 'ex_question', html: (e) => `<h2 class="q-text">${esc(e.q)}</h2>${optionList(e.options)}`, answer: (e) => `${e.options[e.answer]}${e.explain ? ` – ${L(e.explain)}` : ''}` },
 };
-const passive = (type) => ['intro', 'rule', 'dialog', 'story', 'guess', 'make', ...SCENE_PASSIVE].includes(type);
+const passive = (type) => ['intro', 'rule', 'dialog', 'story', 'guess', 'make', 'own', ...SCENE_PASSIVE].includes(type);
 const scored = (e) => (e.type === 'story' ? taskCount(e.scene) : passive(e.type) ? 0 : 1);
 
 // ---------- frame ----------
 export function mountPlayer(root, unitId, stepKey) {
   if (unitId === 'review') {
-    const queue = dueExercises(REVIEW_SIZE);
+    const queue = reviewQueue();
     start(root, { queue, unit: null, step: null });
     return;
   }
@@ -156,16 +177,17 @@ function showScene(scene) {
 }
 
 // ---------- answers ----------
-function answered(e, ok, { note = '', heading = '' } = {}) {
+function answered(e, ok, { note = '', heading = '', answer: given = '' } = {}) {
   $('[data-stage]').classList.add('locked');
   if (!e.again) { if (ok) run.firstTry++; else run.wrong++; }
   if (e.review && !(e.again && ok)) review(e.review, ok ? 2 : 0);
   if (!ok && run.step?.kind !== 'boss') run.queue.push({ ...e, again: true });
-  const answer = SCREENS[e.type].answer?.(e) || '';
-  const spoken = e.type === 'build' ? e.de : e.gap ? e.w.ex[0] : e.w?.head;
-  const showAnswer = !ok || e.type === 'question' || e.type === 'cloze' || e.type === 'type' || e.type === 'listen' || e.type === 'hearline' || e.type === 'written' || note;
+  const answer = given || SCREENS[e.type].answer?.(e) || '';
+  const spoken = e.type === 'build' ? e.de : e.drill ? e.drill.de : e.gap ? e.w.ex[0] : e.w?.head;
+  const why = e.drill ? `<div class="verdict-why">${bold(e.drill.meaning)}<br>💡 ${bold(e.drill.why)}</div>` : '';
+  const showAnswer = !ok || e.drill || e.type === 'question' || e.type === 'cloze' || e.type === 'type' || e.type === 'listen' || e.type === 'hearline' || e.type === 'written' || note;
   const extra = `<div class="verdict"><b>${ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : heading || t('not_quite')}</b>${spoken ? say(spoken) : ''}</div>
-    ${showAnswer ? `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>` : ''}${ok && e.say ? `<div class="verdict-answer">${t('say_aloud')}</div>` : ''}`;
+    ${showAnswer ? `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>` : ''}${ok && e.say ? `<div class="verdict-answer">${t('say_aloud')}</div>` : ''}${why}`;
   foot(t('go_on'), () => { $('[data-stage]').classList.remove('locked'); next(); }, { extra, cls: ok ? 'ok' : 'bad' }).focus({ preventScroll: true });
 }
 
@@ -209,6 +231,19 @@ const BIND = {
     }, { disabled: true });
     input.oninput = () => { go.disabled = input.value.trim().split(/\s+/).length < 3; };
   },
+  own({ drill: d }) {
+    const input = $('[data-own]');
+    const go = foot(t('story_compare'), () => {
+      if (!d.pattern.test(input.value)) { $('[data-task]').classList.add('missing'); return; }
+      $('[data-task]').classList.remove('missing');
+      input.readOnly = true;
+      $('[data-model]').innerHTML = `<div class="story-model"><div class="task-label">${t('story_model')}</div><div class="guess-line"><b>${esc(d.model.de)}</b>${say(d.model.de)}</div><div class="muted">${esc(tr(d.model))}</div></div>`;
+      foot(t('go_on'), next);
+    }, { disabled: true });
+    input.oninput = () => { go.disabled = input.value.trim().split(/\s+/).length < 3; };
+  },
+  fill(e) { return BIND.type(e); },
+  turn(e) { return BIND.type(e); },
   recall(e) { return BIND.type(e); },
   article(e) {
     $('[data-foot]').innerHTML = ''; $('[data-foot]').className = 'player-foot idle';
@@ -221,15 +256,17 @@ const BIND = {
     return true;
   },
   type(e) {
-    const form = $('[data-type]'); const input = form.querySelector('input');
+    const form = $('[data-type]'); const input = form.querySelector('input, textarea');
     const submit = () => {
       const got = X.norm(input.value); if (!got) return;
       input.disabled = true;
+      if (e.drill) { const r = checkDrill(input.value, e.drill); answered(e, r.ok, { note: r.typo ? t('small_typo') : '', answer: r.match && e.type === 'turn' ? r.match : '' }); return; }
       if (e.type === 'recall') { const r = X.checkRecall(input.value, e.w); answered(e, r.ok, { note: r.note && t(r.note) }); return; }
       answered(e, got === X.norm(e.gap.form) || got === X.norm(e.w.head));
     };
     const go = foot(t('check_one'), submit, { disabled: true });
     input.oninput = () => { go.disabled = !input.value.trim(); };
+    if (input.tagName === 'TEXTAREA') input.onkeydown = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); if (!go.disabled) go.click(); } };
     form.onsubmit = (ev) => { ev.preventDefault(); if (!input.disabled) submit(); };
     input.focus();
     return true;

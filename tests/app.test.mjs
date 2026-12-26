@@ -12,6 +12,8 @@ const { mergeCards, renameLearned } = await import('../js/migrate.js');
 const { UNITS, unitsOf } = await import('../js/game/units.js');
 const P = await import('../js/game/progress.js');
 const X = await import('../js/game/exercises.js');
+const G = await import('../js/game/grammar.js');
+const { default: DRILLS } = await import('../data/drills.js');
 const { sceneLesson } = await import('../js/game/scenes.js');
 
 const verb = (inf) => VERBS.find((v) => v.inf === inf);
@@ -42,7 +44,7 @@ test('every step yields valid exercises', () => {
   for (const u of UNITS) for (const s of u.steps) for (let i = 0; i < 5; i++) {
     if (s.scene?.mode) { sceneLesson(s.scene, s.words, u.words).forEach((e) => assert.ok(e.answer !== -1 && e.options?.length !== 1)); continue; }
     if (s.kind === 'story') { X.sceneTest(s.words, u.words, { audio: true }).forEach((e) => assert.ok(e && e.options?.length !== 1)); continue; }
-    const list = s.kind === 'words' ? X.wordLesson(s.words, u.words, { warm: s.warm, audio: true }) : s.kind === 'grammar' ? X.grammarLesson(s.topic) : s.kind === 'talk' ? X.talkLesson(s.dialog) : X.challenge(u);
+    const list = s.kind === 'words' ? X.wordLesson(s.words, u.words, { warm: s.warm, audio: true }) : s.kind === 'grammar' ? X.grammarLesson(s.topic) : s.kind === 'drill' ? G.drillLesson(s.topic) : s.kind === 'talk' ? X.talkLesson(s.dialog) : X.challenge(u);
     if (s.kind === 'boss') assert.equal(list.length, 12, u.id);
     if (s.kind === 'talk') assert.equal(list.filter((e) => e.say).length, u.dialog.lines.filter((l) => l[0] === 'du').length, u.id);
     list.forEach((e) => {
@@ -120,6 +122,38 @@ test('word lessons show every word first, and start with words from the lesson b
   });
 });
 
+test('written grammar: every model answer is accepted, the untouched sentence is not', () => {
+  for (const d of Object.values(DRILLS).flat().filter((x) => x.kind !== 'own')) {
+    d.answers.forEach((a) => assert.deepEqual(G.checkDrill(a, d), { ok: true, match: a }));
+    if (d.given) assert.equal(G.checkDrill(d.given, d).ok, false, d.given);
+  }
+});
+test('written grammar: a wrong form fails, a slip in a copied word passes', () => {
+  const drill = (id, i) => DRILLS[id][i];
+  assert.equal(G.checkDrill('hatte', drill('b1-g-konj2', 0)).ok, false);
+  assert.equal(G.checkDrill('haette', drill('b1-g-konj2', 0)).ok, true);
+  assert.equal(G.checkDrill('Kollege', drill('b1-g-ndekl', 1)).ok, false);
+  assert.equal(G.checkDrill('Ich spreche mit den Studenten.', drill('b1-g-ndekl', 4)).ok, false);
+  assert.equal(G.checkDrill('Das Formullar muss ausgefüllt werden', drill('b1-g-passiv', 5)).typo, true);
+  assert.equal(G.checkDrill('Das Formular muss ausgefüllt worden', drill('b1-g-passiv', 5)).ok, false);
+});
+test('grammar comes back in the review with a new task each time', () => {
+  const unit = UNITS.find((u) => u.id === 'b1-v-wohnen');
+  assert.ok(unit.steps.findIndex((s) => s.kind === 'drill') > unit.steps.findIndex((s) => s.kind === 'grammar'));
+  P.finishStep(unit, unit.steps.find((s) => s.kind === 'grammar'), { stars: 3, firstTry: 5 });
+  const { cards } = store.get().srs;
+  for (const id of ['g:fill:b1-g-passiv', 'g:turn:b1-g-passiv']) {
+    assert.equal(cards[id].interval, 1);
+    assert.notEqual(G.drillFor(id, { reps: 1 }).drill, G.drillFor(id, { reps: 2 }).drill);
+  }
+  for (let i = 0; i < 20; i++) assert.equal(X.challenge(unit).filter((e) => e.drill).length, 3);
+});
+test('grammar finished before the written practice existed joins the review', () => {
+  const { game, srs } = store.get();
+  game.steps['b1-v-familie/g1'] = { stars: 3, at: 1 };
+  P.catchUpGrammar();
+  assert.ok(srs.cards['g:turn:b1-g-relativ'].due <= Date.now());
+});
 test('the service worker is valid JavaScript', () => {
   // A merge can leave conflict markers behind that build-sw.mjs keeps.
   assert.doesNotThrow(() => new vm.Script(fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8')));

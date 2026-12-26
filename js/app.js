@@ -6,6 +6,7 @@ import { migrateProgress } from './migrate.js';
 import { toast, notFound } from './ui.js';
 import { listenForTaps } from './game/gloss.js';
 import { viewPath, bindPath, viewUnit } from './game/path-view.js';
+import { catchUpGrammar } from './game/progress.js';
 import { mountPlayer, unmountPlayer } from './game/player.js';
 import { viewLibrary, viewLevel, viewSection, viewItem, bindItem, clickLibrary } from './screens/library.js';
 import { viewExam, bindExam, clickExam, stopTimer, leaveExam } from './screens/exam.js';
@@ -88,6 +89,7 @@ document.getElementById('themeBtn').onclick = () => {
 };
 window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/exam')) leaveExam(); leaveFlashcards(); render(); window.scrollTo(0, 0); });
 migrateProgress();
+catchUpGrammar();
 listenForTaps();
 applyTheme();
 render();

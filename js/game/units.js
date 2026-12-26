@@ -7,6 +7,7 @@ import SCENES from '../../data/scenes/index.js';
 import { EXAMPLES, wordByHead } from '../../data/words/index.js';
 import { plainWord } from '../ui.js';
 import { isPhrase } from './exercises.js';
+import { drillsOf } from './grammar.js';
 
 const WORDS_PER_LESSON = 5;
 
@@ -35,6 +36,8 @@ function makeUnit(lv, [themeId, ...topicIds], index) {
   // Each scene starts by recalling single words from earlier ones: the last scene first, then older ones.
   scenes.forEach((s, i) => { s.warm = scenes.slice(0, i).reverse().flatMap((x) => x.words.filter((w) => !isPhrase(w.head))).slice(0, 2); });
   const steps = story ? [...scenes.slice(0, 2), ...grammar, ...scenes.slice(2)] : [...lessons.slice(0, 2), ...grammar, ...lessons.slice(2)];
+  // Writing the rule comes later than learning it: recalling after a break makes it stick.
+  topics.forEach((g, i) => { if (drillsOf(g.id).length) steps.push({ key: `d${i + 1}`, kind: 'drill', topic: g }); });
   if (dialog && !story) steps.push({ key: 'talk', kind: 'talk', dialog });
   if (daily) steps.push({ key: 'l1', kind: daily.mode, scene: daily, words: dailyWords });
   steps.push({ key: 'boss', kind: 'boss' });

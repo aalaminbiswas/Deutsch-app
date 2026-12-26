@@ -6,6 +6,7 @@ import { PATH, PHRASES } from '../data/path.js';
 import DIALOGS from '../data/dialogs/index.js';
 import STORIES from '../data/stories/index.js';
 import SCENES from '../data/scenes/index.js';
+import DRILLS from '../data/drills.js';
 import { WORDS } from '../data/words/index.js';
 let errors = 0; const ids = new Set();
 const err = (m) => { errors++; console.error('✗', m); };
@@ -92,6 +93,18 @@ Object.entries(STORIES).forEach(([id, st]) => {
       if (b.use && !b.model[0].toLowerCase().includes(b.use.toLowerCase())) err(`${at} beat ${i}: model does not use ${b.use}`);
       if (b.options && !b.ask && !b.guess && b.options.some((o) => o.length !== 3)) err(`${at} beat ${i}: options need three languages`);
     });
+  });
+});
+const topicIds = LEVELS.flatMap((l) => l.data.grammar.map((g) => g.id));
+Object.entries(DRILLS).forEach(([id, list]) => {
+  if (!topicIds.includes(id)) err(`drills ${id}: unknown grammar topic`);
+  ['fill', 'turn', 'own'].forEach((k) => { if (!list.some((d) => d.kind === k)) err(`drills ${id}: no ${k} task`); });
+  list.forEach((d, i) => {
+    const at = `drill ${id} ${i}`;
+    const texts = d.kind === 'own' ? [d.task, d.model] : d.kind === 'turn' ? [d.task, d.meaning, d.why] : [d.meaning, d.why];
+    if (texts.some((x) => !x?.bn || !x?.en)) err(`${at}: needs Bengali and English`);
+    if (d.kind === 'fill' && d.text.split('___').length !== 2) err(`${at}: needs exactly one gap`);
+    if (d.kind === 'own' && !d.pattern.test(d.model.de)) err(`${at}: the model does not fit its own pattern`);
   });
 });
 const count = (k) => LEVELS.reduce((n, l) => n + l.data[k].length, 0);
