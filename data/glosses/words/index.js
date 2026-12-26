@@ -4,7 +4,7 @@ import small from './small.js';
 import verbs from './verbs.js';
 import nouns from './nouns.js';
 import adjectives from './adjectives.js';
-import { B1_THEMES } from '../../stories/side/index.js';
+import { A2_THEMES, B1_THEMES } from '../../stories/side/index.js';
 
 const words = { ...basic };
 const add = (form, meaning) => { if (!Object.hasOwn(words, form)) words[form] = meaning; };
@@ -25,7 +25,7 @@ for (const [base, list] of Object.entries(verbs)) {
 }
 
 // The words a side story teaches bring their meaning along; only their other forms are in the lists above.
-for (const [de, en] of B1_THEMES.flatMap((th) => th.words)) {
+for (const [de, en] of [...A2_THEMES, ...B1_THEMES].flatMap((th) => th.words)) {
   const base = de.split(',')[0]; const form = base.replace(/^(der|die|das|sich) /, '');
   const meaning = en.split(/[,(]/)[0].trim();
   if (/^\p{Ll}+$/u.test(base) && !en.startsWith('to ')) adjectives[base] ??= meaning; // the program knows their endings

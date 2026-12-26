@@ -1,0 +1,16 @@
+export default {
+  '[Halt]': 'stop!',
+  '[am liebsten]': 'most of all',
+  'Mais [grillen]': 'to grill',
+  'blaues [Band]': 'ribbon',
+  'einen [Preis]': 'prize',
+  '[Ein Glück]': 'what luck!',
+  'Heute [wählen]': 'choose',
+  'nicht [zu verkaufen]': 'for sale',
+  'Rosa [böse]': 'naughty, mean',
+  '[Karte] vom': 'map',
+  'noch [ganz]': 'in one piece',
+  '[Rosa]': 'Rosa (the name of the goat)',
+  'zurück [wenn]': 'when',
+  'für [jeden]': 'everyone',
+};
