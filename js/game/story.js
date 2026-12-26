@@ -14,7 +14,8 @@ const kindOf = (beat) => ['guess', 'loud', 'hear', 'real', 'truth', 'recall', 't
 export const taskCount = (scene) => [...(scene.warm || []), ...scene.beats, ...scene.practice].filter((b) => TASKS.includes(kindOf(b))).length;
 
 const avatar = (who) => `<span class="avatar av-${who.toLowerCase()}" aria-hidden="true">${who === 'ich' ? 'R' : esc(who[0])}</span>`;
-const lineHTML = (who, l) => `<div class="story-line ${who === 'ich' ? 'mine' : ''}">${avatar(who)}<div class="bubble" data-tr><div class="who">${who === 'ich' ? `Rafi (${t('you')})` : esc(who)}</div><div class="de"><span>${esc(l[0])}</span>${say(l[0])}</div><div class="tr" hidden>${esc(tr(l))}</div></div></div>`;
+// The learner's own words have no translation, and no speaker button: there is no recording of them.
+const lineHTML = (who, l) => `<div class="story-line ${who === 'ich' ? 'mine' : ''}">${avatar(who)}<div class="bubble" data-tr><div class="who">${who === 'ich' ? `Rafi (${t('you')})` : esc(who)}</div><div class="de"><span>${esc(l[0])}</span>${l[1] ? say(l[0]) : ''}</div><div class="tr" hidden>${esc(tr(l))}</div></div></div>`;
 const tellHTML = (l) => `<div class="story-tell" data-tr><div class="de"><span>${esc(l[0])}</span>${say(l[0])}</div><div class="tr" hidden>${esc(tr(l))}</div></div>`;
 const task = (label, body) => `<div class="story-task" data-task><div class="task-label">${label}</div>${body}</div>`;
 const options = (list) => `<div class="opts">${list.map(([i, text]) => `<button class="opt" data-pick="${i}">${esc(text)}</button>`).join('')}</div>`;

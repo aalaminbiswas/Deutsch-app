@@ -138,5 +138,8 @@ export default [
     ['erleichtert', 'relieved', 'স্বস্তি পাওয়া', 'Nach der Prüfung war ich erleichtert.'],
     ['das Heimweh', 'homesickness', 'বাড়ির জন্য মন খারাপ', 'Im Winter habe ich oft Heimweh.'],
     ['überrascht', 'surprised', 'অবাক', 'Ich war sehr überrascht über das Geschenk.'],
+    ['Tut mir echt leid.', 'I\'m really sorry.', 'খুব খারাপ লাগছে শুনে।', 'Dein Opa ist krank? Tut mir echt leid.'],
+    ['Ich drück dich!', 'Big hug!', 'তোমাকে জড়িয়ে ধরছি!', 'Ich denke an dich. Ich drück dich!'],
+    ['Kopf hoch!', 'Chin up!', 'মন শক্ত করো!', 'Kopf hoch! Morgen sieht alles besser aus.'],
   ] },
 ];
