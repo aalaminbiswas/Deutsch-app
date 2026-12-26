@@ -1,5 +1,6 @@
 // Cheat sheets: one grammar topic at a glance, shown under Mehr. Listed per level (A1 too, for the basics).
-//   id, lvl, group (id from GROUPS), de, title { bn, en }
+//   id, lvl, group (id from GROUPS), de, title { bn, en }, forms
+//           de and title are the name of the grammar topic, never its forms; forms ('ich · mich · mir') stands small below
 //   tables: [{ title?, heads: [head, ...], rows: [[label, cell, ...], ...], c?: [colour, ...], by?: 'row' }]
 //           head, label and cell are 'German|Bengali|English'; every German form shows its meaning under it.
 //           c gives the colour of each column (without the label column), or of each row with by: 'row':
@@ -15,7 +16,7 @@ import a1 from './a1.js';
 import a1Tests from './a1-tests.js';
 
 export const GROUPS = {
-  wer: { bn: 'কে, কাকে, কার', en: 'Who, whom, whose' },
+  wer: { bn: 'সর্বনাম, আর্টিকেল ও Kasus', en: 'Pronouns, articles and cases' },
   verb: { bn: 'ক্রিয়া', en: 'Verbs' },
   satz: { bn: 'বাক্য গঠন', en: 'Building sentences' },
   wort: { bn: 'সময়, জায়গা, সংখ্যা', en: 'Time, place, numbers' },

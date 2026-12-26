@@ -55,7 +55,7 @@ export function viewCheats() {
   const levels = cheatLevels(); const saved = store.get().settings.cheatLevel;
   const lid = levels.includes(saved) ? saved : levels[0];
   const list = CHEATS.filter((c) => c.lvl === lid);
-  const card = (c) => `<a class="card row ${hasPassed(c.id) ? 'cheat-passed' : ''}" href="#/cheats/${c.id}"><div class="grow"><div class="title" lang="de">${esc(c.de)}</div><div class="sub">${esc(X(c.title))}</div></div>${badge(c.id)}<span class="chev">›</span></a>`;
+  const card = (c) => `<a class="card row ${hasPassed(c.id) ? 'cheat-passed' : ''}" href="#/cheats/${c.id}"><div class="grow"><div class="title" lang="de">${esc(c.de)}</div><div class="sub">${esc(X(c.title))}</div><div class="sub cheat-forms" lang="de">${esc(c.forms)}</div></div>${badge(c.id)}<span class="chev">›</span></a>`;
   const tested = list.filter((c) => testOf(c.id).length); const passed = tested.filter((c) => hasPassed(c.id)).length;
   return `<section class="fade-in"><div class="why-top"><h1>${t('cheats')} <span class="chip cheat-lvl">${lid.toUpperCase()}</span></h1>${langSwitch()}</div><p class="muted">${t('cheats_sub')}</p>
     ${tested.length ? `<div class="card cheat-sum"><b>${X(W.passed)}: ${num(passed)} / ${num(tested.length)}</b>${bar(passed / tested.length * 100)}</div>` : ''}
@@ -69,7 +69,7 @@ export function viewCheat(id) {
   const story = c.find ? storyLines(c.find) : [];
   const links = [...(c.more?.topics || []).map(topicLink), ...(c.more?.rules || []).map(ruleLink)].filter(Boolean);
   return `<section class="fade-in cheat-page"><div class="why-top"><span class="chip cheat-lvl">${c.lvl.toUpperCase()}</span>${badge(c.id)}<span class="grow"></span>${langSwitch()}</div>
-    <h1 lang="de">${esc(c.de)}</h1><p class="muted">${esc(X(c.title))}</p>
+    <h1 lang="de">${esc(c.de)}</h1><p class="muted">${esc(X(c.title))}<br><span class="cheat-forms" lang="de">${esc(c.forms)}</span></p>
     ${c.tables.map(tableHTML).join('')}
     ${c.diff ? `<div class="cheat-diff"><b>⚖️ ${X(W.diff)}</b><p>${bold(c.diff)}</p></div>` : ''}
     <h2>${X(W.examples)}</h2><div class="card">${c.examples.map(([de, b, e]) => `<div class="ex-line"><div><div class="de" lang="de">${coloured(de)}</div><div class="tr">${esc(bn() ? b : e)}</div></div></div>`).join('')}</div>
