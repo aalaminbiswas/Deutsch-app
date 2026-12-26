@@ -1,8 +1,11 @@
 // Small HTML helpers shared by all screens.
-import { ttsAvailable } from './tts.js';
+import { ttsAvailable, speed } from './tts.js';
+import { t } from './i18n.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const md = (s) => esc(s).split(/\n{2,}/).map((p) => `<p>${p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</p>`).join('');
+// Switches the speed of all recordings: 1 → 1.25 → 0.75.
+export const speedBtn = () => (ttsAvailable() ? `<button class="speed" data-speed aria-label="${t('speech_rate')}">${speed()}×</button>` : '');
 export const say = (text) => (ttsAvailable() ? `<button class="say" data-say="${esc(text)}" aria-label="Anhören">🔊</button>` : '');
 export const bar = (pct, cls = '') => `<div class="bar ${cls}"><i style="width:${Math.round(pct)}%"></i></div>`;
 export const artClass = (w) => { const m = /^(der|die|das)\s/.exec(w); return m ? `art-${m[1]}` : ''; };

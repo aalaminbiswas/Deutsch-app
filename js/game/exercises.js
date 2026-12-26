@@ -18,7 +18,7 @@ const canBuild = (s) => { const n = tokens(s).length; return n >= 3 && n <= MAX_
 // Accepts ae/oe/ue/ss, any capitalisation and extra spaces.
 export const norm = (s) => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[.,!?;:'’]/g, '').replace(/\s+/g, ' ').trim();
 
-function distance(a, b) {
+export function distance(a, b) {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
     const cur = [i];

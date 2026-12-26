@@ -37,4 +37,6 @@ export default {
   zweiundachtzig: '82', zweiunddreißig: '32', zweiundfünfzig: '52',
   binde: 'tie, bandage', körperlich: 'physically', leiter: 'manager', wisst: 'know', würdest: 'would', netto: 'net (after tax)',
   siebzig: 'seventy', leid: 'sorry', jahrelang: 'for years', vorn: 'ahead, in front',
+  vierundachtzig: 'eighty-four', vierzehnte: 'fourteenth',
+  bestens: 'extremely well', dürfte: 'should, probably is',
 };

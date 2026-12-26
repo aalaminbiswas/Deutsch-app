@@ -14,7 +14,7 @@ function fresh() {
     deviceId: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()),
     createdAt: Date.now(),
     updatedAt: Date.now(),
-    settings: { lang: 'bn', theme: 'auto', rate: 0.9, dailyGoal: 20, openUnits: true, planMinutes: 30, examLevel: 'b1', cheatLevel: 'a1', howtoSeen: false },
+    settings: { lang: 'bn', theme: 'auto', speed: 1, dailyGoal: 20, openUnits: true, planMinutes: 30, examLevel: 'b1', cheatLevel: 'a1', howtoSeen: false, speech: true },
     done: {},        // lessonId -> { at, score? }
     quiz: {},        // lessonId -> { best, last, at }
     srs: { cards: {}, custom: [] }, // cardId -> { ease, interval, due, reps, lapses, at }
@@ -33,6 +33,7 @@ function migrate(s) {
   const f = fresh();
   const out = { ...f, ...s };
   out.settings = { ...f.settings, ...(s.settings || {}) };
+  if ('rate' in out.settings) { if (out.settings.rate === 0.7) out.settings.speed = 0.75; delete out.settings.rate; } // the speeds had other names
   out.srs = { ...f.srs, ...(s.srs || {}) };
   out.streak = { ...f.streak, ...(s.streak || {}) };
   out.daily = { ...f.daily, ...(s.daily || {}) };

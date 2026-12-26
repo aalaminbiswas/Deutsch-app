@@ -23,8 +23,9 @@ export function stepState(unit, step) {
   if (!unitOpen(unit)) return 'locked';
   if (unitPassed(unit)) return 'open';
   if (step.kind === 'boss' && !allUnitsOpen()) return 'open'; // the challenge may be tried early to open the next unit
-  const i = unit.steps.indexOf(step);
-  return i === 0 || stepResult(unit, unit.steps[i - 1]) ? 'open' : 'locked';
+  // Nobody can listen and speak aloud everywhere, so the challenge does not wait for these two steps.
+  const before = unit.steps.slice(0, unit.steps.indexOf(step)).filter((s) => !['hear', 'say'].includes(s.kind)).at(-1);
+  return !before || stepResult(unit, before) ? 'open' : 'locked';
 }
 // Where to go on: the unit played last, or the next one after it that is not finished yet.
 export function currentStep(lvl) {

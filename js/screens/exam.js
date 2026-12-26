@@ -8,7 +8,8 @@ import { esc, toast, notFound } from '../ui.js';
 import { scoreExam, total, passed } from '../exam-score.js';
 import { factsHTML, checklistHTML, bindChecklists } from '../selfcheck.js';
 import { discardRecording } from '../game/recorder.js';
-import { bindRecorder, recorderHTML } from '../game/scenes.js';
+import { stopListening } from '../speech.js';
+import { bindTalk, talkHTML } from '../game/speaking.js';
 
 // { id, lid, phase: 'run' | 'result', todo: [section numbers], at, left (ms), answers, texts, plays }
 let run = null;
@@ -46,7 +47,7 @@ function taskHTML(section, part, key) {
   const text = run.texts[key] || '';
   return `<div class="card"><div class="de task">${esc(part.task)}</div></div>
     <textarea class="input" style="margin-top:10px" data-exam-text="${key}" placeholder="${t(speaking(section) ? 'your_notes' : 'your_text')}">${esc(text)}</textarea>
-    ${speaking(section) ? recorderHTML()
+    ${speaking(section) ? talkHTML()
     : `<div class="chips" data-facts="${key}">${factsHTML(text, { words: part.words })}</div>`}`;
 }
 function runHTML(ex) {
@@ -114,7 +115,7 @@ function startTimer(onEnd) {
   };
   tick(); timerId = setInterval(tick, 1000);
 }
-const leaveSection = () => { clearInterval(timerId); stop(); discardRecording(); };
+const leaveSection = () => { clearInterval(timerId); stop(); discardRecording(); stopListening(); };
 
 function nextSection(ex, render) {
   leaveSection();
@@ -133,7 +134,7 @@ export function bindExam([, lid, eid], render, root = document) {
   bindChecklists(root, (id, ticked) => { run.ticks = { ...run.ticks, [id]: ticked }; keep(); });
   if (run.phase !== 'run') return;
   const ex = examOf(lid, eid);
-  root.querySelectorAll('.recorder').forEach(bindRecorder);
+  bindTalk(root);
   root.querySelectorAll('[data-exam-text]').forEach((area) => {
     const key = area.dataset.examText; const [si, pi] = key.split('-');
     const facts = root.querySelector(`[data-facts="${key}"]`);

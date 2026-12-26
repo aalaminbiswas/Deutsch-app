@@ -43,6 +43,7 @@ function makeUnit(lv, [themeId, ...topicIds], index) {
   topics.forEach((g, i) => { if (drillsOf(g.id).length) steps.push({ key: `d${i + 1}`, kind: 'drill', topic: g }); });
   if (dialog && !story) steps.push({ key: 'talk', kind: 'talk', dialog });
   if (daily) steps.push({ key: 'l1', kind: daily.mode, scene: daily, words: dailyWords });
+  if (story) steps.push({ key: 'h1', kind: 'hear' }, { key: 's1', kind: 'say' });
   steps.push({ key: 'boss', kind: 'boss' });
   const numbered = PATH[lv.id].filter(([id]) => !isSide(id));
   return { id: themeId, lvl: lv.id, place: index, side: isSide(themeId), n: numbered.findIndex(([id]) => id === themeId) + 1, of: numbered.length, de: theme.de, title: theme.title, words, topics, dialog, story, steps,

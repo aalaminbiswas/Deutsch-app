@@ -11,14 +11,14 @@ const list = (rows, f) => rows.map(f);
 export default {
   b1: {
     updated: '2026-12-26',
-    basis: { words: 938, grammar: 25, exams: 2, reading: 4, listening: 4 }, // see contentOf() in js/report.js
-    covered: { now: 75, goal: 80 },
-    usable: { now: 55, goal: 65 },
+    basis: { words: 1162, grammar: 25, exams: 2, reading: 4, listening: 4 }, // see contentOf() in js/report.js
+    covered: { now: 79, goal: 82 },
+    usable: { now: 62, goal: 65 },
     // Words of the B1 exam lists that were compared with levels A2 and B1 of the app.
-    vocabulary: { checked: 1757, met: 1476, taught: 728 },
+    vocabulary: { checked: 1757, met: 1698, taught: 947 },
     summary: both([
-      'A2 আর B1 মন দিয়ে শেষ করলে চেনা পরিস্থিতিতে নিজের কথা বলতে আর অন্যের কথা বুঝতে পারবে। পরীক্ষায় পাস সম্ভব, তবে এখনো নিশ্চিত নয়। গ্রামার প্রায় পুরোটা আছে, সবচেয়ে বড় ফাঁক শব্দ, আর সেটাই এখন ভরা হচ্ছে।',
-      'If you finish A2 and B1 with care, you can speak for yourself and understand others in familiar situations. Passing the exam is possible, but not certain yet. Grammar is almost complete. The biggest gap is vocabulary, and it is being filled right now.',
+      'A2 আর B1 মন দিয়ে শেষ করলে চেনা পরিস্থিতিতে নিজের কথা বলতে আর অন্যের কথা বুঝতে পারবে। পরীক্ষায় পাস সম্ভব, তবে এখনো নিশ্চিত নয়। গ্রামার প্রায় পুরোটা আছে, পরীক্ষার শব্দও এখন প্রায় সব গল্পে আসে। শোনা আর বলার অনুশীলনও প্রতিটা ইউনিটে আছে। এখন সবচেয়ে বড় ফাঁক নিজে লেখা, আর আসল মানুষের সাথে কথা বলার অভ্যাস।',
+      'If you finish A2 and B1 with care, you can speak for yourself and understand others in familiar situations. Passing the exam is possible, but not certain yet. Grammar is almost complete, and nearly all exam words now appear in the stories. Every unit also has listening and speaking practice. The biggest gaps now are writing on your own and the habit of talking to real people.',
     ]),
     // What you will be able to do: [Bengali, English, unit]. Gets a tick when the unit is passed.
     can: list([
@@ -39,9 +39,9 @@ export default {
     exam: list([
       ['Sprachbausteine (telc)', [65, 75], [70, 80]],
       ['Lesen', [55, 65], [65, 75]],
-      ['Hören', [55, 65], [65, 75]],
+      ['Hören', [58, 68], [65, 75]],
       ['Schreiben', [45, 60], [50, 65]],
-      ['Sprechen', [45, 60], [55, 70]],
+      ['Sprechen', [50, 65], [55, 70]],
     ], ([de, now, goal]) => ({ de, now, goal })),
     examNotes: list([
       ['**telc তুলনামূলক সহজ হবে।** লিখিত অংশের নম্বর যোগ হয়, তাই Sprachbausteine এর ভালো নম্বর দুর্বল Schreiben কে টেনে তুলতে পারে। মৌখিক অংশে আলাদা করে ৬০% লাগে।', '**telc will be a little easier.** The written marks are added up, so good Sprachbausteine can make up for weak Schreiben. The oral part needs its own 60%.'],
@@ -60,15 +60,16 @@ export default {
     ], ([bn, en, now, goal, hardBn, hardEn]) => ({ title: { bn, en }, now, goal, hard: { bn: hardBn, en: hardEn } })),
     // state: 'doing' | 'planned' | 'open' (not decided) | 'you' (the app cannot do it)
     gaps: list([
-      ['doing', 'আরও প্রায় ২০০ থেকে ৩০০ পরীক্ষার শব্দ, ছোট পার্শ্বগল্পে', 'About 200 to 300 more exam words, in short side stories'],
-      ['planned', 'বলার অনুশীলন: অ্যাপ শুনে শব্দ মেলাবে, সাথে ছোট রোল-প্লে', 'Speaking: the app listens and checks your words, with short role-plays'],
-      ['planned', 'শোনার অনুশীলন: Diktat, গতি বদলানো, শব্দভরা পরিবেশ', 'Listening: dictation, speed control, noisy places'],
-      ['planned', 'লেখার পর ধাপে ধাপে নিজে যাচাই', 'Step-by-step self-check after writing'],
+      ['doing', 'লেখার পর ধাপে ধাপে নিজে যাচাই', 'Step-by-step self-check after writing'],
       ['open', 'Goethe আর telc এর আরও পুরো মক টেস্ট', 'More full practice exams for Goethe and telc'],
       ['open', 'আরও লম্বা পড়া আর শোনার অনুশীলন', 'More long texts to read and listen to'],
       ['you', 'সপ্তাহে একবার কারও সাথে জার্মানে কথা, আর পরীক্ষার আগে ৫ থেকে ৬টা লেখা শিক্ষককে দেখানো', 'Speak German with someone once a week, and show 5 or 6 texts to a teacher before the exam'],
     ], ([state, bn, en]) => ({ state, bn, en })),
     log: list([
+      ['2026-12-26', 'প্রতিটা ইউনিটে নতুন ধাপ "কানে শোনা": স্টেশন, ফোন বা ভিড়ের শব্দের মধ্যে কথা বোঝা, মুখের ছোট রূপ চেনা, Diktat; আর সব ভয়েসে গতি বদলানো যায়', 'A new listening step in every unit: conversations in noisy places, spoken short forms and Diktat; the speed of every recording can be changed'],
+      ['2026-12-26', 'প্রতিটা ইউনিটে নতুন ধাপ "মুখে বলা": শুনে বলা, কথোপকথনে অংশ নেওয়া, নিজের কথা বলা; ফোন কতটুকু বুঝল দেখায়', 'A new speaking step in every unit: repeat, take part in a conversation, talk freely, and see what the phone understood'],
+      ['2026-12-26', 'শেষ ৪টা পার্শ্বগল্পে ১২৮টা শব্দ: পরীক্ষার তালিকার প্রায় সব শব্দ এখন অ্যাপে আছে', '128 words in the last 4 side stories: nearly every word of the exam lists is now in the app'],
+      ['2026-12-26', 'আরও ৩টা পার্শ্বগল্পে ৯৬টা শব্দ: সম্মেলন ও ব্যবসা, বৃদ্ধাশ্রম ও স্বাধীনতা, কম্পিউটার ও সাবস্ক্রিপশন', '96 more words in 3 more side stories: conferences and trade, retirement home and freedom, computers and subscriptions'],
       ['2026-12-26', 'আরও ৩টা পার্শ্বগল্পে ৯৬টা শব্দ: দ্বীপ ও উপকূল, বই ও ভাষা, খেলাধুলা ও অভ্যাস', '96 more words in 3 more side stories: island and coast, books and language, sport and habits'],
       ['2026-12-26', 'আরও ৩টা পার্শ্বগল্পে ৯৬টা শব্দ: শহর ও প্রতিবাদ, ডাক ও ব্যাংক, বিজ্ঞান ও প্রযুক্তি', '96 more words in 3 more side stories: town and protest, post and bank, science and technology'],
       ['2026-12-26', 'আরও ৩টা পার্শ্বগল্পে ৯৬টা শব্দ: বিয়ে ও পরিবার, ঘরের কাজ, অফিস ও ইন্টার্নশিপ', '96 more words in 3 more side stories: weddings and family, work at home, office and internships'],

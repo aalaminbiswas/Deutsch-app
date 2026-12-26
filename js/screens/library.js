@@ -7,9 +7,9 @@ import { plannedTask, todayPlan } from '../game/plan.js';
 import { LEVELS, SECTIONS, level } from '../../data/levels.js';
 import VERBS from '../../data/words/verbs.js';
 import { EXAMPLES, wordByHead } from '../../data/words/index.js';
-import { esc, md, say, bar, artClass, plainWord, table, toast, notFound } from '../ui.js';
+import { esc, md, say, bar, artClass, plainWord, table, toast, notFound, speedBtn } from '../ui.js';
 import { quizHTML, bindQuiz } from './quiz.js';
-import { bindRecorder, recorderHTML } from '../game/scenes.js';
+import { bindTalk, talkHTML } from '../game/speaking.js';
 import { factsHTML, checklistHTML, bindChecklists, checklistOf, countWords } from '../selfcheck.js';
 import { hasPassed } from '../big-test.js';
 import { scoreExam, passed as examPassed } from '../exam-score.js';
@@ -127,7 +127,7 @@ export function viewItem(lid, sec, iid) {
       <h2>${t('practice')}</h2>${quizHTML(it.id, it.questions)}`;
   } else if (sec === 'listening') {
     body = `<div class="card" style="text-align:center"><div style="font-size:3rem">🎧</div>
-      <button class="btn primary" data-dialog>▶ ${t('play')}</button>
+      <button class="btn primary" data-dialog>▶ ${t('play')}</button> ${speedBtn()}
       <details style="margin-top:12px;text-align:left"><summary class="muted">Transkript</summary><div class="text-block" style="margin-top:8px">${it.lines.map((l) => `<b>${esc(l.s)}:</b> ${esc(l.t)}`).join('\n')}</div></details></div>
       <h2>${t('practice')}</h2>${quizHTML(it.id, it.questions)}`;
   } else if (sec === 'writing') {
@@ -135,7 +135,7 @@ export function viewItem(lid, sec, iid) {
       <h2>Aufgabe</h2><div class="card"><div class="de task">${esc(it.task)}</div></div>
       ${it.tips ? `<div class="tip" style="margin-top:12px">💡 ${esc(L(it.tips))}</div>` : ''}
       <h2>${t('practice')}</h2><textarea class="input" placeholder="${t(it.type === 'speak' ? 'your_notes' : 'your_text')}" data-draft="${esc(it.id)}">${esc(localStorage.getItem('draft:' + it.id) || '')}</textarea>
-      ${it.type === 'speak' ? recorderHTML() : `<div class="chips" data-facts>${factsHTML(localStorage.getItem('draft:' + it.id) || '', factsFor(it))}</div>`}
+      ${it.type === 'speak' ? talkHTML() : `<div class="chips" data-facts>${factsHTML(localStorage.getItem('draft:' + it.id) || '', factsFor(it))}</div>`}
       <h2>${t('model_answer')}</h2><details class="card"><summary><b>${t('show_answer')}</b></summary><div class="text-block" style="margin-top:10px">${esc(it.model)}</div><div class="btn-row">${ttsAvailable() ? `<button class="btn ghost" data-say="${esc(it.model)}">🔊 ${t('play')}</button>` : ''}</div></details>${checklistHTML(it.check, it.id)}${selfCard(it)}`;
   } else if (sec === 'redemittel') {
     body = `<div class="card">${it.phrases.map((p) => `<div class="ex-line">${say(p[0].replace(/…/g, ''))}<div><div class="de">${esc(p[0])}</div><div class="tr">${esc(lang() === 'bn' ? p[2] : p[1])}</div></div></div>`).join('')}</div>`;
@@ -153,7 +153,7 @@ export function bindItem(root, [, lid, sec, iid], render) {
     localStorage.setItem('draft:' + it.id, draft.value);
     const facts = root.querySelector('[data-facts]'); if (facts) facts.innerHTML = factsHTML(draft.value, factsFor(it));
   };
-  bindRecorder(root);
+  bindTalk(root);
   let ticked = 0;
   const judge = () => selfScore(root, it, ticked, checklistOf(it.check).length, countWords(draft?.value || ''));
   bindChecklists(root, (_, list) => { ticked = list.length; judge(); });

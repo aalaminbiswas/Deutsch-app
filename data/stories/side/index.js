@@ -16,8 +16,15 @@ import erfindung from './b1-12-erfindung.js';
 import insel from './b1-13-insel.js';
 import roman from './b1-14-roman.js';
 import wette from './b1-15-wette.js';
+import konferenz from './b1-16-konferenz.js';
+import tante from './b1-17-tante.js';
+import socken from './b1-18-socken.js';
+import lkw from './b1-19-lkw.js';
+import streik from './b1-20-streik.js';
+import film from './b1-21-film.js';
+import haus from './b1-22-haus.js';
 
-const B1 = [dieb, flohmarkt, kochduell, krimidinner, patient, panne, hochzeit, schrank, praktikant, bruecke, brief, erfindung, insel, roman, wette].map(sideStory);
+const B1 = [dieb, flohmarkt, kochduell, krimidinner, patient, panne, hochzeit, schrank, praktikant, bruecke, brief, erfindung, insel, roman, wette, konferenz, tante, socken, lkw, streik, film, haus].map(sideStory);
 
 export const B1_THEMES = B1.map((s) => s.theme);
 export const SIDE_EXAMPLES = Object.assign({}, ...B1.map((s) => s.examples));

@@ -12,7 +12,7 @@ import { gameLevel, currentStep, stepResult, stepState, unitPassed } from './pro
 export const PLAN_MINUTES = [15, 30, 45, 60];
 const SLACK = 3; // minutes a plan may be too long
 const TASK_MIN = 8;
-const STEP_MIN = { story: 10, listen: 7 };
+const STEP_MIN = { story: 10, listen: 7, hear: 8, say: 7 };
 const stepMin = (step) => STEP_MIN[step.kind] || 6;
 const between = (n, lo, hi) => Math.max(lo, Math.min(hi, Math.ceil(n)));
 
@@ -35,7 +35,10 @@ function tasks(lvl, skill) {
   const own = skill === 'listen' ? data.listening.map((x) => ['listening', x.id]) : data.writing.filter((w) => w.type === 'speak').map((w) => ['writing', w.id]);
   const modes = skill === 'listen' ? ['listen', 'phone'] : ['read'];
   const scenes = unitsOf(lvl).flatMap((unit) => unit.steps.filter((s) => modes.includes(s.kind) && stepResult(unit, s)).map((s) => ({ unit: unit.id, step: s.key, at: stepResult(unit, s).at })));
-  return [...own.map(([sec, id]) => ({ lvl, sec, id, at: libraryAt(id) })), ...scenes]
+  // Listening and speaking steps of finished units: the ones never done, then all of them again from time to time.
+  const kind = skill === 'listen' ? 'hear' : 'say';
+  const talks = unitsOf(lvl).flatMap((unit) => unit.steps.filter((s) => s.kind === kind && (unitPassed(unit) || stepResult(unit, s))).map((s) => ({ unit: unit.id, step: s.key, at: stepResult(unit, s)?.at || 0 })));
+  return [...talks, ...own.map(([sec, id]) => ({ lvl, sec, id, at: libraryAt(id) })), ...scenes]
     .filter((x) => !today(x.at)).sort((a, b) => a.at - b.at).map(({ at, ...x }) => ({ kind: 'task', skill, min: TASK_MIN, ...x }));
 }
 

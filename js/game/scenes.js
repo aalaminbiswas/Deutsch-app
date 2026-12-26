@@ -8,7 +8,6 @@ import { shuffle, intro, meaningOf, recall } from './exercises.js';
 import { canRecord, startRecording, stopRecording, discardRecording } from './recorder.js';
 
 const tr = ([bn, en]) => (lang() === 'bn' ? bn : en);
-const NATURAL = 0.9; // recordings play at the speed people really talk
 
 // The first option is always the right one in the data; it is shuffled here.
 function mixed(options) {
@@ -77,7 +76,7 @@ export function bindSound(root, lines, onPlay = () => {}) {
     if (b.classList.contains('playing')) { stop(); b.classList.remove('playing'); return; }
     root.querySelectorAll('.playing').forEach((x) => x.classList.remove('playing'));
     b.classList.add('playing');
-    speak(lines, { rate: NATURAL, onend: () => b.classList.remove('playing') });
+    speak(lines, { onend: () => b.classList.remove('playing') });
     onPlay();
   }; });
   const show = root.querySelector('[data-show]');
