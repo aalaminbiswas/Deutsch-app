@@ -7,6 +7,7 @@ import INFO from '../../data/info.js';
 import { WORDS } from '../../data/words/index.js';
 import { esc } from '../ui.js';
 import { meaning } from './word.js';
+import { icon } from '../icons.js';
 
 let searchIndex = null;
 function buildIndex() {
@@ -33,7 +34,7 @@ function searchResults(q) {
   const n = norm(q.trim());
   const res = searchIndex.filter((r) => norm(r.k).includes(n)).slice(0, 60);
   if (!res.length) return `<div class="empty">${t('no_results')}</div>`;
-  return res.map((r) => `<a class="card row" href="${r.href}"><div class="grow"><div class="title">${esc(r.title)}</div><div class="sub">${esc(r.sub)}</div></div><span class="chev">›</span></a>`).join('');
+  return res.map((r) => `<a class="card row" href="${r.href}"><div class="grow"><div class="title">${esc(r.title)}</div><div class="sub">${esc(r.sub)}</div></div><span class="chev">${icon('chev')}</span></a>`).join('');
 }
 export function viewSearch() {
   return `<section class="fade-in"><h1>${t('search')}</h1><input class="input search-box" id="q" type="search" placeholder="${t('search_ph')}" autocomplete="off"><div class="list" id="results" style="margin-top:12px"></div></section>`;

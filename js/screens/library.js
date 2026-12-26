@@ -14,6 +14,7 @@ import { factsHTML, checklistHTML, bindChecklists, checklistOf, countWords } fro
 import { startButton, runReview } from './write-check.js';
 import { isFinished, isPassed, itemsOf, levelProgress, percent, sectionProgress } from '../level-progress.js';
 import { badge, testCard, selfCard, selfScore } from './big-test.js';
+import { icon } from '../icons.js';
 
 const secTitle = (id) => t(id);
 
@@ -58,11 +59,11 @@ export function viewLevel(id) {
     <div class="section-title"><h2>${t('syllabus')}</h2></div>
     <div class="grid grid-auto">
       ${SECTIONS.map((sec) => sec.id === 'exam' ? `<a class="card tile wide" href="#/pruefung/${lv.id}" style="--tc:${sec.color}">
-        <div class="ic">${sec.icon}</div>
+        <div class="ic">${icon(sec.icon)}</div>
         <div class="grow"><h3>${secTitle(sec.id)}</h3><div class="chips" style="margin:4px 0 8px"><span class="chip goethe">Goethe</span><span class="chip telc">telc</span><span class="chip">${countLabel(lv, sec.id)}</span><span class="chip">${sectionLabel(sectionProgress(lv, sec.id))}</span></div>
-        ${bar(sectionProgress(lv, sec.id).pct, 'lvl-' + lv.id)}</div><span class="chev">›</span>
+        ${bar(sectionProgress(lv, sec.id).pct, 'lvl-' + lv.id)}</div><span class="chev">${icon('chev')}</span>
       </a>` : `<a class="card tile" href="#/level/${lv.id}/${sec.id}" style="--tc:${sec.color}">
-        <div class="ic">${sec.icon}</div>
+        <div class="ic">${icon(sec.icon)}</div>
         <h3>${secTitle(sec.id)}</h3>
         <div class="count">${countLabel(lv, sec.id)}<br>${sectionLabel(sectionProgress(lv, sec.id))}</div>
         ${bar(sectionProgress(lv, sec.id).pct, 'lvl-' + lv.id)}
@@ -75,22 +76,22 @@ export function viewSection(lid, sec) {
   const lv = level(lid); if (!lv) return notFound();
   const items = itemsOf(lv, sec);
   const head = `<h1>${lv.name} · ${secTitle(sec)}</h1>`;
-  if (!items.length) return `<section class="fade-in">${head}<div class="card empty"><div class="big">🛠️</div>${t('coming')}</div></section>`;
+  if (!items.length) return `<section class="fade-in">${head}<div class="card empty"><div class="big">${icon('gear')}</div>${t('coming')}</div></section>`;
   const total = sectionProgress(lv, sec);
   return `<section class="fade-in">${head}<div class="card cheat-sum"><b>${sectionLabel(total)}</b>${bar(total.pct)}</div><div class="list" style="margin-top:12px">${items.map((it, i) => {
     const sub = sec === 'vocab' ? `${it.words.length} ${t('words')} · ${L(it.title)}` : L(it.title);
-    const chips = sec === 'writing' ? `<span class="chip">${it.type === 'speak' ? '🗣️ Sprechen' : '✍️ Schreiben'}</span> ` : '';
+    const chips = sec === 'writing' ? `<span class="chip">${it.type === 'speak' ? `${icon('talk')} Sprechen` : `${icon('pen')} Schreiben`}</span> ` : '';
     const ok = isPassed(sec, it);
     return `<a class="card row ${ok ? 'cheat-passed' : ''}" href="#/level/${lid}/${sec}/${it.id}">
-      <div class="num ${ok ? 'done' : ''}">${ok ? '✓' : i + 1}</div>
-      <div class="grow"><div class="title">${esc(it.de)}</div><div class="sub">${chips}${esc(sub)}</div></div>${badge(it.id) || (isFinished(lv, sec, it) ? `<span class="chip">${t('done')}</span>` : '')}<span class="chev">›</span></a>`;
+      <div class="num ${ok ? 'done' : ''}">${ok ? icon('check') : i + 1}</div>
+      <div class="grow"><div class="title">${esc(it.de)}</div><div class="sub">${chips}${esc(sub)}</div></div>${badge(it.id) || (isFinished(lv, sec, it) ? `<span class="chip">${t('done')}</span>` : '')}<span class="chev">${icon('chev')}</span></a>`;
   }).join('')}</div></section>`;
 }
 
 function doneButton(id) {
   const task = plannedTask(id);
   const d = store.isDone(id) && !(task && !task.done); // a repeated task of today's plan can be marked again
-  return `<button class="btn ${d ? 'ghost' : 'primary'} block" data-done="${esc(id)}" data-to="${d ? '' : 1}">${d ? '✓ ' + t('done') : t('mark_done')}</button>
+  return `<button class="btn ${d ? 'ghost' : 'primary'} block" data-done="${esc(id)}" data-to="${d ? '' : 1}">${d ? icon('check') + ' ' + t('done') : t('mark_done')}</button>
     ${task ? `<a class="btn ghost block" style="margin-top:10px" href="#/">← ${t('back_to_plan')}</a>` : ''}`;
 }
 
@@ -106,27 +107,27 @@ export function viewItem(lid, sec, iid) {
       ${table(it.table)}
       <h2>${t('examples')}</h2>
       <div class="card">${it.examples.map((e) => `<div class="ex-line">${say(e.de)}<div><div class="de">${esc(e.de)}</div><div class="tr">${esc(L(e))}</div></div></div>`).join('')}</div>
-      ${it.tip ? `<div class="tip" style="margin-top:12px">💡 ${esc(L(it.tip))}</div>` : ''}
+      ${it.tip ? `<div class="tip" style="margin-top:12px">${icon('bulb')} ${esc(L(it.tip))}</div>` : ''}
       <h2>${t('practice')}</h2>${quizHTML(it.id, it.exercises)}`;
   } else if (sec === 'vocab') {
     body = `<button class="btn ghost block" data-addall="${esc(it.id)}">＋ ${t('add_cards')}</button>
       <div class="list" style="margin-top:12px">${it.words.map((w) => `<div class="card word-row">${say(plainWord(w[0]))}
         <div class="grow"><div class="w ${artClass(w[0])}">${esc(w[0])}</div><div class="m">${esc(lang() === 'bn' ? w[2] : w[1])}</div>${w[3] ? `<div class="m">„${esc(w[3])}“ ${say(w[3])}<br>${esc((EXAMPLES[w[3]] || [])[lang() === 'bn' ? 0 : 1] || '')}</div>` : ''}</div></div>`).join('')}</div>`;
   } else if (sec === 'reading') {
-    body = `<div class="card"><div class="text-block">${esc(it.text)}</div><div class="btn-row">${ttsAvailable() ? `<button class="btn ghost" data-say="${esc(it.text)}">🔊 ${t('play')}</button>` : ''}</div></div>
+    body = `<div class="card"><div class="text-block">${esc(it.text)}</div><div class="btn-row">${ttsAvailable() ? `<button class="btn ghost" data-say="${esc(it.text)}">${icon('speaker')} ${t('play')}</button>` : ''}</div></div>
       <h2>${t('practice')}</h2>${quizHTML(it.id, it.questions)}`;
   } else if (sec === 'listening') {
-    body = `<div class="card" style="text-align:center"><div style="font-size:3rem">🎧</div>
-      <button class="btn primary" data-dialog>▶ ${t('play')}</button> ${speedBtn()}
+    body = `<div class="card" style="text-align:center"><div style="font-size:3rem">${icon('ear')}</div>
+      <button class="btn primary" data-dialog>${icon('play')} ${t('play')}</button> ${speedBtn()}
       <details style="margin-top:12px;text-align:left"><summary class="muted">Transkript</summary><div class="text-block" style="margin-top:8px">${it.lines.map((l) => `<b>${esc(l.s)}:</b> ${esc(l.t)}`).join('\n')}</div></details></div>
       <h2>${t('practice')}</h2>${quizHTML(it.id, it.questions)}`;
   } else if (sec === 'writing') {
-    body = `<div class="chips"><span class="chip ${it.exam}">${it.exam === 'telc' ? 'telc' : it.exam === 'goethe' ? 'Goethe' : 'Goethe · telc'}</span><span class="chip">${it.type === 'speak' ? '🗣️ Sprechen' : '✍️ Schreiben'}</span></div>
+    body = `<div class="chips"><span class="chip ${it.exam}">${it.exam === 'telc' ? 'telc' : it.exam === 'goethe' ? 'Goethe' : 'Goethe · telc'}</span><span class="chip">${it.type === 'speak' ? `${icon('talk')} Sprechen` : `${icon('pen')} Schreiben`}</span></div>
       <h2>Aufgabe</h2><div class="card"><div class="de task">${esc(it.task)}</div></div>
-      ${it.tips ? `<div class="tip" style="margin-top:12px">💡 ${esc(L(it.tips))}</div>` : ''}
+      ${it.tips ? `<div class="tip" style="margin-top:12px">${icon('bulb')} ${esc(L(it.tips))}</div>` : ''}
       <h2>${t('practice')}</h2><textarea class="input" placeholder="${t(it.type === 'speak' ? 'your_notes' : 'your_text')}" data-draft="${esc(it.id)}">${esc(localStorage.getItem('draft:' + it.id) || '')}</textarea>
       ${it.type === 'speak' ? talkHTML() : `<div class="chips" data-facts>${factsHTML(localStorage.getItem('draft:' + it.id) || '', factsFor(it))}</div><div class="text-check" data-review>${startButton(localStorage.getItem('draft:' + it.id) || '')}</div>`}
-      <h2>${t('model_answer')}</h2><details class="card"><summary><b>${t('show_answer')}</b></summary><div class="text-block" style="margin-top:10px">${esc(it.model)}</div><div class="btn-row">${ttsAvailable() ? `<button class="btn ghost" data-say="${esc(it.model)}">🔊 ${t('play')}</button>` : ''}</div></details>${checklistHTML(it.check, it.id)}${selfCard(it)}`;
+      <h2>${t('model_answer')}</h2><details class="card"><summary><b>${t('show_answer')}</b></summary><div class="text-block" style="margin-top:10px">${esc(it.model)}</div><div class="btn-row">${ttsAvailable() ? `<button class="btn ghost" data-say="${esc(it.model)}">${icon('speaker')} ${t('play')}</button>` : ''}</div></details>${checklistHTML(it.check, it.id)}${selfCard(it)}`;
   } else if (sec === 'redemittel') {
     body = `<div class="card">${it.phrases.map((p) => `<div class="ex-line">${say(p[0].replace(/…/g, ''))}<div><div class="de">${esc(p[0])}</div><div class="tr">${esc(lang() === 'bn' ? p[2] : p[1])}</div></div></div>`).join('')}</div>`;
   }

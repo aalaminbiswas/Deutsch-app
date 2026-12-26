@@ -10,6 +10,8 @@ import { whyButton } from './why.js';
 import { wrongSentence, wrongWord, wentRight } from './mistakes.js';
 import { hintsFor } from '../screens/write-check.js';
 import { glossed, glossesOn, unlock, closeGloss } from './gloss.js';
+import { icon } from '../icons.js';
+import { img } from '../art.js';
 
 const tr = ([, bn, en]) => (lang() === 'bn' ? bn : en);
 const TASKS = ['order', 'ask', 'reply', 'build', 'write', 'truth', 'recall'];
@@ -25,11 +27,11 @@ const tellHTML = (l, secret) => `<div class="story-tell" data-tr><div class="de"
 const task = (label, body) => `<div class="story-task" data-task><div class="task-label">${label}</div>${body}</div>`;
 const options = (list) => `<div class="opts">${list.map(([i, text]) => `<button class="opt" data-pick="${i}">${esc(text)}</button>`).join('')}</div>`;
 
-export function playScene({ stage, foot, scene, words, onProgress, onScore, onMiss, onDone }) {
+export function playScene({ stage, foot, scene, words, art, onProgress, onScore, onMiss, onDone }) {
   const recap = scene.recap ? `<div class="story-recap" data-tr><div class="task-label">${t('story_before')}</div><div class="de"><span>${glossed(scene.recap[0])}</span>${say(scene.recap[0])}</div><div class="tr" hidden>${esc(tr(scene.recap))}</div></div>` : '';
   const parts = [
     { beats: scene.warm || [], head: '' },
-    { beats: scene.beats, head: `<div class="story-place">${esc(scene.place)}</div><p class="story-hint">${t(glossesOn() ? 'story_hint_word' : 'story_hint')}</p>${recap}`, story: true },
+    { beats: scene.beats, head: `<div class="story-pic">${img(art === 'dusk' ? 'lesson' : art)}</div><div class="story-place">${esc(scene.place)}</div><p class="story-hint">${t(glossesOn() ? 'story_hint_word' : 'story_hint')}</p>${recap}`, story: true },
     { beats: scene.practice, head: `<h2>${t('practice_title')}</h2><p class="story-hint">${t('practice_info')}</p>` },
   ].filter((p) => p.beats.length);
   const total = parts.reduce((n, p) => n + p.beats.length, 0);
@@ -91,7 +93,7 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
     line(b) { add(lineHTML(b.who, b.line)); go(); },
     // Heard first: the text stays hidden until the learner has said what it means. Not scored.
     hear(b) {
-      const el = add(task(`${esc(b.who)} · ${t('story_hear')}`, `<button class="play-scene small" data-say="${esc(b.line[0])}">▶ <span>${t('listen_play')}</span></button><button class="hint-btn" data-show>${t('listen_cannot')}</button><div class="task-q">${t('what_said')}</div>${options(X.shuffle(b.hear.map((o, i) => [i, lang() === 'bn' ? o[0] : o[1]])))}`));
+      const el = add(task(`${esc(b.who)} · ${t('story_hear')}`, `<button class="play-scene small" data-say="${esc(b.line[0])}">${icon('play')} <span>${t('listen_play')}</span></button><button class="hint-btn" data-show>${t('listen_cannot')}</button><div class="task-q">${t('what_said')}</div>${options(X.shuffle(b.hear.map((o, i) => [i, lang() === 'bn' ? o[0] : o[1]])))}`));
       const show = el.querySelector('[data-show]');
       show.onclick = () => { show.outerHTML = `<div class="task-q">${esc(b.line[0])}</div>`; };
       choose(el, 0, (ok) => {
@@ -105,13 +107,13 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
       foot(t('read_done'), () => { el.remove(); add(lineHTML(b.who, b.line)); go(); });
     },
     real(b) {
-      add(`<div class="real"><div class="task-label">${t('real_title')}</div><div class="real-row"><span>🗣️</span><b>${glossed(b.real[0])}</b>${say(b.real[0])}</div><div class="real-row"><span>✎</span><span>${glossed(b.real[1])}</span></div><div class="tr">${esc(tr(b.real.slice(1)))}</div></div>`);
+      add(`<div class="real"><div class="task-label">${t('real_title')}</div><div class="real-row"><span>${icon('talk')}</span><b>${glossed(b.real[0])}</b>${say(b.real[0])}</div><div class="real-row"><span>${icon('pen')}</span><span>${glossed(b.real[1])}</span></div><div class="tr">${esc(tr(b.real.slice(1)))}</div></div>`);
       go();
     },
     tip(b) { add(`<div class="tip story-tip">${md(L(b.tip))}</div>`); go(); },
     word(b) {
       const w = wordOf(b.word); const phrase = X.isPhrase(w.head);
-      add(`<div class="story-word ${phrase ? 'phrase' : ''}"><div class="grow"><div class="task-label">${t(X.newLabel(w.head))}</div><div class="w ${artClass(w.de)}">${esc(w.de)}</div><div>${esc(lang() === 'bn' ? w.bn : w.en)}</div></div>${say(w.head)}${b.hook ? `<div class="hook"><span aria-hidden="true">🧠</span>${md(L(b.hook))}</div>` : ''}</div>`);
+      add(`<div class="story-word ${phrase ? 'phrase' : ''}"><div class="grow"><div class="task-label">${t(X.newLabel(w.head))}</div><div class="w ${artClass(w.de)}">${esc(w.de)}</div><div>${esc(lang() === 'bn' ? w.bn : w.en)}</div></div>${say(w.head)}${b.hook ? `<div class="hook"><span aria-hidden="true">${icon('brain')}</span>${md(L(b.hook))}</div>` : ''}</div>`);
       go();
     },
     // The word appears in its sentence and the learner guesses first. A wrong guess costs nothing.

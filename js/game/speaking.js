@@ -10,6 +10,7 @@ import { shuffle, usesWord } from './exercises.js';
 import { glossed } from './gloss.js';
 import { bindRecorder, recorderHTML } from './scenes.js';
 import { discardRecording } from './recorder.js';
+import { icon } from '../icons.js';
 
 const tr = ([, bn, en]) => (lang() === 'bn' ? bn : en);
 export const CLEAR = 0.75; // share of the words that must have been understood
@@ -68,12 +69,12 @@ export function bindMic(box, { onSaid, onSelf = () => {}, long = false }) {
   };
   const idle = (note = '', again = false) => {
     if (!speechOn()) { fallback(); return; }
-    box.innerHTML = `${note ? `<p class="muted small" role="status">${note}</p>` : ''}<button class="mic ${again ? 'again' : ''}" data-mic><i aria-hidden="true">🎙️</i><span>${t(again ? 'say_again' : 'say_tap')}</span></button>`;
+    box.innerHTML = `${note ? `<p class="muted small" role="status">${note}</p>` : ''}<button class="mic ${again ? 'again' : ''}" data-mic><i aria-hidden="true">${icon('mic')}</i><span>${t(again ? 'say_again' : 'say_tap')}</span></button>`;
     box.querySelector('[data-mic]').onclick = start;
   };
   const start = () => {
     stop(); discardRecording();
-    box.innerHTML = `<button class="mic on" data-mic ${canFinish() ? '' : 'disabled'}><i aria-hidden="true">🎙️</i><span>${t(canFinish() ? 'say_listening_tap' : 'say_listening')}</span></button><p class="say-live" lang="de" aria-live="polite"></p>`;
+    box.innerHTML = `<button class="mic on" data-mic ${canFinish() ? '' : 'disabled'}><i aria-hidden="true">${icon('mic')}</i><span>${t(canFinish() ? 'say_listening_tap' : 'say_listening')}</span></button><p class="say-live" lang="de" aria-live="polite"></p>`;
     box.querySelector('[data-mic]').onclick = finishListening;
     const live = box.querySelector('.say-live');
     listen({

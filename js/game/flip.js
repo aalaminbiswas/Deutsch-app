@@ -7,6 +7,7 @@ import { PERSONS } from '../conjugate.js';
 import { STAGES, cardStage, meetWord, rateFlip } from './round.js';
 import { gap } from './exercises.js';
 import { store } from '../store.js';
+import { icon } from '../icons.js';
 
 const SWIPE = 80; // px until a card counts as thrown
 const tr = (o) => (lang() === 'bn' ? o.bn : o.en);
@@ -38,7 +39,7 @@ function front({ w, tense, reverse, fresh }) {
 export const FLIP_SCREENS = {
   flip: { title: '', html: (e) => {
     const stage = cardStage(e.w.card);
-    const chip = e.fresh ? `✨ ${t('ex_new')}` : e.tense ? `⏳ ${t('flip_new_tense')}` : `${STAGES[stage]} ${t(`stage_${stage}`)}`;
+    const chip = e.fresh ? `${icon('spark')} ${t('ex_new')}` : e.tense ? `${icon('clock')} ${t('flip_new_tense')}` : `${STAGES[stage]} ${t(`stage_${stage}`)}`;
     // From the other side the colour would give away der, die or das.
     return `<div class="deck"><i></i><i></i><div class="flip-throw ${colour(e.w)}" data-throw><div class="flip" data-card>
       <div class="flip-face front ${e.reverse ? 'plain' : ''}" data-front><span class="flip-chip">${chip}</span>${e.reverse ? '' : say(e.w.head)}${front(e)}</div>
@@ -102,7 +103,7 @@ export function roundResult({ before, best, xp }) {
   const grown = words.filter((x) => x.now > x.was);
   const top = Math.max(0, ...grown.map((x) => x.now));
   const later = words.filter((x) => x.now <= x.was);
-  const row = ({ w, was, now }) => `<li><span class="grow-from" aria-hidden="true">${was < 0 ? '✨' : STAGES[was]} → <b>${STAGES[now]}</b></span><span class="grow"><b lang="de">${esc(w.head)}</b><span>${esc(tr(w))}</span></span></li>`;
+  const row = ({ w, was, now }) => `<li><span class="grow-from" aria-hidden="true">${was < 0 ? icon('spark') : STAGES[was]} → <b>${STAGES[now]}</b></span><span class="grow"><b lang="de">${esc(w.head)}</b><span>${esc(tr(w))}</span></span></li>`;
   return `<div class="finish round-finish fade-in"><div class="round-plant" aria-hidden="true">${STAGES[top]}</div><h1>${t('round_done')}</h1>
     <div class="finish-stats"><div><b>${best}</b><span>${t('round_best')}</span></div><div><b>+${xp}</b><span>XP</span></div><div><b>${store.streakNow()}</b><span>${t('streak')}</span></div></div>
     ${grown.length ? `<h2>${t('round_grown')}</h2><ul class="grown">${grown.map(row).join('')}</ul>` : ''}

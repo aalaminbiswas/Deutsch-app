@@ -47,13 +47,13 @@ export const ANSWERS = all({
 
 // The steps: title and what to look for with one's own eyes, because the app does not find everything.
 export const STEPS = Object.fromEntries(Object.entries({
-  points: ['📌', ['সব পয়েন্ট আছে?', 'Is every point there?'], ['যে বাক্যে এই পয়েন্টের উত্তর দিয়েছ, সেটায় চাপ দাও।', 'Tap the sentence that answers this point.']],
-  tone: ['✉️', ['শুরু, শেষ, du বা Sie', 'Opening, ending, du or Sie'], ['সবখানে কি একই রকম, শুধু du বা শুধু Sie?', 'Is it the same everywhere, only du or only Sie?']],
-  verb: ['🧩', ['ক্রিয়া ঠিক জায়গায়?', 'Is the verb in its place?'], ['রঙিন শব্দের পরে শুরু হওয়া অংশে ক্রিয়া কি একদম শেষে?', 'In the part after each marked word, is the verb at the very end?']],
-  form: ['🔁', ['ক্রিয়া কর্তার সাথে মেলে?', 'Does the verb fit its subject?'], ['প্রতিটা রঙিন শব্দের ক্রিয়াটা খুঁজে বের করো। রূপ ঠিক আছে?', 'Find the verb of each marked word. Is its form right?']],
-  article: ['🎨', ['der, die, das আর শেষের অক্ষর', 'der, die, das and endings'], ['রঙিন অংশগুলো পড়ো: Nominativ, Akkusativ নাকি Dativ?', 'Read the marked parts: nominative, accusative or dative?']],
-  spell: ['🔤', ['বানান আর বড় হাতের অক্ষর', 'Spelling and capital letters'], ['সব নামপদ কি বড় হাতের অক্ষরে শুরু?', 'Do all nouns start with a capital letter?']],
-  flow: ['🔗', ['বাক্যগুলো জোড়া লাগাও', 'Link your sentences'], ['ছোট ছোট আলাদা বাক্য থাকলে দুইটা জুড়ে দাও: weil, deshalb, außerdem, obwohl।', 'Join two short sentences: weil, deshalb, außerdem, obwohl.']],
+  points: ['pin', ['সব পয়েন্ট আছে?', 'Is every point there?'], ['যে বাক্যে এই পয়েন্টের উত্তর দিয়েছ, সেটায় চাপ দাও।', 'Tap the sentence that answers this point.']],
+  tone: ['chat', ['শুরু, শেষ, du বা Sie', 'Opening, ending, du or Sie'], ['সবখানে কি একই রকম, শুধু du বা শুধু Sie?', 'Is it the same everywhere, only du or only Sie?']],
+  verb: ['puzzle', ['ক্রিয়া ঠিক জায়গায়?', 'Is the verb in its place?'], ['রঙিন শব্দের পরে শুরু হওয়া অংশে ক্রিয়া কি একদম শেষে?', 'In the part after each marked word, is the verb at the very end?']],
+  form: ['loop', ['ক্রিয়া কর্তার সাথে মেলে?', 'Does the verb fit its subject?'], ['প্রতিটা রঙিন শব্দের ক্রিয়াটা খুঁজে বের করো। রূপ ঠিক আছে?', 'Find the verb of each marked word. Is its form right?']],
+  article: ['grammar', ['der, die, das আর শেষের অক্ষর', 'der, die, das and endings'], ['রঙিন অংশগুলো পড়ো: Nominativ, Akkusativ নাকি Dativ?', 'Read the marked parts: nominative, accusative or dative?']],
+  spell: ['words', ['বানান আর বড় হাতের অক্ষর', 'Spelling and capital letters'], ['সব নামপদ কি বড় হাতের অক্ষরে শুরু?', 'Do all nouns start with a capital letter?']],
+  flow: ['path', ['বাক্যগুলো জোড়া লাগাও', 'Link your sentences'], ['ছোট ছোট আলাদা বাক্য থাকলে দুইটা জুড়ে দাও: weil, deshalb, außerdem, obwohl।', 'Join two short sentences: weil, deshalb, außerdem, obwohl.']],
 }).map(([id, [icon, title, look]]) => [id, { icon, title: both(title), look: both(look) }]));
 
 // Points to look for when the task has no list of its own: [German, Bengali, English].

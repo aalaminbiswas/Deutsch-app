@@ -4,12 +4,13 @@ import { conjugate, partizip, PERSONS } from '../conjugate.js';
 import VERBS from '../../data/words/verbs.js';
 import { esc, say, notFound } from '../ui.js';
 import { wordHead, wordDetail } from './word.js';
+import { icon } from '../icons.js';
 
 export function viewVerbs(q = '') {
   const list = VERBS.filter((v) => !q || v.inf.includes(q.toLowerCase()) || v.en.includes(q) || v.bn.includes(q));
   return `<section class="fade-in"><h1>${t('verbs')}</h1>
     <input class="input search-box" id="verbQ" placeholder="z. B. fahren" value="${esc(q)}">
-    <div class="list" style="margin-top:12px">${list.map((v) => `<a class="card row" href="#/verbs/${encodeURIComponent(v.inf)}"><div class="grow"><div class="title">${esc(v.inf)}</div><div class="sub">${esc(lang() === 'bn' ? v.bn : v.en)} · ${v.aux === 'sein' ? 'ist' : 'hat'} ${esc(partizip(v))}</div></div><span class="chip">${(v.lvl || '').toUpperCase()}</span><span class="chev">›</span></a>`).join('')}</div></section>`;
+    <div class="list" style="margin-top:12px">${list.map((v) => `<a class="card row" href="#/verbs/${encodeURIComponent(v.inf)}"><div class="grow"><div class="title">${esc(v.inf)}</div><div class="sub">${esc(lang() === 'bn' ? v.bn : v.en)} · ${v.aux === 'sein' ? 'ist' : 'hat'} ${esc(partizip(v))}</div></div><span class="chip">${(v.lvl || '').toUpperCase()}</span><span class="chev">${icon('chev')}</span></a>`).join('')}</div></section>`;
 }
 export function viewVerb(inf) {
   const v = VERBS.find((x) => x.inf === inf); if (!v) return notFound();

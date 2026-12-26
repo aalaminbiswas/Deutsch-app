@@ -7,6 +7,7 @@ import { ruleBody } from '../game/why.js';
 import { reviewText } from '../reviewers.js';
 import { isLetter, pieces, sentencesOf, sameStart } from '../german-checks.js';
 import { textFacts } from '../selfcheck.js';
+import { icon } from '../icons.js';
 
 const bold = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b lang="de">$1</b>');
 const marked = (text, spots) => {
@@ -33,7 +34,7 @@ const LOOK = {
 };
 const lookAt = (id, text) => (LOOK[id] ? pieces(text).filter((w) => LOOK[id].test(w.word)).map((w) => [w.at, w.end]) : []);
 
-export const startButton = (text) => `<button class="btn primary block" data-review-start ${text.trim() ? '' : 'disabled'}>🔎 ${t('review_start')}</button><p class="muted small">${t('review_info')}</p>`;
+export const startButton = (text) => `<button class="btn primary block" data-review-start ${text.trim() ? '' : 'disabled'}>${icon('search')} ${t('review_start')}</button><p class="muted small">${t('review_info')}</p>`;
 
 // el: where the steps appear; task: { task, kind }; text: the text; save(text): keeps the corrected text; done(): after the last step.
 export function runReview(el, { task, text, save, done = () => {} }) {
@@ -44,7 +45,7 @@ export function runReview(el, { task, text, save, done = () => {} }) {
 
   const frame = (body, { next = t('review_next'), ready = true } = {}) => {
     const s = STEPS[steps[step]];
-    el.innerHTML = `<div class="card check-card fade-in"><div class="check-top"><span class="chip">${step + 1}/${steps.length}</span><b>${s.icon} ${esc(L(s.title))}</b></div>
+    el.innerHTML = `<div class="card check-card fade-in"><div class="check-top"><span class="chip">${step + 1}/${steps.length}</span><b>${icon(s.icon)} ${esc(L(s.title))}</b></div>
       <div class="bar"><i style="width:${Math.round((step / steps.length) * 100)}%"></i></div>${body}
       <button class="btn primary block" data-next ${ready ? '' : 'disabled'}>${next}</button></div>`;
     el.querySelector('[data-next]').onclick = forward;
@@ -84,7 +85,7 @@ export function runReview(el, { task, text, save, done = () => {} }) {
     const [from, to] = [Math.max(0, finding.from - sentence.from), finding.to - sentence.from];
     const note = finding.say || NOTES[finding.note]; const rule = finding.rule && ruleById(finding.rule);
     const box = document.createElement('div'); box.className = 'check-item';
-    box.innerHTML = `<div class="de" lang="de">${marked(sentence.text, [[from, to]])}</div><p class="small">🤔 ${esc(L(note))}</p>
+    box.innerHTML = `<div class="de" lang="de">${marked(sentence.text, [[from, to]])}</div><p class="small">${icon('help')} ${esc(L(note))}</p>
       <textarea class="input" rows="2" lang="de" spellcheck="false" autocapitalize="off" autocorrect="off">${esc(sentence.text)}</textarea><p class="small check-answer" hidden></p>
       <div class="btn-row"><button class="btn primary" data-fix>${t('review_fixed')}</button><button class="btn ghost" data-mine>${t('review_mine')}</button></div>
       ${rule ? `<details class="small"><summary>${t('review_rule')}</summary>${ruleBody(rule)}</details>` : ''}`;
@@ -98,16 +99,16 @@ export function runReview(el, { task, text, save, done = () => {} }) {
     const facts = id === 'tone' ? textFacts(text) : null;
     const missing = facts ? [...(facts.greeting ? [] : ['review_no_greeting']), ...(facts.closing ? [] : ['review_no_closing'])] : [];
     const same = id === 'flow' ? sameStart(text) : [];
-    const extra = id === 'flow' ? `<p>${same.length ? `✋ ${esc(t('review_same').replace('{n}', same.length).replace('{w}', same[0].text.split(/\s/)[0]))}` : `✓ ${t('review_varied')}`}</p>` : missing.map((k) => `<p>✋ ${t(k)}</p>`).join('');
+    const extra = id === 'flow' ? `<p>${same.length ? `${icon('hand')} ${esc(t('review_same').replace('{n}', same.length).replace('{w}', same[0].text.split(/\s/)[0]))}` : `${icon('check')} ${t('review_varied')}`}</p>` : missing.map((k) => `<p>${icon('hand')} ${t(k)}</p>`).join('');
     const editor = id === 'flow' || missing.length || id === 'tone';
-    frame(`${extra}<div data-items></div>${open.length || missing.length || id === 'flow' ? '' : `<p>✓ ${t('review_none')}</p>`}
-      <p class="muted small">👀 ${esc(L(STEPS[id].look))}</p>
+    frame(`${extra}<div data-items></div>${open.length || missing.length || id === 'flow' ? '' : `<p>${icon('check')} ${t('review_none')}</p>`}
+      <p class="muted small">${icon('eye')} ${esc(L(STEPS[id].look))}</p>
       <div class="de check-text" lang="de" data-text>${marked(text, same.length ? same.map((s) => [s.from, s.from + s.text.split(/\s/)[0].length]) : spots)}</div>
-      <button class="btn ghost block" data-edit>✏️ ${t('review_edit')}</button>`, { ready: !open.length });
+      <button class="btn ghost block" data-edit>${icon('pen')} ${t('review_edit')}</button>`, { ready: !open.length });
     const items = el.querySelector('[data-items]'); let left = open.length;
     const redraw = () => { const view = el.querySelector('[data-text]'); if (view) view.innerHTML = marked(text, lookAt(id, text)); };
     const settle = (box, ok) => {
-      box.classList.add('settled'); box.innerHTML = `<div class="de" lang="de">${ok ? '✓' : '•'} ${esc(box.dataset.now)}</div>`;
+      box.classList.add('settled'); box.innerHTML = `<div class="de" lang="de">${ok ? icon('check') : '•'} ${esc(box.dataset.now)}</div>`;
       if (--left === 0) allow();
     };
     const show = (f, s) => {
@@ -123,7 +124,7 @@ export function runReview(el, { task, text, save, done = () => {} }) {
         const answer = box.querySelector('.check-answer'); answer.hidden = false;
         tries++;
         const hint = again.say || (again.note === f.note && tries ? ANSWERS[again.note] : NOTES[again.note]);
-        answer.innerHTML = `💡 ${bold(L(hint)).replace('{fix}', esc(again.fix || '…'))}`;
+        answer.innerHTML = `${icon('bulb')} ${bold(L(hint)).replace('{fix}', esc(again.fix || '…'))}`;
       };
       box.querySelector('[data-mine]').onclick = () => { ignored.add(f.note); settle(box, false); };
       items.append(box);
@@ -144,7 +145,7 @@ export function runReview(el, { task, text, save, done = () => {} }) {
 
   function finish() {
     const changed = before.trim() !== text.trim();
-    el.innerHTML = `<div class="card check-card fade-in"><h2>🎉 ${t('review_done')}</h2><p>${changed ? t('review_changed').replace('{n}', fixed) : t('review_same_text')}</p>
+    el.innerHTML = `<div class="card check-card fade-in"><h2>${icon('trophy')} ${t('review_done')}</h2><p>${changed ? t('review_changed').replace('{n}', fixed) : t('review_same_text')}</p>
       ${changed ? `<details><summary>${t('review_before')}</summary><div class="text-block muted" lang="de">${esc(before)}</div></details>` : ''}
       <div class="text-block check-text" lang="de">${esc(text)}</div><p class="muted small">${t('review_limits')}</p><p>${t('review_then')}</p></div>`;
     done();
@@ -170,5 +171,5 @@ export function insert(text, sentence, after = null) {
 export async function hintsFor(sentence) {
   const found = await reviewText(sentence);
   if (!found.length) return '';
-  return `<div class="check-item"><div class="de" lang="de">${marked(sentence, found.map((f) => [f.from, f.to]))}</div>${[...new Set(found.map((f) => f.say || NOTES[f.note]))].slice(0, 2).map((n) => `<p class="small">🤔 ${esc(L(n))}</p>`).join('')}<p class="muted small">${t('review_story')}</p></div>`;
+  return `<div class="check-item"><div class="de" lang="de">${marked(sentence, found.map((f) => [f.from, f.to]))}</div>${[...new Set(found.map((f) => f.say || NOTES[f.note]))].slice(0, 2).map((n) => `<p class="small">${icon('help')} ${esc(L(n))}</p>`).join('')}<p class="muted small">${t('review_story')}</p></div>`;
 }

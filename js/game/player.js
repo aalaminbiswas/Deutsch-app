@@ -24,6 +24,8 @@ import { reviewWord, buildRound } from './round.js';
 import { FLIP_SCREENS, bindFlip, stagesOf, roundResult } from './flip.js';
 import { levelLine } from '../level-progress.js';
 import { PASS, stepState, starsFor, finishStep, finishReview, gameLevel } from './progress.js';
+import { icon } from '../icons.js';
+import { img, unitArt } from '../art.js';
 
 const REVIEW_SIZE = 15;
 const REVIEW_GRAMMAR = 5; // places kept for grammar, however many words are waiting
@@ -87,11 +89,11 @@ const SCREENS = {
   ...SCENE_SCREENS, ...LISTEN_SCREENS, ...SPEAK_SCREENS, ...LIVE_SCREENS, ...FLIP_SCREENS,
   intro: { title: 'ex_new', html: ({ w }) => `<div class="card word-hero intro-card"><div class="intro-top">${`<div class="big-word ${artClass(w.de)}">${esc(w.de)}</div>`}${say(w.head)}</div><div class="meaning">${esc(tr(w))}</div>
     ${w.ex ? `<div class="ex-line">${say(w.ex[0])}<div><div class="de">${esc(w.ex[0])}</div><div class="tr">${esc(tr({ bn: w.ex[1], en: w.ex[2] }))}</div></div></div>` : ''}</div>` },
-  rule: { title: 'ex_rule', html: ({ topic }) => `<h2>${esc(topic.de)}</h2><div class="card explain">${md(L(topic.explain))}</div>${table(topic.table)}${topic.tip ? `<div class="tip" style="margin-top:12px">💡 ${esc(L(topic.tip))}</div>` : ''}` },
+  rule: { title: 'ex_rule', html: ({ topic }) => `<h2>${esc(topic.de)}</h2><div class="card explain">${md(L(topic.explain))}</div>${table(topic.table)}${topic.tip ? `<div class="tip" style="margin-top:12px">${icon('bulb')} ${esc(L(topic.tip))}</div>` : ''}` },
   dialog: { title: 'ex_dialog', html: ({ dialog }) => `<h2>${esc(L(dialog.title))}</h2><div class="chat" data-chat></div>` },
   meaning: { title: 'ex_meaning', html: (e) => `<div class="ask">${wordBig(e.w)}${say(e.w.head)}</div>${optionList(e.options.map(tr))}`, answer: (e) => tr(e.w) },
   word: { title: 'ex_word', html: (e) => `<div class="ask"><div class="big-word">${esc(tr(e.w))}</div></div>${optionList(e.options.map((o) => o.head))}`, answer: (e) => e.w.head },
-  listen: { title: 'ex_listen', html: (e) => `<div class="ask"><button class="listen-btn" data-say="${esc(e.w.head)}" aria-label="${t('play')}">🔊</button></div>${optionList(e.options.map((o) => o.head))}`, answer: (e) => `${e.w.head} = ${tr(e.w)}` },
+  listen: { title: 'ex_listen', html: (e) => `<div class="ask"><button class="listen-btn" data-say="${esc(e.w.head)}" aria-label="${t('play')}">${icon('speaker')}</button></div>${optionList(e.options.map((o) => o.head))}`, answer: (e) => `${e.w.head} = ${tr(e.w)}` },
   article: { title: 'ex_article', html: ({ w }) => `<div class="ask"><div class="big-word">${esc(X.bare(w.head))}</div><div class="muted">${esc(tr(w))}</div></div><div class="articles">${['der', 'die', 'das'].map((a) => `<button class="opt" data-article="${a}">${a}</button>`).join('')}</div>`, answer: (e) => e.w.head },
   cloze: { title: 'ex_cloze', html: (e) => `<div class="card">${gapLine(e.gap, '<span class="gap"></span>')}<div class="tr muted">${esc(tr({ bn: e.w.ex[1], en: e.w.ex[2] }))}</div></div>${optionList(e.options.map((o) => X.bare(o.head)))}`, answer: (e) => e.w.ex[0] },
   type: { title: 'ex_type', html: (e) => `<div class="card">${gapLine(e.gap, `<span class="gap hint">${esc(e.gap.form[0])}</span>`)}<div class="tr muted">${esc(tr({ bn: e.w.ex[1], en: e.w.ex[2] }))}</div></div><p class="muted">${esc(tr(e.w))}</p>
@@ -132,11 +134,11 @@ function start(root, setup) {
   useGlosses(setup.step?.kind === 'live' ? 'talks' : setup.unit?.id);
   run = { ...setup, root, at: 0, base: setup.queue.length, wrong: 0, firstTry: 0, asked: setup.queue.reduce((n, e) => n + scored(e), 0) };
   if (!run.queue.length) {
-    root.innerHTML = `<div class="player"><div class="finish"><div class="finish-mark">✓</div><h1>${t('no_due')}</h1></div><div class="player-foot"><a class="btn game block" href="${backTo()}">${t('go_back')}</a></div></div>`;
+    root.innerHTML = `<div class="player"><div class="finish"><div class="finish-mark">${icon('check')}</div><h1>${t('no_due')}</h1></div><div class="player-foot"><a class="btn game block" href="${backTo()}">${t('go_back')}</a></div></div>`;
     return;
   }
   root.innerHTML = `<div class="player lv-${run.unit?.lvl || gameLevel()}">
-    <div class="player-top"><button class="icon-btn" data-quit aria-label="${t('leave')}">✕</button>${run.marks ? '<div class="segs" data-segs></div><span class="combo" data-combo></span>' : '<div class="bar"><i></i></div>'}${speedBtn()}</div>
+    <div class="player-top"><button class="icon-btn" data-quit aria-label="${t('leave')}">${icon('x')}</button>${run.marks ? '<div class="segs" data-segs></div><span class="combo" data-combo></span>' : '<div class="bar"><i></i></div>'}${speedBtn()}</div>
     <div class="stage" data-stage></div>
     <div class="player-foot" data-foot></div>
     <div class="sheet" data-leave hidden><div class="sheet-body"><p>${t('leave_q')}</p><button class="btn game block" data-stay>${t('stay')}</button><a class="btn ghost block" style="margin-top:10px" href="${backTo()}">${t('leave')}</a></div></div></div>`;
@@ -184,7 +186,7 @@ const setBar = (share) => { if (run.marks) drawSegments(); else $('.bar > i').st
 // A word round shows one mark per card, and how many answers in a row were right.
 function drawSegments() {
   $('[data-segs]').innerHTML = run.queue.map((_, i) => `<i class="${i < run.at ? (run.marks[i] ? 'ok' : 'bad') : i === run.at ? 'now' : ''}"></i>`).join('');
-  $('[data-combo]').textContent = run.combo > 1 ? `🔥 ${run.combo}` : '';
+  $('[data-combo]').innerHTML = run.combo > 1 ? `${icon('flame')} ${run.combo}` : '';
 }
 function count(e, ok) {
   if (!e.again) { if (ok) run.firstTry++; else run.wrong++; }
@@ -197,12 +199,12 @@ function count(e, ok) {
 
 function showScene(scene) {
   playScene({
-    stage: $('[data-stage]'), foot, scene, words: run.unit.words,
+    stage: $('[data-stage]'), foot, scene, words: run.unit.words, art: unitArt(run.unit.id),
     onProgress: (share) => setBar(share * 0.6),
     onScore: (ok) => { if (ok) run.firstTry++; else run.wrong++; },
     onMiss: (w) => { if (!run.queue.some((e) => e.again && e.w === w)) run.queue.push({ ...X.recall(w), again: true }); },
     onDone: () => {
-      $('[data-stage]').innerHTML = `<div class="finish fade-in"><h1>${t('test_title')}</h1><p>${t('test_info')}</p></div>`;
+      $('[data-stage]').innerHTML = `<div class="finish fade-in">${img('cards', 'finish-cup')}<h1>${t('test_title')}</h1><p>${t('test_info')}</p></div>`;
       window.scrollTo(0, 0);
       foot(t('start'), next);
     },
@@ -230,7 +232,7 @@ function answered(e, ok, { note = '', heading = '', answer: given = '', typed = 
   if (!ok && !['boss', 'live'].includes(run.step?.kind) && !(e.again && LISTEN_SCREENS[e.type])) run.queue.push({ ...e, again: true });
   const answer = given || SCREENS[e.type].answer?.(e) || '';
   const spoken = e.spoken ? e.spoken : e.type === 'build' ? e.de : e.drill ? e.drill.de : e.gap ? e.w.ex[0] : e.w?.head;
-  const why = e.drill ? `<div class="verdict-why">${bold(e.drill.meaning)}<br>💡 ${bold(e.drill.why)}</div>` : e.tip ? `<div class="verdict-why">💡 ${bold(e.tip)}</div>` : '';
+  const why = e.drill ? `<div class="verdict-why">${bold(e.drill.meaning)}<br>${icon('bulb')} ${bold(e.drill.why)}</div>` : e.tip ? `<div class="verdict-why">${icon('bulb')} ${bold(e.tip)}</div>` : '';
   // Only sentences the learner put together are explained as wrong; elsewhere the structure is extra.
   const built = e.type === 'build' || e.type === 'turn';
   const explain = spoken && whyOf(spoken) ? whyButton(spoken, { given: ok || !built ? '' : typed, wrong: !ok && built }) : '';
@@ -390,7 +392,7 @@ function finish() {
   if (run.marks) { showRoundResult(xp); return; }
   root.querySelector('.bar > i').style.width = '100%';
   $('[data-stage]').innerHTML = `<div class="finish fade-in">
-    ${won ? `<div class="finish-stars">${step ? [1, 2, 3].map((i) => `<i class="${i <= stars ? 'on' : ''}">★</i>`).join('') : '✓'}</div>` : '<div class="finish-mark">↻</div>'}
+    ${won ? img('cup', 'finish-cup') : ''}${won ? `<div class="finish-stars">${step ? [1, 2, 3].map((i) => `<i class="${i <= stars ? 'on' : ''}">${icon('star')}</i>`).join('') : ''}</div>` : `<div class="finish-mark">${icon('loop')}</div>`}
     <h1>${boss ? t(won ? 'boss_won' : 'boss_lost') : t('lesson_done')}</h1>
     <div class="finish-stats">${step?.kind === 'say' ? (asked ? `<div><b>${firstTry}/${asked}</b><span>${t('say_clear')}</span></div>` : '') : `<div><b>${Math.round(share * 100)}%</b><span>${t('first_try')}</span></div>`}<div><b>+${xp}</b><span>XP</span></div><div><b>${store.streakNow()}</b><span>${t('streak')}</span></div></div>
     ${won && step ? levelLine(unit.lvl) : ''}

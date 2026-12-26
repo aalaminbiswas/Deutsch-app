@@ -1,6 +1,7 @@
 // Multiple-choice quiz used on grammar, reading and listening pages.
 import { t, L } from '../i18n.js';
 import { esc } from '../ui.js';
+import { icon } from '../icons.js';
 
 // questions: [{q, options, answer, explain?, row?}]  row: short options side by side
 export function quizHTML(id, questions) {
@@ -37,7 +38,7 @@ export function bindQuiz(root, id, questions, { onScore, onRetry }) {
         else if (picks[qi] != null) opts[picks[qi]].classList.add('wrong');
         if (q.explain) qEl.querySelector('.fb').innerHTML = `<div class="feedback">${esc(L(q.explain))}</div>`;
       });
-      const btn = quiz.querySelector('[data-check]'); btn.textContent = '↻'; btn.dataset.retry = '1';
+      const btn = quiz.querySelector('[data-check]'); btn.innerHTML = icon('loop'); btn.dataset.retry = '1';
       quiz.querySelector('.quiz-result').innerHTML = `<p class="muted" style="text-align:center;margin-top:10px"><b>${score} / ${questions.length}</b></p>`;
       onScore(score, questions.length);
       return;

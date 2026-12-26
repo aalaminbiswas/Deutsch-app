@@ -6,6 +6,7 @@ import { toast, bar } from '../ui.js';
 import { speechExists } from '../speech.js';
 import { speechNote } from '../game/speaking.js';
 import { PLAN_MINUTES } from '../game/plan.js';
+import { icon } from '../icons.js';
 
 export function viewSettings() {
   const s = store.get().settings;
@@ -17,7 +18,7 @@ export function viewSettings() {
       <label class="lbl">${t('speech_rate')}</label>${seg('speed', SPEEDS.map((n) => [n, `${n}×`]))}
       <label class="lbl">${t('open_units')}</label>${seg('openUnits', [[true, t('on')], [false, t('off')]])}<p class="muted small" style="margin:8px 0 0">${t('open_units_note')}</p>
       ${speechExists() ? `<label class="lbl">${t('speech_set')}</label>${seg('speech', [[true, t('on')], [false, t('off')]])}` : ''}<p class="muted small" style="margin:8px 0 0">${speechNote()}</p>
-      ${ttsAvailable() ? `<div class="btn-row"><button class="btn ghost" data-say="Guten Tag! Ich lerne Deutsch.">🔊 Test</button></div>` : ''}${hasGermanVoice() ? '' : `<p class="muted small" style="margin:10px 0 0">${t('no_voice')}</p>`}</div>
+      ${ttsAvailable() ? `<div class="btn-row"><button class="btn ghost" data-say="Guten Tag! Ich lerne Deutsch.">${icon('speaker')} Test</button></div>` : ''}${hasGermanVoice() ? '' : `<p class="muted small" style="margin:10px 0 0">${t('no_voice')}</p>`}</div>
     ${AUDIO_MB ? `<div class="section-title"><h2>${t('audio_title')}</h2></div>
     <div class="card"><p class="muted small">${t('audio_note').replace('{mb}', AUDIO_MB)}</p><div data-audio-box></div></div>` : ''}
     <div class="section-title"><h2>${t('backup')}</h2></div>
@@ -32,7 +33,7 @@ let progress = null; // [saved, total] while downloading
 function drawAudio(state, failed = false) {
   const box = document.querySelector('[data-audio-box]'); if (!box) return;
   const [saved, total] = state;
-  box.innerHTML = saved >= total ? `<b>✓ ${t('audio_done')}</b>`
+  box.innerHTML = saved >= total ? `<b>${icon('check')} ${t('audio_done')}</b>`
     : `${bar((saved / total) * 100)}<p class="muted small" style="margin:8px 0">${failed ? t('audio_fail') : `${saved} / ${total}`}</p>${progress ? '' : `<button class="btn ghost block" data-audio-get>⬇ ${t('audio_get')}</button>`}`;
 }
 export async function bindSettings() {
@@ -53,7 +54,6 @@ export function applyTheme() {
   let th = store.get().settings.theme;
   if (th === 'auto') th = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   document.documentElement.dataset.theme = th;
-  document.querySelector('meta[name=theme-color]').content = th === 'dark' ? '#0f1218' : '#1f2937';
 }
 
 export function clickSettings(e, render) {
@@ -75,5 +75,5 @@ export function clickSettings(e, render) {
 export function changeSettings(e, render) {
   const file = e.target.matches('[data-import]') && e.target.files[0];
   if (!file) return;
-  file.text().then((txt) => { try { store.importJSON(txt); applyTheme(); toast('✓'); render(); } catch { toast('✗ Datei ungültig'); } });
+  file.text().then((txt) => { try { store.importJSON(txt); applyTheme(); toast('✓'); render(); } catch { toast('Datei ungültig'); } });
 }

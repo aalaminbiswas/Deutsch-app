@@ -10,6 +10,7 @@ import { ruleById } from '../game/why-data.js';
 import { quizHTML, bindQuiz } from './quiz.js';
 import { badge, testCard } from './big-test.js';
 import { hasPassed, testOf } from '../big-test.js';
+import { icon } from '../icons.js';
 
 const bn = () => whyLang() === 'bn';
 const X = (o) => (bn() ? o.bn : o.en);
@@ -55,7 +56,7 @@ export function viewCheats() {
   const levels = cheatLevels(); const saved = store.get().settings.cheatLevel;
   const lid = levels.includes(saved) ? saved : levels[0];
   const list = CHEATS.filter((c) => c.lvl === lid);
-  const card = (c) => `<a class="card row ${hasPassed(c.id) ? 'cheat-passed' : ''}" href="#/cheats/${c.id}"><div class="grow"><div class="title" lang="de">${esc(c.de)}</div><div class="sub">${esc(X(c.title))}</div><div class="sub cheat-forms" lang="de">${esc(c.forms)}</div></div>${badge(c.id)}<span class="chev">›</span></a>`;
+  const card = (c) => `<a class="card row ${hasPassed(c.id) ? 'cheat-passed' : ''}" href="#/cheats/${c.id}"><div class="grow"><div class="title" lang="de">${esc(c.de)}</div><div class="sub">${esc(X(c.title))}</div><div class="sub cheat-forms" lang="de">${esc(c.forms)}</div></div>${badge(c.id)}<span class="chev">${icon('chev')}</span></a>`;
   const tested = list.filter((c) => testOf(c.id).length); const passed = tested.filter((c) => hasPassed(c.id)).length;
   return `<section class="fade-in"><div class="why-top"><h1>${t('cheats')} <span class="chip cheat-lvl">${lid.toUpperCase()}</span></h1>${langSwitch()}</div><p class="muted">${t('cheats_sub')}</p>
     ${tested.length ? `<div class="card cheat-sum"><b>${X(W.passed)}: ${num(passed)} / ${num(tested.length)}</b>${bar(passed / tested.length * 100)}</div>` : ''}
@@ -71,13 +72,13 @@ export function viewCheat(id) {
   return `<section class="fade-in cheat-page"><div class="why-top"><span class="chip cheat-lvl">${c.lvl.toUpperCase()}</span>${badge(c.id)}<span class="grow"></span>${langSwitch()}</div>
     <h1 lang="de">${esc(c.de)}</h1><p class="muted">${esc(X(c.title))}<br><span class="cheat-forms" lang="de">${esc(c.forms)}</span></p>
     ${c.tables.map(tableHTML).join('')}
-    ${c.diff ? `<div class="cheat-diff"><b>⚖️ ${X(W.diff)}</b><p>${bold(c.diff)}</p></div>` : ''}
+    ${c.diff ? `<div class="cheat-diff"><b>${icon('scales')} ${X(W.diff)}</b><p>${bold(c.diff)}</p></div>` : ''}
     <h2>${X(W.examples)}</h2><div class="card">${c.examples.map(([de, b, e]) => `<div class="ex-line"><div><div class="de" lang="de">${coloured(de)}</div><div class="tr">${esc(bn() ? b : e)}</div></div></div>`).join('')}</div>
-    <div class="tip" style="margin-top:14px"><b>💡 ${X(W.tip)}</b><br>${bold(c.tip)}</div>
+    <div class="tip" style="margin-top:14px"><b>${icon('bulb')} ${X(W.tip)}</b><br>${bold(c.tip)}</div>
     <h2>${X(W.quiz)}</h2>${quizHTML(c.id, questions(c))}
     ${testCard(c.id, `#/cheats/${c.id}`)}
-    ${story.length ? `<h2>${X(W.story)}</h2><div class="card">${story.map(({ unit, line }) => `<a class="ex-line" href="#/unit/${unit.id}"><div class="grow"><div class="de" lang="de">${esc(line[0]).replace(new RegExp(c.find.source, 'g'), (m) => `<mark>${m}</mark>`)}</div><div class="tr">${esc(bn() ? line[1] : line[2])}</div><div class="tr">${unit.lvl.toUpperCase()} · ${esc(unit.de)}</div></div><span class="chev">›</span></a>`).join('')}</div>` : ''}
-    ${links.length ? `<h2>${X(W.more)}</h2><div class="list">${links.map(([href, title, sub]) => `<a class="card row" href="${href}"><div class="grow"><div class="title">${esc(title)}</div><div class="sub">${esc(sub)}</div></div><span class="chev">›</span></a>`).join('')}</div>` : ''}</section>`;
+    ${story.length ? `<h2>${X(W.story)}</h2><div class="card">${story.map(({ unit, line }) => `<a class="ex-line" href="#/unit/${unit.id}"><div class="grow"><div class="de" lang="de">${esc(line[0]).replace(new RegExp(c.find.source, 'g'), (m) => `<mark>${m}</mark>`)}</div><div class="tr">${esc(bn() ? line[1] : line[2])}</div><div class="tr">${unit.lvl.toUpperCase()} · ${esc(unit.de)}</div></div><span class="chev">${icon('chev')}</span></a>`).join('')}</div>` : ''}
+    ${links.length ? `<h2>${X(W.more)}</h2><div class="list">${links.map(([href, title, sub]) => `<a class="card row" href="${href}"><div class="grow"><div class="title">${esc(title)}</div><div class="sub">${esc(sub)}</div></div><span class="chev">${icon('chev')}</span></a>`).join('')}</div>` : ''}</section>`;
 }
 export function bindCheat(root, id, render) {
   const c = CHEATS.find((x) => x.id === id);
