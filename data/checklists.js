@@ -69,4 +69,55 @@ export default {
     ['পার্টনারকে প্রশ্ন করেছি', 'I asked my partner a question'],
     ...SPOKEN,
   ],
+  // A2
+  note: [
+    ['তিনটা পয়েন্টেরই উত্তর দিয়েছি, প্রতিটায় অন্তত এক বাক্য', 'All three points are answered, at least one sentence each'],
+    ['শুরুতে সম্বোধন (Hallo …) আর শেষে নাম আছে', 'There is a greeting (Hallo …) and my name at the end'],
+    ['সবখানে du, কোথাও Sie নয়', 'du throughout, no Sie'],
+    ...LANGUAGE,
+  ],
+  request: [
+    ['প্রতিটা পয়েন্টের উত্তর দিয়েছি, একটাও বাদ নেই', 'Every point is answered, none is missing'],
+    ['Sehr geehrte … বা Liebe Frau …, আর শেষে Grüße লিখেছি', 'There is Sehr geehrte … or Liebe Frau … and a closing with Grüße'],
+    ['সবখানে Sie, আর Sie, Ihnen, Ihr বড় হাতের অক্ষরে', 'Sie throughout, with capital Sie, Ihnen, Ihr'],
+    ['প্রশ্ন বা অনুরোধ ভদ্রভাবে করেছি (könnten, möchte, bitte)', 'Questions and requests are polite (könnten, möchte, bitte)'],
+    ...LANGUAGE,
+  ],
+  tell: [
+    ['প্রতিটা প্রশ্নের উত্তর দিয়েছি', 'I answered every question'],
+    ['আগের কথা Perfekt বা war/hatte দিয়ে বলেছি', 'I used the Perfekt or war/hatte for the past'],
+    ['অন্তত ছয়টা বাক্য বলেছি', 'I said at least six sentences'],
+    ['কী ভালো লাগে আর কী লাগে না, দুটোই বলেছি', 'I said what I like and what I do not like'],
+    ...SPOKEN,
+  ],
+  // B2
+  complaint: [
+    ['অন্তত তিনটা পয়েন্ট লিখেছি', 'At least three of the points are there'],
+    ['কী অর্ডার করেছি, কবে, আর কী ক্ষতি হয়েছে তা পরিষ্কার', 'It is clear what I ordered, when, and what is damaged'],
+    ['একটা স্পষ্ট দাবি আর সময়সীমা দিয়েছি', 'There is a clear demand and a deadline'],
+    ['ভাষা দৃঢ় কিন্তু ভদ্র, সবখানে Sie', 'The tone is firm but polite, with Sie throughout'],
+    ...LANGUAGE,
+  ],
+  figures: [
+    ['সংখ্যাগুলো ঠিকভাবে লিখেছি (von 28 % auf 62 % gestiegen)', 'The figures are right (von 28 % auf 62 % gestiegen)'],
+    ['অন্তত দুইটা কারণ দিয়েছি', 'At least two reasons'],
+    ['অন্তত দুইটা ফলাফল দিয়েছি', 'At least two consequences'],
+    ['শেষে নিজের মত আছে', 'My own opinion comes at the end'],
+    ...LANGUAGE,
+  ],
+  talk: [
+    ['শুরু, মূল অংশ আর শেষ আছে', 'There is an opening, a main part and an ending'],
+    ['কয়েকটা সম্ভাবনার কথা বলেছি', 'I described several possibilities'],
+    ['একটার সুবিধা আর অসুবিধা ব্যাখ্যা করেছি', 'I explained advantages and disadvantages of one'],
+    ['নিজের মূল্যায়ন কারণসহ বলেছি', 'I gave my own view with reasons'],
+    ['প্রায় চার মিনিট বলেছি, কাগজ থেকে পড়িনি', 'I spoke for about four minutes without reading aloud'],
+    ...SPOKEN,
+  ],
+  debate: [
+    ['পক্ষে বা বিপক্ষে অন্তত দুইটা যুক্তি দিয়েছি', 'At least two arguments for or against'],
+    ['পার্টনারের যুক্তির উত্তর দিয়েছি (Da haben Sie recht, aber …)', 'I reacted to my partner’s arguments (Da haben Sie recht, aber …)'],
+    ['অন্তত একটা উদাহরণ দিয়েছি', 'At least one example'],
+    ['শেষে সংক্ষেপে বলেছি একমত হলাম কি না', 'At the end I summed up whether we agreed'],
+    ...SPOKEN,
+  ],
 };

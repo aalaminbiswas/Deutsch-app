@@ -10,24 +10,25 @@ import { EXAMPLES, wordByHead } from '../../data/words/index.js';
 import { esc, md, say, bar, artClass, plainWord, table, toast, notFound } from '../ui.js';
 import { quizHTML, bindQuiz } from './quiz.js';
 import { bindRecorder, recorderHTML } from '../game/scenes.js';
-import { factsHTML, checklistHTML, bindChecklists } from '../selfcheck.js';
+import { factsHTML, checklistHTML, bindChecklists, checklistOf, countWords } from '../selfcheck.js';
+import { hasPassed } from '../big-test.js';
+import { scoreExam, passed as examPassed } from '../exam-score.js';
+import { badge, testCard, selfCard, selfScore } from './big-test.js';
 
 const secTitle = (id) => t(id);
 const itemsOf = (lv, sec) => (sec === 'exam' ? lv.data.exams : lv.data[sec]) || [];
 
-function sectionProgress(lv, sec) {
-  const items = itemsOf(lv, sec);
-  if (!items.length) return 0;
-  const s = store.get();
-  const done = items.filter((i) => (sec === 'exam' ? (s.exams[i.id] || []).length : s.done[i.id])).length;
-  return (done / items.length) * 100;
+// A topic counts when its big test is passed, a practice exam when a complete run reached the real pass mark.
+const passedExam = (ex) => (store.get().exams[ex.id] || []).some((r) => r.sections?.length === scoreExam(ex, {}).length && examPassed(ex, r.sections));
+const isPassed = (sec, item) => (sec === 'exam' ? passedExam(item) : hasPassed(item.id));
+function progress(lv, sections = SECTIONS.map((s) => s.id)) {
+  const all = sections.flatMap((sec) => itemsOf(lv, sec).map((i) => isPassed(sec, i)));
+  const passed = all.filter(Boolean).length;
+  return { passed, of: all.length, pct: all.length ? (passed / all.length) * 100 : 0 };
 }
-function levelProgress(lv) {
-  const all = SECTIONS.flatMap((s) => itemsOf(lv, s.id).map((i) => [s.id, i.id]));
-  if (!all.length) return 0;
-  const s = store.get();
-  return (all.filter(([sec, id]) => (sec === 'exam' ? (s.exams[id] || []).length : s.done[id])).length / all.length) * 100;
-}
+const passedLabel = ({ passed, of }) => `${t('passed_short')}: ${passed}/${of}`;
+// One passed topic must not read as 0 %.
+const percent = (p) => (p > 0 && p < 1 ? '<1' : Math.floor(p));
 function countLabel(lv, sec) {
   const items = itemsOf(lv, sec);
   if (sec === 'vocab') return `${items.reduce((n, th) => n + th.words.length, 0)} ${t('words')}`;
@@ -40,12 +41,12 @@ export function viewLibrary() {
     <div class="section-title"><h2>${t('levels')}</h2></div>
     <div class="grid">
       ${LEVELS.map((lv) => {
-        const p = levelProgress(lv);
+        const p = progress(lv);
         return `<a class="card level-card ${lv.id}" href="#/level/${lv.id}">
-          <span class="chip tag">${Math.round(p)}%</span>
+          <span class="chip tag">${percent(p.pct)}%</span>
           <div class="lvl">${lv.name}</div>
           <div class="lvl-sub"><b>${esc(lv.de)}</b> · ${esc(L(lv.desc))}</div>
-          ${bar(p, 'lvl-' + lv.id)}
+          <div class="small muted">${passedLabel(p)}</div>${bar(p.pct, 'lvl-' + lv.id)}
         </a>`;
       }).join('')}
     </div>
@@ -54,23 +55,26 @@ export function viewLibrary() {
 
 export function viewLevel(id) {
   const lv = level(id); if (!lv) return notFound();
+  const total = progress(lv);
   return `<section class="fade-in">
     <div class="card level-card ${lv.id}">
       <div class="lvl">${lv.name}</div>
       <div class="lvl-sub"><b>${esc(lv.de)}</b> · ${esc(L(lv.title))}</div>
-      ${bar(levelProgress(lv), 'lvl-' + lv.id)}
+      <div class="level-total"><b>${t('level_progress')}: ${percent(total.pct)}%</b><span>${passedLabel(total)}</span></div>
+      ${bar(total.pct, 'lvl-' + lv.id)}
+      <p class="muted small">${t('level_progress_info')}</p>
     </div>
     <div class="section-title"><h2>${t('syllabus')}</h2></div>
     <div class="grid grid-auto">
       ${SECTIONS.map((sec) => sec.id === 'exam' ? `<a class="card tile wide" href="#/pruefung/${lv.id}" style="--tc:${sec.color}">
         <div class="ic">${sec.icon}</div>
-        <div class="grow"><h3>${secTitle(sec.id)}</h3><div class="chips" style="margin:4px 0 8px"><span class="chip goethe">Goethe</span><span class="chip telc">telc</span><span class="chip">${countLabel(lv, sec.id)}</span></div>
-        ${bar(sectionProgress(lv, sec.id), 'lvl-' + lv.id)}</div><span class="chev">›</span>
+        <div class="grow"><h3>${secTitle(sec.id)}</h3><div class="chips" style="margin:4px 0 8px"><span class="chip goethe">Goethe</span><span class="chip telc">telc</span><span class="chip">${countLabel(lv, sec.id)}</span><span class="chip">${passedLabel(progress(lv, [sec.id]))}</span></div>
+        ${bar(progress(lv, [sec.id]).pct, 'lvl-' + lv.id)}</div><span class="chev">›</span>
       </a>` : `<a class="card tile" href="#/level/${lv.id}/${sec.id}" style="--tc:${sec.color}">
         <div class="ic">${sec.icon}</div>
         <h3>${secTitle(sec.id)}</h3>
-        <div class="count">${countLabel(lv, sec.id)}</div>
-        ${bar(sectionProgress(lv, sec.id), 'lvl-' + lv.id)}
+        <div class="count">${countLabel(lv, sec.id)}<br>${passedLabel(progress(lv, [sec.id]))}</div>
+        ${bar(progress(lv, [sec.id]).pct, 'lvl-' + lv.id)}
       </a>`).join('')}
     </div>
   </section>`;
@@ -82,12 +86,14 @@ export function viewSection(lid, sec) {
   const s = store.get();
   const head = `<h1>${lv.name} · ${secTitle(sec)}</h1>`;
   if (!items.length) return `<section class="fade-in">${head}<div class="card empty"><div class="big">🛠️</div>${t('coming')}</div></section>`;
-  return `<section class="fade-in">${head}<div class="list">${items.map((it, i) => {
+  const total = progress(lv, [sec]);
+  return `<section class="fade-in">${head}<div class="card cheat-sum"><b>${passedLabel(total)}</b>${bar(total.pct)}</div><div class="list" style="margin-top:12px">${items.map((it, i) => {
     const sub = sec === 'vocab' ? `${it.words.length} ${t('words')} · ${L(it.title)}` : L(it.title);
     const chips = sec === 'writing' ? `<span class="chip">${it.type === 'speak' ? '🗣️ Sprechen' : '✍️ Schreiben'}</span> ` : '';
-    return `<a class="card row" href="#/level/${lid}/${sec}/${it.id}">
-      <div class="num ${s.done[it.id] ? 'done' : ''}">${s.done[it.id] ? '✓' : i + 1}</div>
-      <div class="grow"><div class="title">${esc(it.de)}</div><div class="sub">${chips}${esc(sub)}</div></div><span class="chev">›</span></a>`;
+    const ok = isPassed(sec, it);
+    return `<a class="card row ${ok ? 'cheat-passed' : ''}" href="#/level/${lid}/${sec}/${it.id}">
+      <div class="num ${ok ? 'done' : ''}">${ok ? '✓' : i + 1}</div>
+      <div class="grow"><div class="title">${esc(it.de)}</div><div class="sub">${chips}${esc(sub)}</div></div>${badge(it.id) || (s.done[it.id] ? `<span class="chip">${t('done')}</span>` : '')}<span class="chev">›</span></a>`;
   }).join('')}</div></section>`;
 }
 
@@ -103,7 +109,7 @@ const factsFor = (it) => ({ words: it.words, kind: it.check });
 export function viewItem(lid, sec, iid) {
   const lv = level(lid); if (!lv) return notFound();
   const it = itemsOf(lv, sec).find((x) => x.id === iid); if (!it) return notFound();
-  const top = `<div class="chips" style="margin-bottom:8px"><span class="chip">${lv.name}</span><span class="chip">${secTitle(sec)}</span></div><h1>${esc(it.de)}</h1><p class="muted">${esc(L(it.title))}</p>`;
+  const top = `<div class="chips" style="margin-bottom:8px"><span class="chip">${lv.name}</span><span class="chip">${secTitle(sec)}</span>${badge(it.id)}</div><h1>${esc(it.de)}</h1><p class="muted">${esc(L(it.title))}</p>`;
   let body = '';
   if (sec === 'grammar') {
     body = `<div class="card explain">${md(L(it.explain))}</div>
@@ -130,11 +136,11 @@ export function viewItem(lid, sec, iid) {
       ${it.tips ? `<div class="tip" style="margin-top:12px">💡 ${esc(L(it.tips))}</div>` : ''}
       <h2>${t('practice')}</h2><textarea class="input" placeholder="${t(it.type === 'speak' ? 'your_notes' : 'your_text')}" data-draft="${esc(it.id)}">${esc(localStorage.getItem('draft:' + it.id) || '')}</textarea>
       ${it.type === 'speak' ? recorderHTML() : `<div class="chips" data-facts>${factsHTML(localStorage.getItem('draft:' + it.id) || '', factsFor(it))}</div>`}
-      <h2>${t('model_answer')}</h2><details class="card"><summary><b>${t('show_answer')}</b></summary><div class="text-block" style="margin-top:10px">${esc(it.model)}</div><div class="btn-row">${ttsAvailable() ? `<button class="btn ghost" data-say="${esc(it.model)}">🔊 ${t('play')}</button>` : ''}</div></details>${checklistHTML(it.check, it.id)}`;
+      <h2>${t('model_answer')}</h2><details class="card"><summary><b>${t('show_answer')}</b></summary><div class="text-block" style="margin-top:10px">${esc(it.model)}</div><div class="btn-row">${ttsAvailable() ? `<button class="btn ghost" data-say="${esc(it.model)}">🔊 ${t('play')}</button>` : ''}</div></details>${checklistHTML(it.check, it.id)}${selfCard(it)}`;
   } else if (sec === 'redemittel') {
     body = `<div class="card">${it.phrases.map((p) => `<div class="ex-line">${say(p[0].replace(/…/g, ''))}<div><div class="de">${esc(p[0])}</div><div class="tr">${esc(lang() === 'bn' ? p[2] : p[1])}</div></div></div>`).join('')}</div>`;
   }
-  return `<section class="fade-in lesson">${top}${body}<div style="margin-top:18px">${doneButton(it.id)}</div></section>`;
+  return `<section class="fade-in lesson">${top}${body}${testCard(it.id, `#/level/${lid}/${sec}/${it.id}`)}<div style="margin-top:18px">${doneButton(it.id)}</div></section>`;
 }
 
 export function bindItem(root, [, lid, sec, iid], render) {
@@ -147,7 +153,11 @@ export function bindItem(root, [, lid, sec, iid], render) {
     localStorage.setItem('draft:' + it.id, draft.value);
     const facts = root.querySelector('[data-facts]'); if (facts) facts.innerHTML = factsHTML(draft.value, factsFor(it));
   };
-  bindRecorder(root); bindChecklists(root);
+  bindRecorder(root);
+  let ticked = 0;
+  const judge = () => selfScore(root, it, ticked, checklistOf(it.check).length, countWords(draft?.value || ''));
+  bindChecklists(root, (_, list) => { ticked = list.length; judge(); });
+  draft?.addEventListener('input', judge);
 }
 
 export function clickLibrary(e, render) {

@@ -17,7 +17,7 @@ export const textFacts = (text) => ({
 });
 
 export const checklistOf = (kind) => CHECKLISTS[kind] || [];
-const LETTERS = ['email', 'formal', 'telc'];
+const LETTERS = ['email', 'formal', 'telc', 'note', 'request', 'complaint'];
 
 export function factsHTML(text, { words, kind }) {
   const f = textFacts(text);

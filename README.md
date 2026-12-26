@@ -16,6 +16,7 @@ It works like a game: a path of 60 units, each finished by practising, ending in
 - **"Why?" button**: after a wrong sentence, its parts in colour and the rule behind it
 - **Mistake notebook**: everything that went wrong, to practise again; the rule behind it returns in the daily review
 - **Exam**: Goethe and telc practice exams (B1 in full length), self-check lists for writing and speaking, and how ready you are per skill for both exams
+- **Big test for every library topic**: grammar, words (listening, gaps, choice, writing), texts and phrases, passed with 90 percent; writing and speaking with a self-check list. The level page shows the total
 - **Cheat sheets**: one grammar topic per page, with the Bengali or English meaning under every form (A1 so far), and a test on every form and rule that is passed with 90 percent
 - **Library**: grammar, reading, listening, writing, useful phrases and verb tables
 - **Natural German voices** for stories, conversations, words and exams
@@ -36,6 +37,7 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `data/glosses/` | English meanings of the words in stories and everyday scenes, shown on tap (all units); the format is explained in `index.js`, the tests are in `a1-tests.js` |
 | `data/drills.js` | Written grammar practice per grammar topic (A2, B1 and B2); the format is explained in `drill-kinds.js` |
 | `data/b1/exams-full.js` | Full-length B1 practice exams; the format is explained at the top |
+| `data/tests/` | Extra questions for the big tests of grammar topics and texts; the tests are put together in `js/library-tests.js` |
 | `data/cheats/` | Cheat sheets; the format is explained in `index.js`, the tests are in `a1-tests.js` |
 | `data/checklists.js` | Self-check lists for writing and speaking tasks |
 | `data/dialogs/` | One conversation per unit |
