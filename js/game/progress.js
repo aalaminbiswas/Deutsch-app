@@ -11,20 +11,28 @@ export const PASS = 0.8;
 export const stepResult = (unit, step) => game().steps[key(unit, step)];
 export const unitPassed = (unit) => !!game().steps[`${unit.id}/boss`];
 
-// Each level can be started directly; inside a level the challenge opens the next unit.
+// By default every unit can be started in any order, and the steps inside it open one after the other.
+// With the setting off, the challenge of a unit opens the next one. A unit that was started stays open.
+export const allUnitsOpen = () => store.get().settings.openUnits;
 export function unitOpen(unit) {
   const list = unitsOf(unit.lvl);
-  return unit.n === 1 || unitPassed(unit) || unitPassed(list[unit.n - 2]);
+  return allUnitsOpen() || unit.n === 1 || unitPassed(list[unit.n - 2]) || unit.steps.some((s) => stepResult(unit, s));
 }
 export function stepState(unit, step) {
   if (stepResult(unit, step)) return 'done';
   if (!unitOpen(unit)) return 'locked';
-  if (step.kind === 'boss' || unitPassed(unit)) return 'open'; // the challenge may be tried early to skip ahead
+  if (unitPassed(unit)) return 'open';
+  if (step.kind === 'boss' && !allUnitsOpen()) return 'open'; // the challenge may be tried early to open the next unit
   const i = unit.steps.indexOf(step);
   return i === 0 || stepResult(unit, unit.steps[i - 1]) ? 'open' : 'locked';
 }
+// Where to go on: the unit played last, or the next one after it that is not finished yet.
 export function currentStep(lvl) {
-  const unit = unitsOf(lvl).find((u) => !unitPassed(u));
+  const units = unitsOf(lvl);
+  const playedAt = (u) => Math.max(0, ...u.steps.map((s) => stepResult(u, s)?.at || 0));
+  const last = units.reduce((a, b) => (playedAt(b) > playedAt(a) ? b : a));
+  const open = units.filter((u) => !unitPassed(u) && unitOpen(u));
+  const unit = open.find((u) => u.n >= last.n) || open[0];
   if (!unit) return null;
   return { unit, step: unit.steps.find((s) => !stepResult(unit, s)) };
 }

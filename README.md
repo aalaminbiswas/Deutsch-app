@@ -9,7 +9,7 @@ It works like a game: a path of 60 units, each finished by practising, ending in
 
 ## What it does
 
-- **Learning path** for A2, B1 and B2: words, everyday conversation, grammar, then a challenge that opens the next unit
+- **Learning path** for A2, B1 and B2: words, everyday conversation, grammar, then a challenge; every unit can be started, and its steps open in order
 - **Story lessons**: read, choose, write and speak your way through a scene (first in B1 unit 1, more to follow)
 - **Word trainer** with spaced repetition and your own words
 - **"Why?" button**: after a wrong sentence, its parts in colour and the rule behind it

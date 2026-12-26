@@ -14,7 +14,7 @@ function fresh() {
     deviceId: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()),
     createdAt: Date.now(),
     updatedAt: Date.now(),
-    settings: { lang: 'bn', theme: 'auto', rate: 0.9, dailyGoal: 20 },
+    settings: { lang: 'bn', theme: 'auto', rate: 0.9, dailyGoal: 20, openUnits: true },
     done: {},        // lessonId -> { at, score? }
     quiz: {},        // lessonId -> { best, last, at }
     srs: { cards: {}, custom: [] }, // cardId -> { ease, interval, due, reps, lapses, at }
