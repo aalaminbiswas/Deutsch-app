@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 const { default: WHY } = await import('../data/why/index.js');
-const { default: RULES } = await import('../data/rules.js');
+const { default: RULES, SECTIONS } = await import('../data/rules.js');
 const { UNITS, unitById } = await import('../js/game/units.js');
 const { drillsOf } = await import('../js/game/grammar.js');
 const { tokens } = await import('../js/game/exercises.js');
@@ -38,6 +38,7 @@ test('explanations are well formed', () => {
     // In a statement the verb comes straight after position 1.
     e.clauses.forEach((c) => { const v = c.findIndex((p) => p.role === 'v'); const f = c.findIndex((p) => p.first); if (v >= 0 && f >= 0) assert.equal(v, f + 1, e.de); });
   }
+  assert.deepEqual(SECTIONS.flatMap((s) => s.ids).sort(), RULES.map((r) => r.id).sort(), 'each rule has one place in the rule book');
   const topics = LEVELS.flatMap((l) => l.data.grammar.map((g) => g.id));
   RULES.forEach((r) => {
     assert.ok(used.has(r.id), `rule ${r.id} is never used`);
