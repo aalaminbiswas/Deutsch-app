@@ -1,0 +1,292 @@
+// The big test of every A1 cheat sheet. Format: see parseTest in js/cheat-test.js.
+//   sheet id: [[why (Bengali), why (English), [question, ...]], ...]      the reason is shown after an answer
+//   'Ich liebe ___. (du) | dich'            to be written; more than one right answer: 'a // b'
+//   'Ich bin ___ Büro. | im | ins | in das' to be chosen; the first option is the right one
+//   {বাংলা~English} inside a question follows the language of the explanations
+// Every short form in the tables of a sheet has to appear in its test (tests/cheat-test.test.mjs).
+export default {
+  'a1-pronomen': [
+    ['কে করছে? কর্তা → Nominativ: ich, du, er, sie, es, wir, ihr, sie, Sie।', 'Who does it? The subject → Nominativ: ich, du, er, sie, es, wir, ihr, sie, Sie.', [
+      '___ heiße Rafi. | Ich', '___ bist sehr nett. | Du', 'Das ist Rafi. ___ kommt aus Bangladesch. | Er', 'Das ist Lina. ___ wohnt in Bonn. | Sie', 'Das Auto ist neu. ___ ist rot. | Es',
+      'Lina und ich sind Freunde. ___ wohnen in Koblenz. | Wir', 'Tom und Mia, ___ seid zu spät! | ihr', 'Meine Eltern sind da. ___ trinken Tee. | Sie', 'Herr Krämer, sind ___ müde? | Sie',
+    ]],
+    ['sehen, kennen, lieben, anrufen, besuchen, hören, lesen → Akkusativ: mich, dich, ihn, sie, es, uns, euch, sie, Sie।', 'sehen, kennen, lieben, anrufen, besuchen, hören, lesen → Akkusativ: mich, dich, ihn, sie, es, uns, euch, sie, Sie.', [
+      'Kannst du ___ morgen anrufen? (ich) | mich', 'Ich liebe ___. (du) | dich', 'Das ist Tom. Kennst du ___? | ihn', 'Das ist Lina. Ich rufe ___ heute an. | sie', 'Das Buch ist gut. Ich lese ___ gern. | es',
+      'Wir sind hier! Siehst du ___? | uns', 'Wo seid ihr? Ich höre ___ nicht. | euch', 'Meine Eltern wohnen in Dhaka. Ich besuche ___ bald. | sie', 'Frau Krämer, ich rufe ___ morgen an. | Sie',
+    ]],
+    ['helfen, danken, geben, schenken, gefallen, es geht → মানুষটা Dativ: mir, dir, ihm, ihr, ihm, uns, euch, ihnen, Ihnen।', 'helfen, danken, geben, schenken, gefallen, es geht → the person is Dativ: mir, dir, ihm, ihr, ihm, uns, euch, ihnen, Ihnen.', [
+      'Kannst du ___ bitte helfen? (ich) | mir', 'Ich danke ___. (du) | dir', 'Tom ist krank. Ich helfe ___. | ihm', 'Lina hat Geburtstag. Ich schenke ___ Blumen. | ihr', 'Das Kind hat Durst. Ich gebe ___ Wasser. | ihm',
+      'Wir haben eine Frage. Hilfst du ___? | uns', 'Ihr seid so nett. Ich danke ___. | euch', 'Die Kinder haben Hunger. Ich gebe ___ Brot. | ihnen', 'Frau Krämer, wie geht es ___? | Ihnen', 'Die Wohnung gefällt ___. | mir | mich | ich',
+    ]],
+    ['কোন Kasus হবে তা ক্রিয়া ঠিক করে।', 'The verb decides the case.', ['kennen + ___ | Akkusativ | Dativ', 'helfen + ___ | Dativ | Akkusativ']],
+  ],
+  'a1-artikel': [
+    ['কর্তা (কে? কী?) → Nominativ: der, die, das, বহুবচনে die।', 'The subject (who? what?) → Nominativ: der, die, das, plural die.', [
+      '___ Mann heißt Tom. | Der', '___ Frau heißt Lina. | Die', '___ Kind schläft. | Das', '___ Kinder spielen. {বহুবচন~plural} | Die',
+    ]],
+    ['sehen, kennen, suchen, kaufen, besuchen → Akkusativ। শুধু der → den বদলায়।', 'sehen, kennen, suchen, kaufen, besuchen → Akkusativ. Only der → den changes.', [
+      'Ich sehe ___ Mann. | den', 'Kennst du ___ Frau? | die', 'Sie sucht ___ Kind. | das', 'Wir besuchen ___ Kinder. {বহুবচন~plural} | die', 'Er kauft ___ Tisch. (der Tisch) | den', 'Lina kauft ___ Auto. (das Auto) | das', 'Ich trinke ___ Kaffee. (der Kaffee) | den',
+    ]],
+    ['helfen, danken, geben (মানুষকে) → Dativ: dem, der, dem, den + n।', 'helfen, danken, geben (the person) → Dativ: dem, der, dem, den + n.', [
+      'Ich helfe ___ Mann. | dem', 'Ich danke ___ Frau. | der', 'Sie gibt ___ Kind den Apfel. | dem', 'Wir helfen ___ Kindern. {বহুবচন~plural} | den', 'Ich gebe den ___ Brot. (die Kinder) | Kindern', 'Sie gibt dem Kind ___ Apfel. (der Apfel) | den', 'Er zeigt ___ Frau den Weg. | der',
+    ]],
+    ['কার? → Genitiv: des (+ s/es), der, des (+ s/es), der।', 'Whose? → Genitiv: des (+ s/es), der, des (+ s/es), der.', [
+      'das Auto ___ {লোকটার~the man’s} | des Mannes | dem Mann | den Mann', 'der Name ___ {মহিলাটার~the woman’s} | der Frau | die Frau | den Frau', 'das Bett ___ {বাচ্চাটার~the child’s} | des Kindes | das Kind | dem Kind', 'die Schule ___ {বাচ্চাদের~the children’s} | der Kinder | den Kindern | die Kinder',
+    ]],
+    ['Akkusativ-এ শুধু maskulin বদলায়, Dativ-এ সবগুলো।', 'In the Akkusativ only the masculine changes, in the Dativ all of them.', [
+      'Akkusativ: der → ___ | den', 'Dativ: die (feminin) → ___ | der', 'Dativ: das → ___ | dem', '{মুখে "কার" বলতে বেশি শোনা যায়~When speaking, "whose" is mostly said with}: das Auto ___ | von dem Mann | den Mann | der Mann',
+    ]],
+  ],
+  'a1-ein-kein': [
+    ['Nominativ (এটা একটা …): der → ein, die → eine, das → ein।', 'Nominativ (this is a …): der → ein, die → eine, das → ein.', [
+      'Das ist ___ Tisch. (der) | ein', 'Das ist ___ Lampe. (die) | eine', 'Das ist ___ Bett. (das) | ein',
+    ]],
+    ['Akkusativ (haben, brauchen, kaufen): der → einen। eine আর ein বদলায় না।', 'Akkusativ (haben, brauchen, kaufen): der → einen. eine and ein stay the same.', [
+      'Ich brauche ___ Tisch. (der) | einen', 'Ich kaufe ___ Lampe. (die) | eine', 'Wir brauchen ___ Bett. (das) | ein', 'Ich habe ___ Bruder. (der) | einen', 'Hast du ___ Schwester? (die) | eine', 'Er sucht ___ Zimmer. (das) | ein',
+    ]],
+    ['Dativ (mit, von, an …): einem, einer, einem।', 'Dativ (mit, von, an …): einem, einer, einem.', [
+      'Wir sitzen an ___ Tisch. (der) | einem', 'ein Zimmer mit ___ Lampe (die) | einer', 'ein Zimmer mit ___ Bett (das) | einem',
+    ]],
+    ['না-বোধক: k + ein, শেষটা একই।', 'Negative: k + ein, with the same ending.', [
+      'Das ist ___ Tisch. {টেবিল নয়~not a table} | kein', 'Das ist ___ Lampe. {বাতি নয়~not a lamp} | keine', 'Das ist ___ Bett. {বিছানা নয়~not a bed} | kein', 'Ich habe ___ Tisch. {টেবিল নেই~no table} | keinen', 'Wir haben ___ Lampe. {বাতি নেই~no lamp} | keine', 'Er hat ___ Bett. {বিছানা নেই~no bed} | kein',
+      'Sie sitzt an ___ Tisch. {কোনো টেবিলে না~at no table} | keinem', 'Es liegt unter ___ Lampe. {কোনো বাতির নিচে না~under no lamp} | keiner', 'Er schläft in ___ Bett. {কোনো বিছানায় না~in no bed} | keinem', 'Ich habe ___ Hunger. {der, খিদে নেই~der, not hungry} | keinen', 'Ich habe ___ Zeit. {die, সময় নেই~die, no time} | keine',
+    ]],
+    ['বহুবচনে ein নেই, কিন্তু keine আছে; Dativ-এ keinen + n।', 'There is no ein in the plural, but there is keine; in the Dativ keinen + n.', [
+      'Hier sind ___ Stühle. {একটাও না~none} | keine', 'Ich brauche ___ Stühle. {একটাও না~none} | keine', 'Wir sitzen auf ___ Stühlen. {কোনো চেয়ারে না~on no chairs} | keinen', '{আমার বাচ্চা আছে (অনেকগুলো)।~I have children.} | Ich habe Kinder. | Ich habe eine Kinder. | Ich habe einen Kinder.',
+    ]],
+    ['ein = যেকোনো একটা, প্রথমবার। der/die/das = দুজনেই জানি কোনটা।', 'ein = any one, for the first time. der/die/das = we both know which one.', ['Ich habe eine Katze. ___ Katze heißt Mimi. | Die | Eine | Keine']],
+  ],
+  'a1-possessiv': [
+    ['মালিক দেখো: ich → mein, du → dein, er/es → sein, sie → ihr, wir → unser, ihr → euer, sie → ihr, Sie → Ihr। der আর das-এ শেষে কিছু নেই।', 'Look at the owner: ich → mein, du → dein, er/es → sein, sie → ihr, wir → unser, ihr → euer, sie → ihr, Sie → Ihr. No ending with der and das.', [
+      'Das ist ___ Bruder. (ich) | mein', 'Wo ist ___ Handy? (du) | dein', 'Rafi sucht einen Job. ___ Bruder hilft. {রাফির ভাই~Rafi’s brother} | Sein', 'Lina ist da, und ___ Bruder auch. {লিনার ভাই~Lina’s brother} | ihr', 'Das ist ___ Haus. (wir) | unser', 'Tom und Mia, wo ist ___ Auto? (ihr) | euer', 'Rafi und Lina sind da. ___ Auto ist neu. {তাদের~their} | Ihr', 'Wie ist ___ Name, bitte? (Sie) | Ihr',
+    ]],
+    ['die-শব্দ আর বহুবচনে শেষে -e জোড়ে। euer → eure (একটা e পড়ে যায়)।', 'With die words and in the plural add -e. euer → eure (one e drops out).', [
+      'Das ist ___ Mutter. (ich) | meine', 'Wo wohnt ___ Mutter? (du) | deine', 'Das ist Rafi, und das ist ___ Schwester. {রাফির~Rafi’s} | seine', 'Das ist Lina, und das ist ___ Schwester. {লিনার~Lina’s} | ihre', 'Das sind ___ Eltern. (wir) | unsere', 'Wo sind ___ Eltern? (ihr) | eure', 'Rafi und Lina suchen ___ Schlüssel. {তাদের, বহুবচন~their, plural} | ihre', 'Frau Krämer, ist das ___ Tasche? (die Tasche) | Ihre',
+    ]],
+    ['শেষটা ein-এর মতো। Akkusativ: শুধু der-শব্দে -en।', 'Endings like ein. Akkusativ: -en only with der words.', [
+      'Ich besuche ___ Bruder. (ich) | meinen', 'Ich besuche ___ Mutter. (ich) | meine', 'Ich suche ___ Kind. (ich) | mein', 'Ich rufe ___ Eltern an. (ich) | meine', 'Er sucht ___ Schlüssel. {নিজের, der Schlüssel~his own, der Schlüssel} | seinen',
+    ]],
+    ['Dativ (mit, helfen, danken): -em, -er, -em, বহুবচনে -en।', 'Dativ (mit, helfen, danken): -em, -er, -em, plural -en.', [
+      'Ich helfe ___ Bruder. (ich) | meinem', 'Ich danke ___ Mutter. (ich) | meiner', 'Ich spiele mit ___ Kind. (ich) | meinem', 'Ich wohne bei ___ Eltern. (ich) | meinen', 'Lina spricht mit ___ Mutter. {লিনার~Lina’s} | ihrer',
+    ]],
+    ['মালিক ছেলে → sein, মালিক মেয়ে → ihr।', 'The owner is a man → sein, a woman → ihr.', ['Lina und ___ Mann | ihr | sein | ihre', 'Rafi und ___ Frau | seine | ihre | sein']],
+  ],
+  'a1-verben-kasus': [
+    ['haben, brauchen, sehen, anrufen: বেশিরভাগ ক্রিয়ার মতো Akkusativ।', 'haben, brauchen, sehen, anrufen: Akkusativ, like most verbs.', [
+      'Ich habe ___ Hund. (ein, der) | einen', 'Ich brauche ___ Schlüssel. (der) | den', 'Siehst du ___ Bus? (der) | den', 'Ruf ___ an! (ich) | mich', 'Ich brauche ___ Lampe. (ein, die) | eine', 'Siehst du ___? {Tom-কে~Tom} | ihn', 'Ich rufe ___ morgen an. (du) | dich',
+    ]],
+    ['helfen, danken, gefallen, gehören, schmecken → Dativ। এই পাঁচটা মুখস্থ।', 'helfen, danken, gefallen, gehören, schmecken → Dativ. Learn these five by heart.', [
+      'Ich helfe ___. (du) | dir', 'Ich danke ___. (Sie) | Ihnen', 'Das gefällt ___. (ich) | mir', 'Das gehört ___. (ich) | mir', 'Schmeckt es ___? (du) | dir', 'Das Buch gehört ___. (er) | ihm', 'Der Film gefällt ___. {লিনার~Lina likes it} | ihr', 'Hilfst du ___? (wir) | uns', 'Ich helfe ___ Mann. (der) | dem',
+    ]],
+    ['geben, schenken, zeigen: মানুষ Dativ, জিনিস Akkusativ।', 'geben, schenken, zeigen: the person is Dativ, the thing Akkusativ.', [
+      'Ich gebe ___ den Schlüssel. (du) | dir', 'Ich gebe dir ___ Schlüssel. (der) | den', 'Er zeigt ___ den Weg. {লিনাকে~to Lina} | ihr', 'Sie schenkt ___ Bruder ein Buch. (mein, der) | meinem', 'Ich schenke meiner Mutter ___ Tasche. (ein, die) | eine',
+    ]],
+    ['কোন ক্রিয়া কোন Kasus চায়?', 'Which verb takes which case?', [
+      'gehören + ___ | Dativ | Akkusativ', 'brauchen + ___ | Akkusativ | Dativ', 'danken + ___ | Dativ | Akkusativ', 'anrufen + ___ | Akkusativ | Dativ', 'schmecken + ___ | Dativ | Akkusativ', 'sehen + ___ | Akkusativ | Dativ', 'haben + ___ | Akkusativ | Dativ', 'gefallen + ___ | Dativ | Akkusativ', 'helfen + ___ | Dativ | Akkusativ',
+    ]],
+  ],
+  'a1-sein-haben': [
+    ['sein এখন: ich bin, du bist, er ist, wir sind, ihr seid, sie/Sie sind।', 'sein now: ich bin, du bist, er ist, wir sind, ihr seid, sie/Sie sind.', [
+      'Ich ___ müde. (sein) | bin', 'Du ___ sehr nett. (sein) | bist', 'Lina ___ zu Hause. (sein) | ist', 'Wir ___ in Koblenz. (sein) | sind', 'Ihr ___ zu spät. (sein) | seid', '___ Sie Frau Krämer? (sein) | Sind',
+    ]],
+    ['haben এখন: ich habe, du hast, er hat, wir haben, ihr habt, sie/Sie haben।', 'haben now: ich habe, du hast, er hat, wir haben, ihr habt, sie/Sie haben.', [
+      'Ich ___ zwei Kinder. (haben) | habe', '___ du morgen Zeit? (haben) | Hast', 'Er ___ ein Auto. (haben) | hat', 'Wir ___ einen Hund. (haben) | haben', '___ ihr Geschwister? (haben) | Habt', 'Meine Eltern ___ ein Haus. (haben) | haben',
+    ]],
+    ['sein আগে: ich war, du warst, er war, wir waren, ihr wart, sie/Sie waren।', 'sein before: ich war, du warst, er war, wir waren, ihr wart, sie/Sie waren.', [
+      'Gestern ___ ich krank. (sein) | war', 'Wo ___ du gestern? (sein) | warst', 'Der Film ___ gut. {গতকাল~yesterday} (sein) | war', 'Gestern ___ wir in Bonn. (sein) | waren', '___ ihr gestern zu Hause? (sein) | Wart', 'Die Kinder ___ gestern müde. (sein) | waren',
+    ]],
+    ['haben আগে: ich hatte, du hattest, er hatte, wir hatten, ihr hattet, sie/Sie hatten।', 'haben before: ich hatte, du hattest, er hatte, wir hatten, ihr hattet, sie/Sie hatten.', [
+      'Gestern ___ ich keine Zeit. (haben) | hatte', '___ du gestern Besuch? (haben) | Hattest', 'Tom ___ gestern Geburtstag. (haben) | hatte', 'Gestern ___ wir Hunger. (haben) | hatten', '___ ihr gestern Kurs? (haben) | Hattet', 'Früher ___ meine Eltern einen Garten. (haben) | hatten',
+    ]],
+    ['বয়স আর অবস্থা → sein। কী আছে, খিদে, তৃষ্ণা, সময় → haben।', 'Age and how you are → sein. What you own, hunger, thirst, time → haben.', [
+      'Ich ___ 30 Jahre alt. | bin | habe | hat', 'Ich ___ Hunger. | habe | bin | ist', 'Er ___ Durst. | hat | ist | habt', 'Sie ___ krank. {লিনা~Lina} | ist | hat | habe', '{মুখে "আমি ছিলাম"~When speaking, "I was"}: | Ich war | Ich hatte | Ich bin',
+    ]],
+  ],
+  'a1-praesens': [
+    ['ছড়া: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en।', 'Rhyme: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en.', [
+      'Ich ___ aus Bangladesch. (kommen) | komme', 'Woher ___ du? (kommen) | kommst', 'Rafi ___ aus Dhaka. (kommen) | kommt', 'Wir ___ morgen. (kommen) | kommen', 'Wann ___ ihr? (kommen) | kommt', 'Woher ___ Sie? (kommen) | kommen',
+      'Ich ___ Deutsch. (lernen) | lerne', 'Was ___ du heute? (machen) | machst', 'Lina ___ in Bonn. (wohnen) | wohnt', 'Wir ___ Kaffee. (trinken) | trinken', '___ ihr gern Musik? (hören) | Hört', 'Meine Eltern ___ in Dhaka. (wohnen) | wohnen', 'Es ___ zehn Euro. (kosten: + e) | kostet',
+    ]],
+    ['মূল শব্দের শেষে t বা d → মাঝে একটা e: du arbeitest, er arbeitet, ihr arbeitet।', 'Stem ending in t or d → an extra e: du arbeitest, er arbeitet, ihr arbeitet.', [
+      'Ich ___ im Büro. (arbeiten) | arbeite', 'Wo ___ du? (arbeiten) | arbeitest', 'Lina ___ heute nicht. (arbeiten) | arbeitet', 'Wir ___ zusammen. (arbeiten) | arbeiten', '___ ihr am Samstag? (arbeiten) | Arbeitet', '___ Sie hier? (arbeiten) | Arbeiten', 'Er ___ den Schlüssel nicht. (finden) | findet', 'Du ___ sehr gut. (antworten) | antwortest', 'Tom ___ auf den Bus. (warten) | wartet',
+    ]],
+    ['শেষ অংশ দেখলেই বোঝা যায় কে করছে।', 'The ending tells you who does it.', [
+      '___ wohnst hier. | Du | Ich | Er', '___ lerne Deutsch. | Ich | Er | Wir', 'du: {শেষ অংশ~ending} | -st | -t | -en', 'er, sie, es: {শেষ অংশ~ending} | -t | -st | -en', 'wir: {শেষ অংশ~ending} | -en | -t | -e',
+    ]],
+  ],
+  'a1-vokalwechsel': [
+    ['a → ä শুধু du আর er/sie/es-এ: fahre, fährst, fährt · schlafe, schläfst, schläft।', 'a → ä only with du and er/sie/es: fahre, fährst, fährt · schlafe, schläfst, schläft.', [
+      'Ich ___ mit dem Bus. (fahren) | fahre', '___ du nach Köln? (fahren) | Fährst', 'Er ___ zu schnell. (fahren) | fährt', 'Ich ___ bis acht. (schlafen) | schlafe', 'Du ___ zu lange. (schlafen) | schläfst', 'Das Kind ___. (schlafen) | schläft',
+    ]],
+    ['e → i শুধু du আর er/sie/es-এ: isst, isst · sprichst, spricht · gibst, gibt · nimmst, nimmt (mm!)।', 'e → i only with du and er/sie/es: isst, isst · sprichst, spricht · gibst, gibt · nimmst, nimmt (mm!).', [
+      'Ich ___ kein Fleisch. (essen) | esse', 'Was ___ du gern? (essen) | isst', 'Rafi ___ Reis. (essen) | isst', 'Ich ___ Bengali. (sprechen) | spreche', '___ du Deutsch? (sprechen) | Sprichst', 'Sie ___ sehr schnell. {লিনা~Lina} (sprechen) | spricht',
+      'Ich ___ dir das Buch. (geben) | gebe', '___ du mir das Salz? (geben) | Gibst', 'Er ___ mir Geld. (geben) | gibt', 'Ich ___ den Bus. (nehmen) | nehme', '___ du Zucker? (nehmen) | Nimmst', 'Lina ___ ein Taxi. (nehmen) | nimmt',
+    ]],
+    ['e → ie শুধু du আর er/sie/es-এ: siehst, sieht · liest, liest।', 'e → ie only with du and er/sie/es: siehst, sieht · liest, liest.', [
+      'Ich ___ dich nicht. (sehen) | sehe', '___ du den Bus? (sehen) | Siehst', 'Er ___ einen Film. (sehen) | sieht', 'Ich ___ gern. (lesen) | lese', 'Was ___ du? (lesen) | liest', 'Lina ___ ein Buch. (lesen) | liest',
+    ]],
+    ['wir, ihr, sie/Sie-তে স্বর বদলায় না।', 'wir, ihr and sie/Sie keep the vowel.', [
+      'Ihr ___ nach Bonn. (fahren) | fahrt', 'Wir ___ um acht. (essen) | essen', 'Ihr ___ gut Deutsch. (sprechen) | sprecht', 'Was ___ ihr? (lesen) | lest',
+    ]],
+    ['wissen আলাদা: ich weiß, du weißt, er weiß।', 'wissen is special: ich weiß, du weißt, er weiß.', ['Ich ___ es nicht. (wissen) | weiß', '___ du das? (wissen) | Weißt', 'Er ___ alles. (wissen) | weiß']],
+  ],
+  'a1-modalverben': [
+    ['können = পারা: kann, kannst, kann, können, könnt, können।', 'können = can: kann, kannst, kann, können, könnt, können.', ['Ich ___ gut kochen. (können) | kann', '___ du schwimmen? (können) | Kannst', 'Wir ___ morgen kommen. (können) | können', '___ ihr mir helfen? (können) | Könnt']],
+    ['müssen = করতেই হবে: muss, musst, muss, müssen, müsst, müssen।', 'müssen = must: muss, musst, muss, müssen, müsst, müssen.', ['Er ___ heute arbeiten. (müssen) | muss', 'Du ___ jetzt gehen. (müssen) | musst', 'Wir ___ einkaufen. (müssen) | müssen', 'Ihr ___ leise sein. (müssen) | müsst']],
+    ['wollen = চাওয়া: will, willst, will, wollen, wollt, wollen।', 'wollen = want: will, willst, will, wollen, wollt, wollen.', ['Ich ___ Deutsch lernen. (wollen) | will', '___ du mitkommen? (wollen) | Willst', 'Meine Eltern ___ uns besuchen. (wollen) | wollen', '___ ihr Pizza essen? (wollen) | Wollt']],
+    ['dürfen = অনুমতি আছে: darf, darfst, darf, dürfen, dürft, dürfen।', 'dürfen = may: darf, darfst, darf, dürfen, dürft, dürfen.', ['___ ich hier sitzen? (dürfen) | Darf', 'Du ___ hier parken. (dürfen) | darfst', 'Wir ___ hier spielen. (dürfen) | dürfen', 'Ihr ___ jetzt gehen. (dürfen) | dürft']],
+    ['sollen = কেউ করতে বলেছে: soll, sollst, soll, sollen, sollt, sollen।', 'sollen = somebody told you to: soll, sollst, soll, sollen, sollt, sollen.', ['Ich ___ viel Wasser trinken. (sollen) | soll', 'Du ___ Mama anrufen. (sollen) | sollst', 'Wir ___ um acht da sein. (sollen) | sollen', 'Ihr ___ warten. (sollen) | sollt']],
+    ['möchten = ভদ্রভাবে চাওয়া: möchte, möchtest, möchte, möchten, möchtet, möchten।', 'möchten = would like: möchte, möchtest, möchte, möchten, möchtet, möchten.', ['Ich ___ einen Tee, bitte. (möchten) | möchte', 'Was ___ du trinken? (möchten) | möchtest', 'Was ___ Sie essen? (möchten) | möchten', '___ ihr auch Kaffee? (möchten) | Möchtet']],
+    ['ich আর er একই, t নেই। দ্বিতীয় ক্রিয়া মূল রূপে একদম শেষে।', 'ich and er are the same, no t. The second verb goes to the very end in its basic form.', [
+      'Lina ___ gut Deutsch sprechen. | kann | kannt | könnt', 'Tom ___ nach Hause gehen. | will | willt | wollt', 'Ich ___. | muss heute arbeiten | muss arbeiten heute | heute muss arbeite', 'ich · einen Kaffee · möchte · trinken → Ich ___. | möchte einen Kaffee trinken',
+    ]],
+    ['musst nicht = করতে হবে না। darfst nicht = নিষেধ।', 'musst nicht = do not have to. darfst nicht = forbidden.', ['Du ___ hier nicht rauchen. {নিষেধ~forbidden} | darfst | musst | willst', 'Morgen ist frei. Du ___ nicht arbeiten. {করতে হবে না~you do not have to} | musst | darfst | kannst']],
+  ],
+  'a1-trennbar': [
+    ['ক্রিয়া ২ নম্বরে, সামনের অংশটা একদম শেষে।', 'The verb comes second, the prefix goes to the very end.', [
+      'Ich rufe dich morgen ___. (anrufen) | an', 'Ich stehe um sechs ___. (aufstehen) | auf', 'Wir kaufen heute ___. (einkaufen) | ein', 'Kommst du ___? (mitkommen) | mit', 'Der Zug fährt gleich ___. (abfahren) | ab', 'Mach das Licht ___! (ausmachen) | aus', 'Der Film fängt um acht ___. (anfangen) | an',
+      'Ich ___ dich heute an. (anrufen) | rufe', 'Wann ___ du auf? (aufstehen) | stehst', 'Lina ___ im Supermarkt ein. (einkaufen) | kauft', 'Tom ___ heute mit. (mitkommen) | kommt', 'Der Bus ___ um neun ab. (abfahren) | fährt', 'Ich ___ das Licht aus. (ausmachen) | mache',
+      'Ich ___. (anrufen, dich) | rufe dich an', 'Wir ___. (aufstehen, um sieben) | stehen um sieben auf', 'Der Zug ___. | fährt um zehn ab | abfährt um zehn | fährt ab um zehn',
+    ]],
+    ['Modalverb থাকলে জোড়া লেগেই শেষে যায়।', 'With a modal verb it stays in one piece at the end.', [
+      'Ich muss dich ___. {ফোন করা~to call} | anrufen', 'Ich will morgen früh ___. {ঘুম থেকে ওঠা~to get up} | aufstehen', 'Wir müssen heute ___. {বাজার করা~to shop} | einkaufen', 'Möchtest du ___? {সাথে আসা~to come along} | mitkommen', 'Der Bus muss jetzt ___. {ছেড়ে যাওয়া~to depart} | abfahren', 'Kannst du das Licht ___? {বন্ধ করা~to switch off} | ausmachen',
+    ]],
+    ['be-, ver-, er-, ent-, ge- কখনো আলাদা হয় না।', 'be-, ver-, er-, ent- and ge- never split.', [
+      'Ich ___. (verstehen, dich) | verstehe dich', 'Ich ___ die Rechnung. (bezahlen) | bezahle', 'Er ___ seine Oma. (besuchen) | besucht', '{কোনটা ভাঙে?~Which one splits?} | aufmachen | bekommen | verstehen', '{কোনটা ভাঙে না?~Which one does not split?} | erzählen | einkaufen | ausmachen',
+    ]],
+  ],
+  'a1-perfekt': [
+    ['ge…t: মূল অংশ + ge আর t। machen → gemacht, kaufen → gekauft।', 'ge…t: the stem with ge and t. machen → gemacht, kaufen → gekauft.', [
+      'Was hast du gestern ___? (machen) | gemacht', 'Ich habe Brot ___. (kaufen) | gekauft', 'Wir sind viel ___. (reisen) | gereist', 'Das Flugzeug ist ___. (landen) | gelandet', 'Ich habe gestern viel ___. (arbeiten) | gearbeitet', 'Wir haben Deutsch ___. (lernen) | gelernt',
+    ]],
+    ['ge…en: এগুলো মুখস্থ। gegessen, getrunken, geschlafen, gegangen, gefahren, gekommen।', 'ge…en: learn these by heart. gegessen, getrunken, geschlafen, gegangen, gefahren, gekommen.', [
+      'Hast du schon ___? (essen) | gegessen', 'Wir haben Tee ___. (trinken) | getrunken', 'Ich habe gut ___. (schlafen) | geschlafen', 'Er ist nach Hause ___. (gehen) | gegangen', 'Wir sind nach Köln ___. (fahren) | gefahren', 'Lina ist gestern ___. (kommen) | gekommen',
+    ]],
+    ['বেশিরভাগ ক্রিয়া haben নেয়।', 'Most verbs take haben.', ['Ich ___ Pizza gegessen. | habe', 'Er ___ das gemacht. | hat', 'Wir ___ gut geschlafen. | haben', '___ du Kaffee getrunken? | Hast', 'Sie ___ ein Auto gekauft. {লিনা~Lina} | hat']],
+    ['A → B বা অবস্থা বদল → sein। আর bleiben, sein-ও sein নেয়।', 'From A to B or a change of state → sein. bleiben and sein also take sein.', [
+      'Ich ___ nach Bonn gefahren. | bin', '___ du zu Fuß gegangen? | Bist', 'Er ___ um acht gekommen. | ist', 'Wir ___ nach Bangladesch gereist. | sind', 'Das Flugzeug ___ gelandet. | ist', 'Ich ___ früh aufgestanden. | bin | habe | hat', 'Wir ___ zu Hause geblieben. | sind | haben | hat', 'Er ___ krank gewesen. | ist | hat | habe',
+    ]],
+    ['স্যান্ডউইচ: haben/sein ২ নম্বরে, ge… একদম শেষে।', 'A sandwich: haben/sein second, ge… at the very end.', ['ich · gestern · habe · gearbeitet → Ich ___. | habe gestern gearbeitet', 'Wir ___. | sind nach Köln gefahren | sind gefahren nach Köln | nach Köln sind gefahren']],
+  ],
+  'a1-imperativ': [
+    ['du-রূপ: -st আর du দুটোই বাদ। e → i থাকে (Nimm!), কিন্তু ä হয় না (Fahr!)। sein → Sei!', 'du form: drop -st and du. e → i stays (Nimm!), but no ä (Fahr!). sein → Sei!', [
+      '(du) ___ bitte her! (kommen) | Komm // Komme', '(du) ___ einen Moment! (warten) | Warte', '(du) ___ das Brot! (nehmen) | Nimm', '(du) ___ langsam! (fahren) | Fahr // Fahre', '(du) ___ ruhig! (sein) | Sei', '(du) ___ bitte langsam! (sprechen) | Sprich', '(du) ___ das Fenster zu! (machen) | Mach // Mache', '(du) ___ vorsichtig! | Fahr | Fähr | Fährst',
+    ]],
+    ['ihr-রূপ: ক্রিয়া একই থাকে (kommt), শুধু ihr বাদ। sein → Seid!', 'ihr form: the verb stays the same (kommt), just drop ihr. sein → Seid!', [
+      '(ihr) ___ bitte her! (kommen) | Kommt', '(ihr) ___ einen Moment! (warten) | Wartet', '(ihr) ___ das Brot! (nehmen) | Nehmt', '(ihr) ___ langsam! (fahren) | Fahrt', '(ihr) ___ ruhig! (sein) | Seid', '(ihr) ___ die Tür zu! (machen) | Macht',
+    ]],
+    ['Sie-রূপ: মূল ক্রিয়া + Sie। sein → Seien Sie!', 'Sie form: the infinitive + Sie. sein → Seien Sie!', [
+      '(Sie) ___ bitte her! (kommen + Sie) | Kommen Sie', '(Sie) ___ bitte hier! (warten + Sie) | Warten Sie', '(Sie) ___ bitte Platz! (nehmen + Sie) | Nehmen Sie', '(Sie) ___ bitte langsam! (fahren + Sie) | Fahren Sie', '(Sie) ___ bitte ruhig! (sein + Sie) | Seien Sie', '(Sie) ___! | Kommen Sie bitte | Sie kommen bitte | Kommt Sie bitte',
+    ]],
+    ['bitte বা mal জুড়লে নরম শোনায়। ভাঙা ক্রিয়ায় সামনের অংশ শেষে।', 'bitte or mal makes it softer. With a separable verb the prefix goes last.', [
+      '{কোনটা সবচেয়ে ভদ্র?~Which one is the most polite?} | Komm bitte mal! | Komm! | Komm jetzt!', '(du) Ruf mich morgen ___! (anrufen) | an', '{ডাক্তারকে বলছ (Sie):~You say to a doctor (Sie):} | Warten Sie bitte! | Warte bitte! | Wartet bitte!',
+    ]],
+  ],
+  'a1-satzbau': [
+    ['সাধারণ বাক্যে ক্রিয়া ২ নম্বর জায়গায়। সময় সামনে এলে কর্তা ক্রিয়ার পরে যায়।', 'In a statement the verb comes second. If the time comes first, the subject goes behind the verb.', [
+      'ich · Deutsch · lerne · heute → Heute ___. | lerne ich Deutsch', 'ich · heute · lerne · Deutsch → Ich ___. | lerne heute Deutsch', 'ich · nach Bonn · fahre → Morgen ___. | fahre ich nach Bonn', 'keine Zeit · ich · habe → Am Montag ___. | habe ich keine Zeit', 'wir · Pizza · essen → Heute Abend ___. | essen wir Pizza',
+      'Heute ___. | arbeite ich | ich arbeite | ich arbeiten', 'Morgen ___ nicht. | kommt Lina | Lina kommt | kommen Lina', 'Am Samstag ___ Fußball. | spielt er | er spielt | spielen er', '"Am Montag lerne ich": {ক্রিয়া কত নম্বর জায়গায়?~which place is the verb in?} | 2 | 1 | 3',
+    ]],
+    ['W-প্রশ্ন: W-শব্দ ১, ক্রিয়া ২, তারপর কর্তা।', 'W-question: W-word first, verb second, then the subject.', [
+      'du · Deutsch · lernst → Wo ___? | lernst du Deutsch', 'du · wohnst → Wo ___? | wohnst du', 'der Kurs · beginnt → Wann ___? | beginnt der Kurs', 'Was ___? | machst du heute | du machst heute | heute du machst',
+    ]],
+    ['হ্যাঁ/না প্রশ্নে ক্রিয়া ১ নম্বরে।', 'In a yes/no question the verb comes first.', [
+      'du · Zeit · hast → ___? | Hast du Zeit', 'du · heute Deutsch · lernst → ___? | Lernst du heute Deutsch', 'Sie · aus Indien · kommen → ___? | Kommen Sie aus Indien', '{কোনটা ঠিক?~Which one is right?} | Wohnst du in Bonn? | Du in Bonn wohnst? | In Bonn du wohnst?',
+    ]],
+    ['দুই ক্রিয়া: একটা ২ নম্বরে, অন্যটা একদম শেষে।', 'Two verbs: one second, the other at the very end.', [
+      'heute · muss · arbeiten → Ich ___. | muss heute arbeiten', 'gestern · gearbeitet · habe → Ich ___. | habe gestern gearbeitet', 'nicht · kann · kommen → Ich ___. | kann nicht kommen', 'Er ___. | will morgen kommen | will kommen morgen | morgen will kommen', 'Wir ___. | haben gestern Tee getrunken | haben getrunken gestern Tee | gestern haben Tee getrunken', 'du · mir · kannst · helfen → ___? | Kannst du mir helfen',
+    ]],
+  ],
+  'a1-w-fragen': [
+    ['wer = কে, was = কী।', 'wer = who, was = what.', ['___ ist das? – Das ist Luca. | Wer', '___ machst du? – Ich koche. | Was', '___ wohnt hier? – Familie Krämer. | Wer', '___ trinkst du? – Einen Tee. | Was']],
+    ['থাকা → wo, যাওয়া → wohin, আসা → woher।', 'Being → wo, going → wohin, coming → woher.', ['___ wohnst du? – In Koblenz. | Wo', '___ gehst du? – Ins Kino. | Wohin', '___ kommst du? – Aus Bangladesch. | Woher', '___ ist mein Schlüssel? – Auf dem Tisch. | Wo', '___ fährt der Bus? – Nach Köln. | Wohin', '___ kommt Lina? – Aus Polen. | Woher']],
+    ['wann = কখন, warum = কেন, wie = কেমন বা কীভাবে।', 'wann = when, warum = why, wie = how.', ['___ kommst du? – Um acht. | Wann', '___ geht es dir? – Gut, danke. | Wie', '___ lernst du Deutsch? – Ich wohne hier. | Warum | Wann | Wer', '___ beginnt der Kurs? – Am Montag. | Wann', '___ heißt du? – Rafi. | Wie', '___ kommst du nicht? – Ich bin krank. | Warum']],
+    ['wie viel = কত, wie lange = কতদিন, wie viele = কয়টা।', 'wie viel = how much, wie lange = how long, wie viele = how many.', ['Wie ___ kostet das? – Zwei Euro. | viel', '___ kostet der Kaffee? | Wie viel | Wie lange | Wie alt', 'Wie ___ wohnst du schon hier? – Ein Jahr. | lange']],
+    ['কোনটা? der → welcher, die → welche, das → welches।', 'Which? der → welcher, die → welche, das → welches.', ['___ Bus fährt nach Köln? (der Bus) | Welcher', '___ Lampe ist neu? (die Lampe) | Welche', '___ Auto ist das? (das Auto) | Welches']],
+    ['কাকে? Akkusativ → wen (anrufen, sehen), Dativ → wem (helfen, danken)।', 'Whom? Akkusativ → wen (anrufen, sehen), Dativ → wem (helfen, danken).', ['___ rufst du an? – Meinen Bruder. | Wen', '___ hilfst du? – Meiner Mutter. | Wem', '___ siehst du? – Den Lehrer. | Wen', '___ gehört das Buch? – Mir. | Wem']],
+  ],
+  'a1-nicht-kein': [
+    ['হ্যাঁ-বাক্যে ein ছিল বা আর্টিকেল ছিল না → kein, শেষটা ein-এর মতো।', 'The positive sentence had ein or no article → kein, with the endings of ein.', [
+      'Ich habe ___ Auto. (das) | kein', 'Ich trinke ___ Kaffee. (der) | keinen', 'Ich habe ___ Zeit. (die) | keine', 'Er isst ___ Fleisch. (das) | kein', 'Wir haben ___ Kinder. {বহুবচন~plural} | keine', 'Sie hat ___ Bruder. (der) | keinen', 'Das ist ___ Tee. (der) | kein', 'Ich habe ___ Geld. (das) | kein', 'Ich habe ___ Hunger. (der) | keinen',
+    ]],
+    ['ক্রিয়া, বিশেষণ, জায়গা, der/mein-এর সাথে → nicht।', 'With a verb, an adjective, a place, der or mein → nicht.', [
+      'Ich schlafe ___. | nicht | kein | keine', 'Das ist ___ teuer. | nicht | kein | keinen', 'Ich wohne ___ in Bonn. | nicht | kein | keine', 'Das ist ___ mein Auto. | nicht | kein | keinen', 'Er kommt heute ___. | nicht | keinen | kein', 'Ich kenne den Mann ___. | nicht | kein | keinen', 'Das Essen ist ___ gut. | nicht | keine | kein',
+    ]],
+    ['আগে ভাবো: ein বসত? তাহলে kein, নইলে nicht।', 'Think first: would ein fit? Then kein, otherwise nicht.', [
+      'Hast du ein Handy? – Nein, ich habe ___ Handy. | kein', 'Ist das dein Schlüssel? – Nein, das ist ___ mein Schlüssel. | nicht', 'Arbeitest du heute? – Nein, ich arbeite heute ___. | nicht', 'Hast du Geschwister? – Nein, ich habe ___ Geschwister. | keine', 'Bist du müde? – Nein, ich bin ___ müde. | nicht', 'Brauchst du einen Stift? – Nein, ich brauche ___ Stift. | keinen',
+    ]],
+    ['nicht থাকে শেষের দিকে, তবে বিশেষণ আর জায়গার ঠিক আগে।', 'nicht stands near the end, but right before an adjective or a place.', [
+      '{কোনটা ঠিক?~Which one is right?} | Ich verstehe das nicht. | Ich nicht verstehe das. | Nicht ich verstehe das.', '{কোনটা ঠিক?~Which one is right?} | Das Zimmer ist nicht groß. | Das Zimmer nicht ist groß. | Das Zimmer ist groß nicht.', 'müde · ich · nicht · bin → Ich ___. | bin nicht müde', 'in Köln · nicht · wohnt → Er ___. | wohnt nicht in Köln',
+    ]],
+  ],
+  'a1-konnektoren': [
+    ['und = আর, যোগ করা।', 'und = and, adding something.', ['Ich koche ___ du isst. {আর~and} | und', 'Ich heiße Rafi ___ ich komme aus Bangladesch. {আর~and} | und']],
+    ['aber = কিন্তু, উল্টো কথা।', 'aber = but, a contrast.', ['Ich bin müde, ___ ich lerne. {কিন্তু~but} | aber', 'Die Wohnung ist schön, ___ sie ist teuer. {কিন্তু~but} | aber', 'Ich habe Hunger, ___ ich habe kein Geld. | aber | denn | oder']],
+    ['oder = অথবা, নাকি।', 'oder = or.', ['Kommst du ___ bleibst du hier? {নাকি~or} | oder', 'Möchtest du Tee ___ Kaffee? {নাকি~or} | oder', 'Fährst du mit dem Bus ___ mit dem Zug? | oder | denn | sondern']],
+    ['denn = কারণ। পরে সাধারণ ক্রম: denn + কর্তা + ক্রিয়া।', 'denn = because. Normal order after it: denn + subject + verb.', ['Ich komme nicht, ___ ich bin krank. {কারণ~because} | denn', 'Ich lerne Deutsch, ___ ich wohne hier. {কারণ~because} | denn', 'Er bleibt zu Hause, ___ er ist müde. | denn | oder | sondern', 'Er isst viel, ___. | denn er hat Hunger | denn hat er Hunger | denn er Hunger hat', 'krank · ich · bin → Ich komme nicht, denn ___. | ich bin krank']],
+    ['sondern = বরং, শুধু nicht/kein-এর পরে, ভুলটা ঠিক করতে।', 'sondern = but rather, only after nicht/kein, to correct something.', ['Das ist kein Tee, ___ Kaffee. {বরং~but rather} | sondern', 'Ich komme nicht heute, ___ morgen. {বরং~but rather} | sondern', 'Er wohnt nicht in Bonn, ___ in Köln. | sondern | aber | denn', 'Sie ist nicht Ärztin, ___ Lehrerin. | sondern | aber | oder']],
+    ['ADUSO (aber, denn, und, sondern, oder)-এর পরে ক্রম বদলায় না: কর্তা, তারপর ক্রিয়া।', 'ADUSO (aber, denn, und, sondern, oder) do not change the order: subject, then verb.', ['Ich bin müde, aber ___. | ich arbeite | arbeite ich | ich arbeiten', 'du · isst → Ich koche und ___. | du isst', 'ich · lerne → Ich bin müde, aber ___. | ich lerne', 'ADUSO: {কোনটা এতে নেই?~which one is not in it?} | weil | denn | oder']],
+  ],
+  'a1-praepositionen': [
+    ['DOGFU: durch, ohne, gegen, für, um → সবসময় Akkusativ।', 'DOGFU: durch, ohne, gegen, für, um → always Akkusativ.', [
+      'Das Geschenk ist für ___ Bruder. (der) | den', 'Ich gehe ohne ___ Schirm. (ein, der) | einen', 'Wir gehen durch ___ Park. (der) | den', 'Das hilft gegen ___ Regen. (der) | den', 'Wir sitzen um ___ Tisch. (der) | den', 'Das ist für ___. (du) | dich', 'Ich gehe nicht ohne ___. {লিনাকে ছাড়া~without Lina} | sie', 'Das ist für ___ Kinder. {বহুবচন~plural} | die',
+    ]],
+    ['aus, bei, mit, nach, seit, von, zu → সবসময় Dativ।', 'aus, bei, mit, nach, seit, von, zu → always Dativ.', [
+      'Ich fahre mit ___ Bus. (der) | dem', 'Ich wohne bei ___ Tante. (mein, die) | meiner', 'Er kommt aus ___ Haus. (das) | dem', 'Nach ___ Arbeit bin ich müde. (die) | der', 'Ich lerne seit ___ Jahr Deutsch. (ein, das) | einem', 'Ich spreche mit ___. (er) | ihm', 'Kommst du zu ___? (ich) | mir', 'Ich spiele mit ___ Kindern. {বহুবচন~plural} | den',
+    ]],
+    ['জোড়া লাগে: zu dem = zum, zu der = zur, von dem = vom, bei dem = beim।', 'They merge: zu dem = zum, zu der = zur, von dem = vom, bei dem = beim.', ['Ich gehe ___ Arzt. (zu dem) | zum', 'Ich fahre ___ Arbeit. (zu der) | zur', 'Der Brief ist ___ Chef. (von dem) | vom']],
+    ['শহর আর দেশ → nach। মানুষ বা জায়গা → zu। বাসায় যাচ্ছি: nach Hause, বাসায় আছি: zu Hause।', 'Cities and countries → nach. People and places → zu. Going home: nach Hause, being at home: zu Hause.', ['Wir fliegen ___ Bangladesch. | nach', 'Ich gehe jetzt ___ Hause. | nach | zu | bei', 'Ich bin ___ Hause. | zu | nach | bei', 'Ich fahre ___ Köln. | nach | zu | zum']],
+    ['কোন অব্যয় মানে কী।', 'What each preposition means.', ['Kaffee ___ Zucker, bitte. {ছাড়া~without} | ohne', 'Ich komme ___ Bangladesch. {থেকে~from} | aus', 'Das Geschenk ist ___ dich. {জন্য~for} | für', 'Ich wohne ___ zwei Jahren hier. {ধরে~for (still going on)} | seit', 'Ich fahre ___ dem Zug. {দিয়ে~by} | mit', 'Der Kurs beginnt ___ neun Uhr. {…টায়~at} | um', 'Wir gehen ___ den Park. {মধ্য দিয়ে~through} | durch', 'mit, bei, von + ___ | Dativ | Akkusativ', 'für, ohne, gegen + ___ | Akkusativ | Dativ']],
+  ],
+  'a1-wo-wohin': [
+    ['জায়গা বদলাচ্ছে (Wohin?) → Akkusativ: den, die, das। in das = ins।', 'It changes place (Wohin?) → Akkusativ: den, die, das. in das = ins.', [
+      'Wir gehen ___ Kino. (in das) | ins', 'Ich hänge das Bild an ___ Wand. (die) | die', 'Leg das Buch auf ___ Tisch! (der) | den', 'Stell die Schuhe unter ___ Bett! (das) | das', 'Ich hänge die Lampe über ___ Tisch. (der) | den', 'Stell den Stuhl neben ___ Tür! (die) | die', 'Fahr das Auto vor ___ Haus! (das) | das', 'Das Kind läuft hinter ___ Haus. {ওদিকে যাচ্ছে~it goes there} (das) | das', 'Stell den Tisch zwischen ___ Stühle! {বহুবচন~plural} | die', 'Ich gehe in ___ Park. (der) | den',
+    ]],
+    ['ওখানেই আছে (Wo?) → Dativ: dem, der, dem, den + n। in dem = im, an dem = am।', 'It is there already (Wo?) → Dativ: dem, der, dem, den + n. in dem = im, an dem = am.', [
+      'Ich bin ___ Kino. (in dem) | im', 'Das Bild hängt an ___ Wand. (die) | der', 'Das Buch liegt auf ___ Tisch. (der) | dem', 'Die Katze schläft unter ___ Bett. (das) | dem', 'Die Lampe hängt über ___ Tisch. (der) | dem', 'Der Stuhl steht neben ___ Tür. (die) | der', 'Das Auto steht vor ___ Haus. (das) | dem', 'Der Garten ist hinter ___ Haus. (das) | dem', 'Der Tisch steht zwischen ___ Stühlen. {বহুবচন~plural} | den', 'Ich warte ___ Bahnhof. (an dem) | am',
+    ]],
+    ['ভাবো: জিনিসটা কি নড়ছে, নাকি ওখানেই আছে?', 'Think: is it moving there, or is it there already?', [
+      'Ich gehe ___. | ins Büro | im Büro | in dem Büro', 'Ich arbeite ___. | im Büro | ins Büro | in das Büro', 'Wohin? + ___ | Akkusativ | Dativ', 'Wo? + ___ | Dativ | Akkusativ',
+    ]],
+    ['অব্যয়ের মানে: in ভেতরে, an গায়ে, auf উপরে, unter নিচে, über উপরে (ফাঁক), neben পাশে, vor সামনে, hinter পেছনে, zwischen মাঝখানে।', 'Meanings: in in, an on (touching the side), auf on top, unter under, über above, neben next to, vor in front of, hinter behind, zwischen between.', [
+      'Die Schuhe sind ___ dem Bett. {নিচে~under} | unter', 'Lina sitzt ___ mir. {পাশে~next to} | neben', 'Der Garten ist ___ dem Haus. {পেছনে~behind} | hinter', 'Das Auto steht ___ dem Haus. {সামনে~in front of} | vor', 'Bonn liegt ___ Köln und Koblenz. {মাঝখানে~between} | zwischen', 'Das Handy liegt ___ dem Tisch. {উপরে, লেগে~on top} | auf',
+    ]],
+  ],
+  'a1-zeit': [
+    ['um = ঘড়ির সময়, am = দিন, তারিখ, দিনের ভাগ, im = মাস আর ঋতু। ব্যতিক্রম: in der Nacht।', 'um = clock time, am = day, date, part of the day, im = month and season. Exception: in der Nacht.', [
+      'Der Kurs beginnt ___ acht Uhr. | um', '___ Montag habe ich frei. | Am', 'Ich habe ___ Mai Geburtstag. | im', '___ Sommer ist es warm. | Im', '___ Abend koche ich. | Am', 'Wir treffen uns ___ halb acht. | um', 'Ich komme ___ 3. Oktober. | am', '___ der Nacht schlafe ich. | In', '___ Winter ist es kalt. | Im', '___ Wochenende schlafe ich lange. | Am',
+    ]],
+    ['von … bis = থেকে … পর্যন্ত। সাল আর nächste Woche-র আগে কিছু লাগে না।', 'von … bis = from … to. No word before a year or nächste Woche.', [
+      'Ich arbeite ___ neun bis fünf. | von', 'Ich arbeite von neun ___ fünf. | bis', 'Ich bin ___ nach Deutschland gekommen. | 2026 | in 2026 | am 2026', 'Ich komme ___. | nächste Woche | in nächste Woche | am nächste Woche',
+    ]],
+    ['ট্রেন আর রেডিও: ঘণ্টা + Uhr + মিনিট।', 'Trains and radio: hour + Uhr + minutes.', [
+      '14:00 = ___ Uhr {ট্রেনে~on trains} | vierzehn', '14:10 = vierzehn Uhr ___ | zehn', '14:15 = vierzehn Uhr ___ | fünfzehn', '14:30 = vierzehn Uhr ___ | dreißig', '14:45 = vierzehn Uhr ___ | fünfundvierzig',
+    ]],
+    ['মুখের কথা: nach = বেজে, vor = বাকি, Viertel = ১৫ মিনিট। halb drei = 2:30, পরের ঘণ্টার অর্ধেক পথ।', 'Everyday: nach = past, vor = to, Viertel = 15 minutes. halb drei = 2:30, half of the way to the next hour.', [
+      '2:00 = ___ Uhr | zwei', '2:10 = ___ {মুখের কথা~everyday} | zehn nach zwei', '2:15 = ___ {মুখের কথা~everyday} | Viertel nach zwei', '2:30 = ___ {মুখের কথা~everyday} | halb drei', '2:45 = ___ {মুখের কথা~everyday} | Viertel vor drei', 'halb acht = | 7:30 | 8:30 | 7:45', 'Viertel vor sechs = | 5:45 | 6:15 | 6:45', '6:30 = ___ {মুখের কথা~everyday} | halb sieben', '9:15 = ___ {মুখের কথা~everyday} | Viertel nach neun', 'zehn vor vier = | 3:50 | 4:10 | 4:50', 'halb eins = | 12:30 | 1:30 | 11:30',
+    ]],
+  ],
+  'a1-zahlen': [
+    ['০ থেকে ১২ মুখস্থ।', 'Learn 0 to 12 by heart.', ['0 = ___ | null', '1 = ___ | eins', '2 = ___ | zwei', '3 = ___ | drei', '4 = ___ | vier', '5 = ___ | fünf', '6 = ___ | sechs', '7 = ___ | sieben', '8 = ___ | acht', '9 = ___ | neun', '10 = ___ | zehn', '11 = ___ | elf', '12 = ___ | zwölf']],
+    ['১৩ থেকে ১৯: সংখ্যা + zehn। ছোট হয়: sechzehn (s নেই), siebzehn (en নেই)।', '13 to 19: number + zehn. Shortened: sechzehn (no s), siebzehn (no en).', ['13 = ___ | dreizehn', '14 = ___ | vierzehn', '15 = ___ | fünfzehn', '16 = ___ | sechzehn', '17 = ___ | siebzehn', '18 = ___ | achtzehn', '19 = ___ | neunzehn']],
+    ['দশক: -zig। আলাদা: zwanzig, dreißig (ß), sechzig, siebzig।', 'Tens: -zig. Special: zwanzig, dreißig (ß), sechzig, siebzig.', ['20 = ___ | zwanzig', '30 = ___ | dreißig', '40 = ___ | vierzig', '50 = ___ | fünfzig', '60 = ___ | sechzig', '70 = ___ | siebzig', '80 = ___ | achtzig', '90 = ___ | neunzig']],
+    ['২১ থেকে ৯৯ পেছন থেকে: একক + und + দশক। ein, eins নয়।', '21 to 99 backwards: ones + und + tens. ein, not eins.', ['21 = ___ | einundzwanzig', '32 = ___ | zweiunddreißig', '43 = ___ | dreiundvierzig', '54 = ___ | vierundfünfzig', '65 = ___ | fünfundsechzig', '76 = ___ | sechsundsiebzig', '87 = ___ | siebenundachtzig', '98 = ___ | achtundneunzig', 'neunundzwanzig = | 29 | 92 | 209', 'fünfunddreißig = | 35 | 53 | 305']],
+    ['বড় সংখ্যা: আগে শতক, তারপর বাকিটা।', 'Big numbers: the hundreds first, then the rest.', ['100 = ___ | hundert // einhundert', '101 = ___ | hunderteins // einhunderteins // hundertundeins', '200 = ___ | zweihundert', '500 = ___ | fünfhundert', '1000 = ___ | tausend // eintausend', 'dreihundertvierzig = | 340 | 314 | 430']],
+  ],
+  'a1-plural': [
+    ['অনেক der-শব্দ: -e, কখনো a → ä, u → ü।', 'Many der words: -e, sometimes a → ä, u → ü.', ['der Tisch → die ___ | Tische', 'der Stuhl → die ___ (u → ü) | Stühle', 'der Tag → zwei ___ | Tage']],
+    ['প্রায় সব die-শব্দ: -n বা -en।', 'Nearly all die words: -n or -en.', ['die Lampe → die ___ | Lampen', 'die Wohnung → zwei ___ | Wohnungen', 'die Tasche → drei ___ | Taschen', 'die Frau → zwei ___ | Frauen', 'die Katze → viele ___ | Katzen']],
+    ['অনেক das-শব্দ: -er, সাথে a → ä, u → ü।', 'Many das words: -er, with a → ä, u → ü.', ['das Kind → die ___ | Kinder', 'das Haus → zwei ___ (au → äu) | Häuser', 'das Buch → drei ___ (u → ü) | Bücher', 'das Bild → viele ___ | Bilder']],
+    ['-a, -o, -i এ শেষ বা বিদেশি শব্দ: -s।', 'Ending in -a, -o, -i or foreign: -s.', ['das Auto → die ___ | Autos', 'das Foto → zwei ___ | Fotos', 'das Handy → drei ___ | Handys', 'die Oma → zwei ___ | Omas']],
+    ['-er, -el, -en এ শেষ: বদলায় না, বড়জোর একটা ¨।', 'Ending in -er, -el, -en: no change, at most a ¨.', ['der Lehrer → die ___ | Lehrer', 'der Schlüssel → zwei ___ | Schlüssel', 'das Zimmer → drei ___ | Zimmer', 'der Apfel → viele ___ (a → ä) | Äpfel']],
+    ['বহুবচনে আর্টিকেল সবসময় die, Dativ-এ den + n (-s হলে n নয়)।', 'The plural article is always die, in the Dativ den + n (no n after -s).', ['___ Kinder spielen. | Die', '___ Autos sind teuer. | Die | Das | Der', 'Ich spiele mit den ___. (Kinder) | Kindern', 'Ich helfe ___ Kindern. | den', 'mit den ___ {গাড়িগুলো~the cars} | Autos | Autosn | Auton']],
+    ['ধরন চিনতে শব্দের শেষটা দেখো।', 'Look at the end of the word to find the type.', ['{শেষে~Ending in} -e (Lampe) → | + n | + s | + er', '{শেষে~Ending in} -o (Foto) → | + s | + en | + er', '{শেষে~Ending in} -er (Lehrer) → | – | + s | + n', 'der Tisch → {অনেকগুলো~more than one}: | die Tische | der Tische | die Tischen']],
+  ],
+  'a1-genus': [
+    ['der: -er (কাজের মানুষ), দিন, মাস, ঋতু, -ig, -ling, -ismus।', 'der: -er (person), days, months, seasons, -ig, -ling, -ismus.', ['___ Lehrer | der | die | das', '___ Montag | der | die | das', '___ Mai | der | die | das', '___ Honig | der | die | das', '___ Sommer | der | die | das', '___ Verkäufer | der | die | das', '___ Frühling | der | die | das', '___ Tourismus | der | die | das']],
+    ['die: -ung, -heit, -keit, -schaft, -ion, -tät, -in (মহিলা), আর বেশিরভাগ -e।', 'die: -ung, -heit, -keit, -schaft, -ion, -tät, -in (woman), and most words in -e.', ['___ Wohnung | die | der | das', '___ Krankheit | die | der | das', '___ Möglichkeit | die | der | das', '___ Freundschaft | die | der | das', '___ Information | die | der | das', '___ Universität | die | der | das', '___ Ärztin | die | der | das', '___ Lampe | die | der | das', '___ Rechnung | die | der | das', '___ Lehrerin | die | der | das']],
+    ['das: -chen, -lein, -ment, -um, আর ক্রিয়া থেকে বানানো শব্দ (das Essen)।', 'das: -chen, -lein, -ment, -um, and nouns made from verbs (das Essen).', ['___ Mädchen | das | der | die', '___ Dokument | das | der | die', '___ Essen | das | der | die', '___ Brötchen | das | der | die', '___ Museum | das | der | die', '___ Büchlein | das | der | die', '___ Schwimmen | das | der | die']],
+    ['জোড়া শব্দে শেষের শব্দটা আর্টিকেল ঠিক করে।', 'In a compound the last word decides.', ['das Haus + die Tür = ___ Haustür | die | der | das', 'das Haus + der Schlüssel = ___ Hausschlüssel | der | die | das', 'die Hand + das Tuch = ___ Handtuch | das | der | die', 'die Arbeit + der Tag = ___ Arbeitstag | der | die | das']],
+    ['-er সবসময় der নয়: das Zimmer, die Butter। আর das Mädchen neutral, কারণ -chen।', '-er is not always der: das Zimmer, die Butter. And das Mädchen is neuter because of -chen.', ['___ Zimmer | das | der | die', '___ Butter | die | der | das', '-ung → | die | der | das', '-chen → | das | die | der', '{দিন আর মাস~Days and months} → | der | die | das']],
+  ],
+};

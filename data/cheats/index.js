@@ -10,7 +10,9 @@
 //   quiz: 5 questions { q, options, answer, explain }
 //   more: grammar topics (ids of data/*/grammar.js) and rules (ids of data/rules.js), both optional
 //   find: RegExp      finds sentences of the A2 story that use the form
+//   The big test of a sheet is in <level>-tests.js.
 import a1 from './a1.js';
+import a1Tests from './a1-tests.js';
 
 export const GROUPS = {
   wer: { bn: 'কে, কাকে, কার', en: 'Who, whom, whose' },
@@ -18,4 +20,5 @@ export const GROUPS = {
   satz: { bn: 'বাক্য গঠন', en: 'Building sentences' },
   wort: { bn: 'সময়, জায়গা, সংখ্যা', en: 'Time, place, numbers' },
 };
+export const TESTS = { ...a1Tests };
 export default [...a1];

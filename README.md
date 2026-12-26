@@ -16,7 +16,7 @@ It works like a game: a path of 60 units, each finished by practising, ending in
 - **"Why?" button**: after a wrong sentence, its parts in colour and the rule behind it
 - **Mistake notebook**: everything that went wrong, to practise again; the rule behind it returns in the daily review
 - **Exam**: Goethe and telc practice exams (B1 in full length), self-check lists for writing and speaking, and how ready you are per skill for both exams
-- **Cheat sheets**: one grammar topic per page, with the Bengali or English meaning under every form (A1 so far)
+- **Cheat sheets**: one grammar topic per page, with the Bengali or English meaning under every form (A1 so far), and a test on every form and rule that is passed with 90 percent
 - **Library**: grammar, reading, listening, writing, useful phrases and verb tables
 - **Natural German voices** for stories, conversations, words and exams
 - Free, works offline (audio is saved as you play it, or all at once in Settings), no account. Progress stays on the phone; voice recordings are never saved or sent.
@@ -30,13 +30,13 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `index.html`, `css/` | The page and its styles |
 | `data/` | **Everything that is taught**, without any program code |
 | `data/path.js` | Order of the 60 units, their grammar and useful phrases |
-| `data/stories/` | Story lessons; the format is explained in `index.js` |
-| `data/scenes/` | Everyday scenes: listening, reading aloud, phone calls, chats; the format is explained in `index.js` |
+| `data/stories/` | Story lessons; the format is explained in `index.js`, the tests are in `a1-tests.js` |
+| `data/scenes/` | Everyday scenes: listening, reading aloud, phone calls, chats; the format is explained in `index.js`, the tests are in `a1-tests.js` |
 | `data/why/`, `data/rules.js` | The "Why?" explanations: sentences cut into parts, and the rules they follow; the format is explained in `index.js` and at the top of `rules.js` |
-| `data/glosses/` | English meanings of the words in stories and everyday scenes, shown on tap (all units); the format is explained in `index.js` |
+| `data/glosses/` | English meanings of the words in stories and everyday scenes, shown on tap (all units); the format is explained in `index.js`, the tests are in `a1-tests.js` |
 | `data/drills.js` | Written grammar practice per grammar topic (A2, B1 and B2); the format is explained in `drill-kinds.js` |
 | `data/b1/exams-full.js` | Full-length B1 practice exams; the format is explained at the top |
-| `data/cheats/` | Cheat sheets; the format is explained in `index.js` |
+| `data/cheats/` | Cheat sheets; the format is explained in `index.js`, the tests are in `a1-tests.js` |
 | `data/checklists.js` | Self-check lists for writing and speaking tasks |
 | `data/dialogs/` | One conversation per unit |
 | `data/words/` | Verb tables and the combined word list |
