@@ -12,7 +12,7 @@ export function split(text) {
   let sentence = 0; let part = 0; let end = 0;
   return [...text.matchAll(WORD)].map((m) => {
     const between = text.slice(end, m.index);
-    if (/[.!?:…]/.test(between)) { sentence++; part++; } else if (/[,;–]/.test(between)) part++;
+    if (/^[.:,]$/.test(between) && /\d$/.test(text.slice(0, end)) && /^\d/.test(m[0])) { /* 12:20 and 6,50 are one number */ } else if (/[.!?:…]/.test(between)) { sentence++; part++; } else if (/[,;–]/.test(between)) part++;
     const first = !end || /[.!?:…„]/.test(between);
     end = m.index + m[0].length;
     return { text: m[0], word: plain(m[0]), at: m.index, end, sentence, part, first };
@@ -65,7 +65,7 @@ const AFTER_PREFIX = new Set(['und', 'oder', 'aber', 'als', 'wie']);
 const verbs = Object.entries(SEPARABLE).map(([base, [en, apart, whole = '']]) => {
   const bare = base.replace('sich ', '');
   return { base, en, reflexive: bare !== base, prefix: PREFIXES.find((p) => bare.startsWith(p)), apart: apart.split(' ').filter(Boolean), whole: whole.split(' ').filter(Boolean) };
-}).sort((a, b) => b.reflexive - a.reflexive);
+}).sort((a, b) => b.reflexive - a.reflexive || !!b.prefix - !!a.prefix);
 const verbsOf = new Map(); // verb form → the verbs it can belong to
 for (const v of verbs) for (const f of new Set([...v.apart, ...v.whole])) verbsOf.set(f, [...(verbsOf.get(f) || []), v]);
 
@@ -97,8 +97,12 @@ const adjective = (w) => {
 const alone = (words, i) => words[i - 1]?.part !== words[i].part && words[i + 1]?.part !== words[i].part;
 const inPart = (words, i, form) => words.some((w) => w.part === words[i].part && form.test(w.word));
 const TOO = new Set(['spät', 'viel', 'viele', 'groß', 'klein', 'kurz', 'lange', 'laut', 'früh', 'teuer', 'schwer', 'scharf']);
-const PLACES = new Set(['Köln', 'Deutschland', 'Bangladesch', 'Kanada']);
+const PLACES = new Set(['Köln', 'Deutschland', 'Bangladesch', 'Kanada', 'Italien', 'Neapel']);
 const ARTICLES = new Set(['der', 'die', 'das', 'den', 'dem']);
+
+const PEOPLE_ONLY = /^(sagt|fragt|ruft|lacht|lächelt|nickt|schreibt|flüstert|antwortet|erklärt|erzählt|denkt|weiß|will|meint|seufzt|glaubt|heißt|winkt)$/i;
+
+const AS_IF = /^(hätten?|wären?|säße|könnten?|wollten?|würden?|müssten?|gäbe|sei)$/; // 'als hätte er'
 
 const RULES = {
   sie: (words, i) => {
@@ -108,37 +112,50 @@ const RULES = {
     if (before.some((w) => /^(ich|du|er|wir|man|sie)$/i.test(w.word))) return 'her, it';
     if (prev && isPlural(prev)) return 'they';
     if (before.some((w) => names.has(w.word))) return 'her, it';
-    if (prev && isVerb(prev)) return 'she';
+    const she = clause.some((w) => PEOPLE_ONLY.test(w.word)) ? 'she' : 'she, it';
+    if (prev && isVerb(prev)) return she;
     // At the start the verb follows, in 'weil sie … haben' it comes last.
-    return isPlural(before.length ? clause.at(-1).word : next || '') ? 'they' : 'she';
+    return isPlural(before.length ? clause.at(-1).word : next || '') ? 'they' : she;
   },
-  ihr: (words, i) => ([words[i - 1], words[i + 1]].some((w) => w && /^(seid|habt|kommt|wollt|könnt|geht|macht)$/i.test(w.word)) ? 'you (all)' : null),
+  ihr: (words, i) => ([words[i - 1], words[i + 1]].some((w) => w && /^(seid|habt|kommt|wollt|könnt|geht|macht|müsst|sollt|dürft|werdet|wart|hattet|wärt|hättet|wisst|könntet|solltet|wolltet|möchtet)$/i.test(w.word)) ? 'you (all)' : null),
   zu: (words, i) => (TOO.has(words[i + 1]?.word) ? 'too' : null),
   nach: (words, i) => {
     const next = words[i + 1]?.word || '';
     if (inPart(words, i, /^riecht$/)) return 'of';
+    if (inPart(words, i, /^klingt$/i)) return 'like';
+    if (inPart(words, i, /^(greift|griff|sucht|gesucht)$/)) return 'for';
+    if (inPart(words, i, /^(fragt|fragen|gefragt|fragte|Frage)$/)) return 'about';
     if (names.has(next) || PLACES.has(next)) return 'to';
     return /^(de[mnr]|eine[mnr]|zwei|drei|vier|fünf|fünfhundert|zehn|zwanzig|dreißig)$/.test(next) ? 'after' : null;
   },
   auf: (words, i) => (inPart(words, i, /^(schau|schaut|schauen|zeigt)$/i) ? 'at' : null),
   wie: (words, i) => (!words[i].first && /^(ein|eine|einen|einem|zu|früher|immer)$/.test(words[i + 1]?.word) ? 'like' : null),
+  gegen: (words, i) => (/^(\d+|mittag|abend|mitternacht|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|halb)$/i.test(words[i + 1]?.word || '') ? 'around' : 'against'),
+  gehört: (words, i) => (inPart(words, i, /^(hat|habe|haben|hab|hast|haste|habt|hatte|hatten|hätte|schon|wurde|nie)$/i) ? null : 'gehören = belongs'),
   denn: (words, i) => (words[i - 1]?.part === words[i].part ? '(friendly tone in questions)' : null),
-  unter: (words, i) => (/^(de[mnr]|die|das|jede[mnr]|(ein|[mds]ein|ihr)e?[mnr]?)$/i.test(words[i + 1]?.word) ? 'under' : null),
+  unter: (words, i) => (/^(de[mnr]|die|das|jede[mnr]|(ein|[mds]ein|ihr)e?[mnr]?)$/i.test(words[i + 1]?.word) ? 'under' : /^(\d+|null)$/.test(words[i + 1]?.word || '') ? null : 'under'),
   damit: (words, i) => (words[i - 1]?.part === words[i].part ? 'with it' : null),
   doch: (words, i) => (alone(words, i) ? 'yes (after a "no")' : words[i].first ? 'but' : null),
   so: (words, i) => (alone(words, i) ? 'right, well' : null),
   gern: (words, i) => (alone(words, i) ? 'with pleasure' : null),
+  ja: (words, i) => (small(words[i].word) && words[i - 1]?.part === words[i].part && words[i + 1]?.part === words[i].part && !/^(na|oh|ach|aber|und|oder|also)$/i.test(words[i - 1].word) ? '(after all)' : null),
+  oder: (words, i) => (i && alone(words, i) ? 'right?' : null),
   morgen: (words, i) => (words[i].first && words[i + 1]?.sentence !== words[i].sentence ? 'good morning' : null),
   sein: (words, i) => (words[i + 1]?.part !== words[i].part ? 'to be' : null),
   als: (words, i) => {
+    if (AS_IF.test(words[i + 1]?.word)) return 'as if';
     if (!i || words[i - 1].part !== words[i].part) return small(words[i + 1].word) || names.has(words[i + 1].word) ? 'when' : null;
     return words.slice(0, i).some((w) => /^(mehr|lieber|besser|\p{Ll}+er)$/u.test(w.word) && w.part === words[i].part && !['immer', 'hier', 'der', 'er', 'wieder'].includes(w.word)) ? 'than' : null;
   },
 };
+// 'die drei', 'die zweite', 'die 231': 'the', also without a noun
+const PARTICIPLE = /^(ge|ver|be|er|ent|zer|aus|auf|ein)\p{L}+[tn]e[nrsm]?$/u;
+const NUMBERS = /^(zwei|drei|vier|fünf|(erste|zweite|dritte|letzte|nächste|sechste|meiste|dreie?)[nrsm]?|\d+)$/;
 function article(words, i) {
   let j = i + 1;
-  while (words[j]?.part === words[i].part && small(words[j].word) && !isVerb(words[j].word) && (adjective(words[j].word) || /^(beiden|ersten?|zweiten?|dritten?|letzten?|nächsten?|ganzen?|vielen|langen?|vier|neun|zwölf|vierzig|anderen?|gleichen?|\d+)$/.test(words[j].word))) j++;
+  while (words[j]?.part === words[i].part && small(words[j].word) && (!isVerb(words[j].word) || PARTICIPLE.test(words[j].word)) && (adjective(words[j].word) || PARTICIPLE.test(words[j].word) || /^(beiden|ersten?|zweiten?|dritten?|letzten?|nächsten?|ganzen?|vielen|langen?|zwei|drei|vier|fünf|neun|zwölf|vierzig|anderen?|gleichen?|einen|meisten|elf|zehn|\p{L}+zwanzig|\d+)$/u.test(words[j].word))) j++;
   const next = words[j];
+  if (NUMBERS.test(words[i + 1]?.word) && words[i + 1].part === words[i].part) return 'the';
   if (next && next.part === words[i].part && !small(next.word) && !['Sie', 'Ihnen'].includes(next.word)) return 'the';
   if (j > i + 1 && adjective(words[i + 1].word) && words[i].word.toLowerCase() !== 'das') return 'the';
   const after = words[i + 1];
