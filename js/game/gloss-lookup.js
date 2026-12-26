@@ -89,7 +89,7 @@ function verbParts(words, i) {
 // ---------- small words whose meaning follows from their neighbours ----------
 const own = (list, w) => (Object.hasOwn(list, w) ? list[w] : null);
 const isVerb = (w) => INFINITIVES.has(w) || w === 'tut' || INFINITIVES.has((own(WORDS, w) || '').split(' = ')[0]);
-const isPlural = (w) => w === 'sind' || (/n$/.test(w) && !/^bin$/.test(w) && isVerb(w));
+const isPlural = (w) => w === 'sind' || (/n$/.test(w) && !/^(bin|kann)$/.test(w) && isVerb(w));
 const adjective = (w) => {
   for (const stem of [w, w.replace(/e[nrsm]?$/, '')]) if (own(ADJECTIVES, stem)) return ADJECTIVES[stem];
   return null;
@@ -97,7 +97,7 @@ const adjective = (w) => {
 const alone = (words, i) => words[i - 1]?.part !== words[i].part && words[i + 1]?.part !== words[i].part;
 const inPart = (words, i, form) => words.some((w) => w.part === words[i].part && form.test(w.word));
 const TOO = new Set(['spät', 'viel', 'viele', 'groß', 'klein', 'kurz', 'lange', 'laut', 'früh', 'teuer', 'schwer', 'scharf']);
-const PLACES = new Set(['Köln', 'Deutschland', 'Bangladesch']);
+const PLACES = new Set(['Köln', 'Deutschland', 'Bangladesch', 'Kanada']);
 const ARTICLES = new Set(['der', 'die', 'das', 'den', 'dem']);
 
 const RULES = {
@@ -118,10 +118,12 @@ const RULES = {
     const next = words[i + 1]?.word || '';
     if (inPart(words, i, /^riecht$/)) return 'of';
     if (names.has(next) || PLACES.has(next)) return 'to';
-    return /^(de[mnr]|eine[mnr]|zwei|drei|vier|fünf|fünfhundert|zehn|dreißig)$/.test(next) ? 'after' : null;
+    return /^(de[mnr]|eine[mnr]|zwei|drei|vier|fünf|fünfhundert|zehn|zwanzig|dreißig)$/.test(next) ? 'after' : null;
   },
   auf: (words, i) => (inPart(words, i, /^(schau|schaut|schauen|zeigt)$/i) ? 'at' : null),
   wie: (words, i) => (!words[i].first && /^(ein|eine|einen|einem|zu|früher|immer)$/.test(words[i + 1]?.word) ? 'like' : null),
+  denn: (words, i) => (words[i - 1]?.part === words[i].part ? '(friendly tone in questions)' : null),
+  unter: (words, i) => (/^(de[mnr]|die|das|jede[mnr]|(ein|[mds]ein|ihr)e?[mnr]?)$/i.test(words[i + 1]?.word) ? 'under' : null),
   damit: (words, i) => (words[i - 1]?.part === words[i].part ? 'with it' : null),
   doch: (words, i) => (alone(words, i) ? 'yes (after a "no")' : words[i].first ? 'but' : null),
   so: (words, i) => (alone(words, i) ? 'right, well' : null),
@@ -135,7 +137,7 @@ const RULES = {
 };
 function article(words, i) {
   let j = i + 1;
-  while (words[j]?.part === words[i].part && small(words[j].word) && !isVerb(words[j].word) && (adjective(words[j].word) || /^(beiden|ersten?|zweiten?|dritten|letzten?|nächsten?|ganzen?|vielen|langen?|vier|neun|zwölf|vierzig|anderen?|gleichen?|\d+)$/.test(words[j].word))) j++;
+  while (words[j]?.part === words[i].part && small(words[j].word) && !isVerb(words[j].word) && (adjective(words[j].word) || /^(beiden|ersten?|zweiten?|dritten?|letzten?|nächsten?|ganzen?|vielen|langen?|vier|neun|zwölf|vierzig|anderen?|gleichen?|\d+)$/.test(words[j].word))) j++;
   const next = words[j];
   if (next && next.part === words[i].part && !small(next.word) && !['Sie', 'Ihnen'].includes(next.word)) return 'the';
   if (j > i + 1 && adjective(words[i + 1].word) && words[i].word.toLowerCase() !== 'das') return 'the';
