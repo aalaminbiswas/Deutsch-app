@@ -435,3 +435,24 @@ table.cheat { width: 100%; border-collapse: collapse; line-height: 1.3; }
 .cheat-wrap + .cheat-wrap { margin-top: 14px; }
 .cheat.dense th, .cheat.dense td { padding: 8px 4px; } .cheat.dense th:first-child { padding-left: 8px; }
 .cheat.dense b { font-size: .88rem; } .cheat.dense thead b, .cheat.dense tbody th b { font-size: .74rem; } .cheat.dense small { font-size: .7rem; }
+
+/* Cheat sheet tests */
+.cheat-passed { border-color: color-mix(in srgb, var(--ok) 55%, var(--line)); }
+.chip.passed { background: var(--ok); color: #fff; white-space: nowrap; }
+.chip.failed { white-space: nowrap; }
+.cheat-sum { margin-bottom: 4px; } .cheat-sum .bar { margin-top: 8px; } .cheat-sum .bar > i { background: var(--ok); }
+.test-card { margin-top: 22px; } .cheat-page .test-card h2 { margin-top: 0; } .test-card .btn { margin-top: 10px; }
+.ctest .bar { margin: 12px 0 16px; }
+.ctest .ask-line { font-size: 1.2rem; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
+.ctest .ask-line .slot { display: inline-block; min-width: 56px; border-bottom: 3px solid var(--accent); }
+.ctest .ask-line .slot.good { color: var(--ok); border-color: var(--ok); min-width: 0; }
+.ctest form { margin-top: 14px; } .ctest .input { font-size: 1.1rem; }
+.ctest .opts { margin-top: 14px; } .ctest .opt[disabled] { opacity: 1; }
+.ctest .btn { margin-top: 14px; }
+.umlauts { display: flex; gap: 8px; margin-top: 10px; }
+.umlauts button { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-elev); color: var(--text); font: inherit; font-weight: 700; }
+.cverdict { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--chip); border-left: 5px solid var(--bad); }
+.cverdict.good { border-color: var(--ok); } .cverdict p { margin: 4px 0 0; }
+.score-big { font-size: 3rem; font-weight: 800; line-height: 1.1; color: var(--bad); } .score-big.good { color: var(--ok); }
+.ctest .result { text-align: center; }
+.ctest .wrong-list .card { margin-bottom: 8px; }

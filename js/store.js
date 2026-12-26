@@ -22,6 +22,7 @@ function fresh() {
     streak: { last: null, count: 0, best: 0, days: {} }, // days: date -> activity count
     daily: { goal: 5, learned: {}, levels: ['b1', 'b2'] }, // word trainer: wordId -> date learned; levels = which levels give new words
     selfcheck: {},   // task id or 'exam/section-part' -> { ticked, of, at }
+    cheats: {},      // cheat sheet id -> { best, last (percent), tries, passedAt, wrong: [question], at }: see js/cheat-test.js
     plan: null,      // today's plan: see js/game/plan.js
     mistakes: {}, // notebook: see js/game/mistakes.js
     game: { level: null, xp: 0, days: {}, steps: {} }, // path: days = date -> XP, steps = "unit/step" -> { stars, at }
@@ -36,6 +37,7 @@ function migrate(s) {
   out.streak = { ...f.streak, ...(s.streak || {}) };
   out.daily = { ...f.daily, ...(s.daily || {}) };
   out.selfcheck = { ...(s.selfcheck || {}) };
+  out.cheats = { ...(s.cheats || {}) };
   out.mistakes = { ...(s.mistakes || {}) };
   out.game = { ...f.game, ...(s.game || {}) };
   out.schema = SCHEMA;
@@ -92,6 +94,10 @@ export const store = {
   },
   saveSelfcheck(id, ticked, of) {
     state.selfcheck[id] = { ticked, of, at: Date.now() };
+    this.touch(); this.save();
+  },
+  saveCheat(id, data) {
+    state.cheats[id] = { ...state.cheats[id], ...data, at: Date.now() };
     this.touch(); this.save();
   },
   saveExam(id, result) {

@@ -22,6 +22,7 @@ import { viewToday } from './screens/today.js';
 import { viewExamHome, clickExamHome } from './screens/exam-home.js';
 import { viewMore } from './screens/more.js';
 import { viewCheats, viewCheat, bindCheat, clickCheats } from './screens/cheats.js';
+import { viewCheatTest, bindCheatTest } from './screens/cheat-test.js';
 import { viewInfoList, viewInfo } from './screens/info.js';
 
 const app = document.getElementById('app');
@@ -56,7 +57,7 @@ function route() {
   else if (a === 'rules') html = b ? viewRule(b) : viewRules();
   else if (a === 'settings') html = viewSettings();
   else if (a === 'more') html = viewMore();
-  else if (a === 'cheats') html = b ? viewCheat(b) : viewCheats();
+  else if (a === 'cheats') html = c === 'test' ? viewCheatTest(b) : b ? viewCheat(b) : viewCheats();
   else html = notFound();
   if (TABS[a || '']) setBackTo(a ? `#/${a}` : '#/');
   return { html, nav, parts };
@@ -78,9 +79,10 @@ function render() {
 }
 
 function afterRender(parts) {
-  const [a, b, , d] = parts;
+  const [a, b, c, d] = parts;
   if (a === 'path') bindPath(app, render);
-  if (a === 'cheats' && b) bindCheat(app, b, render);
+  if (a === 'cheats' && c === 'test') bindCheatTest(app, b);
+  else if (a === 'cheats' && b) bindCheat(app, b, render);
   if (a === 'level' && d) bindItem(app, parts, render);
   if (a === 'exam') bindExam(parts, render);
   if (a === 'search') bindSearch(app);
