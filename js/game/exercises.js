@@ -1,4 +1,6 @@
 // Builds the list of exercises for a step. No DOM here, so it can be tested in Node.
+import { drillLesson } from './grammar.js';
+
 export const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const sample = (a, n) => shuffle(a).slice(0, n);
 
@@ -25,6 +27,7 @@ function distance(a, b) {
   }
   return row[b.length];
 }
+export const closeTypo = (want, got) => want.length > 5 && distance(want, got) === 1;
 // Checks a written sentence against all accepted ones. One slip per word in at most two longer
 // words counts as a typo; a wrong ending on a short word (ein/einen, mich/mir) does not.
 export function compare(text, accepted) {
@@ -35,7 +38,7 @@ export function compare(text, accepted) {
     if (got.join(' ') === want.join(' ')) return { ok: true, match };
     if (got.length !== want.length) continue;
     const off = want.map((w, i) => [w, got[i]]).filter(([w, g]) => w !== g);
-    if (off.length <= 2 && off.every(([w, g]) => w.length > 5 && distance(w, g) === 1)) typo = typo || { ok: true, typo: true, match };
+    if (off.length <= 2 && off.every(([w, g]) => closeTypo(w, g))) typo = typo || { ok: true, typo: true, match };
   }
   return typo || { ok: false };
 }
@@ -160,14 +163,17 @@ export function challenge(unit, { audio = false } = {}) {
   // In a story unit the single words were practised most, so they are asked first.
   const left = shuffle(pool).sort((a, b) => (unit.story ? isPhrase(a.head) - isPhrase(b.head) : 0)); const out = [];
   const take = (n, make) => { for (let i = 0; i < left.length && n > 0;) { const e = make(left[i], pool); if (e) { out.push(e); left.splice(i, 1); n--; } else i++; } };
-  take(3, type);
-  take(2, cloze);
-  take(2, (w) => (w.ex ? build(w.ex, { w }) : null));
+  // Where grammar is written, it counts for a third, so nobody passes without it.
+  const written = shuffle(unit.topics.flatMap((g) => drillLesson(g).filter((e) => e.type !== 'own')));
+  const n = written.length ? { type: 2, cloze: 1, build: 1 } : { type: 3, cloze: 2, build: 2 };
+  take(n.type, type);
+  take(n.cloze, cloze);
+  take(n.build, (w) => (w.ex ? build(w.ex, { w }) : null));
   take(audio ? 1 : 2, wordFor);
   if (audio) take(1, listen);
   const talk = unit.dialog ? talkLesson(unit.dialog).filter((e) => e.type === 'build') : [];
   const rules = unit.topics.flatMap((g) => g.exercises.map(question));
-  out.push(...sample(rules, 2), ...sample(talk, 1));
+  out.push(...sample(rules, written.length ? 1 : 2), ...written.slice(0, 3), ...sample(talk, 1));
   take(12 - out.length, meaningOf);
   return shuffle(out);
 }

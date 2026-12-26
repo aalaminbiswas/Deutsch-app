@@ -3,6 +3,7 @@ import { store } from '../store.js';
 import { t, lang } from '../i18n.js';
 import { addCustom, dueIds, review, nextLabel } from '../srs.js';
 import { WORDS } from '../../data/words/index.js';
+import { isGrammarCard } from '../game/grammar.js';
 import { esc, say, artClass, plainWord, toast } from '../ui.js';
 
 function allWords() {
@@ -13,8 +14,9 @@ function allWords() {
 }
 let fcShow = false;
 export function viewFlashcards() {
-  const due = dueIds(); const words = allWords();
-  const total = Object.keys(store.get().srs.cards).length;
+  // Grammar cards need a written answer; they come up in the review on the path.
+  const due = dueIds().filter((id) => !isGrammarCard(id)); const words = allWords();
+  const total = Object.keys(store.get().srs.cards).filter((id) => !isGrammarCard(id)).length;
   const id = due.find((d) => words[d]);
   let main;
   if (!total) main = `<div class="card empty"><div class="big">🃏</div><p>${lang() === 'bn' ? 'এখনো কোনো কার্ড নেই। শব্দভান্ডার থেকে শব্দ যোগ করো বা নিজের শব্দ লেখো।' : 'No cards yet. Add words from Vocabulary or write your own.'}</p></div>`;
