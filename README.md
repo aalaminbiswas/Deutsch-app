@@ -12,7 +12,7 @@ It works like a game: a path of 60 units, each finished by practising, ending in
 - **Learning path** for A2, B1 and B2: words, everyday conversation, grammar, then a challenge that opens the next unit
 - **Story lessons**: read, choose, write and speak your way through a scene (first in B1 unit 1, more to follow)
 - **Word trainer** with spaced repetition and your own words
-- **"Why?" button**: after a wrong sentence, its parts in colour and the rule behind it (all of B1 so far)
+- **"Why?" button**: after a wrong sentence, its parts in colour and the rule behind it (all of A2 and B1 so far)
 - **Mistake notebook**: everything that went wrong, to practise again; the rule behind it returns in the daily review
 - **Library**: grammar, reading, listening, writing, verb tables and Goethe/telc practice exams (B1 in full length, with self-check lists for writing and speaking)
 - **Natural German voices** for stories, conversations, words and exams

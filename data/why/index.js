@@ -33,6 +33,16 @@ import reisen from './b1/22-reisen.js';
 import medien from './b1/23-medien.js';
 import umwelt from './b1/24-umwelt.js';
 import gesellschaft from './b1/25-gesellschaft.js';
+import a2Familie from './a2/01-familie.js';
+import a2Essen from './a2/02-essen.js';
+import a2Alltag from './a2/03-alltag.js';
+import a2Einkaufen from './a2/04-einkaufen.js';
+import a2Wohnen from './a2/05-wohnen.js';
+import a2Freizeit from './a2/06-freizeit.js';
+import a2Gesundheit from './a2/07-gesundheit.js';
+import a2Reisen from './a2/08-reisen.js';
+import a2Wetter from './a2/09-wetter.js';
+import a2Arbeit from './a2/10-arbeit.js';
 
 export default {
   'b1-v-smalltalk': smalltalk,
@@ -60,4 +70,14 @@ export default {
   'b1-v-medien': medien,
   'b1-v-umwelt': umwelt,
   'b1-v-gesellschaft': gesellschaft,
+  'a2-v-familie': a2Familie,
+  'a2-v-essen': a2Essen,
+  'a2-v-alltag': a2Alltag,
+  'a2-v-einkaufen': a2Einkaufen,
+  'a2-v-wohnen': a2Wohnen,
+  'a2-v-freizeit': a2Freizeit,
+  'a2-v-gesundheit': a2Gesundheit,
+  'a2-v-reisen': a2Reisen,
+  'a2-v-wetter': a2Wetter,
+  'a2-v-arbeit': a2Arbeit,
 };
