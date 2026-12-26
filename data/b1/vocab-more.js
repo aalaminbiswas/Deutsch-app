@@ -257,7 +257,7 @@ export default [
     ['der Zuschauer, -', 'spectator', 'দর্শক', 'Im Stadion waren 40.000 Zuschauer.'],
     ['das Mitglied, -er', 'member', 'সদস্য', 'Ich bin seit zwei Jahren Mitglied.'],
     ['trainieren', 'to train', 'অনুশীলন করা', 'Wir trainieren zweimal pro Woche.'],
-    ['das Spiel, -e / gewinnen / verlieren', 'game / win / lose', 'খেলা / জেতা / হারা', 'Wir haben das Spiel 3:1 gewonnen.'],
+    ['das Spiel, -e', 'game, match', 'খেলা, ম্যাচ', 'Wir haben das Spiel 3:1 gewonnen.'],
     ['die Veranstaltung, -en', 'event', 'অনুষ্ঠান', 'Am Wochenende gibt es viele Veranstaltungen.'],
     ['das Theaterstück, -e', 'play', 'নাটক', 'Das Theaterstück war sehr lustig.'],
     ['die Eintrittskarte, -n', 'admission ticket', 'প্রবেশ টিকিট', 'Ich habe zwei Eintrittskarten fürs Konzert.'],
@@ -269,6 +269,9 @@ export default [
     ['die Führung, -en', 'guided tour', 'গাইডসহ ভ্রমণ', 'Um 14 Uhr gibt es eine Führung durch das Schloss.'],
     ['Lust haben auf / zu', 'to feel like', 'ইচ্ছে করা', 'Hast du Lust auf Kino?'],
     ['das Fitnessstudio, -s', 'gym', 'জিম', 'Ich gehe dreimal pro Woche ins Fitnessstudio.'],
+    ['Das gibt\'s doch nicht!', 'Unbelievable!', 'এটা কীভাবে সম্ভব!', 'Schon wieder Regen? Das gibt\'s doch nicht!'],
+    ['Da geht noch was!', 'It\'s not over yet!', 'এখনো সুযোগ আছে!', 'Nur ein Tor zurück. Da geht noch was!'],
+    ['Nicht schlecht!', 'Not bad!', 'মন্দ না!', 'Du hast das selbst gebaut? Nicht schlecht!'],
   ] },
   { id: 'b1-v-familie', de: 'Familie, Kita & Schule', title: { bn: 'পরিবার, কিন্ডারগার্টেন ও স্কুল', en: 'Family, daycare & school' }, words: [
     ['die Kita, -s', 'daycare', 'শিশু দিবাযত্ন কেন্দ্র', 'Unsere Tochter geht seit Mai in die Kita.'],
@@ -286,6 +289,9 @@ export default [
     ['die Verwandten (Pl.)', 'relatives', 'আত্মীয়স্বজন', 'Am Wochenende besuchen uns Verwandte.'],
     ['die Schwiegereltern (Pl.)', 'parents-in-law', 'শ্বশুর-শাশুড়ি', 'Meine Schwiegereltern wohnen in Dhaka.'],
     ['streiten', 'to argue', 'ঝগড়া করা', 'Die Kinder streiten ständig.'],
+    ['Das kenn ich!', 'I know what that\'s like!', 'এটা আমার জানা!', 'Ich finde nie meine Schlüssel. – Das kenn ich!'],
+    ['Das wird schon.', 'It\'ll be fine.', 'ঠিক হয়ে যাবে।', 'Ich habe Angst vor der Prüfung. – Das wird schon.'],
+    ['Mal sehen.', 'We\'ll see.', 'দেখা যাক।', 'Kommst du mit? – Mal sehen.'],
   ] },
   { id: 'b1-v-reparatur', de: 'Probleme & Reparaturen', title: { bn: 'সমস্যা ও মেরামত', en: 'Problems & repairs' }, words: [
     ['kaputt', 'broken', 'নষ্ট', 'Die Waschmaschine ist schon wieder kaputt.'],
@@ -303,6 +309,9 @@ export default [
     ['der Kundendienst', 'customer service', 'গ্রাহক সেবা', 'Ich habe beim Kundendienst angerufen.'],
     ['die Lösung, -en', 'solution', 'সমাধান', 'Wir müssen schnell eine Lösung finden.'],
     ['dringend', 'urgent', 'জরুরি', 'Es ist dringend, bitte kommen Sie heute noch.'],
+    ['Ach herrje!', 'Oh dear!', 'আহা রে!', 'Ach herrje! Ist die Lampe schon wieder kaputt?'],
+    ['So gegen Mittag.', 'Around noon.', 'এই দুপুরের দিকে।', 'Wann kommen Sie? – So gegen Mittag.'],
+    ['Halten Sie durch!', 'Hang in there!', 'একটু সহ্য করুন!', 'Der Arzt ist gleich da. Halten Sie durch!'],
   ] },
   { id: 'b1-v-meinung', de: 'Meinung & Diskussion', title: { bn: 'মতামত ও আলোচনা', en: 'Opinion & discussion' }, words: [
     ['meinen', 'to mean, think', 'মনে করা', 'Was meinst du dazu?'],
