@@ -58,7 +58,10 @@ export function collectTexts() {
   for (const d of Object.values(DIALOGS)) conversation(d.lines.map(([s, t]) => ({ s, t })));
   for (const { data } of LEVELS) {
     data.listening.forEach((l) => conversation(l.lines));
-    for (const exam of data.exams) for (const section of exam.sections) for (const part of section.parts) if (part.audio) conversation(part.audio);
+    for (const exam of data.exams) for (const section of exam.sections) for (const part of section.parts) {
+      if (part.audio) conversation(part.audio);
+      for (const q of part.questions || []) if (q.audio) conversation(q.audio);
+    }
   }
   // Everything else is read by Lena.
   for (const w of WORDS) {

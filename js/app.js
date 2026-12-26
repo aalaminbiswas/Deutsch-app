@@ -10,6 +10,7 @@ import { catchUpGrammar } from './game/progress.js';
 import { mountPlayer, unmountPlayer } from './game/player.js';
 import { viewLibrary, viewLevel, viewSection, viewItem, bindItem, clickLibrary } from './screens/library.js';
 import { viewExam, bindExam, clickExam, stopTimer, leaveExam } from './screens/exam.js';
+import { discardRecording } from './game/recorder.js';
 import { viewFlashcards, bindFlashcards, clickFlashcards, leaveFlashcards } from './screens/flashcards.js';
 import { viewDaily, viewLearn, viewWord, clickDaily } from './screens/daily.js';
 import { viewVerbs, viewVerb, bindVerbs } from './screens/verbs.js';
@@ -87,7 +88,7 @@ document.getElementById('langBtn').onclick = () => { store.setting('lang', lang(
 document.getElementById('themeBtn').onclick = () => {
   const cur = document.documentElement.dataset.theme; store.setting('theme', cur === 'dark' ? 'light' : 'dark'); applyTheme();
 };
-window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/exam')) leaveExam(); leaveFlashcards(); render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/exam')) leaveExam(); leaveFlashcards(); discardRecording(); render(); window.scrollTo(0, 0); });
 migrateProgress();
 catchUpGrammar();
 listenForTaps();
