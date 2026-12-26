@@ -1,8 +1,10 @@
 // Settings: language, theme, speech, backup and reset.
 import { store } from '../store.js';
 import { t, lang } from '../i18n.js';
-import { ttsAvailable, hasGermanVoice, audioStatus, downloadAudio, AUDIO_MB } from '../tts.js';
+import { ttsAvailable, hasGermanVoice, audioStatus, downloadAudio, AUDIO_MB, SPEEDS } from '../tts.js';
 import { toast, bar } from '../ui.js';
+import { speechExists } from '../speech.js';
+import { speechNote } from '../game/speaking.js';
 import { PLAN_MINUTES } from '../game/plan.js';
 
 export function viewSettings() {
@@ -12,8 +14,9 @@ export function viewSettings() {
     <div class="card"><label class="lbl">${t('plan_minutes')}</label>${seg('planMinutes', PLAN_MINUTES.map((n) => [n, `${n} ${t('minutes')}`]))}
       <label class="lbl">${t('language')}</label>${seg('lang', [['bn', 'বাংলা'], ['en', 'English']])}
       <label class="lbl">${t('theme')}</label>${seg('theme', [['light', t('light')], ['dark', t('dark')], ['auto', t('auto')]])}
-      <label class="lbl">${t('speech_rate')}</label>${seg('rate', [[0.7, '0.7×'], [0.9, '0.9×'], [1, '1×']])}
+      <label class="lbl">${t('speech_rate')}</label>${seg('speed', SPEEDS.map((n) => [n, `${n}×`]))}
       <label class="lbl">${t('open_units')}</label>${seg('openUnits', [[true, t('on')], [false, t('off')]])}<p class="muted small" style="margin:8px 0 0">${t('open_units_note')}</p>
+      ${speechExists() ? `<label class="lbl">${t('speech_set')}</label>${seg('speech', [[true, t('on')], [false, t('off')]])}` : ''}<p class="muted small" style="margin:8px 0 0">${speechNote()}</p>
       ${ttsAvailable() ? `<div class="btn-row"><button class="btn ghost" data-say="Guten Tag! Ich lerne Deutsch.">🔊 Test</button></div>` : ''}${hasGermanVoice() ? '' : `<p class="muted small" style="margin:10px 0 0">${t('no_voice')}</p>`}</div>
     ${AUDIO_MB ? `<div class="section-title"><h2>${t('audio_title')}</h2></div>
     <div class="card"><p class="muted small">${t('audio_note').replace('{mb}', AUDIO_MB)}</p><div data-audio-box></div></div>` : ''}
@@ -56,7 +59,7 @@ export function applyTheme() {
 export function clickSettings(e, render) {
   const set = e.target.closest('[data-set]');
   if (set) {
-    const k = set.dataset.set; const v = ['rate', 'planMinutes'].includes(k) ? +set.dataset.val : k === 'openUnits' ? set.dataset.val === 'true' : set.dataset.val;
+    const k = set.dataset.set; const v = ['speed', 'planMinutes'].includes(k) ? +set.dataset.val : ['openUnits', 'speech'].includes(k) ? set.dataset.val === 'true' : set.dataset.val;
     store.setting(k, v); if (k === 'theme') applyTheme(); render(); return true;
   }
   if (e.target.closest('[data-audio-get]')) { getAudio(); return true; }

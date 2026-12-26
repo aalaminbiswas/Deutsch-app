@@ -56,6 +56,13 @@ import sideErfindung from './side/b1-12-erfindung.js';
 import sideInsel from './side/b1-13-insel.js';
 import sideRoman from './side/b1-14-roman.js';
 import sideWette from './side/b1-15-wette.js';
+import sideKonferenz from './side/b1-16-konferenz.js';
+import sideTante from './side/b1-17-tante.js';
+import sideSocken from './side/b1-18-socken.js';
+import sideLkw from './side/b1-19-lkw.js';
+import sideStreik from './side/b1-20-streik.js';
+import sideFilm from './side/b1-21-film.js';
+import sideHaus from './side/b1-22-haus.js';
 import a2Familie from './a2/01-familie.js';
 import a2Essen from './a2/02-essen.js';
 import a2Alltag from './a2/03-alltag.js';
@@ -138,6 +145,13 @@ export default {
   'b1-s-insel': sideInsel,
   'b1-s-roman': sideRoman,
   'b1-s-wette': sideWette,
+  'b1-s-konferenz': sideKonferenz,
+  'b1-s-tante': sideTante,
+  'b1-s-socken': sideSocken,
+  'b1-s-lkw': sideLkw,
+  'b1-s-streik': sideStreik,
+  'b1-s-film': sideFilm,
+  'b1-s-haus': sideHaus,
   'a2-v-familie': a2Familie,
   'a2-v-essen': a2Essen,
   'a2-v-alltag': a2Alltag,

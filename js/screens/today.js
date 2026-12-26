@@ -16,7 +16,7 @@ function titles(item) {
   if (item.kind === 'mistakes') return [t('mistakes'), t('mistakes_card')];
   if (item.sec) { const x = level(item.lvl).data[item.sec].find((i) => i.id === item.id); return [t('plan_' + item.skill), x.de]; }
   const { unit, step } = itemStep(item);
-  if (item.kind === 'task') return [t('plan_' + item.skill), L(step.scene.title)];
+  if (item.kind === 'task') return [t('plan_' + item.skill), step.scene ? L(step.scene.title) : `${unit.de} · ${stepTitle(unit, step)}`];
   return [`${t('plan_lesson')} · ${unitLabel(unit)}`, stepTitle(unit, step)];
 }
 

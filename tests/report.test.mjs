@@ -14,7 +14,7 @@ const { store } = await import('../js/store.js');
 const bilingual = (x, where) => assert.ok(x.bn && x.en, `${where}: needs Bengali and English`);
 
 test('the report still fits the content of the app', () => {
-  for (const [lid, r] of Object.entries(REPORT)) {
+  for (const [lid, r] of Object.entries(REPORT.levels)) {
     const has = contentOf(lid);
     const hint = `data/report.js (${lid}) is out of date: read its percentages again, then set basis`;
     assert.ok(Math.abs(has.words - r.basis.words) < 100, `${hint}.words to ${has.words}`);
@@ -23,13 +23,21 @@ test('the report still fits the content of the app', () => {
 });
 
 test('the report is complete and its numbers make sense', () => {
-  for (const [lid, r] of Object.entries(REPORT)) {
-    [r.summary, ...r.examNotes, ...r.can, ...r.gaps, ...r.log, ...r.life.flatMap((x) => [x.title, x.hard])].forEach((x) => bilingual(x, lid));
+  for (const [lid, r] of Object.entries(REPORT.levels)) {
+    [r.summary, ...r.examNotes, ...r.can, ...r.gaps, ...r.situations.flatMap((x) => [x.title, x.hard])].forEach((x) => bilingual(x, lid));
     r.can.forEach((c) => assert.ok(unitById(c.unit), c.unit));
-    [r.covered, r.usable, ...r.life, ...r.exam].forEach(({ now, goal }) => [now].flat().forEach((n, i) => assert.ok(n > 0 && n <= [goal].flat()[i] && [goal].flat()[i] <= 100)));
-    assert.ok(r.vocabulary.taught <= r.vocabulary.met && r.vocabulary.met <= r.vocabulary.checked);
+    [r.exam, r.life, r.usable, ...r.situations, ...r.marks].forEach(({ now, goal }) => [now].flat().forEach((n, i) => assert.ok(n > 0 && n <= [goal].flat()[i] && [goal].flat()[i] <= 100)));
+    const average = (k) => Math.round(r.situations.reduce((n, x) => n + x[k], 0) / r.situations.length);
+    assert.deepEqual(r.life, { now: average('now'), goal: average('goal') }, `${lid}.life is the average of its situations`);
+    if (r.vocabulary) assert.ok(r.vocabulary.taught <= r.vocabulary.met && r.vocabulary.met <= r.vocabulary.checked);
     assert.doesNotMatch(viewReport(lid), /undefined|NaN|\{\w\}|>rep_/);
   }
+});
+
+test('the report has a date and says which levels a change belongs to', () => {
+  assert.deepEqual(Object.keys(REPORT.levels), ['a2', 'b1', 'b2']);
+  assert.equal(REPORT.updated, REPORT.log[0].date);
+  REPORT.log.forEach((x) => { bilingual(x, x.date); assert.ok(x.levels.length && x.levels.every((l) => REPORT.levels[l]), x.en); });
 });
 
 test('the report shows what the learner has finished', () => {

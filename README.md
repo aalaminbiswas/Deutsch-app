@@ -18,9 +18,11 @@ It works like a game: a path of 60 units (plus short side stories that teach mor
 - **Exam**: Goethe and telc practice exams (B1 in full length), self-check lists for writing and speaking, and how ready you are per skill for both exams
 - **Big test for every library topic**: grammar, words (listening, gaps, choice, writing), texts and phrases, passed with 90 percent; writing and speaking with a self-check list. The level page shows the total
 - **Cheat sheets**: one grammar topic per page, with the Bengali or English meaning under every form (A1 so far), and a test on every form and rule that is passed with 90 percent
+- **Listening** in every unit: conversations in noisy places (mixed on the phone), spoken short forms and dictation, with adjustable speed
+- **Speaking** in every unit: repeat lines, take part in a conversation, talk freely, and see which words the phone understood
 - **Library**: grammar, reading, listening, writing, useful phrases and verb tables
 - **Natural German voices** for stories, conversations, words and exams
-- Free, works offline (audio is saved as you play it, or all at once in Settings), no account. Progress stays on the phone; voice recordings are never saved or sent.
+- Free, works offline (audio is saved as you play it, or all at once in Settings), no account. Progress stays on the phone; voice recordings are never saved or sent. Only checking your speech uses the phone's own online service (Google or Apple); it can be switched off in Settings.
 
 ## How it is organised
 
@@ -31,7 +33,7 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `index.html`, `css/` | The page and its styles |
 | `data/` | **Everything that is taught**, without any program code |
 | `data/path.js` | Order of the 60 units and the side stories, their grammar and useful phrases |
-| `data/report.js` | Progress report (Mehr): what a learner can do after B1. **Update it whenever new content changes the picture**; `tests/report.test.mjs` fails when it is out of date |
+| `data/report.js`, `data/report/` | Progress report (Mehr): what a learner can do after A2, B1 and B2, in everyday life and in the exam. **Update it, with its date, in every change that adds content or a feature**; `tests/report.test.mjs` fails when it is out of date |
 | `data/guide.js` | "How to use this app": the slides of the tour and what each section is for |
 | `data/stories/` | Story lessons; the format is explained in `index.js`, the tests are in `a1-tests.js` |
 | `data/stories/side/` | Side stories (units `b1-s-…`): 32 new words each, which also become a vocabulary theme; the format is explained in `build.js` |
@@ -53,6 +55,8 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `js/screens/` | One file per other screen: today, exam, library, cheat sheets, word trainer, verbs, search, settings |
 | `audio/`, `data/audio-index.js` | Recorded voices, one MP3 per text, and the generated list of them |
 | `js/tts.js` | Plays the recording of a text, or the phone's own voice if there is none |
+| `js/soundscape.js`, `data/listening-places.js` | Background noise for the listening steps, and which unit takes place where |
+| `js/speech.js`, `js/spoken.js` | Speech recognition of the phone, and the kind comparison of what it understood |
 | `js/store.js`, `js/migrate.js` | Saved progress, and moving old progress to a new version |
 | `sw.js` | Offline use and updates. Generated, do not edit the file list by hand |
 | `scripts/`, `tests/` | Content check, `sw.js` generator and tests |

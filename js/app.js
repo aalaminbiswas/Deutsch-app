@@ -1,7 +1,7 @@
 // Entry point: picks the screen for the address, draws it and passes clicks on.
 import { store } from './store.js';
 import { t, lang } from './i18n.js';
-import { speak, stop } from './tts.js';
+import { speak, stop, speed, nextSpeed } from './tts.js';
 import { migrateProgress } from './migrate.js';
 import { toast, notFound, setBackTo } from './ui.js';
 import { listenForTaps } from './game/gloss.js';
@@ -12,6 +12,7 @@ import { mountPlayer, unmountPlayer } from './game/player.js';
 import { viewLibrary, viewLevel, viewSection, viewItem, bindItem, clickLibrary } from './screens/library.js';
 import { viewExam, bindExam, clickExam, stopTimer, leaveExam } from './screens/exam.js';
 import { discardRecording } from './game/recorder.js';
+import { stopListening } from './speech.js';
 import { viewFlashcards, bindFlashcards, clickFlashcards, leaveFlashcards } from './screens/flashcards.js';
 import { viewDaily, viewLearn, viewWord, clickDaily } from './screens/daily.js';
 import { viewVerbs, viewVerb, bindVerbs } from './screens/verbs.js';
@@ -59,7 +60,7 @@ function route() {
   else if (a === 'rules') html = b ? viewRule(b) : viewRules();
   else if (a === 'settings') html = viewSettings();
   else if (a === 'more') html = viewMore();
-  else if (a === 'report') html = viewReport();
+  else if (a === 'report') html = viewReport(b);
   else if (a === 'howto') html = viewHowto(b);
   else if (a === 'cheats') html = c === 'test' ? viewTest(b) : b ? viewCheat(b) : viewCheats();
   else html = notFound();
@@ -101,6 +102,7 @@ function afterRender(parts) {
 // ---------- events ----------
 const CLICKS = [clickLibrary, clickFlashcards, clickDaily, clickSettings, clickExam, clickExamHome, clickMistakes, clickCheats, clickHowto];
 document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-speed]')) { nextSpeed(); document.querySelectorAll('[data-speed]').forEach((b) => { b.textContent = `${speed()}×`; }); return; }
   const sayBtn = e.target.closest('[data-say]');
   if (sayBtn) { sayBtn.classList.add('playing'); speak(sayBtn.dataset.say, { onend: () => sayBtn.classList.remove('playing') }); return; }
   CLICKS.some((click) => click(e, render));
@@ -111,7 +113,7 @@ document.getElementById('langBtn').onclick = () => { store.setting('lang', lang(
 document.getElementById('themeBtn').onclick = () => {
   const cur = document.documentElement.dataset.theme; store.setting('theme', cur === 'dark' ? 'light' : 'dark'); applyTheme();
 };
-window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/exam')) leaveExam(); leaveFlashcards(); discardRecording(); render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/exam')) leaveExam(); leaveFlashcards(); discardRecording(); stopListening(); render(); window.scrollTo(0, 0); });
 migrateProgress();
 catchUpGrammar();
 listenForTaps();

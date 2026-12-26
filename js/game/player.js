@@ -5,7 +5,7 @@ import { t, L, lang } from '../i18n.js';
 import { stop, hasGermanVoice } from '../tts.js';
 import { dueIds, review } from '../srs.js';
 import { WORDS, wordById } from '../../data/words/index.js';
-import { esc, md, say, artClass, table, backTo } from '../ui.js';
+import { esc, md, say, artClass, table, backTo, speedBtn } from '../ui.js';
 import { unitById } from './units.js';
 import * as X from './exercises.js';
 import { playScene, leaveScene, taskCount } from './story.js';
@@ -15,6 +15,9 @@ import { checkOrder, whyOf } from './why-data.js';
 import { whyButton } from './why.js';
 import { wrongSentence, wrongDrill, wrongWord, wentRight, openMistakes, exerciseFor, ruleExercise } from './mistakes.js';
 import { sceneLesson, bindSceneScreen, SCENE_SCREENS, SCENE_PASSIVE } from './scenes.js';
+import { listeningLesson, bindListenScreen, LISTEN_SCREENS, LISTEN_PASSIVE } from './listening.js';
+import { speakingLesson, bindSpeakScreen, SPEAK_SCREENS, SPEAK_PASSIVE } from './speaking.js';
+import { stopListening } from '../speech.js';
 import { planDone } from './plan.js';
 import { PASS, stepState, starsFor, finishStep, finishReview, gameLevel } from './progress.js';
 
@@ -66,6 +69,8 @@ function exercisesFor(unit, step) {
   if (step.kind === 'words') return X.wordLesson(step.words, unit.words, { warm: step.warm, due: dueExercises(3, unit.words.map((w) => w.card)), audio });
   if (step.kind === 'story') return [{ type: 'story', scene: { ...step.scene, warm: step.warm.map((w) => ({ recall: w.head, warm: true })) } }, ...X.sceneTest(step.words, unit.words, { due: dueExercises(2, unit.words.map((w) => w.card)), audio })];
   if (step.scene) return sceneLesson(step.scene, step.words, unit.words);
+  if (step.kind === 'hear') return listeningLesson(unit);
+  if (step.kind === 'say') return speakingLesson(unit);
   if (step.kind === 'grammar') return X.grammarLesson(step.topic);
   if (step.kind === 'drill') return drillLesson(step.topic);
   if (step.kind === 'talk') return X.talkLesson(step.dialog);
@@ -84,7 +89,7 @@ const ruleHelp = (topic) => (topic && run.step?.kind !== 'boss' ? `<details clas
 const bold = (o) => md(L(o)).replace(/^<p>|<\/p>$/g, '');
 
 const SCREENS = {
-  ...SCENE_SCREENS,
+  ...SCENE_SCREENS, ...LISTEN_SCREENS, ...SPEAK_SCREENS,
   intro: { title: 'ex_new', html: ({ w }) => `<div class="card word-hero intro-card"><div class="intro-top">${`<div class="big-word ${artClass(w.de)}">${esc(w.de)}</div>`}${say(w.head)}</div><div class="meaning">${esc(tr(w))}</div>
     ${w.ex ? `<div class="ex-line">${say(w.ex[0])}<div><div class="de">${esc(w.ex[0])}</div><div class="tr">${esc(tr({ bn: w.ex[1], en: w.ex[2] }))}</div></div></div>` : ''}</div>` },
   rule: { title: 'ex_rule', html: ({ topic }) => `<h2>${esc(topic.de)}</h2><div class="card explain">${md(L(topic.explain))}</div>${table(topic.table)}${topic.tip ? `<div class="tip" style="margin-top:12px">💡 ${esc(L(topic.tip))}</div>` : ''}` },
@@ -109,7 +114,7 @@ const SCREENS = {
   own: { title: 'ex_own', html: ({ drill: d, topic }) => `<p class="drill-task" data-task>${bold(d.task)}</p><textarea class="input" rows="3" lang="de" autocapitalize="sentences" spellcheck="false" data-own></textarea><div data-model></div>${ruleHelp(topic)}` },
   question: { title: 'ex_question', html: (e) => `<h2 class="q-text">${esc(e.q)}</h2>${optionList(e.options)}`, answer: (e) => `${e.options[e.answer]}${e.explain ? ` – ${L(e.explain)}` : ''}` },
 };
-const passive = (type) => ['intro', 'rule', 'dialog', 'story', 'guess', 'make', 'own', ...SCENE_PASSIVE].includes(type);
+const passive = (type) => ['intro', 'rule', 'dialog', 'story', 'guess', 'make', 'own', ...SCENE_PASSIVE, ...LISTEN_PASSIVE, ...SPEAK_PASSIVE].includes(type);
 const scored = (e) => (e.type === 'story' ? taskCount(e.scene) : passive(e.type) ? 0 : 1);
 
 // ---------- frame ----------
@@ -125,7 +130,7 @@ export function mountPlayer(root, unitId, stepKey) {
   if (!step || stepState(unit, step) === 'locked') { location.hash = backTo(); return; }
   start(root, { queue: exercisesFor(unit, step), unit, step });
 }
-export function unmountPlayer() { leaveScene(); useGlosses(null); run = null; }
+export function unmountPlayer() { leaveScene(); stopListening(); useGlosses(null); run = null; }
 
 function start(root, setup) {
   useGlosses(setup.unit?.id);
@@ -135,7 +140,7 @@ function start(root, setup) {
     return;
   }
   root.innerHTML = `<div class="player lv-${run.unit?.lvl || gameLevel()}">
-    <div class="player-top"><button class="icon-btn" data-quit aria-label="${t('leave')}">✕</button><div class="bar"><i></i></div></div>
+    <div class="player-top"><button class="icon-btn" data-quit aria-label="${t('leave')}">✕</button><div class="bar"><i></i></div>${speedBtn()}</div>
     <div class="stage" data-stage></div>
     <div class="player-foot" data-foot></div>
     <div class="sheet" data-leave hidden><div class="sheet-body"><p>${t('leave_q')}</p><button class="btn game block" data-stay>${t('stay')}</button><a class="btn ghost block" style="margin-top:10px" href="${backTo()}">${t('leave')}</a></div></div></div>`;
@@ -169,6 +174,8 @@ function show() {
   window.scrollTo(0, 0);
   if (e.type === 'dialog') playDialog(e.dialog);
   else if (SCENE_SCREENS[e.type]) bindSceneScreen(e, { stage: $('[data-stage]'), foot, next, answered });
+  else if (LISTEN_SCREENS[e.type]) bindListenScreen(e, { stage: $('[data-stage]'), foot, next, answered });
+  else if (SPEAK_SCREENS[e.type]) bindSpeakScreen(e, { stage: $('[data-stage]'), foot, next, onScore: (ok) => { run.asked++; if (ok) run.firstTry++; else run.wrong++; } });
   else if (BIND[e.type]) BIND[e.type](e);
   else if (passive(e.type)) foot(t('go_on'), next);
   else bindOptions(e);
@@ -206,7 +213,8 @@ function answered(e, ok, { note = '', heading = '', answer: given = '', typed = 
   if (!e.again) { if (ok) run.firstTry++; else run.wrong++; }
   remember(e, ok, typed);
   if (e.review && !(e.again && ok)) review(e.review, ok ? 2 : 0);
-  if (!ok && run.step?.kind !== 'boss') run.queue.push({ ...e, again: true });
+  // What was heard wrong twice is left for another day; everything else returns until it is right.
+  if (!ok && run.step?.kind !== 'boss' && !(e.again && LISTEN_SCREENS[e.type])) run.queue.push({ ...e, again: true });
   const answer = given || SCREENS[e.type].answer?.(e) || '';
   const spoken = e.type === 'build' ? e.de : e.drill ? e.drill.de : e.gap ? e.w.ex[0] : e.w?.head;
   const why = e.drill ? `<div class="verdict-why">${bold(e.drill.meaning)}<br>💡 ${bold(e.drill.why)}</div>` : '';
@@ -363,7 +371,7 @@ function finish() {
   $('[data-stage]').innerHTML = `<div class="finish fade-in">
     ${won ? `<div class="finish-stars">${step ? [1, 2, 3].map((i) => `<i class="${i <= stars ? 'on' : ''}">★</i>`).join('') : '✓'}</div>` : '<div class="finish-mark">↻</div>'}
     <h1>${boss ? t(won ? 'boss_won' : 'boss_lost') : t('lesson_done')}</h1>
-    <div class="finish-stats"><div><b>${Math.round(share * 100)}%</b><span>${t('first_try')}</span></div><div><b>+${xp}</b><span>XP</span></div><div><b>${store.streakNow()}</b><span>${t('streak')}</span></div></div>
+    <div class="finish-stats">${step?.kind === 'say' ? (asked ? `<div><b>${firstTry}/${asked}</b><span>${t('say_clear')}</span></div>` : '') : `<div><b>${Math.round(share * 100)}%</b><span>${t('first_try')}</span></div>`}<div><b>+${xp}</b><span>XP</span></div><div><b>${store.streakNow()}</b><span>${t('streak')}</span></div></div>
     ${won && step?.words ? `<div class="finish-words"><b>${t('back_tomorrow')}</b><div>${step.words.map((w) => `<span>${esc(w.head)}</span>`).join('')}</div></div>` : ''}</div>`;
   if (won) foot(t('go_on'), () => { location.hash = backTo(); });
   else {

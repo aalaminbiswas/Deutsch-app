@@ -30,4 +30,6 @@ export default {
   // side stories
   dicht: 'thick', gemein: 'mean', reich: 'rich',
   leer: 'empty',
+  prächtig: 'wonderful', lokal: 'local',
+  staubig: 'dusty', erfahren: 'experienced',
 };

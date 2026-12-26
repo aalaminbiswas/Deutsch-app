@@ -1,5 +1,6 @@
 // Speaks German: plays the recording of a text (audio/) and falls back to the browser's own voice.
 import { store } from './store.js';
+import { mix, canMix } from './soundscape.js';
 import { audioKey } from './audio-key.js';
 import CLIPS, { MB } from '../data/audio-index.js';
 
@@ -60,6 +61,13 @@ export async function downloadAudio(onProgress) {
   await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
 }
 
+// ---------- speed ----------
+export const SPEEDS = [0.75, 1, 1.25];
+const NORMAL = 0.9; // the phone's own voice is calmer than usual, like the recordings
+export const speed = () => (SPEEDS.includes(store.get().settings.speed) ? store.get().settings.speed : 1);
+export function setSpeed(n) { store.setting('speed', n); if (player) player.playbackRate = n; }
+export const nextSpeed = () => setSpeed(SPEEDS[(SPEEDS.indexOf(speed()) + 1) % SPEEDS.length]);
+
 // ---------- playback ----------
 // One audio element for everything: iPhones only let an element play later on
 // if it was started once directly by a tap, which the silent clip does.
@@ -73,7 +81,7 @@ function playClip(blob, run) {
     const done = (fn) => (v) => { URL.revokeObjectURL(src); fn(v); };
     player.onended = done(resolve); player.onerror = done(reject); run.cancel = done(resolve);
     player.src = src;
-    player.playbackRate = run.rate / 0.9; // 0.9 is the normal setting: the recordings are calm already
+    player.playbackRate = speed();
     player.play().catch(done(reject));
   });
 }
@@ -91,11 +99,21 @@ function speakLine(text, idx, run) {
 }
 
 // speak(text) or speak([{t, s}]) for dialogues. Must be called from a tap.
-// rate replaces the speed from the settings, for example for listening practice at everyday speed.
-export async function speak(input, { rate, onend } = {}) {
+// place: { name, level, crowd } puts the conversation into a noisy place (js/soundscape.js); crowd: texts for the people there.
+let mixed = null; // { key, blob } of the last one: it sounds the same when it is played again
+async function inPlace(texts, blobs, { name, level, crowd = [] }) {
+  const key = [name, ...texts].join('|');
+  if (mixed?.key === key) return mixed.blob;
+  if (!canMix() || !blobs.every(Boolean)) return null;
+  const others = (await Promise.all(crowd.map((x) => { const clip = clipOf(x); return clip ? fetchClip(clip).catch(() => null) : null; }))).filter(Boolean);
+  const blob = await mix(blobs, { place: name, level, others }).catch(() => null);
+  if (blob) mixed = { key, blob };
+  return blob;
+}
+export async function speak(input, { place, onend } = {}) {
   stop();
   const lines = Array.isArray(input) ? input : [{ t: input }];
-  const run = { onend, rate: rate || store.get().settings.rate || 0.9 };
+  const run = { onend, get rate() { return speed() * NORMAL; } };
   current = run;
   const speakers = [...new Set(lines.map((l) => l.s || ''))];
   if (clips.size) {
@@ -105,6 +123,14 @@ export async function speak(input, { rate, onend } = {}) {
     player.play().catch(() => {});
   }
   const blobs = lines.map((l) => { const name = clipOf(l.t); return name ? fetchClip(name).catch(() => null) : null; });
+  const whole = place && await inPlace(lines.map((l) => l.t), await Promise.all(blobs), place);
+  if (current !== run) return;
+  if (whole) {
+    await playClip(whole, run).catch(() => {});
+    if (current !== run) return;
+    current = null; onend?.();
+    return;
+  }
   for (let i = 0; i < lines.length; i++) {
     const blob = blobs[i] && await blobs[i];
     if (current !== run) return;
