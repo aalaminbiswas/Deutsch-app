@@ -50,7 +50,7 @@ test('the sentence decides the meaning', () => {
 });
 
 // Guessed from the whole scene; the word itself is not in the sentence shown.
-const NOT_IN_SENTENCE = ['die Ratenzahlung'];
+const NOT_IN_SENTENCE = ['die Ratenzahlung', 'die Wartenummer'];
 test('a word that is being asked for stays locked', () => {
   for (const id of Object.keys(UNITS)) {
     useGlosses(id);

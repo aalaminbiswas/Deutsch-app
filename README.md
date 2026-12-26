@@ -27,7 +27,7 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `data/path.js` | Order of the 60 units, their grammar and useful phrases |
 | `data/stories/` | Story lessons; the format is explained in `index.js` |
 | `data/scenes/` | Everyday scenes: listening, reading aloud, phone calls, chats; the format is explained in `index.js` |
-| `data/glosses/` | English meanings of the words in stories and everyday scenes, shown on tap (B1 units 1 to 25); the format is explained in `index.js` |
+| `data/glosses/` | English meanings of the words in stories and everyday scenes, shown on tap (all of A2 and B1); the format is explained in `index.js` |
 | `data/drills.js` | Written grammar practice per grammar topic (A2, B1 and B2); the format is explained in `drill-kinds.js` |
 | `data/b1/exams-full.js` | Full-length B1 practice exams; the format is explained at the top |
 | `data/checklists.js` | Self-check lists for writing and speaking tasks |

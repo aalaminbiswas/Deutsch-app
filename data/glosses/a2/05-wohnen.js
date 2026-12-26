@@ -1,0 +1,16 @@
+export default {
+  'also los': 'come on then',
+  'ist sie doch': 'yes, it is!',
+  'hoch oben': 'high up',
+  'rafi ist [dabei]': 'one of them',
+  '[sie] können beim baden': 'you (polite)',
+  '[mit] der post': 'by',
+  '[sie] sind diese woche': 'you (polite)',
+  'warte mal': 'wait a moment',
+  'herein mit euch': 'in you come!',
+  '[steht] es in der anzeige': 'is written',
+  '[um] nachzudenken': 'in order to',
+  '[noch] eine': 'another',
+  'und zwar': 'namely, that is',
+  '[an] die wand': 'on',
+};
