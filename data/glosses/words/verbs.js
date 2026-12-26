@@ -1,6 +1,6 @@
 // 'basic form': 'meaning: word forms; meaning: word forms'
 export default {
-  abheben: 'to withdraw (money): abheben', abholen: 'to pick up: abholen; picked up: abgeholt', ablassen: 'to let off: ablassen', anbieten: 'to offer: anbieten; offered: angeboten', anfangen: 'to begin: anfangen; started: angefangen', angucken: 'to look at: angucken',
+  abheben: 'to withdraw (money): abheben', abholen: 'to pick up: abholen; picked up: abgeholt', ablassen: 'to let off: ablassen', anbieten: 'to offer: anbieten; offered: angeboten; offers: anbietet', anfangen: 'to begin: anfangen; started: angefangen', angucken: 'to look at: angucken',
   ankommen: 'arrived: angekommen; arrived: ankam; to arrive: ankommen', ankündigen: 'announced: angekündigt', anmelden: 'to register: anmelden; registered: angemeldet', anstellen: 'done (something silly): angestellt',
   atmen: 'breathes: atmet; to breathe: atmen; breathed: atmete', arbeiten: 'works: arbeitet; worked: arbeitete; work: arbeitest', aufessen: 'eaten up: aufgegessen', auflegen: 'hung up: aufgelegt', aufpassen: 'to look after: aufpassen; looks after: aufpasst', aufstehen: 'to get up: aufstehen; got up: aufgestanden; got up: aufstand; get up: aufstehst',
   ausfallen: 'cancelled: ausgefallen', ausgehen: 'ended: ausgegangen', aussuchen: 'chosen: ausgesucht; to choose: aussuchen', aussteigen: 'to get off: aussteigen; got out: ausgestiegen',
@@ -96,12 +96,12 @@ export default {
   schwappen: 'spills over: schwappt', schwimmen: 'to swim: schwimmen', schwärmen: 'raves: schwärmt', scrollen: 'scrolls: scrollt', segeln: 'sails, floats: segelt', servieren: 'serves: serviert', siezen: 'say "Sie" (to): sieze', sortieren: 'sorts: sortiert', spaßen: 'to joke: spaßen',
   sperren: 'to block: sperren', stammeln: 'stammers: stammelt', starren: 'to stare: starren; stares: starrt', staubsaugen: 'vacuums: staubsaugt', stempeln: 'stamps: stempelt', sterben: 'dies: stirbt', stottern: 'stutters: stottert', streamen: 'to stream: streamen',
   streiken: 'to go on strike: streiken', streuen: 'sprinkles: streut', stärken: 'to strengthen: stärken', stören: 'to disturb: stören; disturbs: stört', telefonieren: 'to phone: telefonieren', ticken: 'ticks: tickt', toben: 'rages: tobt', umbauen: 'to rebuild: umbauen',
-  umbringen: 'to kill: umbringen', umfallen: 'falls over: umfällt', umgehen: 'to deal (with): umgehen', umkippen: 'tipped over: umgekippt; to tip over: umkippen', umschauen: 'looks around: umschaut', unterbrechen: 'to interrupt: unterbrechen; interrupt: unterbrich; interrupts: unterbricht',
+  umbringen: 'to kill: umbringen', umfallen: 'falls over: umfällt', umgehen: 'to deal (with): umgehen', umkippen: 'tipped over: umgekippt; to tip over: umkippen', umschauen: 'looks around: umschaut', unterbrechen: 'to interrupt: unterbrechen; interrupt: unterbrich; interrupts: unterbricht; interrupted: unterbrochen',
   unterhalten: 'to talk: unterhalten', untersagen: 'prohibited: untersagt', unterschätzen: 'underestimated: unterschätzt', untersuchen: 'to examine: untersuchen; examines, examined: untersucht', verbessern: 'to improve: verbessern', verbrennen: 'burnt: verbrannt; burns: verbrennt', verdeutlichen: 'to illustrate: verdeutlichen',
   vereinbaren: 'to arrange: vereinbaren', vererben: 'to inherit, leave: vererben', vergeben: 'forgives: vergibt', vergleichen: 'to compare: vergleichen', verhandeln: 'to negotiate: verhandeln', vermeiden: 'to avoid: vermeiden', vermieten: 'to rent out: vermieten; rents out: vermietet',
   verplappern: 'let it slip: verplappert', verreisen: 'go away: verreise', verschweigen: 'keeps quiet about: verschweigt; kept quiet about: verschwiegen', versorgen: 'looked after, supplied: versorgt', vertragen: 'tolerate: vertrage', vertrocknen: 'dried up: vertrocknet',
-  verunglücken: 'gone wrong: verunglückt', verwechseln: 'mix up: verwechsle', verwirklichen: 'to make come true: verwirklichen; made come true: verwirklicht', verzichten: 'to do without: verzichten', verziehen: 'grimaces: verzieht', verzögern: 'delays: verzögert',
-  verändern: 'to change: verändern; changes, changed: verändert', veröffentlichen: 'published: veröffentlicht', vibrieren: 'vibrates: vibriert', vorbeugen: 'to prevent: vorbeugen', vorkommen: 'to occur: vorkommen', vorlesen: 'to read aloud: vorlesen',
+  verunglücken: 'gone wrong: verunglückt', verwechseln: 'mix up: verwechsle verwechseln', verwirklichen: 'to make come true: verwirklichen; made come true: verwirklicht', verzichten: 'to do without: verzichten', verziehen: 'grimaces: verzieht', verzögern: 'delays: verzögert',
+  verändern: 'to change: verändern; changes, changed: verändert', veröffentlichen: 'published: veröffentlicht', vibrieren: 'vibrates: vibriert', vorbeugen: 'to prevent: vorbeugen', vorkommen: 'to occur: vorkommen', vorlesen: 'to read aloud: vorlesen; read aloud: vorgelesen',
   wegwerfen: 'thrown away: weggeworfen; to throw away: wegwerfen', wegnehmen: 'to take away: wegnehmen', wegschmeißen: 'to throw away: wegschmeißen', wehren: 'to defend: wehren', weiterentwickeln: 'to develop further: weiterentwickeln', weiterfahren: 'to travel on: weiterfahren',
   weitergehen: 'goes on: weitergeht', weiterlesen: 'to read on: weiterlesen', wenden: 'to turn: wenden; turns: wendet', wickeln: 'wraps: wickelt', wiedererkennen: 'recognises: wiedererkennt', wiederfinden: 'to find again: wiederfinden', wiederkommen: 'comes back: wiederkommt',
   wiegen: 'weighs: wiegt', wischen: 'wipes: wischt', wühlen: 'to rummage: wühlen', zerknüllen: 'crumpled: zerknüllt', zucken: 'twitches, shrugs: zuckt', zugeben: 'to admit: zugeben; admitted: zugegeben', zuklappen: 'closed (lid): zugeklappt', zugreifen: 'to help oneself: zugreifen',
@@ -111,4 +111,6 @@ export default {
   // side stories
   stolpern: 'trips: stolpert', schwitzen: 'sweats: schwitzt', ausrutschen: 'slipped: ausgerutscht', zuschauen: 'to watch: zuschauen',
   vermuten: 'suspect, assume: vermute', läuten: 'rings: läutet', hinlaufen: 'walked there: hingelaufen',
+  begegnen: 'met (by chance): begegnet', bauen: 'to build: bauen; builds: baut', basteln: 'made things by hand: gebastelt',
+  jobben: 'had odd jobs: gejobbt', schätzen: 'value: schätze',
 };

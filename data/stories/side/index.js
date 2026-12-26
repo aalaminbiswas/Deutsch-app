@@ -7,8 +7,11 @@ import kochduell from './b1-03-kochduell.js';
 import krimidinner from './b1-04-krimidinner.js';
 import patient from './b1-05-patient.js';
 import panne from './b1-06-panne.js';
+import hochzeit from './b1-07-hochzeit.js';
+import schrank from './b1-08-schrank.js';
+import praktikant from './b1-09-praktikant.js';
 
-const B1 = [dieb, flohmarkt, kochduell, krimidinner, patient, panne].map(sideStory);
+const B1 = [dieb, flohmarkt, kochduell, krimidinner, patient, panne, hochzeit, schrank, praktikant].map(sideStory);
 
 export const B1_THEMES = B1.map((s) => s.theme);
 export const SIDE_EXAMPLES = Object.assign({}, ...B1.map((s) => s.examples));
