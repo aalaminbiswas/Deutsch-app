@@ -64,6 +64,9 @@ export default [
     ['locker', 'relaxed, easy-going', 'সহজ-সরল / ঢিলেঢালা', 'Die Atmosphäre im Team ist ganz locker.'],
     ['empfindlich', 'sensitive', 'স্পর্শকাতর', 'Er reagiert empfindlich auf Kritik.'],
     ['humorvoll', 'humorous', 'রসিক', 'Unsere Lehrerin ist sehr humorvoll.'],
+    ['Typisch!', 'Typical!', 'এমনই তো হয়!', 'Er hat den Schlüssel vergessen? Typisch!'],
+    ['Komm schon!', 'Come on!', 'আরে, এসো তো!', 'Komm schon! Nur ein Lied!'],
+    ['Nimm’s nicht so schwer!', 'Don\'t take it so hard!', 'এত মনে নিও না!', 'Jeder macht Fehler. Nimm’s nicht so schwer!'],
   ] },
   { id: 'b1-v-gefuehle2', de: 'Gefühle ausdrücken', title: { bn: 'অনুভূতি প্রকাশ', en: 'Expressing feelings' }, words: [
     ['sich freuen auf / über', 'to look forward to / be happy about', 'অপেক্ষায় থাকা / খুশি হওয়া', 'Ich freue mich auf den Urlaub.'],
@@ -81,6 +84,9 @@ export default [
     ['zufrieden', 'satisfied', 'সন্তুষ্ট', 'Bist du mit deiner neuen Arbeit zufrieden?'],
     ['dankbar', 'grateful', 'কৃতজ্ঞ', 'Ich bin dir sehr dankbar für deine Hilfe.'],
     ['sich schämen', 'to be ashamed', 'লজ্জা পাওয়া', 'Du musst dich für deine Fehler nicht schämen.'],
+    ['Ich freu mich für dich!', 'I\'m happy for you!', 'তোমার জন্য খুব খুশি লাগছে!', 'Du hast bestanden? Ich freu mich für dich!'],
+    ['Reg dich nicht auf!', 'Don\'t get worked up!', 'অস্থির হয়ো না!', 'Reg dich nicht auf! Es ist nur ein Glas.'],
+    ['Ich bin gespannt!', 'I can\'t wait to see!', 'দেখার জন্য অধীর হয়ে আছি!', 'Morgen lerne ich seine Familie kennen. Ich bin gespannt!'],
   ] },
   { id: 'b1-v-buero', de: 'Arbeitsalltag & Büro', title: { bn: 'অফিসের রোজকার কাজ', en: 'Daily work & office' }, words: [
     ['die Besprechung, -en', 'meeting', 'মিটিং', 'Die Besprechung beginnt um zehn.'],
@@ -118,6 +124,9 @@ export default [
     ['der Nachweis, -e', 'proof', 'প্রমাণপত্র', 'Bitte bringen Sie einen Nachweis über Ihr Einkommen mit.'],
     ['vorlegen', 'to present (documents)', 'কাগজ দেখানো / জমা দেওয়া', 'Bitte legen Sie Ihren Pass vor.'],
     ['die Steuer-ID', 'tax ID', 'ট্যাক্স নম্বর', 'Für den neuen Job brauche ich meine Steuer-ID.'],
+    ['Sie sind dran.', 'It\'s your turn.', 'আপনার পালা।', 'Nummer zwölf? Sie sind dran.'],
+    ['Haben Sie alles dabei?', 'Have you got everything with you?', 'সব সাথে এনেছেন?', 'Haben Sie alles dabei? Pass, Foto und Antrag?'],
+    ['Der Nächste bitte!', 'Next, please!', 'পরের জন আসুন!', 'Fertig, auf Wiedersehen! Der Nächste bitte!'],
   ] },
   { id: 'b1-v-geld', de: 'Geld, Bank & Einkaufen', title: { bn: 'টাকা, ব্যাংক ও কেনাকাটা', en: 'Money, bank & shopping' }, words: [
     ['die Bankverbindung, -en', 'bank details', 'ব্যাংকের বিবরণ', 'Bitte geben Sie Ihre Bankverbindung an.'],
