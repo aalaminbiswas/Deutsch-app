@@ -12,7 +12,7 @@ It works like a game: a path of 60 units (plus short side stories that teach mor
 - **Today**: a plan for the day (30 minutes unless you change it): review and mistakes first, then the next lesson, then a listening or speaking task
 - **Learning path** for A2, B1 and B2: words, everyday conversation, grammar, then a challenge; every unit can be started, and its steps open in order
 - **Story lessons**: read, choose, write and speak your way through a scene (first in B1 unit 1, more to follow)
-- **Word rounds**: about 8 cards at a time, mixed from new words, words due again and small games; swipe cards coloured by der, die and das; verb tenses one at a time; learned words grow in a garden
+- **Word rounds**: about 8 cards at a time, mixed from new words, words due again and small games; swipe cards coloured by der, die and das; verb tenses one at a time; learned words grow in a garden; a "+" on any tapped story word keeps it for review
 - **"Why?" button**: after a wrong sentence, its parts in colour and the rule behind it
 - **Mistake notebook**: everything that went wrong, to practise again; the rule behind it returns in the daily review
 - **Exam**: Goethe and telc practice exams (B1 in full length), self-check lists for writing and speaking, and how ready you are per skill for both exams
@@ -62,6 +62,7 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `js/speech.js`, `js/spoken.js` | Speech recognition of the phone, and the kind comparison of what it understood |
 | `js/german-checks.js`, `data/writing-hints.js` | Finds typical mistakes in an own German text, and the hints for them; steps in `js/screens/write-check.js` |
 | `js/reviewers.js` | Who looks over a text; an AI could be added here later |
+| `js/game/keep.js` | The "+" on a tapped word: keeps it for the learner's own review |
 | `data/noun-genders.js` | Articles of everyday nouns that the vocabulary lists do not teach |
 | `js/store.js`, `js/migrate.js` | Saved progress, and moving old progress to a new version |
 | `sw.js` | Offline use and updates. Generated, do not edit the file list by hand |

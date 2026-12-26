@@ -61,7 +61,5 @@ export function viewReport(id) {
     ${title('rep_gaps')}
     <div class="card rep-gaps">${r.gaps.map((g) => `<div><span class="chip ${g.state}">${t(`rep_${g.state}`)}</span><span>${esc(L(g))}</span></div>`).join('')}</div>
 
-    ${title('rep_log')}
-    <div class="card rep-gaps">${REPORT.log.map((x) => `<div><span class="chip">${date(x.date, { day: '2-digit', month: '2-digit' })} · ${time(x.date)}</span><span class="rep-tags">${x.levels.map((l) => `<i class="lv-${l}">${l.toUpperCase()}</i>`).join('')}</span><span>${esc(L(x))}</span></div>`).join('')}</div>
     <p class="muted small" style="margin-top:16px">${t('rep_terms')}</p></section>`;
 }

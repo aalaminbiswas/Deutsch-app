@@ -34,12 +34,10 @@ test('the report is complete and its numbers make sense', () => {
   }
 });
 
-test('the report has a date and time and says which levels a change belongs to', () => {
+test('the report shows the date and time of its last update', () => {
   assert.deepEqual(Object.keys(REPORT.levels), ['a2', 'b1', 'b2']);
-  assert.equal(REPORT.updated, REPORT.log[0].date);
-  REPORT.log.forEach((x, i) => { assert.match(x.date, /^\d{4}-\d\d-\d\dT\d\d:\d\d$/, x.en); assert.ok(!i || x.date <= REPORT.log[i - 1].date, `newest first: ${x.en}`); });
+  assert.match(REPORT.updated, /^\d{4}-\d\d-\d\dT\d\d:\d\d$/);
   assert.ok(viewReport('b1').includes(`${REPORT.updated.slice(11)} Uhr`));
-  REPORT.log.forEach((x) => { bilingual(x, x.date); assert.ok(x.levels.length && x.levels.every((l) => REPORT.levels[l]), x.en); });
 });
 
 test('the report shows what the learner has finished', () => {

@@ -470,7 +470,6 @@ table.cheat { width: 100%; border-collapse: collapse; line-height: 1.3; }
 .rep-levels a > div { flex: 1; min-width: 0; } .rep-levels a .rep-row:last-child { margin-bottom: 0; }
 .rep-levels a.on { border-color: var(--lv); } .rep-lv { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: var(--lv); color: #fff; }
 .rep-level-title { margin: 26px 0 12px; }
-.rep-tags { flex: none; display: grid; gap: 3px; } .rep-tags i { padding: 1px 6px; border-radius: 6px; background: var(--lv); color: #fff; font-size: .7rem; font-style: normal; font-weight: 700; text-align: center; }
 .rep-notes { margin: 12px 0; }
 .rep-gaps > div { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--line); } .rep-gaps > div:last-child { border: 0; } .rep-gaps .chip { flex: none; min-width: 5.6rem; justify-content: center; }
 .rep-gaps .doing { background: var(--ok); color: #fff; } .rep-gaps .planned { background: color-mix(in srgb, var(--ok) 25%, var(--chip)); }

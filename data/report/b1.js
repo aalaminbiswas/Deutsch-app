@@ -3,9 +3,9 @@ import { both, list, situation, gap, can, mark } from './shape.js';
 
 export default {
   basis: { words: 1162, grammar: 25, exams: 2, reading: 4, listening: 4 }, // see contentOf() in js/report.js
-  exam: { now: 79, goal: 82 },
-  life: { now: 60, goal: 61 },
-  usable: { now: 64, goal: 65 },
+  exam: { now: 80, goal: 82 },
+  life: { now: 60, goal: 65 },
+  usable: { now: 65, goal: 68 },
   grammarShare: 95, // percent of the exam syllabus
   // Words of the B1 exam lists that were compared with levels A2 and B1 of the app.
   vocabulary: { checked: 1757, met: 1698, taught: 947 },
@@ -42,18 +42,18 @@ export default {
   ], both),
   // Everyday life: how many of 100 such situations you manage without much help; and what stays hard.
   situations: list([
-    ['দোকান, রেস্টুরেন্ট', 'Shops, restaurants', 75, 76, 'অভিযোগ বা ফেরত নিয়ে তর্ক', 'arguing about a complaint or refund'],
-    ['ডাক্তার, ফার্মেসি', 'Doctor, pharmacy', 65, 67, 'ডাক্তারের লম্বা ব্যাখ্যা', 'long explanations by the doctor'],
-    ['একজনের সাথে আড্ডা', 'Small talk with one person', 68, 69, 'ঠাট্টা, আঞ্চলিক কথা', 'jokes, dialect'],
-    ['বাস ও ট্রেনের ঘোষণা', 'Bus and train announcements', 60, 61, 'খারাপ স্পিকার, হঠাৎ বদল', 'bad speakers, sudden changes'],
-    ['কাজের জায়গা', 'At work', 58, 60, 'মিটিং, পেশার বিশেষ শব্দ', 'meetings, technical words'],
-    ['সরকারি অফিস', 'Offices and authorities', 55, 57, 'চিঠির ভাষা, নিয়মের শব্দ', 'the language of letters and rules'],
-    ['ফোনে কথা', 'On the phone', 56, 57, 'মুখ দেখা যায় না, অন্যজন দ্রুত বলে', 'no face to see, fast speech'],
-    ['কয়েকজনের দ্রুত আড্ডা', 'Fast talk in a group', 40, 41, 'একসাথে অনেকে বলে', 'many people talk at once'],
+    ['দোকান, রেস্টুরেন্ট', 'Shops, restaurants', 75, 77, 'অভিযোগ বা ফেরত নিয়ে তর্ক', 'arguing about a complaint or refund'],
+    ['ডাক্তার, ফার্মেসি', 'Doctor, pharmacy', 65, 68, 'ডাক্তারের লম্বা ব্যাখ্যা', 'long explanations by the doctor'],
+    ['একজনের সাথে আড্ডা', 'Small talk with one person', 68, 72, 'ঠাট্টা, আঞ্চলিক কথা', 'jokes, dialect'],
+    ['বাস ও ট্রেনের ঘোষণা', 'Bus and train announcements', 60, 62, 'খারাপ স্পিকার, হঠাৎ বদল', 'bad speakers, sudden changes'],
+    ['কাজের জায়গা', 'At work', 58, 61, 'মিটিং, পেশার বিশেষ শব্দ', 'meetings, technical words'],
+    ['সরকারি অফিস', 'Offices and authorities', 55, 63, 'চিঠির ভাষা, নিয়মের শব্দ', 'the language of letters and rules'],
+    ['ফোনে কথা', 'On the phone', 56, 64, 'মুখ দেখা যায় না, অন্যজন দ্রুত বলে', 'no face to see, fast speech'],
+    ['কয়েকজনের দ্রুত আড্ডা', 'Fast talk in a group', 40, 50, 'একসাথে অনেকে বলে', 'many people talk at once'],
   ], situation),
   // state: 'doing' | 'planned' | 'open' (not decided) | 'you' (the app cannot do it)
   gaps: list([
-    ['planned', 'গল্পে চাপ দেওয়া শব্দ "+" দিয়ে নিজের রিভিউতে রাখা', 'A "+" to keep a tapped story word for your own review'],
+    ['planned', 'ফোনে, সরকারি অফিসে আর কয়েকজনের আড্ডায় কথা বলার নতুন অনুশীলন', 'New practice for phone calls, offices and talk in a group'],
     ['open', 'Goethe আর telc এর আরও পুরো মক টেস্ট', 'More full practice exams for Goethe and telc'],
     ['open', 'আরও লম্বা পড়া আর শোনার অনুশীলন', 'More long texts to read and listen to'],
     ['you', 'সপ্তাহে একবার কারও সাথে জার্মানে কথা, আর পরীক্ষার আগে ৫ থেকে ৬টা লেখা শিক্ষককে দেখানো', 'Speak German with someone once a week, and show 5 or 6 texts to a teacher before the exam'],

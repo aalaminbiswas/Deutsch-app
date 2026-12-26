@@ -3,9 +3,9 @@ import { both, list, situation, gap, can, mark } from './shape.js';
 
 export default {
   basis: { words: 180, grammar: 12, exams: 0, reading: 5, listening: 5 }, // see contentOf() in js/report.js
-  exam: { now: 58, goal: 60 },
-  life: { now: 63, goal: 65 },
-  usable: { now: 53, goal: 54 },
+  exam: { now: 58, goal: 70 },
+  life: { now: 63, goal: 69 },
+  usable: { now: 54, goal: 60 },
   grammarShare: 80, // percent of the exam syllabus
   summary: both([
     'A2 শেষ করলে দোকান, ডাক্তার বা রেস্টুরেন্টের সহজ কথা চালাতে পারবে। তবে A2 এখনো ছোট: ১০টা ইউনিট আর অল্প শব্দ। পরীক্ষার জন্য শুধু এটুকু ভরসা করার মতো নয়।',
@@ -22,26 +22,25 @@ export default {
     ['কাজ আর সাধারণ দিন নিয়ে বলা', 'talk about your work and a normal day', 'a2-v-arbeit'],
   ], can),
   marks: list([
-    ['Lesen', [55, 65], [56, 66]],
-    ['Hören', [55, 65], [55, 65]],
-    ['Schreiben', [53, 67], [55, 68]],
-    ['Sprechen', [55, 70], [55, 70]],
+    ['Lesen', [55, 65], [65, 75]],
+    ['Hören', [55, 65], [62, 72]],
+    ['Schreiben', [53, 67], [58, 70]],
+    ['Sprechen', [55, 70], [58, 72]],
   ], mark),
   examNotes: list([
     ['**মক টেস্ট এখনো ছোট।** Goethe আর telc এর একটা করে আছে, আসল পরীক্ষার চেয়ে কম প্রশ্ন নিয়ে।', '**The practice exams are still short.** There is one for Goethe and one for telc, with fewer questions than the real ones.'],
   ], both),
   situations: list([
-    ['দোকান, রেস্টুরেন্ট', 'Shops, restaurants', 75, 76, 'অভিযোগ জানানো', 'making a complaint'],
-    ['একজনের সাথে সহজ আলাপ', 'Simple talk with one person', 68, 70, 'মতামত আর কারণ বলা', 'giving opinions and reasons'],
-    ['ডাক্তার', 'Doctor', 62, 64, 'ডাক্তারের পরামর্শ বোঝা', "understanding the doctor's advice"],
-    ['ট্রেন, পথ', 'Trains, directions', 65, 67, 'হঠাৎ বদলের ঘোষণা', 'announcements of sudden changes'],
-    ['ছোট মেসেজ আর ফর্ম', 'Short messages and forms', 60, 62, 'অফিসের চিঠি', 'official letters'],
-    ['ফোনে কথা', 'On the phone', 50, 51, 'দ্রুত কথা, নাম আর নম্বর', 'fast speech, names and numbers'],
+    ['দোকান, রেস্টুরেন্ট', 'Shops, restaurants', 75, 78, 'অভিযোগ জানানো', 'making a complaint'],
+    ['একজনের সাথে সহজ আলাপ', 'Simple talk with one person', 68, 74, 'মতামত আর কারণ বলা', 'giving opinions and reasons'],
+    ['ডাক্তার', 'Doctor', 62, 68, 'ডাক্তারের পরামর্শ বোঝা', "understanding the doctor's advice"],
+    ['ট্রেন, পথ', 'Trains, directions', 65, 71, 'হঠাৎ বদলের ঘোষণা', 'announcements of sudden changes'],
+    ['ছোট মেসেজ আর ফর্ম', 'Short messages and forms', 60, 66, 'অফিসের চিঠি', 'official letters'],
+    ['ফোনে কথা', 'On the phone', 50, 56, 'দ্রুত কথা, নাম আর নম্বর', 'fast speech, names and numbers'],
   ], situation),
   gaps: list([
-    ['planned', 'গল্পে চাপ দেওয়া শব্দ "+" দিয়ে নিজের রিভিউতে রাখা', 'A "+" to keep a tapped story word for your own review'],
-    ['open', 'আরও শব্দ: A2 তে এখন মাত্র ১৮০টা শেখানো হয়, পরীক্ষায় প্রায় ১৩০০ শব্দ ধরা হয় (A1 সহ)', 'More words: A2 teaches only 180 now, while the exam expects about 1,300 (A1 included)'],
-    ['open', 'কয়েকটা গ্রামার বিষয়, যেমন Possessivartikel, Zeitangaben (am, um, seit) আর indirekte Fragen', 'Some grammar topics, such as possessives, time phrases (am, um, seit) and indirect questions'],
-    ['open', 'পুরো দৈর্ঘ্যের মক টেস্ট', 'Full-length practice exams'],
+    ['planned', 'আরও শব্দ: A2 তে এখন মাত্র ১৮০টা শেখানো হয়, পরীক্ষায় প্রায় ১৩০০ শব্দ ধরা হয় (A1 সহ)', 'More words: A2 teaches only 180 now, while the exam expects about 1,300 (A1 included)'],
+    ['planned', 'কয়েকটা গ্রামার বিষয়, যেমন Possessivartikel, Zeitangaben (am, um, seit) আর indirekte Fragen', 'Some grammar topics, such as possessives, time phrases (am, um, seit) and indirect questions'],
+    ['planned', 'পুরো দৈর্ঘ্যের মক টেস্ট', 'Full-length practice exams'],
   ], gap),
 };
