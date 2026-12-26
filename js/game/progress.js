@@ -1,7 +1,8 @@
 // What is unlocked, stars, XP, and which words enter the review schedule.
 import { store } from '../store.js';
 import { addCard, review } from '../srs.js';
-import { unitsOf } from './units.js';
+import { UNITS, unitsOf } from './units.js';
+import { grammarCards } from './grammar.js';
 
 const game = () => store.get().game;
 const key = (unit, step) => `${unit.id}/${step.key}`;
@@ -46,6 +47,15 @@ function learnWords(words) {
     if (addCard(w.card)) review(w.card, 2); // first review tomorrow
   });
 }
+const learnGrammar = (topic) => grammarCards(topic.id).forEach((id) => { if (addCard(id)) review(id, 2); });
+// Topics finished before written practice existed join the review too. Runs at every start.
+export function catchUpGrammar() {
+  let added = false;
+  UNITS.forEach((u) => u.steps.filter((s) => s.kind === 'grammar' && stepResult(u, s)).forEach((s) => {
+    grammarCards(s.topic.id).forEach((id) => { added = addCard(id) || added; });
+  }));
+  if (added) store.save();
+}
 // Returns the XP earned.
 export function finishStep(unit, step, { stars, firstTry }) {
   const g = game();
@@ -53,7 +63,8 @@ export function finishStep(unit, step, { stars, firstTry }) {
   const xp = 5 + firstTry + (step.kind === 'boss' ? 20 : 0);
   g.steps[id] = { stars: Math.max(stars, g.steps[id]?.stars || 0), at: Date.now() };
   if (step.words) learnWords(step.words);
-  if (step.kind === 'boss') learnWords(unit.words);
+  if (step.topic) learnGrammar(step.topic);
+  if (step.kind === 'boss') { learnWords(unit.words); unit.topics.forEach(learnGrammar); }
   addXp(xp);
   store.touch(); store.save();
   return xp;

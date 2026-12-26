@@ -14,6 +14,7 @@ const ICON = {
   chat: '<path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
   story: '<path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/>',
   grammar: '<path d="M4 6h7v5H4zM13 13h7v5h-7zM13 6h7v5h-7zM4 13h7v5H4z"/>',
+  drill: '<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4M12 20h8"/>',
   talk: '<path d="M4 5h11v8H9l-3 3v-3H4z"/><path d="M18 9h2v8h-2v3l-3-3h-4"/>',
   boss: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3 5M17 6h3c0 3-1 5-3 5M12 14v4M8 20h8"/>',
   lock: '<path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z"/>',
@@ -23,7 +24,7 @@ const stepTitle = (unit, step) => {
   const base = t('step_' + step.kind);
   if (step.kind === 'words') return `${base} ${step.key.slice(1)}`;
   if (step.scene) return L(step.scene.title);
-  if (step.kind === 'grammar') return `${base}: ${step.topic.de}`;
+  if (step.kind === 'grammar' || step.kind === 'drill') return `${base}: ${step.topic.de}`;
   return base;
 };
 const stars = (n) => `<span class="stars" aria-label="${n}/3">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}">★</i>`).join('')}</span>`;
@@ -65,7 +66,7 @@ function openSheet(root, unit, step) {
   const state = stepState(unit, step);
   const sheet = root.querySelector('#stepSheet');
   const words = step.words ? step.words.map((w) => w.head).join(' · ') : '';
-  const about = state === 'locked' ? t(unitOpen(unit) ? 'locked_step' : 'locked_unit') : step.kind === 'boss' ? t('boss_info') : step.kind === 'talk' ? L(step.dialog.title) : step.scene?.where ? L(step.scene.where) : words;
+  const about = state === 'locked' ? t(unitOpen(unit) ? 'locked_step' : 'locked_unit') : step.kind === 'boss' ? t('boss_info') : step.kind === 'drill' ? t('drill_info') : step.kind === 'talk' ? L(step.dialog.title) : step.scene?.where ? L(step.scene.where) : words;
   sheet.className = `sheet lv-${unit.lvl}`;
   sheet.innerHTML = `<div class="sheet-body"><div class="muted small">${t('unit')} ${unit.n} · ${esc(unit.de)}</div><h2>${esc(stepTitle(unit, step))}</h2>${step.first && state !== 'locked' ? `<p>${esc(L(unit.story.about))}</p>` : ''}<p>${esc(about)}</p>
     ${state === 'locked' ? `<button class="btn ghost block" data-close>OK</button>` : `<a class="btn game block" href="#/play/${unit.id}/${step.key}">${state === 'done' ? t('play_again') : t('start')}</a>`}</div>`;
