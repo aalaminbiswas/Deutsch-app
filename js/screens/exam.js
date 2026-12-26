@@ -13,6 +13,7 @@ import { factsHTML, checklistHTML, bindChecklists } from '../selfcheck.js';
 import { discardRecording } from '../game/recorder.js';
 import { stopListening } from '../speech.js';
 import { bindTalk, talkHTML } from '../game/speaking.js';
+import { icon } from '../icons.js';
 
 // { id, lid, phase: 'run' | 'result', todo: [section numbers], at, left (ms), answers, texts, plays }
 let run = null;
@@ -36,11 +37,11 @@ function introHTML(ex, lid) {
   const mins = ex.sections.reduce((n, s) => n + s.minutes, 0);
   return `<section class="fade-in"><div class="chips" style="margin-bottom:8px"><span class="chip ${ex.provider}">${ex.provider === 'goethe' ? 'Goethe-Institut' : 'telc'}</span><span class="chip">${level(lid).name}</span></div>
     <h1>${esc(ex.de)}</h1><p class="muted">${t(ex.full ? 'exam_full_info' : 'exam_part_info')}</p>
-    <div class="list">${ex.sections.map((s, i) => `<button class="card row" data-exam-start="${i}"><div class="num">${esc(s.name.slice(0, 2))}</div><div class="grow"><div class="title">${esc(s.name)}</div><div class="sub">${s.parts.length} Teile · ${s.minutes} ${t('minutes')}</div></div><span class="chev">›</span></button>`).join('')}</div>
+    <div class="list">${ex.sections.map((s, i) => `<button class="card row" data-exam-start="${i}"><div class="num">${esc(s.name.slice(0, 2))}</div><div class="grow"><div class="title">${esc(s.name)}</div><div class="sub">${s.parts.length} Teile · ${s.minutes} ${t('minutes')}</div></div><span class="chev">${icon('chev')}</span></button>`).join('')}</div>
     <div class="btn-row"><button class="btn primary block" data-exam-start="all">${t('start_all')} · ${mins} ${t('minutes')}</button></div></section>`;
 }
 
-const playLabel = (part, key) => (part.plays ? `▶ ${t('play')} · ${Math.max(0, part.plays - (run.plays[key] || 0))}×` : `▶ ${t('play')}`);
+const playLabel = (part, key) => (part.plays ? `${icon('play')} ${t('play')} · ${Math.max(0, part.plays - (run.plays[key] || 0))}×` : `${icon('play')} ${t('play')}`);
 const playButton = (part, key) => `<button class="btn ghost" data-exam-audio="${key}" ${part.plays && (run.plays[key] || 0) >= part.plays ? 'disabled' : ''}>${playLabel(part, key)}</button>`;
 
 function questionHTML(part, q, key) {
@@ -71,7 +72,7 @@ function answersHTML(part, key) {
   let right = 0;
   const rows = part.questions.map((q, qi) => {
     const a = run.answers[`${key}-${qi}`]; const ok = a === q.answer; if (ok) right++;
-    return `<div class="exam-answer"><div class="qtext">${ok ? '✅' : '❌'} ${esc(q.q)}</div>
+    return `<div class="exam-answer"><div class="qtext">${ok ? icon('check') : icon('x')} ${esc(q.q)}</div>
       <div class="small">${ok ? '' : `${a != null ? `<s>${esc(q.options[a])}</s> → ` : ''}`}<b>${esc(q.options[q.answer])}</b></div>
       ${q.explain ? `<div class="feedback">${esc(L(q.explain))}</div>` : ''}</div>`;
   }).join('');
@@ -150,7 +151,7 @@ export function bindExam([, lid, eid], render, root = document) {
       if (facts) facts.innerHTML = factsHTML(area.value, { words: ex.sections[si].parts[pi].words });
     };
   });
-  startTimer(() => { toast('⏱ Zeit ist um!'); nextSection(ex, render); });
+  startTimer(() => { toast('Zeit ist um!'); nextSection(ex, render); });
 }
 export const stopTimer = () => clearInterval(timerId);
 export function leaveExam() { if (run) { keep(); discardRecording(); } run = null; }
@@ -163,7 +164,7 @@ function play(ex, button) {
   const mine = run;
   playOn(button, lines, { onend: () => {
     if (run !== mine || !part.plays) return;
-    button.textContent = playLabel(part, key); button.disabled = run.plays[key] >= part.plays;
+    button.innerHTML = playLabel(part, key); button.disabled = run.plays[key] >= part.plays;
   } });
 }
 

@@ -7,6 +7,7 @@ import { esc, md, say, table } from '../ui.js';
 import { LEVELS } from '../../data/levels.js';
 import { whyOf, diagnose, ruleById, parse, verbPlace } from './why-data.js';
 import { tokens } from './exercises.js';
+import { icon } from '../icons.js';
 
 export const whyLang = () => store.get().settings.whyLang || 'bn';
 const W = {
@@ -82,7 +83,7 @@ function sheetHTML(de, given) {
 }
 
 // Button for the verdict of an exercise; empty if the sentence has no explanation yet.
-export const whyButton = (de, { given = '', wrong = false } = {}) => (whyOf(de) ? `<button class="why-btn ${wrong ? 'wrong' : ''}" data-why="${esc(de)}" data-given="${esc(given)}">${wrong ? '🤔' : '🧩'} ${t(wrong ? 'why_btn' : 'parts_btn')}</button>` : '');
+export const whyButton = (de, { given = '', wrong = false } = {}) => (whyOf(de) ? `<button class="why-btn ${wrong ? 'wrong' : ''}" data-why="${esc(de)}" data-given="${esc(given)}">${wrong ? icon('help') : icon('puzzle')} ${t(wrong ? 'why_btn' : 'parts_btn')}</button>` : '');
 
 let sheet = null; // { el, de, given, from }
 export function closeWhy() {

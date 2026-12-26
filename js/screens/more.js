@@ -1,20 +1,26 @@
 // "Mehr": everything to look up, and the settings.
 import { t } from '../i18n.js';
 import { cheatLevels } from './cheats.js';
-import INFO from '../../data/info.js';
 import RULES from '../../data/rules.js';
 import VERBS from '../../data/words/verbs.js';
+import { icon } from '../icons.js';
+import { img } from '../art.js';
 
-const tile = (href, icon, color, title, sub) => `<a class="card tile" href="${href}" style="--tc:var(--c-${color})"><div class="ic">${icon}</div><h3>${title}</h3><div class="count">${sub}</div></a>`;
+const tile = (href, pic, title, sub) => `<a class="card more-tile" href="${href}">${icon(pic)}<b>${title}</b><span>${sub}</span></a>`;
+const small = (href, pic, title) => `<a class="more-small" href="${href}"><span class="ic">${icon(pic)}</span><b>${title}</b></a>`;
 
-export const viewMore = () => `<section class="fade-in"><h1>${t('more')}</h1><div class="grid grid-2">
-  ${tile('#/howto', '🧭', 'exam', t('howto'), t('howto_short'))}
-  ${tile('#/talks', '💬', 'listening', t('talks'), t('talks_short'))}
-  ${tile('#/report', '📈', 'reading', t('report'), t('report_short'))}
-  ${tile('#/cheats', '📋', 'vocab', t('cheats'), cheatLevels().map((l) => l.toUpperCase()).join(' · '))}
-  ${tile('#/library', '📚', 'reading', t('library'), t('library_short'))}
-  ${tile('#/rules', '🧩', 'grammar', t('rules'), t('rules_count').replace('{n}', RULES.length))}
-  ${tile('#/verbs', '🔤', 'listening', t('verbs'), t('verbs_count').replace('{n}', VERBS.length))}
-  ${tile('#/info', '🎓', 'exam', t('info'), `Goethe · telc · ${INFO.length} ${t('pages')}`)}
-  ${tile('#/settings', '⚙️', 'redemittel', t('settings'), t('settings_short'))}
-</div></section>`;
+// All of it fits on one phone screen, without scrolling: what they learn with on top, the rest below.
+export const viewMore = () => `<section class="more fade-in"><h1 class="page-title">${t('more')}</h1>
+  <a class="feature more-report" href="#/report">${img('night')}<span class="feature-text"><b>${t('report')}</b><span>${t('report_short')}</span></span></a>
+  <div class="more-grid">
+  ${tile('#/cheats', 'sheet', t('cheats'), cheatLevels().map((l) => l.toUpperCase()).join(' · '))}
+  ${tile('#/library', 'shelf', t('library'), t('library_short'))}
+  ${tile('#/rules', 'puzzle', t('rules'), t('rules_count').replace('{n}', RULES.length))}
+  ${tile('#/verbs', 'verb', t('verbs'), t('verbs_count').replace('{n}', VERBS.length))}
+  </div>
+  <div class="card more-row">
+  ${small('#/howto', 'compass', t('howto_tile'))}
+  ${small('#/talks', 'group', t('talks'))}
+  ${small('#/info', 'info', t('info'))}
+  ${small('#/settings', 'gear', t('settings'))}
+  </div></section>`;

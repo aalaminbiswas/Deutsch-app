@@ -14,11 +14,11 @@ export const level = (id) => LEVELS.find((l) => l.id === id);
 
 // Section definitions shared by all levels.
 export const SECTIONS = [
-  { id: 'grammar', icon: '📘', color: 'var(--c-grammar)', unit: 'topics' },
-  { id: 'vocab', icon: '🗂️', color: 'var(--c-vocab)', unit: 'words' },
-  { id: 'reading', icon: '📖', color: 'var(--c-reading)', unit: 'texts' },
-  { id: 'listening', icon: '🎧', color: 'var(--c-listening)', unit: 'texts' },
-  { id: 'writing', icon: '✍️', color: 'var(--c-writing)', unit: 'topics' },
-  { id: 'redemittel', icon: '💬', color: 'var(--c-redemittel)', unit: 'topics' },
-  { id: 'exam', icon: '🎯', color: 'var(--c-exam)', unit: 'tests' },
+  { id: 'grammar', icon: 'grammar', color: 'var(--c-grammar)', unit: 'topics' },
+  { id: 'vocab', icon: 'cards', color: 'var(--c-vocab)', unit: 'words' },
+  { id: 'reading', icon: 'book', color: 'var(--c-reading)', unit: 'texts' },
+  { id: 'listening', icon: 'ear', color: 'var(--c-listening)', unit: 'texts' },
+  { id: 'writing', icon: 'pen', color: 'var(--c-writing)', unit: 'topics' },
+  { id: 'redemittel', icon: 'chat', color: 'var(--c-redemittel)', unit: 'topics' },
+  { id: 'exam', icon: 'target', color: 'var(--c-exam)', unit: 'tests' },
 ];

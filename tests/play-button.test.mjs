@@ -17,7 +17,7 @@ const playing = (b) => b.classList.contains('playing');
 test('a second tap stops the sound and gives the button its look back', () => {
   const b = button('🔊'); let ended = 0;
   assert.equal(playOn(b, 'Guten Tag!', { onend: () => { ended++; } }), true);
-  assert.ok(playing(b)); assert.match(b.innerHTML, /■/); assert.notEqual(b.label, 'Anhören');
+  assert.ok(playing(b)); assert.match(b.innerHTML, /<svg/); assert.notEqual(b.label, 'Anhören');
   assert.equal(playOn(b, 'Guten Tag!'), false);
   assert.ok(!playing(b)); assert.equal(b.innerHTML, '🔊'); assert.equal(b.label, 'Anhören'); assert.equal(ended, 1);
 });

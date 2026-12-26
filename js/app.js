@@ -70,14 +70,20 @@ function route() {
   return { html, nav, parts };
 }
 
+const START = 'deutsch-app:start'; // the last "Heute", shown by index.html while the app is still loading
+let shown = location.hash.replace(/^#?\/?/, '') ? null : localStorage.getItem(START);
+
 function render() {
   stop();
   resetSearch();
   const { html, nav, parts } = route();
   const playing = parts[0] === 'play';
   document.body.classList.toggle('playing', playing);
+  document.body.classList.toggle('home', !parts.length); // the picture of the town reaches under the top bar
   unmountPlayer();
-  app.innerHTML = html;
+  if (html !== shown || playing) app.innerHTML = html; // already on the screen: no need to draw it twice
+  shown = null;
+  if (!parts.length) { try { localStorage.setItem(START, html); } catch { /* full: the start is only a little slower */ } }
   if (playing) mountPlayer(app, parts[1], parts[2]);
   document.querySelectorAll('.bottomnav a').forEach((el) => el.classList.toggle('active', el.dataset.nav === nav));
   document.getElementById('backBtn').hidden = parts.length < 2 && !!TABS[parts[0] || ''];
@@ -114,6 +120,7 @@ document.getElementById('backBtn').onclick = () => (history.length > 1 ? history
 document.getElementById('langBtn').onclick = () => { store.setting('lang', lang() === 'bn' ? 'en' : 'bn'); render(); };
 document.getElementById('themeBtn').onclick = () => {
   const cur = document.documentElement.dataset.theme; store.setting('theme', cur === 'dark' ? 'light' : 'dark'); applyTheme();
+  if (document.body.classList.contains('home')) render(); // another picture of the town
 };
 window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/exam')) leaveExam(); discardRecording(); stopListening(); render(); window.scrollTo(0, 0); });
 migrateProgress();

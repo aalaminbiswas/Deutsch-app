@@ -17,5 +17,5 @@ import phone from './b1-phone.js';
 import office from './b1-office.js';
 import group from './b1-group.js';
 
-export const KINDS = { phone: '📞', office: '🏛️', group: '👥' };
+export const KINDS = { phone: 'phone', office: 'building', group: 'group' };
 export default { ...phone, ...office, ...group };

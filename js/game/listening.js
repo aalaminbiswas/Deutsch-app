@@ -9,9 +9,10 @@ import { shuffle, tokens } from './exercises.js';
 import { compareWritten } from '../spoken.js';
 import { checkOrder } from './why-data.js';
 import { glossed } from './gloss.js';
+import { icon } from '../icons.js';
 
 const tr = ([, bn, en]) => (lang() === 'bn' ? bn : en);
-export const PLACE_ICON = { cafe: '☕', party: '🎉', office: '🏢', station: '🚉', street: '🚗', outside: '🌳', home: '🏠', phone: '📞' };
+export const PLACE_ICON = { cafe: icon('cup'), party: icon('group'), office: icon('building'), station: icon('train'), street: icon('car'), outside: icon('tree'), home: icon('home'), phone: icon('phone') };
 // The people in the background: always the same few recordings, so that they are on the phone after the first time.
 export const CROWD = ['b1-v-meinung', 'b1-v-umwelt', 'b1-v-gesellschaft'].flatMap((id) => DIALOGS[id].lines.slice(1, 4).map((l) => l[1]));
 const MAX_WORDS = { a2: 8, b1: 10, b2: 12 };
@@ -48,7 +49,7 @@ export function listeningLesson(unit) {
 }
 
 // ---------- screens ----------
-const playBtn = (label = t('listen_play')) => `<button class="play-scene" data-play>▶ <span>${label}</span></button>`;
+const playBtn = (label = t('listen_play')) => `<button class="play-scene" data-play>${icon('play')} <span>${label}</span></button>`;
 const spot = (scene) => `<div class="where">${PLACE_ICON[scene.place]} ${t(`place_${scene.place}`)}${scene.where ? ` · ${esc(scene.where)}` : ''}</div>`;
 const name = (who) => (who === 'du' ? t('you') : esc(who));
 const helpText = (lines) => `<div class="hear-text" data-text hidden>${lines.map((l) => `<p>${l[0] ? `<b>${name(l[0])}:</b> ` : ''}${esc(l[1])}</p>`).join('')}</div><button class="hint-btn" data-show>${t('listen_cannot')}</button>`;
@@ -58,7 +59,7 @@ export const LISTEN_SCREENS = {
   hearq: { title: 'listen_ask', html: (e) => `${spot(e.scene)}${playBtn(t('listen_again'))}<h2 class="q-text" lang="de">${esc(e.q)}</h2><div class="opts game-opts">${e.options.map((o, i) => `<button class="opt" data-pick="${i}">${esc(o)}</button>`).join('')}</div>${helpText(e.scene.lines)}`, answer: (e) => e.options[e.answer] },
   hearfact: { title: 'story_truth', html: (e) => `${spot(e.scene)}${playBtn(t('listen_again'))}<p class="claim" lang="de">${esc(e.line[0])}</p><div class="truth"><button class="opt" data-pick="1">${t('truth_yes')}</button><button class="opt" data-pick="0">${t('truth_no')}</button></div>${helpText(e.scene.lines)}` },
   hearscript: { title: 'hear_script', html: ({ scene }) => `<p class="muted">${t('hear_script_info')}</p>${playBtn(t('hear_clear'))}<div class="script">${scene.lines.map((l) => `<div class="script-line">${l[0] ? `<div class="who">${name(l[0])}</div>` : ''}<div class="de"><b>${glossed(l[1])}</b>${say(l[1])}</div><div class="tr">${esc(tr(l.slice(1)))}</div></div>`).join('')}</div>` },
-  hearreal: { title: 'hear_real', html: (e) => `${playBtn()}<p class="muted">${t('hear_real_info')}</p><div class="slots" data-slots></div><div class="tiles">${e.tiles.map((x, i) => `<button class="tile-word" data-tile="${i}">${esc(x)}</button>`).join('')}</div>`, answer: (e) => `🗣️ ${e.real[0]} = ✎ ${e.real[1]}` },
+  hearreal: { title: 'hear_real', html: (e) => `${playBtn()}<p class="muted">${t('hear_real_info')}</p><div class="slots" data-slots></div><div class="tiles">${e.tiles.map((x, i) => `<button class="tile-word" data-tile="${i}">${esc(x)}</button>`).join('')}</div>`, answer: (e) => `${e.real[0]} = ${e.real[1]}` },
   dictate: { title: 'dictate', html: (e) => `${e.place ? spot(e) : ''}${playBtn()}<textarea class="input" rows="2" lang="de" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="${t('dictate_ph')}"></textarea><p class="gap-line" data-marks hidden></p>`, answer: (e) => `${e.line[0]} = ${tr(e.line)}` },
 };
 export const LISTEN_PASSIVE = ['hearplace', 'hearscript'];

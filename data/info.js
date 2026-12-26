@@ -5,7 +5,7 @@
 export default [
   {
     id: 'pruefungsguide',
-    icon: '🎓',
+    icon: 'cap',
     de: 'Goethe & telc Prüfungsguide',
     title: { bn: 'Goethe ও telc পরীক্ষা গাইড: A2, B1, B2', en: 'Goethe & telc exam guide: A2, B1, B2' },
     updated: '2026-12-20',

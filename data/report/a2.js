@@ -42,6 +42,6 @@ export default {
   ], situation),
   gaps: list([
     ['open', 'পুরো দৈর্ঘ্যের মক টেস্ট (আপাতত বন্ধ রাখা)', 'Full-length practice exams (put off for now)'],
-    ['open', 'ফোন, অফিস আর আড্ডায় সাথে সাথে উত্তর দেওয়ার অনুশীলন, B1 এর মতো', 'Answering at once on the phone, at offices and in groups, as in B1'],
+    ['open', 'ফোনে আর অফিসে দ্রুত কথা বুঝে উত্তর দেওয়ার অনুশীলন এখনো কম', 'Little practice yet in answering fast speech on the phone and at offices'],
   ], gap),
 };
