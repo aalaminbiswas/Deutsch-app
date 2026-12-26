@@ -202,6 +202,7 @@ a.card:active, button.card:active { transform: scale(.985); }
   display: inline-grid; place-items: center; flex: none; font-size: .95rem;
 }
 .say.playing { background: var(--de-gold); color: #000; }
+.stop-sign { font-weight: 400; }
 
 /* Lesson content */
 .lesson h2 { margin-top: 20px; }

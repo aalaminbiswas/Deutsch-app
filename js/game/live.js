@@ -2,7 +2,7 @@
 // "Wie bitte?" always helps: the same is said again in simpler words, as a friendly person would do it.
 import { t, L, lang } from '../i18n.js';
 import { esc, md, say } from '../ui.js';
-import { speak, stop } from '../tts.js';
+import { playOn } from '../play-button.js';
 import { shuffle } from './exercises.js';
 import { glossed } from './gloss.js';
 import { CROWD, PLACE_ICON } from './listening.js';
@@ -60,10 +60,7 @@ export const linesOf = (talk) => talk.turns.flatMap((turn) => [...turn.hear.map(
 
 function bindPlayer(button, lines, noise, { onPlay = () => {}, onEnd = () => {} } = {}) {
   button.onclick = () => {
-    if (button.classList.contains('playing')) { stop(); return; }
-    button.classList.add('playing');
-    onPlay();
-    speak(lines, { place: noise, onend: () => { button.classList.remove('playing'); if (button.isConnected) onEnd(); } });
+    if (playOn(button, lines, { place: noise, onend: () => { if (button.isConnected) onEnd(); } })) onPlay();
   };
 }
 

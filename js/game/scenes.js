@@ -2,7 +2,7 @@
 // Each kind has its own order of exercises, so that lessons do not all feel the same.
 import { t, L, lang } from '../i18n.js';
 import { esc, say } from '../ui.js';
-import { speak, stop } from '../tts.js';
+import { playOn } from '../play-button.js';
 import { glossed, glossesOn } from './gloss.js';
 import { shuffle, intro, meaningOf, recall } from './exercises.js';
 import { canRecord, startRecording, stopRecording, discardRecording } from './recorder.js';
@@ -72,13 +72,7 @@ export const SCENE_PASSIVE = ['scenestart', 'readline', 'chatturn', 'hearscene',
 
 // Connects the play buttons of a screen; onPlay is called once something was heard or shown.
 export function bindSound(root, lines, onPlay = () => {}) {
-  root.querySelectorAll('[data-play]').forEach((b) => { b.onclick = () => {
-    if (b.classList.contains('playing')) { stop(); b.classList.remove('playing'); return; }
-    root.querySelectorAll('.playing').forEach((x) => x.classList.remove('playing'));
-    b.classList.add('playing');
-    speak(lines, { onend: () => b.classList.remove('playing') });
-    onPlay();
-  }; });
+  root.querySelectorAll('[data-play]').forEach((b) => { b.onclick = () => { if (playOn(b, lines)) onPlay(); }; });
   const show = root.querySelector('[data-show]');
   if (show) show.onclick = () => { root.querySelector('[data-text]').hidden = false; show.remove(); onPlay(); };
 }

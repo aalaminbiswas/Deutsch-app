@@ -1,7 +1,8 @@
 // Entry point: picks the screen for the address, draws it and passes clicks on.
 import { store } from './store.js';
 import { t, lang } from './i18n.js';
-import { speak, stop, speed, nextSpeed } from './tts.js';
+import { stop, speed, nextSpeed } from './tts.js';
+import { playOn } from './play-button.js';
 import { migrateProgress } from './migrate.js';
 import { toast, notFound, setBackTo } from './ui.js';
 import { listenForTaps } from './game/gloss.js';
@@ -105,7 +106,7 @@ const CLICKS = [clickLibrary, clickDaily, clickSettings, clickExam, clickExamHom
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-speed]')) { nextSpeed(); document.querySelectorAll('[data-speed]').forEach((b) => { b.textContent = `${speed()}×`; }); return; }
   const sayBtn = e.target.closest('[data-say]');
-  if (sayBtn) { sayBtn.classList.add('playing'); speak(sayBtn.dataset.say, { onend: () => sayBtn.classList.remove('playing') }); return; }
+  if (sayBtn) { playOn(sayBtn, sayBtn.dataset.say); return; }
   CLICKS.some((click) => click(e, render));
 });
 document.addEventListener('change', (e) => changeSettings(e, render));

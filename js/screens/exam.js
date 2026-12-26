@@ -2,7 +2,8 @@
 // A test in progress stays on the phone, so a call or a closed app does not lose an hour of work.
 import { store } from '../store.js';
 import { t, L } from '../i18n.js';
-import { speak, stop } from '../tts.js';
+import { stop } from '../tts.js';
+import { playOn } from '../play-button.js';
 import { level } from '../../data/levels.js';
 import { esc, toast, notFound } from '../ui.js';
 import { levelLine } from '../level-progress.js';
@@ -155,11 +156,12 @@ export const stopTimer = () => clearInterval(timerId);
 export function leaveExam() { if (run) { keep(); discardRecording(); } run = null; }
 
 function play(ex, button) {
+  if (button.classList.contains('playing')) { stop(); return; } // the listening counts as used, as in the real exam
   const key = button.dataset.examAudio; const [si, pi, qi] = key.split('-');
   const part = ex.sections[si].parts[pi]; const lines = qi === undefined ? part.audio : part.questions[qi].audio;
-  if (part.plays) { run.plays[key] = (run.plays[key] || 0) + 1; button.disabled = true; keep(); }
+  if (part.plays) { run.plays[key] = (run.plays[key] || 0) + 1; keep(); }
   const mine = run;
-  speak(lines, { onend: () => {
+  playOn(button, lines, { onend: () => {
     if (run !== mine || !part.plays) return;
     button.textContent = playLabel(part, key); button.disabled = run.plays[key] >= part.plays;
   } });

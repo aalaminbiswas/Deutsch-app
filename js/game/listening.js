@@ -2,7 +2,7 @@
 // It comes before the speaking step, where the learner takes part in the same conversation.
 import { t, L, lang } from '../i18n.js';
 import { esc, say } from '../ui.js';
-import { speak, stop } from '../tts.js';
+import { playOn } from '../play-button.js';
 import PLACES from '../../data/listening-places.js';
 import DIALOGS from '../../data/dialogs/index.js';
 import { shuffle, tokens } from './exercises.js';
@@ -65,12 +65,7 @@ export const LISTEN_PASSIVE = ['hearplace', 'hearscript'];
 
 function bindPlay(stage, lines, place, onPlay = () => {}) {
   const b = stage.querySelector('[data-play]');
-  b.onclick = () => {
-    if (b.classList.contains('playing')) { stop(); return; }
-    b.classList.add('playing');
-    speak(lines, { place: place && { name: place.place, level: place.level, crowd: CROWD }, onend: () => b.classList.remove('playing') });
-    onPlay();
-  };
+  b.onclick = () => { if (playOn(b, lines, { place: place && { name: place.place, level: place.level, crowd: CROWD } })) onPlay(); };
   const show = stage.querySelector('[data-show]');
   if (show) show.onclick = () => { stage.querySelector('[data-text]').hidden = false; show.remove(); };
 }
