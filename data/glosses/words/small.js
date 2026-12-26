@@ -39,4 +39,6 @@ export default {
   siebzig: 'seventy', leid: 'sorry', jahrelang: 'for years', vorn: 'ahead, in front',
   vierundachtzig: 'eighty-four', vierzehnte: 'fourteenth',
   bestens: 'extremely well', dürfte: 'should, probably is',
+  // Live talks
+  "seh's": 'ich sehe es = see it', ginge: 'gehen = would be possible', neunundachtzig: 'eighty-nine', hundertzwölf: 'one hundred and twelve', wiederhören: 'goodbye (on the phone)', wiedersehen: 'goodbye', eher: 'rather', drum: 'darum = about it', "wär's": 'wäre es = would it be', "wird's": 'wird es = it will be', infrage: 'an option, into question', vormittags: 'in the mornings', "mach's": 'mach es = make it',
 };

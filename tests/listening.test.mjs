@@ -16,7 +16,7 @@ const { speed, nextSpeed } = await import('../js/tts.js');
 test('every unit has a listening lesson in a known place', () => {
   assert.deepEqual(Object.keys(PLACES).filter((id) => !UNITS.some((u) => u.id === id)), []);
   UNITS.forEach((u) => {
-    assert.equal(u.steps.at(-3).kind, 'hear', u.id);
+    assert.equal(u.steps.filter((s) => s.kind !== 'live').at(-3).kind, 'hear', u.id);
     const p = listeningParts(u);
     assert.ok(PLACE_NAMES.includes(p.place), u.id);
     assert.ok(p.lines.length >= 4, `${u.id}: ${p.lines.length} lines`);

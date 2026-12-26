@@ -44,7 +44,7 @@ test('missing and other words are marked, and the best guess counts', () => {
 test('every unit has a speaking step before its challenge, with recorded lines', () => {
   const clips = new Set(CLIPS.map((n) => n.split('.')[0]));
   UNITS.forEach((u) => {
-    assert.equal(u.steps.at(-2).kind, 'say', u.id);
+    assert.equal(u.steps.filter((s) => s.kind !== 'live').at(-2).kind, 'say', u.id);
     const list = speakingLesson(u);
     assert.equal(list.filter((e) => e.type === 'sayline').length, 4, u.id);
     assert.ok(list.filter((e) => ['sayrole', 'sayown'].includes(e.type)).length >= 3, u.id);

@@ -12,10 +12,12 @@
 //     '[zu] teuer': 'too'                      only the words in [ ] get the meaning, the others are context
 //     '[das] *N': 'the'                        *N is any word with a capital letter
 //     A small letter also fits a capital one, a capital letter only itself ('Sie' is not 'sie').
+//   talks.js      the same for the live talks, all of them together
 //   names.js      names and sounds that need no meaning
 // What sie, ihr, der, zu, nach … mean in a sentence is worked out in js/game/gloss-lookup.js.
 // To add a unit: a file in its level's folder (it may start empty), a line here, then run the test. "every word of the glossed units has a meaning" lists what is missing.
 import phrases from './phrases.js';
+export { default as TALKS } from './talks.js';
 import smalltalk from './b1/01-smalltalk.js';
 import verbenAlltag from './b1/02-verben-alltag.js';
 import telefon from './b1/03-telefon.js';

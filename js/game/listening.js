@@ -11,9 +11,9 @@ import { checkOrder } from './why-data.js';
 import { glossed } from './gloss.js';
 
 const tr = ([, bn, en]) => (lang() === 'bn' ? bn : en);
-const ICON = { cafe: '☕', party: '🎉', office: '🏢', station: '🚉', street: '🚗', outside: '🌳', home: '🏠', phone: '📞' };
+export const PLACE_ICON = { cafe: '☕', party: '🎉', office: '🏢', station: '🚉', street: '🚗', outside: '🌳', home: '🏠', phone: '📞' };
 // The people in the background: always the same few recordings, so that they are on the phone after the first time.
-const CROWD = ['b1-v-meinung', 'b1-v-umwelt', 'b1-v-gesellschaft'].flatMap((id) => DIALOGS[id].lines.slice(1, 4).map((l) => l[1]));
+export const CROWD = ['b1-v-meinung', 'b1-v-umwelt', 'b1-v-gesellschaft'].flatMap((id) => DIALOGS[id].lines.slice(1, 4).map((l) => l[1]));
 const MAX_WORDS = { a2: 8, b1: 10, b2: 12 };
 
 const textOf = (b) => b.line || b.tell || b.build || b.write;
@@ -49,7 +49,7 @@ export function listeningLesson(unit) {
 
 // ---------- screens ----------
 const playBtn = (label = t('listen_play')) => `<button class="play-scene" data-play>▶ <span>${label}</span></button>`;
-const spot = (scene) => `<div class="where">${ICON[scene.place]} ${t(`place_${scene.place}`)}${scene.where ? ` · ${esc(scene.where)}` : ''}</div>`;
+const spot = (scene) => `<div class="where">${PLACE_ICON[scene.place]} ${t(`place_${scene.place}`)}${scene.where ? ` · ${esc(scene.where)}` : ''}</div>`;
 const name = (who) => (who === 'du' ? t('you') : esc(who));
 const helpText = (lines) => `<div class="hear-text" data-text hidden>${lines.map((l) => `<p>${l[0] ? `<b>${name(l[0])}:</b> ` : ''}${esc(l[1])}</p>`).join('')}</div><button class="hint-btn" data-show>${t('listen_cannot')}</button>`;
 

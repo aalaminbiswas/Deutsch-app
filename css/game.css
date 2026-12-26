@@ -353,3 +353,22 @@ section > .rule-main { margin: 12px 0; } section > .rule-main p { margin: 0; }
 .round-later { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .round-later span { padding: 6px 12px; border-radius: 99px; background: var(--chip); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .flip, .flip-throw { transition: none; } .bed span, .round-plant { animation: none; } }
+
+/* ===== Live talks ===== */
+.live-people { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 8px 0 12px; font-weight: 600; font-size: .92rem; }
+.live-people span { display: flex; align-items: center; gap: 7px; transition: opacity .2s; }
+.live-people .quiet { opacity: .4; }
+.live-people i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in srgb, var(--pc) 22%, transparent); color: var(--text); font-style: normal; font-weight: 800; border: 2px solid var(--pc); }
+.live-goal + h3 { margin-top: 20px; }
+.live-goal { border-left: 5px solid var(--lv); }
+.live-before { margin: 0 0 10px auto; width: fit-content; max-width: 90%; padding: 8px 12px; border-radius: 14px 14px 4px 14px; background: var(--lv-soft); font-size: .92rem; }
+.live-before span { font-weight: 800; }
+.live-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: -4px 0 12px; }
+.play-scene.small + .live-tools { margin-top: 6px; }
+.live-tools .playing { color: var(--lv); }
+.script-line.mine { padding-left: 12px; border-left: 4px solid var(--lv); }
+.live-clock { position: relative; height: 26px; margin: 10px 0; border-radius: 13px; overflow: hidden; background: var(--chip); font-size: .85rem; font-weight: 700; }
+.live-clock i { position: absolute; inset: 0; background: color-mix(in srgb, var(--de-gold) 55%, transparent); transform-origin: left; animation: clock var(--in, 8s) linear forwards; }
+.live-clock span { position: relative; display: grid; place-items: center; height: 100%; }
+.live-clock.over i { display: none; } .live-clock.over { color: var(--muted); }
+@keyframes clock { to { transform: scaleX(0); } }

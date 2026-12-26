@@ -3,6 +3,7 @@ import { LEVELS } from '../../data/levels.js';
 import { WORDS } from '../../data/words/index.js';
 import DIALOGS from '../../data/dialogs/index.js';
 import STORIES from '../../data/stories/index.js';
+import TALKS from '../../data/talks/index.js';
 import DRILLS from '../../data/drills.js';
 import fs from 'node:fs';
 import { audioKey, spokenText } from '../../js/audio-key.js';
@@ -56,6 +57,10 @@ export function collectTexts() {
     if (b.write) [b.write[0], ...(b.also || [])].forEach((s) => add(s, 'jonas'));
   }
   for (const d of Object.values(DIALOGS)) conversation(d.lines.map(([s, t]) => ({ s, t })));
+  for (const talk of Object.values(TALKS)) {
+    for (const turn of talk.turns) for (const [who, text] of [...turn.hear, ...(turn.again ? [turn.again] : [])]) add(text, talk.cast[who]);
+    for (const [text] of [...talk.help, ...talk.turns.flatMap((x) => (x.say ? x.say.models : [x.pick.options[0]]))]) add(text, 'jonas');
+  }
   for (const { data } of LEVELS) {
     data.listening.forEach((l) => conversation(l.lines));
     for (const exam of data.exams) for (const section of exam.sections) for (const part of section.parts) {

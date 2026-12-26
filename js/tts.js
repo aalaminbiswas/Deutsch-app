@@ -98,15 +98,15 @@ function speakLine(text, idx, run) {
   });
 }
 
-// speak(text) or speak([{t, s}]) for dialogues. Must be called from a tap.
+// speak(text) or speak([{t, s}]) for dialogues; early: people interrupt each other, see mix() (only with a place). Must be called from a tap.
 // place: { name, level, crowd } puts the conversation into a noisy place (js/soundscape.js); crowd: texts for the people there.
 let mixed = null; // { key, blob } of the last one: it sounds the same when it is played again
-async function inPlace(texts, blobs, { name, level, crowd = [] }) {
+async function inPlace(texts, blobs, early, { name, level, crowd = [] }) {
   const key = [name, ...texts].join('|');
   if (mixed?.key === key) return mixed.blob;
   if (!canMix() || !blobs.every(Boolean)) return null;
   const others = (await Promise.all(crowd.map((x) => { const clip = clipOf(x); return clip ? fetchClip(clip).catch(() => null) : null; }))).filter(Boolean);
-  const blob = await mix(blobs, { place: name, level, others }).catch(() => null);
+  const blob = await mix(blobs, { place: name, level, others, early }).catch(() => null);
   if (blob) mixed = { key, blob };
   return blob;
 }
@@ -123,7 +123,7 @@ export async function speak(input, { place, onend } = {}) {
     player.play().catch(() => {});
   }
   const blobs = lines.map((l) => { const name = clipOf(l.t); return name ? fetchClip(name).catch(() => null) : null; });
-  const whole = place && await inPlace(lines.map((l) => l.t), await Promise.all(blobs), place);
+  const whole = place && await inPlace(lines.map((l) => l.t), await Promise.all(blobs), lines.map((l) => l.early || 0), place);
   if (current !== run) return;
   if (whole) {
     await playClip(whole, run).catch(() => {});
