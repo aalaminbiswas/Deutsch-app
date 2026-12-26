@@ -16,6 +16,9 @@ export default [
     ['die Fortbildung, -en', 'further training', 'অতিরিক্ত প্রশিক্ষণ', 'Die Firma bezahlt eine Fortbildung.'],
     ['zuverlässig', 'reliable', 'নির্ভরযোগ্য', 'Wir suchen einen zuverlässigen Mitarbeiter.'],
     ['teamfähig', 'good at teamwork', 'দলে কাজ করতে পারে', 'Sie sind flexibel und teamfähig.'],
+    ['Wie lief’s?', 'How did it go?', 'কেমন গেল?', 'Du hattest heute Prüfung. Wie lief’s?'],
+    ['Na also!', 'There you go!', 'দেখলে তো!', 'Es funktioniert wieder. Na also!'],
+    ['Das kriegst du hin!', 'You can do it!', 'তুমি ঠিক পারবে!', 'Keine Angst vor dem Test. Das kriegst du hin!'],
   ] },
   { id: 'b1-v-medien', de: 'Medien & Kommunikation', title: { bn: 'মিডিয়া ও যোগাযোগ', en: 'Media & communication' }, words: [
     ['die Nachricht, -en', 'message; news', 'বার্তা; খবর', 'Hast du die Nachrichten gesehen?'],
@@ -33,6 +36,9 @@ export default [
     ['abhängig (von)', 'dependent (on)', 'নির্ভরশীল', 'Viele sind vom Handy abhängig.'],
     ['die Meinung, -en', 'opinion', 'মতামত', 'Meiner Meinung nach ist das gefährlich.'],
     ['verbreiten', 'to spread', 'ছড়ানো', 'Falsche Informationen verbreiten sich schnell.'],
+    ['Kommt drauf an.', 'It depends.', 'নির্ভর করে।', 'Gehst du am Samstag schwimmen? – Kommt drauf an.'],
+    ['Moment mal!', 'Hang on!', 'এক মিনিট!', 'Moment mal! Das ist doch meine Jacke!'],
+    ['Finger weg!', 'Hands off!', 'হাত দিয়ো না!', 'Finger weg! Der Herd ist noch heiß.'],
   ] },
   { id: 'b1-v-umwelt', de: 'Umwelt & Natur', title: { bn: 'পরিবেশ ও প্রকৃতি', en: 'Environment & nature' }, words: [
     ['der Umweltschutz', 'environmental protection', 'পরিবেশ রক্ষা', 'Umweltschutz geht uns alle an.'],
@@ -50,6 +56,9 @@ export default [
     ['öffentliche Verkehrsmittel (Pl.)', 'public transport', 'গণপরিবহন', 'Ich nutze öffentliche Verkehrsmittel.'],
     ['die Überschwemmung, -en', 'flood', 'বন্যা', 'Nach dem Regen gab es Überschwemmungen.'],
     ['umweltfreundlich', 'environmentally friendly', 'পরিবেশবান্ধব', 'Das Fahrrad ist umweltfreundlich.'],
+    ['Da sind Sie hier richtig!', 'You\'ve come to the right place!', 'ঠিক জায়গায় এসেছেন!', 'Sie suchen ein Geschenk? Da sind Sie hier richtig!'],
+    ['Sonst noch was?', 'Anything else?', 'আর কিছু?', 'Zwei Brötchen, gern. Sonst noch was?'],
+    ['Das hat sich erledigt.', 'That\'s sorted.', 'ওটা মিটে গেছে।', 'Du musst nicht mehr anrufen. Das hat sich erledigt.'],
   ] },
   { id: 'b1-v-gesundheit', de: 'Gesundheit & Krankenhaus', title: { bn: 'স্বাস্থ্য ও হাসপাতাল', en: 'Health & hospital' }, words: [
     ['die Untersuchung, -en', 'examination', 'পরীক্ষা (মেডিকেল)', 'Die Untersuchung dauert eine Stunde.'],
@@ -67,6 +76,9 @@ export default [
     ['schwanger', 'pregnant', 'গর্ভবতী', 'Meine Frau ist schwanger.'],
     ['impfen', 'to vaccinate', 'টিকা দেওয়া', 'Haben Sie sich impfen lassen?'],
     ['die Ernährung', 'nutrition, diet', 'খাদ্যাভ্যাস', 'Eine gesunde Ernährung ist wichtig.'],
+    ['Bleiben Sie ganz ruhig!', 'Stay calm!', 'একদম শান্ত থাকুন!', 'Der Krankenwagen kommt gleich. Bleiben Sie ganz ruhig!'],
+    ['Der Reihe nach!', 'One thing at a time!', 'একটা একটা করে!', 'Nicht alle auf einmal! Der Reihe nach!'],
+    ['Wo tut’s denn weh?', 'Where does it hurt?', 'কোথায় ব্যথা?', 'Setz dich hin. Wo tut’s denn weh?'],
   ] },
   { id: 'b1-v-wohnen', de: 'Wohnen & Nachbarschaft', title: { bn: 'বসবাস ও প্রতিবেশী', en: 'Living & neighbours' }, words: [
     ['der Mietvertrag, ¨e', 'rental contract', 'ভাড়ার চুক্তি', 'Lesen Sie den Mietvertrag genau.'],
@@ -104,6 +116,9 @@ export default [
     ['die Kultur, -en', 'culture', 'সংস্কৃতি', 'Ich interessiere mich für die deutsche Kultur.'],
     ['die Religion, -en', 'religion', 'ধর্ম', 'In Deutschland gibt es Religionsfreiheit.'],
     ['sich gewöhnen (an)', 'to get used (to)', 'অভ্যস্ত হওয়া', 'Ich habe mich an das Wetter gewöhnt.'],
+    ['Greif zu!', 'Help yourself!', 'নাও, খাও!', 'Der Kuchen ist für alle. Greif zu!'],
+    ['Fühl dich wie zu Hause!', 'Make yourself at home!', 'নিজের বাড়ি মনে করো!', 'Komm rein und fühl dich wie zu Hause!'],
+    ['Auf gute Nachbarschaft!', 'Here\'s to being good neighbours!', 'ভালো প্রতিবেশী হওয়ার জন্য শুভেচ্ছা!', 'Wir sind gestern eingezogen. Auf gute Nachbarschaft!'],
   ] },
   { id: 'b1-v-reisen', de: 'Reisen & Urlaub', title: { bn: 'ভ্রমণ ও ছুটি', en: 'Travel & holidays' }, words: [
     ['die Reservierung, -en', 'reservation', 'সংরক্ষণ', 'Ich habe eine Reservierung auf den Namen Rahman.'],
@@ -121,6 +136,9 @@ export default [
     ['die Rundfahrt, -en', 'tour', 'ঘুরে দেখার ভ্রমণ', 'Wir machen eine Stadtrundfahrt.'],
     ['die Hin- und Rückfahrt', 'round trip', 'যাওয়া-আসা', 'Die Hin- und Rückfahrt kostet 40 Euro.'],
     ['der Reiseveranstalter, -', 'tour operator', 'ট্যুর কোম্পানি', 'Der Reiseveranstalter hat sich entschuldigt.'],
+    ['Das haben wir gleich!', 'We\'ll sort it out in no time!', 'এখনই ঠিক করে দিচ্ছি!', 'Ihr Drucker druckt nicht? Das haben wir gleich!'],
+    ['Da haben Sie Glück!', 'You\'re in luck!', 'আপনার কপাল ভালো!', 'Es gibt noch genau zwei Karten. Da haben Sie Glück!'],
+    ['Keine Ursache!', 'Don\'t mention it!', 'ধন্যবাদের দরকার নেই!', 'Danke fürs Tragen! – Keine Ursache!'],
   ] },
   { id: 'b1-v-gefuehle', de: 'Gefühle & Beziehungen', title: { bn: 'অনুভূতি ও সম্পর্ক', en: 'Feelings & relationships' }, words: [
     ['das Gefühl, -e', 'feeling', 'অনুভূতি', 'Ich habe ein gutes Gefühl.'],

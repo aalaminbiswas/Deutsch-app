@@ -16,7 +16,8 @@ const MEN = new Set(['Kellner', 'Herr Klein', 'Mitarbeiter', 'Paul', 'Tom', 'Rei
   'Felix', 'Jan', 'Omar', 'Arzt', 'Tim', 'Jonas', 'Leon', 'Partner', 'Chef', 'Moderator', 'Personaler', 'Berater', 'Kollege', 'Tobias',
   'Kunde', 'Mann', 'Herr Demir', 'Herr Schulz', 'Dr. Berg', 'Herr Yilmaz', 'Herr Lang', 'Referent', 'Herr Becker', 'Dr. Yilmaz',
   'Malik', 'Apotheker', 'Bankberater', 'Koch', 'Herr Krause', 'Herr Vogel', 'Sprecher', 'Reporter', 'Herr Nowak', 'B', 'Kundendienst', 'IT-Hotline', 'Schalter',
-  'Emil', 'Handwerker', 'Hausmeister', 'Herr Albers', 'Herr Stein', 'Jannis', 'Kassierer']);
+  'Emil', 'Handwerker', 'Hausmeister', 'Herr Albers', 'Herr Aydin', 'Herr Brandt', 'Herr Lohmann', 'Herr Stein', 'Jannis', 'Kassierer',
+  'Fahrgast', 'Rezeptionist', 'Zollbeamter', 'Samir', 'Dieter', 'Lukas', 'Mehmet', 'Uwe']);
 const LEARNER = new Set(['du', 'ich']);
 
 // One voice per person; two men or two women in one conversation get different voices.
