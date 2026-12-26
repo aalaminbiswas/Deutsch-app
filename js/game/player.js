@@ -9,6 +9,7 @@ import { esc, md, say, artClass, table } from '../ui.js';
 import { unitById } from './units.js';
 import * as X from './exercises.js';
 import { playScene, leaveScene, taskCount } from './story.js';
+import { useGlosses, closeGloss } from './gloss.js';
 import { sceneLesson, bindSceneScreen, SCENE_SCREENS, SCENE_PASSIVE } from './scenes.js';
 import { PASS, stepState, starsFor, finishStep, finishReview, gameLevel } from './progress.js';
 
@@ -89,9 +90,10 @@ export function mountPlayer(root, unitId, stepKey) {
   if (!step || stepState(unit, step) === 'locked') { location.hash = '#/'; return; }
   start(root, { queue: exercisesFor(unit, step), unit, step });
 }
-export function unmountPlayer() { leaveScene(); run = null; }
+export function unmountPlayer() { leaveScene(); useGlosses(null); run = null; }
 
 function start(root, setup) {
+  useGlosses(setup.unit?.id);
   run = { ...setup, root, at: 0, base: setup.queue.length, wrong: 0, firstTry: 0, asked: setup.queue.reduce((n, e) => n + scored(e), 0) };
   if (!run.queue.length) {
     root.innerHTML = `<div class="player"><div class="finish"><div class="finish-mark">✓</div><h1>${t('no_due')}</h1></div><div class="player-foot"><a class="btn game block" href="#/">${t('to_path')}</a></div></div>`;
@@ -120,7 +122,7 @@ function foot(label, onClick, { disabled = false, extra = '', cls = '', hide = f
 }
 
 function show() {
-  stop();
+  stop(); closeGloss();
   if (run.at >= run.queue.length) { finish(); return; }
   const e = run.queue[run.at];
   if (e.type === 'story') { showScene(e.scene); return; }
