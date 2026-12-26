@@ -13,8 +13,7 @@ import { viewLibrary, viewLevel, viewSection, viewItem, bindItem, clickLibrary }
 import { viewExam, bindExam, clickExam, stopTimer, leaveExam } from './screens/exam.js';
 import { discardRecording } from './game/recorder.js';
 import { stopListening } from './speech.js';
-import { viewFlashcards, bindFlashcards, clickFlashcards, leaveFlashcards } from './screens/flashcards.js';
-import { viewDaily, viewLearn, viewWord, clickDaily } from './screens/daily.js';
+import { viewDaily, viewGarden, viewOwn, bindOwn, viewWord, clickDaily } from './screens/daily.js';
 import { viewVerbs, viewVerb, bindVerbs } from './screens/verbs.js';
 import { viewSearch, bindSearch, resetSearch } from './screens/search.js';
 import { viewSettings, bindSettings, clickSettings, changeSettings, applyTheme } from './screens/settings.js';
@@ -47,11 +46,11 @@ function route() {
   else if (a === 'level' && c) html = viewSection(b, c);
   else if (a === 'level') html = viewLevel(b);
   else if (a === 'exam') { html = viewExam(b, c); nav = 'exam'; }
-  else if (a === 'flashcards') { html = viewFlashcards(); nav = 'daily'; }
   else if (a === 'verbs' && b) html = viewVerb(b);
   else if (a === 'verbs') html = viewVerbs();
   else if (a === 'search') { html = viewSearch(); nav = ''; }
-  else if (a === 'daily' && b === 'learn') { html = viewLearn(); nav = 'daily'; }
+  else if (a === 'daily' && b === 'garden') { html = viewGarden(); nav = 'daily'; }
+  else if (a === 'daily' && b === 'own') { html = viewOwn(); nav = 'daily'; }
   else if (a === 'daily' && b === 'word') { html = viewWord(c); nav = 'daily'; }
   else if (a === 'daily') { html = viewDaily(); nav = 'daily'; }
   else if (a === 'info' && b) html = viewInfo(b);
@@ -95,12 +94,12 @@ function afterRender(parts) {
   if (a === 'howto') bindHowto();
   if (a === 'settings') bindSettings();
   if (a === 'verbs' && !b) bindVerbs(app);
-  if (a === 'flashcards') bindFlashcards(app, render);
+  if (a === 'daily' && b === 'own') bindOwn(app, render);
   app.querySelectorAll('[data-sent]').forEach((ta) => { ta.oninput = () => localStorage.setItem('sent:' + ta.dataset.sent, ta.value); });
 }
 
 // ---------- events ----------
-const CLICKS = [clickLibrary, clickFlashcards, clickDaily, clickSettings, clickExam, clickExamHome, clickMistakes, clickCheats, clickHowto];
+const CLICKS = [clickLibrary, clickDaily, clickSettings, clickExam, clickExamHome, clickMistakes, clickCheats, clickHowto];
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-speed]')) { nextSpeed(); document.querySelectorAll('[data-speed]').forEach((b) => { b.textContent = `${speed()}×`; }); return; }
   const sayBtn = e.target.closest('[data-say]');
@@ -113,7 +112,7 @@ document.getElementById('langBtn').onclick = () => { store.setting('lang', lang(
 document.getElementById('themeBtn').onclick = () => {
   const cur = document.documentElement.dataset.theme; store.setting('theme', cur === 'dark' ? 'light' : 'dark'); applyTheme();
 };
-window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/exam')) leaveExam(); leaveFlashcards(); discardRecording(); stopListening(); render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/exam')) leaveExam(); discardRecording(); stopListening(); render(); window.scrollTo(0, 0); });
 migrateProgress();
 catchUpGrammar();
 listenForTaps();

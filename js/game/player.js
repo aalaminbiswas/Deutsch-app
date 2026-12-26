@@ -19,6 +19,8 @@ import { listeningLesson, bindListenScreen, LISTEN_SCREENS, LISTEN_PASSIVE } fro
 import { speakingLesson, bindSpeakScreen, SPEAK_SCREENS, SPEAK_PASSIVE } from './speaking.js';
 import { stopListening } from '../speech.js';
 import { planDone } from './plan.js';
+import { reviewWord, buildRound } from './round.js';
+import { FLIP_SCREENS, bindFlip, stagesOf, roundResult } from './flip.js';
 import { PASS, stepState, starsFor, finishStep, finishReview, gameLevel } from './progress.js';
 
 const REVIEW_SIZE = 15;
@@ -31,16 +33,6 @@ const tr = (o) => (lang() === 'bn' ? o.bn : o.en);
 let run = null; // the lesson being played
 
 // ---------- review words ----------
-function reviewWord(cardId) {
-  if (cardId.startsWith('u:')) {
-    const c = store.get().srs.custom.find((x) => x.id === cardId);
-    return c && { card: cardId, id: cardId, t: 'x', de: c.de, head: c.de, en: c.meaning, bn: c.meaning, ex: null };
-  }
-  const w = wordById(cardId.slice(2));
-  if (!w) return null;
-  const ex = Array.isArray(w.ex) ? w.ex[0] : w.ex?.['Präsens'];
-  return { card: cardId, id: w.id, t: w.t, de: w.de, head: w.de, en: w.en, bn: w.bn, ex: ex && ex[1] ? ex : null };
-}
 function dueExercises(n, except = []) {
   const { cards } = store.get().srs;
   const words = dueIds().map(reviewWord).filter((w) => w && !except.includes(w.card)).slice(0, n);
@@ -89,7 +81,7 @@ const ruleHelp = (topic) => (topic && run.step?.kind !== 'boss' ? `<details clas
 const bold = (o) => md(L(o)).replace(/^<p>|<\/p>$/g, '');
 
 const SCREENS = {
-  ...SCENE_SCREENS, ...LISTEN_SCREENS, ...SPEAK_SCREENS,
+  ...SCENE_SCREENS, ...LISTEN_SCREENS, ...SPEAK_SCREENS, ...FLIP_SCREENS,
   intro: { title: 'ex_new', html: ({ w }) => `<div class="card word-hero intro-card"><div class="intro-top">${`<div class="big-word ${artClass(w.de)}">${esc(w.de)}</div>`}${say(w.head)}</div><div class="meaning">${esc(tr(w))}</div>
     ${w.ex ? `<div class="ex-line">${say(w.ex[0])}<div><div class="de">${esc(w.ex[0])}</div><div class="tr">${esc(tr({ bn: w.ex[1], en: w.ex[2] }))}</div></div></div>` : ''}</div>` },
   rule: { title: 'ex_rule', html: ({ topic }) => `<h2>${esc(topic.de)}</h2><div class="card explain">${md(L(topic.explain))}</div>${table(topic.table)}${topic.tip ? `<div class="tip" style="margin-top:12px">💡 ${esc(L(topic.tip))}</div>` : ''}` },
@@ -115,7 +107,7 @@ const SCREENS = {
   question: { title: 'ex_question', html: (e) => `<h2 class="q-text">${esc(e.q)}</h2>${optionList(e.options)}`, answer: (e) => `${e.options[e.answer]}${e.explain ? ` – ${L(e.explain)}` : ''}` },
 };
 const passive = (type) => ['intro', 'rule', 'dialog', 'story', 'guess', 'make', 'own', ...SCENE_PASSIVE, ...LISTEN_PASSIVE, ...SPEAK_PASSIVE].includes(type);
-const scored = (e) => (e.type === 'story' ? taskCount(e.scene) : passive(e.type) ? 0 : 1);
+const scored = (e) => (e.type === 'story' ? taskCount(e.scene) : passive(e.type) || e.fresh ? 0 : 1);
 
 // ---------- frame ----------
 export function mountPlayer(root, unitId, stepKey) {
@@ -125,6 +117,7 @@ export function mountPlayer(root, unitId, stepKey) {
     return;
   }
   if (unitId === 'mistakes') { start(root, { queue: mistakeQueue(), unit: null, step: null, round: 'mistakes' }); return; }
+  if (unitId === 'words') { const queue = buildRound({ audio: hasGermanVoice() }); start(root, { queue, unit: null, step: null, round: 'words', before: stagesOf(queue), marks: [], combo: 0, best: 0 }); return; }
   const unit = unitById(unitId);
   const step = unit?.steps.find((s) => s.key === stepKey);
   if (!step || stepState(unit, step) === 'locked') { location.hash = backTo(); return; }
@@ -140,12 +133,12 @@ function start(root, setup) {
     return;
   }
   root.innerHTML = `<div class="player lv-${run.unit?.lvl || gameLevel()}">
-    <div class="player-top"><button class="icon-btn" data-quit aria-label="${t('leave')}">✕</button><div class="bar"><i></i></div>${speedBtn()}</div>
+    <div class="player-top"><button class="icon-btn" data-quit aria-label="${t('leave')}">✕</button>${run.marks ? '<div class="segs" data-segs></div><span class="combo" data-combo></span>' : '<div class="bar"><i></i></div>'}${speedBtn()}</div>
     <div class="stage" data-stage></div>
     <div class="player-foot" data-foot></div>
     <div class="sheet" data-leave hidden><div class="sheet-body"><p>${t('leave_q')}</p><button class="btn game block" data-stay>${t('stay')}</button><a class="btn ghost block" style="margin-top:10px" href="${backTo()}">${t('leave')}</a></div></div></div>`;
   const leave = root.querySelector('[data-leave]');
-  root.querySelector('[data-quit]').onclick = () => { if (run.at === 0 && run.queue[0]?.type !== 'story') location.hash = backTo(); else leave.hidden = false; };
+  root.querySelector('[data-quit]').onclick = () => { if (run.marks || (run.at === 0 && run.queue[0]?.type !== 'story')) location.hash = backTo(); else leave.hidden = false; };
   root.querySelector('[data-stay]').onclick = () => { leave.hidden = true; };
   show();
 }
@@ -170,18 +163,32 @@ function show() {
   // A scene takes longer than the test after it, so it fills more than half of the bar.
   const story = run.queue[0].type === 'story';
   setBar(story ? 0.6 + 0.4 * ((run.at - 1) / (run.queue.length - 1)) : run.at / run.queue.length);
-  $('[data-stage]').innerHTML = `<div class="fade-in"><div class="ex-title">${t(e.rule ? 'rule_again' : e.say ? 'ex_say' : e.warm ? 'story_warm' : e.type === 'intro' ? X.newLabel(e.w.head) : screen.title)}</div>${screen.html(e)}</div>`;
+  $('[data-stage]').innerHTML = `<div class="fade-in">${screen.title === '' ? '' : `<div class="ex-title">${t(e.rule ? 'rule_again' : e.say ? 'ex_say' : e.warm ? 'story_warm' : e.type === 'intro' ? X.newLabel(e.w.head) : screen.title)}</div>`}${screen.html(e)}</div>`;
   window.scrollTo(0, 0);
   if (e.type === 'dialog') playDialog(e.dialog);
   else if (SCENE_SCREENS[e.type]) bindSceneScreen(e, { stage: $('[data-stage]'), foot, next, answered });
   else if (LISTEN_SCREENS[e.type]) bindListenScreen(e, { stage: $('[data-stage]'), foot, next, answered });
   else if (SPEAK_SCREENS[e.type]) bindSpeakScreen(e, { stage: $('[data-stage]'), foot, next, onScore: (ok) => { run.asked++; if (ok) run.firstTry++; else run.wrong++; } });
+  else if (FLIP_SCREENS[e.type]) bindFlip(e, { stage: $('[data-stage]'), foot, footer: $('[data-foot]'), next: (ok) => { if (!e.fresh) count(e, ok); else run.marks[run.at] = true; if (!ok) run.queue.push({ ...e, again: true }); next(); } });
   else if (BIND[e.type]) BIND[e.type](e);
   else if (passive(e.type)) foot(t('go_on'), next);
   else bindOptions(e);
 }
 function next() { run.at++; show(); }
-const setBar = (share) => { $('.bar > i').style.width = `${share * 100}%`; };
+const setBar = (share) => { if (run.marks) drawSegments(); else $('.bar > i').style.width = `${share * 100}%`; };
+// A word round shows one mark per card, and how many answers in a row were right.
+function drawSegments() {
+  $('[data-segs]').innerHTML = run.queue.map((_, i) => `<i class="${i < run.at ? (run.marks[i] ? 'ok' : 'bad') : i === run.at ? 'now' : ''}"></i>`).join('');
+  $('[data-combo]').textContent = run.combo > 1 ? `🔥 ${run.combo}` : '';
+}
+function count(e, ok) {
+  if (!e.again) { if (ok) run.firstTry++; else run.wrong++; }
+  if (!run.marks) return;
+  run.marks[run.at] = ok;
+  run.combo = ok ? run.combo + 1 : 0;
+  run.best = Math.max(run.best, run.combo);
+  drawSegments();
+}
 
 function showScene(scene) {
   playScene({
@@ -210,7 +217,7 @@ function remember(e, ok, typed) {
 
 function answered(e, ok, { note = '', heading = '', answer: given = '', typed = '' } = {}) {
   $('[data-stage]').classList.add('locked');
-  if (!e.again) { if (ok) run.firstTry++; else run.wrong++; }
+  count(e, ok);
   remember(e, ok, typed);
   if (e.review && !(e.again && ok)) review(e.review, ok ? 2 : 0);
   // What was heard wrong twice is left for another day; everything else returns until it is right.
@@ -337,7 +344,7 @@ const BIND = {
       const first = sel.b; sel = null; first.classList.remove('sel');
       if (first.dataset[side === 'l' ? 'r' : 'l'] === b.dataset[side]) {
         [first, b].forEach((x) => x.classList.add('correct'));
-        if (++done === e.words.length) { if (slips <= 1) run.firstTry++; else run.wrong++; foot(t('go_on'), next, { cls: 'ok', extra: `<div class="verdict"><b>${t('good_job')}</b></div>` }); }
+        if (++done === e.words.length) { count(e, slips <= 1); foot(t('go_on'), next, { cls: 'ok', extra: `<div class="verdict"><b>${t('good_job')}</b></div>` }); }
       } else {
         slips++;
         [first, b].forEach((x) => { x.classList.add('wrong'); setTimeout(() => x.classList.remove('wrong'), 500); });
@@ -359,6 +366,13 @@ function playDialog(dialog) {
 }
 
 // ---------- result ----------
+function showRoundResult(xp) {
+  drawSegments();
+  $('[data-stage]').innerHTML = roundResult({ before: run.before, best: run.best, xp });
+  const { root } = run;
+  foot(t('round_again'), () => mountPlayer(root, 'words'));
+  $('[data-foot]').insertAdjacentHTML('beforeend', `<a class="btn ghost block" style="margin-top:10px" href="${backTo()}">${t('round_garden')}</a>`);
+}
 function finish() {
   const { unit, step, wrong, firstTry, asked, root } = run;
   const share = asked ? firstTry / asked : 1;
@@ -367,6 +381,7 @@ function finish() {
   const stars = boss ? (share === 1 ? 3 : share >= 0.9 ? 2 : 1) : starsFor(wrong);
   const xp = !won ? 0 : step ? finishStep(unit, step, { stars, firstTry }) : finishReview(firstTry);
   if (run.round) planDone(run.round);
+  if (run.marks) { showRoundResult(xp); return; }
   root.querySelector('.bar > i').style.width = '100%';
   $('[data-stage]').innerHTML = `<div class="finish fade-in">
     ${won ? `<div class="finish-stars">${step ? [1, 2, 3].map((i) => `<i class="${i <= stars ? 'on' : ''}">★</i>`).join('') : '✓'}</div>` : '<div class="finish-mark">↻</div>'}

@@ -46,12 +46,3 @@ export function review(id, grade) {
   store.touch();
   store.save();
 }
-export const nextLabel = (id, grade) => {
-  const c = store.get().srs.cards[id]; if (!c) return '';
-  if (grade === 0) return '10m';
-  let i;
-  if (c.reps === 0) i = grade === 3 ? 4 : 1;
-  else if (c.reps === 1) i = grade === 3 ? 6 : grade === 1 ? 2 : 3;
-  else i = Math.round(c.interval * (grade === 1 ? 1.2 : grade === 3 ? c.ease * 1.3 : c.ease));
-  return i + 'd';
-};

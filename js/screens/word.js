@@ -3,8 +3,14 @@ import { t, lang } from '../i18n.js';
 import { conjugate, PERSONS } from '../conjugate.js';
 import { esc, say, artClass } from '../ui.js';
 
-const TENSE_BN = { 'Präsens': 'বর্তমান কাল', 'Präteritum': 'অতীত (লেখার ভাষায়)', 'Perfekt': 'অতীত (কথ্য ভাষায়)', 'Plusquamperfekt': 'অতীতের আগের অতীত', 'Futur I': 'ভবিষ্যৎ কাল', 'Konjunktiv II': 'কল্পনা / ভদ্র অনুরোধ' };
-const TENSE_EN = { 'Präsens': 'present', 'Präteritum': 'simple past (written)', 'Perfekt': 'past (spoken)', 'Plusquamperfekt': 'past perfect', 'Futur I': 'future', 'Konjunktiv II': 'conditional / polite' };
+export const TENSE_NAME = {
+  'Präsens': { bn: 'বর্তমান কাল', en: 'present' },
+  'Präteritum': { bn: 'অতীত (লেখার ভাষায়)', en: 'simple past (written)' },
+  'Perfekt': { bn: 'অতীত (কথ্য ভাষায়)', en: 'past (spoken)' },
+  'Plusquamperfekt': { bn: 'অতীতের আগের অতীত', en: 'past perfect' },
+  'Futur I': { bn: 'ভবিষ্যৎ কাল', en: 'future' },
+  'Konjunktiv II': { bn: 'কল্পনা / ভদ্র অনুরোধ', en: 'conditional / polite' },
+};
 const TYPE_LABEL = { v: 'Verb', n: 'Nomen', a: 'Adjektiv', x: 'Wort' };
 export const meaning = (w) => (lang() === 'bn' ? w.bn || w.en : w.en || w.bn);
 const exLine = (e) => `<div class="ex-line">${say(e[0])}<div><div class="de">${esc(e[0])}</div>${e[1] || e[2] ? `<div class="tr">${esc(lang() === 'bn' ? e[1] || e[2] : e[2] || e[1])}</div>` : ''}</div></div>`;
@@ -22,7 +28,7 @@ export function wordDetail(w, { compact = false } = {}) {
     body = Object.entries(c).map(([tense, forms]) => {
       const e = w.ex && w.ex[tense];
       if (compact && !['Präsens', 'Präteritum', 'Perfekt', 'Futur I'].includes(tense)) return '';
-      return `<div class="card tense-card"><div class="tense-head"><b>${tense}</b><span class="muted small">${lang() === 'bn' ? TENSE_BN[tense] : TENSE_EN[tense]}</span></div>
+      return `<div class="card tense-card"><div class="tense-head"><b>${tense}</b><span class="muted small">${TENSE_NAME[tense][lang()]}</span></div>
         <div class="forms">${forms.map((f, i) => `<div><span class="muted">${PERSONS[i]}</span> <b>${esc(f)}</b></div>`).join('')}</div>
         ${e ? exLine(e) : ''}</div>`;
     }).join('');

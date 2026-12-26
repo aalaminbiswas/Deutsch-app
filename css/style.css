@@ -231,24 +231,6 @@ table.tbl tr:last-child td { border-bottom: none; }
 .opt.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--bg-elev)); }
 .feedback { font-size: .9rem; margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: var(--chip); }
 
-/* Flashcard */
-.flash {
-  min-height: 240px; display: grid; place-items: center; text-align: center;
-  font-size: 1.6rem; font-weight: 800; cursor: pointer; padding: 26px;
-}
-.flash .back { font-size: 1.1rem; font-weight: 500; margin-top: 10px; }
-.rate { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
-.rate .btn { padding: 10px 6px; font-size: .85rem; flex-direction: column; gap: 0; }
-.rate .btn small { font-weight: 500; opacity: .8; font-size: .72rem; }
-.r-again { background: #fee2e2; color: #991b1b; }
-.r-hard { background: #ffedd5; color: #9a3412; }
-.r-good { background: #dcfce7; color: #166534; }
-.r-easy { background: #dbeafe; color: #1e40af; }
-[data-theme="dark"] .r-again { background: #3f1515; color: #fca5a5; }
-[data-theme="dark"] .r-hard { background: #3f2410; color: #fdba74; }
-[data-theme="dark"] .r-good { background: #12301c; color: #86efac; }
-[data-theme="dark"] .r-easy { background: #142447; color: #93c5fd; }
-
 /* Forms */
 .input, select.input, textarea.input {
   width: 100%; border: 1.5px solid var(--line); background: var(--bg-elev); color: var(--text);
@@ -358,11 +340,6 @@ a.lnk { color: #2563eb; text-decoration: underline; text-underline-offset: 2px; 
 .forms > div { display: flex; flex-direction: column; } .forms .muted { font-size: .75rem; }
 .tense-card .ex-line { border-top: 1px dashed var(--line); margin-top: 8px; border-bottom: none; }
 .small-ta { min-height: 70px; }
-.sticky-cta { position: sticky; bottom: calc(70px + env(safe-area-inset-bottom)); padding-top: 12px; z-index: 4; }
-.daily-count { font-size: 2.2rem; font-weight: 900; } .daily-count span { font-size: 1.1rem; color: var(--muted); }
-.daily-hero { background: linear-gradient(140deg, color-mix(in srgb, var(--de-gold) 18%, var(--bg-elev)), var(--bg-elev) 60%); }
-.daily-home { background: linear-gradient(120deg, color-mix(in srgb, var(--c-vocab) 12%, var(--bg-elev)), var(--bg-elev) 70%); }
-.daily-home .bar { margin-top: 10px; }
 a.chip { text-decoration: none; }
 
 /* Cheat sheets: one colour per case */
