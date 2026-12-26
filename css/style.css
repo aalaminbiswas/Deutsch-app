@@ -393,6 +393,9 @@ table.cheat { width: 100%; border-collapse: collapse; line-height: 1.3; }
 .scene { position: relative; margin: -8px -20px 0; }
 .scene-pic { display: block; width: 100%; height: clamp(320px, 88vw, 460px); object-fit: cover; object-position: 50% 42%; animation: arrive 1.4s cubic-bezier(.2, .7, .3, 1); }
 .scene::before { content: ''; position: absolute; z-index: 1; left: 0; right: 0; top: calc(clamp(320px, 88vw, 460px) - 130px); height: 136px; background: linear-gradient(transparent, var(--bg) 84%); }
+/* Before the first start has loaded */
+.boot { display: grid; place-items: center; min-height: 60dvh; } .boot img { width: 96px; border-radius: 26px; animation: boot 1.2s ease-in-out infinite alternate; }
+@keyframes boot { from { opacity: .45; transform: scale(.94); } }
 @keyframes arrive { from { transform: scale(1.06); } }
 .scene { overflow: hidden; }
 .scene + .card { margin-top: 16px; }

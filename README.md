@@ -81,6 +81,9 @@ node --test tests/*.test.mjs       # verb forms, progress upgrade, path, exercis
 node scripts/build-sw.mjs          # new version, so installed phones update themselves
 ```
 
+Vercel then runs `scripts/build.mjs`, which puts all JavaScript into one file, so the app starts quickly on a phone. Nothing of that is stored
+in the repository; to try the result, run `node scripts/build.mjs /tmp/site`.
+
 ### Audio
 
 The German voices are recorded in advance with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache-2.0). The four

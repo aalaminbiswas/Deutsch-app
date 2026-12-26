@@ -1,8 +1,10 @@
 // Regenerates the precache list + version in sw.js. Run after changing files:
 //   node scripts/build-sw.mjs
+// scripts/build.mjs also calls it, for the finished app in another folder and with all JavaScript in one file.
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const include = ['index.html', 'manifest.webmanifest', 'css', 'js', 'data', 'fonts', 'icons', 'img'];
+const root = process.argv[2] || path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const bundled = process.argv.includes('--bundled');
+const include = ['index.html', 'manifest.webmanifest', 'css', ...(bundled ? ['js/app.js'] : ['js', 'data']), 'fonts', 'icons', 'img'];
 const files = [];
 const walk = (p) => { const s = fs.statSync(path.join(root, p)); if (s.isDirectory()) fs.readdirSync(path.join(root, p)).sort().forEach((f) => walk(path.join(p, f))); else files.push(p.split(path.sep).join('/')); };
 include.forEach(walk);

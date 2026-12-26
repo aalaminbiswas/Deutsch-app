@@ -435,7 +435,7 @@ const S = {
   read_info: { bn: 'একটা একটা করে বাক্য আসবে। আগে নিজে জোরে পড়ো, তারপর শুনে মিলিয়ে নাও।', en: 'The lines come one by one. Read each one aloud first, then listen and compare.' },
   phone_info: { bn: 'ফোনটা এবার তোমার হাতে। ওপাশের কথা শোনো, তারপর উত্তর দাও।', en: 'You are on the phone. Listen to the other person, then answer.' },
   chat_info: { bn: 'মেসেজগুলো পড়ো আর নিজের ভাষায় উত্তর লেখো।', en: 'Read the messages and write your own replies.' },
-  show_text: { bn: 'কথাগুলো আবার দেখাও', en: 'Show the conversation again' },
+  show_lines: { bn: 'কথাগুলো আবার দেখাও', en: 'Show the conversation again' },
   written_how: { bn: 'বইয়ের ভাষায় এটা কোনটা?', en: 'What is this in textbook German?' },
   phone_turn: { bn: 'শুনে উত্তর দাও', en: 'Listen and answer' },
   chat_turn: { bn: 'উত্তর লেখো', en: 'Write your reply' },
