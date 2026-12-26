@@ -60,7 +60,7 @@ function route() {
   else if (a === 'rules') html = b ? viewRule(b) : viewRules();
   else if (a === 'settings') html = viewSettings();
   else if (a === 'more') html = viewMore();
-  else if (a === 'report') html = viewReport();
+  else if (a === 'report') html = viewReport(b);
   else if (a === 'howto') html = viewHowto(b);
   else if (a === 'cheats') html = c === 'test' ? viewTest(b) : b ? viewCheat(b) : viewCheats();
   else html = notFound();

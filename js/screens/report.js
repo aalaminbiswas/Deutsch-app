@@ -1,16 +1,17 @@
 // "Progress report": how much of the level the learner has after finishing it, for the exam and for everyday life.
 import { t, L } from '../i18n.js';
 import REPORT from '../../data/report.js';
-import { level } from '../../data/levels.js';
+import { level, LEVELS } from '../../data/levels.js';
 import { contentOf, progressOf } from '../report.js';
 import { unitById } from '../game/units.js';
-import { unitPassed } from '../game/progress.js';
+import { unitPassed, gameLevel } from '../game/progress.js';
 import { esc, bar, md } from '../ui.js';
 
 const PASS = 60;
 const mid = (x) => (Array.isArray(x) ? (x[0] + x[1]) / 2 : x);
 const range = (x) => (Array.isArray(x) ? `${x[0]}–${x[1]}%` : `${x}%`);
 const share = (a, b) => Math.round((a / b) * 100);
+const date = (d, o) => new Date(d).toLocaleDateString('de-DE', o);
 const title = (key) => `<div class="section-title"><h2>${t(key)}</h2></div>`;
 const legend = () => `<div class="rep-legend"><span class="now">${t('rep_now')}</span><span class="goal">${t('rep_goal')}</span></div>`;
 
@@ -19,13 +20,20 @@ const row = (name, now, goal, extra = '', pass = false) => `<div class="rep-row"
   <div class="rep-bar ${pass ? 'pass' : ''}"><i class="goal" style="width:${mid(goal)}%"></i><i style="width:${mid(now)}%"></i></div>${extra}</div>`;
 const mine = (key, a, b) => `<div class="rep-mine"><b>${a}<span>/${b}</span></b>${t(key)}</div>`;
 
-export function viewReport(lid = 'b1') {
-  const r = REPORT[lid]; const name = level(lid).name;
+// All levels at a glance: everyday life next to the exam.
+const compare = (current) => `<div class="card rep-levels">${legend()}${LEVELS.map(({ id, name }) => { const r = REPORT.levels[id]; return `<a href="#/report/${id}" class="lv-${id} ${id === current ? 'on' : ''}" ${id === current ? 'aria-current="true"' : ''}><b class="rep-lv">${name}</b><div>${row(`🗣️ ${t('rep_daily')}`, r.life.now, r.life.goal)}${row(`🎓 ${t('rep_syllabus')}`, r.exam.now, r.exam.goal)}</div></a>`; }).join('')}<p class="muted small">${t('rep_compare_note')}</p></div>`;
+
+export function viewReport(id) {
+  const lid = REPORT.levels[id] ? id : gameLevel();
+  const r = REPORT.levels[lid]; const name = level(lid).name;
   const has = contentOf(lid); const me = progressOf(lid);
   const v = r.vocabulary;
-  return `<section class="fade-in report lv-${lid}"><h1>${t('rep_title').replace('{l}', name)}</h1>
-    <p class="muted small">${t('rep_updated')}: ${new Date(r.updated).toLocaleDateString('de-DE')} · ${t('rep_estimate')}</p>
-    <div class="grid grid-2">${big('rep_covered', r.covered)}${big('rep_usable', r.usable)}</div>
+  return `<section class="fade-in report lv-${lid}"><h1>${t('report')}</h1>
+    <p class="rep-date">🗓️ ${t('rep_updated')}: <b>${date(REPORT.updated, { day: '2-digit', month: '2-digit', year: 'numeric' })}</b></p>
+    <p class="muted small">${t('rep_estimate')}</p>
+    ${compare(lid)}
+    <h2 class="rep-level-title">${t('rep_title').replace('{l}', name)}</h2>
+    <div class="grid grid-2">${big('rep_covered', r.exam)}${big('rep_usable', r.usable)}</div>
     <div class="card">${md(L(r.summary))}</div>
 
     ${title('rep_me')}
@@ -37,22 +45,22 @@ export function viewReport(lid = 'b1') {
     <div class="card rep-can">${r.can.map((c) => { const done = unitPassed(unitById(c.unit)); return `<a href="#/unit/${c.unit}" class="${done ? 'done' : ''}"><i>${done ? '✓' : ''}</i><span>${esc(L(c))}</span><em>›</em></a>`; }).join('')}<p class="muted small">${t('rep_can_note')}</p></div>
 
     ${title('rep_exam')}
-    <div class="card">${legend()}${r.exam.map((x) => row(`<span lang="de">${esc(x.de)}</span>`, x.now, x.goal, '', true)).join('')}
+    <div class="card">${legend()}${r.marks.map((x) => row(`<span lang="de">${esc(x.de)}</span>`, x.now, x.goal, '', true)).join('')}
       <p class="muted small">${t('rep_pass').replace('{n}', PASS)}</p><div class="rep-notes">${r.examNotes.map((n) => md(L(n))).join('')}</div><a class="btn ghost block" href="#/pruefung/${lid}">${t('rep_measure')} →</a></div>
 
     ${title('rep_life')}
-    <div class="card">${legend()}${r.life.map((x) => row(esc(L(x.title)), x.now, x.goal, `<small>${t('rep_hard')}: ${esc(L(x.hard))}</small>`)).join('')}<p class="muted small">${t('rep_life_note')}</p></div>
+    <div class="card">${legend()}${r.situations.map((x) => row(esc(L(x.title)), x.now, x.goal, `<small>${t('rep_hard')}: ${esc(L(x.hard))}</small>`)).join('')}<p class="muted small">${t('rep_life_note')}</p></div>
 
     ${title('rep_standard')}
-    <div class="card"><ul class="info-list"><li><b>${t('grammar')}:</b> ${t('rep_std_grammar').replace('{n}', has.grammar).replace('{t}', has.tasks)}</li>
-      <li><b>${t('words')}:</b> ${t('rep_std_words').replace('{n}', has.words).replace('{c}', v.checked).replace('{m}', share(v.met, v.checked)).replace('{x}', share(v.taught, v.checked))}</li>
+    <div class="card"><ul class="info-list"><li><b>${t('grammar')}:</b> ${t('rep_std_grammar').replace('{n}', has.grammar).replace('{t}', has.tasks).replace('{p}', r.grammarShare)}</li>
+      <li><b>${t('words')}:</b> ${v ? t('rep_std_words').replace('{n}', has.words).replace('{c}', v.checked).replace('{m}', share(v.met, v.checked)).replace('{x}', share(v.taught, v.checked)) : t('rep_std_words_open').replace('{n}', has.words)}</li>
       <li><b>${t('rep_talk')}:</b> ${t('rep_std_stories').replace('{n}', has.stories)}</li>
-      <li><b>${t('exam')}:</b> ${t('rep_std_exams').replace('{n}', has.exams)}</li></ul></div>
+      <li><b>${t('exam')}:</b> ${t(has.exams ? 'rep_std_exams' : 'rep_std_short').replace('{n}', has.exams || level(lid).data.exams.length)}</li></ul></div>
 
     ${title('rep_gaps')}
     <div class="card rep-gaps">${r.gaps.map((g) => `<div><span class="chip ${g.state}">${t(`rep_${g.state}`)}</span><span>${esc(L(g))}</span></div>`).join('')}</div>
 
     ${title('rep_log')}
-    <div class="card rep-gaps">${r.log.map((x) => `<div><span class="chip">${new Date(x.date).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' })}</span><span>${esc(L(x))}</span></div>`).join('')}</div>
+    <div class="card rep-gaps">${REPORT.log.map((x) => `<div><span class="chip">${date(x.date, { day: '2-digit', month: '2-digit' })}</span><span class="rep-tags">${x.levels.map((l) => `<i class="lv-${l}">${l.toUpperCase()}</i>`).join('')}</span><span>${esc(L(x))}</span></div>`).join('')}</div>
     <p class="muted small" style="margin-top:16px">${t('rep_terms')}</p></section>`;
 }
