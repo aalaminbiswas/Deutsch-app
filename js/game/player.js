@@ -17,6 +17,7 @@ import { wrongSentence, wrongDrill, wrongWord, wentRight, openMistakes, exercise
 import { sceneLesson, bindSceneScreen, SCENE_SCREENS, SCENE_PASSIVE } from './scenes.js';
 import { listeningLesson, bindListenScreen, LISTEN_SCREENS, LISTEN_PASSIVE } from './listening.js';
 import { speakingLesson, bindSpeakScreen, SPEAK_SCREENS, SPEAK_PASSIVE } from './speaking.js';
+import { liveLesson, bindLiveScreen, LIVE_SCREENS, LIVE_PASSIVE } from './live.js';
 import { stopListening } from '../speech.js';
 import { planDone } from './plan.js';
 import { reviewWord, buildRound } from './round.js';
@@ -63,6 +64,7 @@ function exercisesFor(unit, step) {
   if (step.scene) return sceneLesson(step.scene, step.words, unit.words);
   if (step.kind === 'hear') return listeningLesson(unit);
   if (step.kind === 'say') return speakingLesson(unit);
+  if (step.kind === 'live') return liveLesson(step.talk);
   if (step.kind === 'grammar') return X.grammarLesson(step.topic);
   if (step.kind === 'drill') return drillLesson(step.topic);
   if (step.kind === 'talk') return X.talkLesson(step.dialog);
@@ -81,7 +83,7 @@ const ruleHelp = (topic) => (topic && run.step?.kind !== 'boss' ? `<details clas
 const bold = (o) => md(L(o)).replace(/^<p>|<\/p>$/g, '');
 
 const SCREENS = {
-  ...SCENE_SCREENS, ...LISTEN_SCREENS, ...SPEAK_SCREENS, ...FLIP_SCREENS,
+  ...SCENE_SCREENS, ...LISTEN_SCREENS, ...SPEAK_SCREENS, ...LIVE_SCREENS, ...FLIP_SCREENS,
   intro: { title: 'ex_new', html: ({ w }) => `<div class="card word-hero intro-card"><div class="intro-top">${`<div class="big-word ${artClass(w.de)}">${esc(w.de)}</div>`}${say(w.head)}</div><div class="meaning">${esc(tr(w))}</div>
     ${w.ex ? `<div class="ex-line">${say(w.ex[0])}<div><div class="de">${esc(w.ex[0])}</div><div class="tr">${esc(tr({ bn: w.ex[1], en: w.ex[2] }))}</div></div></div>` : ''}</div>` },
   rule: { title: 'ex_rule', html: ({ topic }) => `<h2>${esc(topic.de)}</h2><div class="card explain">${md(L(topic.explain))}</div>${table(topic.table)}${topic.tip ? `<div class="tip" style="margin-top:12px">💡 ${esc(L(topic.tip))}</div>` : ''}` },
@@ -106,7 +108,7 @@ const SCREENS = {
   own: { title: 'ex_own', html: ({ drill: d, topic }) => `<p class="drill-task" data-task>${bold(d.task)}</p><textarea class="input" rows="3" lang="de" autocapitalize="sentences" spellcheck="false" data-own></textarea><div data-model></div>${ruleHelp(topic)}` },
   question: { title: 'ex_question', html: (e) => `<h2 class="q-text">${esc(e.q)}</h2>${optionList(e.options)}`, answer: (e) => `${e.options[e.answer]}${e.explain ? ` – ${L(e.explain)}` : ''}` },
 };
-const passive = (type) => ['intro', 'rule', 'dialog', 'story', 'guess', 'make', 'own', ...SCENE_PASSIVE, ...LISTEN_PASSIVE, ...SPEAK_PASSIVE].includes(type);
+const passive = (type) => ['intro', 'rule', 'dialog', 'story', 'guess', 'make', 'own', ...SCENE_PASSIVE, ...LISTEN_PASSIVE, ...SPEAK_PASSIVE, ...LIVE_PASSIVE].includes(type);
 const scored = (e) => (e.type === 'story' ? taskCount(e.scene) : passive(e.type) || e.fresh ? 0 : 1);
 
 // ---------- frame ----------
@@ -126,7 +128,7 @@ export function mountPlayer(root, unitId, stepKey) {
 export function unmountPlayer() { leaveScene(); stopListening(); useGlosses(null); run = null; }
 
 function start(root, setup) {
-  useGlosses(setup.unit?.id);
+  useGlosses(setup.step?.kind === 'live' ? 'talks' : setup.unit?.id);
   run = { ...setup, root, at: 0, base: setup.queue.length, wrong: 0, firstTry: 0, asked: setup.queue.reduce((n, e) => n + scored(e), 0) };
   if (!run.queue.length) {
     root.innerHTML = `<div class="player"><div class="finish"><div class="finish-mark">✓</div><h1>${t('no_due')}</h1></div><div class="player-foot"><a class="btn game block" href="${backTo()}">${t('go_back')}</a></div></div>`;
@@ -168,12 +170,14 @@ function show() {
   if (e.type === 'dialog') playDialog(e.dialog);
   else if (SCENE_SCREENS[e.type]) bindSceneScreen(e, { stage: $('[data-stage]'), foot, next, answered });
   else if (LISTEN_SCREENS[e.type]) bindListenScreen(e, { stage: $('[data-stage]'), foot, next, answered });
-  else if (SPEAK_SCREENS[e.type]) bindSpeakScreen(e, { stage: $('[data-stage]'), foot, next, onScore: (ok) => { run.asked++; if (ok) run.firstTry++; else run.wrong++; } });
+  else if (SPEAK_SCREENS[e.type]) bindSpeakScreen(e, { stage: $('[data-stage]'), foot, next, onScore: spokenScore });
+  else if (LIVE_SCREENS[e.type]) bindLiveScreen(e, { stage: $('[data-stage]'), foot, next, answered, onScore: spokenScore });
   else if (FLIP_SCREENS[e.type]) bindFlip(e, { stage: $('[data-stage]'), foot, footer: $('[data-foot]'), next: (ok) => { if (!e.fresh) count(e, ok); else run.marks[run.at] = true; if (!ok) run.queue.push({ ...e, again: true }); next(); } });
   else if (BIND[e.type]) BIND[e.type](e);
   else if (passive(e.type)) foot(t('go_on'), next);
   else bindOptions(e);
 }
+const spokenScore = (ok) => { run.asked++; if (ok) run.firstTry++; else run.wrong++; };
 function next() { run.at++; show(); }
 const setBar = (share) => { if (run.marks) drawSegments(); else $('.bar > i').style.width = `${share * 100}%`; };
 // A word round shows one mark per card, and how many answers in a row were right.
@@ -221,10 +225,11 @@ function answered(e, ok, { note = '', heading = '', answer: given = '', typed = 
   remember(e, ok, typed);
   if (e.review && !(e.again && ok)) review(e.review, ok ? 2 : 0);
   // What was heard wrong twice is left for another day; everything else returns until it is right.
-  if (!ok && run.step?.kind !== 'boss' && !(e.again && LISTEN_SCREENS[e.type])) run.queue.push({ ...e, again: true });
+  // A conversation goes on.
+  if (!ok && !['boss', 'live'].includes(run.step?.kind) && !(e.again && LISTEN_SCREENS[e.type])) run.queue.push({ ...e, again: true });
   const answer = given || SCREENS[e.type].answer?.(e) || '';
-  const spoken = e.type === 'build' ? e.de : e.drill ? e.drill.de : e.gap ? e.w.ex[0] : e.w?.head;
-  const why = e.drill ? `<div class="verdict-why">${bold(e.drill.meaning)}<br>💡 ${bold(e.drill.why)}</div>` : '';
+  const spoken = e.spoken ? e.spoken : e.type === 'build' ? e.de : e.drill ? e.drill.de : e.gap ? e.w.ex[0] : e.w?.head;
+  const why = e.drill ? `<div class="verdict-why">${bold(e.drill.meaning)}<br>💡 ${bold(e.drill.why)}</div>` : e.tip ? `<div class="verdict-why">💡 ${bold(e.tip)}</div>` : '';
   // Only sentences the learner put together are explained as wrong; elsewhere the structure is extra.
   const built = e.type === 'build' || e.type === 'turn';
   const explain = spoken && whyOf(spoken) ? whyButton(spoken, { given: ok || !built ? '' : typed, wrong: !ok && built }) : '';

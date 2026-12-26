@@ -1,7 +1,8 @@
 // Finds the English meaning of every word in a sentence. No DOM here, so it can be tested in Node.
 // The format of the data is explained in data/glosses/index.js.
-import UNITS, { WORDS, INFINITIVES, ADJECTIVES, PHRASES, SEPARABLE, PREFIXES, NAMES } from '../../data/glosses/index.js';
+import UNITS, { TALKS, WORDS, INFINITIVES, ADJECTIVES, PHRASES, SEPARABLE, PREFIXES, NAMES } from '../../data/glosses/index.js';
 
+const LISTS = { ...UNITS, talks: TALKS }; // whose sentences the meanings belong to
 const WORD = /['’]?[\p{L}\d]+(?:['’-][\p{L}\d]+)*/gu;
 const names = new Set(NAMES);
 const plain = (w) => w.replace('’', "'");
@@ -36,7 +37,7 @@ function compile([pattern, meaning]) {
 }
 const compiled = new Map();
 const phrasesOf = (unitId) => {
-  if (!compiled.has(unitId)) compiled.set(unitId, [...Object.entries(UNITS[unitId]), ...Object.entries(PHRASES)].map(compile));
+  if (!compiled.has(unitId)) compiled.set(unitId, [...Object.entries(LISTS[unitId]), ...Object.entries(PHRASES)].map(compile));
   return compiled.get(unitId);
 };
 const fits = (want, { word }) => (want === '*N' ? !small(word) : want === word || (small(want) && want === word.toLowerCase()));
@@ -194,7 +195,7 @@ function byNeighbours(words, i) {
   return own(RULES, word)?.(words, i) || null;
 }
 
-export const hasGlosses = (unitId) => unitId in UNITS;
+export const hasGlosses = (unitId) => unitId in LISTS;
 
 // One item per word: { text, at, end, base, en, group }. Words of one phrase share the group;
 // names and numbers have no meaning (en is undefined).

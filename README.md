@@ -20,6 +20,7 @@ It works like a game: a path of 60 units (plus short side stories that teach mor
 - **Cheat sheets**: one grammar topic per page, with the Bengali or English meaning under every form (A1 so far), and a test on every form and rule that is passed with 90 percent
 - **Listening** in every unit: conversations in noisy places (mixed on the phone), spoken short forms and dictation, with adjustable speed
 - **Speaking** in every unit: repeat lines, take part in a conversation, talk freely, and see which words the phone understood
+- **Live talks** (B1): phone calls, offices and talk in a group. The others speak without text, sometimes at the same time, and the learner answers at once; "Wie bitte?" gets the same in simpler words
 - **Writing** with a step-by-step check: every point of the task, verb position, verb forms, articles, spelling; the app points at a place and the learner corrects it
 - **Library**: grammar, reading, listening, writing, useful phrases and verb tables
 - **Natural German voices** for stories, conversations, words and exams
@@ -46,6 +47,7 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `data/tests/` | Extra questions for the big tests of grammar topics and texts; the tests are put together in `js/library-tests.js` |
 | `data/cheats/` | Cheat sheets; the format is explained in `index.js`, the tests are in `a1-tests.js` |
 | `data/checklists.js` | Self-check lists for writing and speaking tasks |
+| `data/talks/` | Live talks; the format is explained in `index.js`, the lesson is `js/game/live.js`. Each belongs to a unit, and all are listed under More |
 | `data/dialogs/` | One conversation per unit |
 | `data/words/` | Verb tables and the combined word list |
 | `data/a2/`, `data/b1/`, `data/b2/` | Vocabulary, grammar, reading, listening, writing and exams per level |

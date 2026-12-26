@@ -92,10 +92,11 @@ export function bindMic(box, { onSaid, onSelf = () => {}, long = false }) {
 const marked = (words) => words.map((w) => `<span class="${w.ok ? 'hit' : 'miss'}">${esc(w.text)}</span>`).join(' ');
 
 // onScore(true | false): once, when the learner goes on. Not called when nothing could be judged.
+// e.models: several ways to say the same; the one closest to what was heard is compared (js/game/live.js).
 export function bindSpeakScreen(e, { stage, foot, next, onScore }) {
   const $ = (sel) => stage.querySelector(sel);
   const target = $('[data-target]'); const hint = $('[data-hint]');
-  const reveal = () => { target.hidden = false; $('[data-secret]')?.remove(); hint?.remove(); };
+  const reveal = () => { target.hidden = false; const also = $('[data-also]'); if (also) also.hidden = false; $('[data-secret]')?.remove(); hint?.remove(); };
   if (hint) hint.onclick = () => { target.innerHTML = `${esc(e.line[0])} ${say(e.line[0])}`; if (e.type === 'sayline') target.innerHTML = glossed(e.line[0]); reveal(); };
   const leave = () => { stopListening(); discardRecording(); next(); };
   const skip = () => {
@@ -120,9 +121,10 @@ export function bindSpeakScreen(e, { stage, foot, next, onScore }) {
       $('[data-model]').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       return;
     }
-    const r = bestOf(e.line[0], texts); const clear = r.score >= CLEAR;
+    const { line, ...r } = (e.models || [e.line]).map((x) => ({ line: x, ...bestOf(x[0], texts) })).reduce((a, b) => (b.score > a.score ? b : a));
+    const clear = r.score >= CLEAR;
     bestScore = Math.max(bestScore, r.score);
-    target.innerHTML = `${marked(r.words)}${e.type === 'sayline' ? '' : ` ${say(e.line[0])}`}`;
+    target.innerHTML = `${marked(r.words)}${e.type === 'sayline' ? '' : ` ${say(line[0])}`}`;
     reveal();
     const free = e.type !== 'sayline'; // other wording may be right too
     const missed = r.words.filter((w) => !w.ok).length;

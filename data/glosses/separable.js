@@ -204,7 +204,7 @@ export default {
   'sich erholen': ['to recover, rest', '', 'erhole erhol erholen'],
   'sich gewöhnen': ['to get used (to)', '', 'gewöhnt'],
   'sich informieren': ['to find out, get information', '', 'informiere informieren'],
-  'sich kümmern': ['to take care (of)', '', 'kümmere kümmern'],
+  'sich kümmern': ['to take care (of)', '', 'kümmere kümmern kümmerst'],
   'sich verlassen': ['to rely (on)', '', 'verlass verlassen'],
   'sich verlaufen': ['to get lost', '', 'verlaufen'],
   'sich vorbereiten': ['to prepare (oneself)', 'bereitet', 'vorbereitet vorbereiten'],

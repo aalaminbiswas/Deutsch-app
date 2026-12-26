@@ -106,18 +106,23 @@ function toWav(samples) {
   return new Blob([data], { type: 'audio/wav' });
 }
 
-// blobs: the lines in order; others: recordings for the people in the background. → one WAV as a Blob
-export async function mix(blobs, { place, level = 'b1', others = [] }) {
+// blobs: the lines in order; early: seconds a line starts before the one ahead of it has ended (0 = after a pause);
+// others: recordings for the people in the background. → one WAV as a Blob
+export async function mix(blobs, { place, level = 'b1', others = [], early = [] }) {
   const lines = await Promise.all(blobs.map(decode));
   const crowdVoices = await Promise.all(others.map(decode));
   const start = 0.8; // the place is heard before the first word
-  const length = start + lines.reduce((n, b) => n + b.duration + PAUSE, 0) + 0.5;
+  const starts = []; let end = start;
+  lines.forEach((b, i) => {
+    const at = !i ? start : early[i] ? Math.max(starts[i - 1] + 0.3, end - early[i]) : end + PAUSE;
+    starts.push(at); end = Math.max(end, at + b.duration);
+  });
+  const length = end + PAUSE + 0.5;
   const speech = new Offline(1, Math.ceil(length * RATE), RATE);
-  let at = start;
-  lines.forEach((b) => {
+  lines.forEach((b, k) => {
+    const at = starts[k];
     play(speech, b, { at, filters: VOICE_FILTERS[place] || [] });
     if (ECHO[place]) [0.09, 0.17, 0.29].forEach((d, i) => play(speech, b, { at: at + d, gain: ECHO[place] / (i + 1), filters: [['lowpass', 2200]] }));
-    at += b.duration + PAUSE;
   });
   const back = new Offline(1, Math.ceil(length * RATE), RATE);
   PLACES[place](back, length, crowdVoices);

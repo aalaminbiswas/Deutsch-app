@@ -32,4 +32,6 @@ export default {
   leer: 'empty',
   prächtig: 'wonderful', lokal: 'local',
   staubig: 'dusty', erfahren: 'experienced',
+  // Live talks
+  prima: 'great', unzufrieden: 'dissatisfied', abgeschlossen: 'completed', unklar: 'unclear', vereidigt: 'sworn', schriftlich: 'written', beschäftigt: 'busy', genial: 'brilliant', stur: 'stubborn', früher: 'earlier',
 };

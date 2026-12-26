@@ -3,6 +3,7 @@ import { LEVELS } from '../../data/levels.js';
 import { PATH, PHRASES } from '../../data/path.js';
 import DIALOGS from '../../data/dialogs/index.js';
 import STORIES from '../../data/stories/index.js';
+import TALKS from '../../data/talks/index.js';
 import SCENES from '../../data/scenes/index.js';
 import { EXAMPLES, wordByHead } from '../../data/words/index.js';
 import { plainWord } from '../ui.js';
@@ -44,6 +45,7 @@ function makeUnit(lv, [themeId, ...topicIds], index) {
   if (dialog && !story) steps.push({ key: 'talk', kind: 'talk', dialog });
   if (daily) steps.push({ key: 'l1', kind: daily.mode, scene: daily, words: dailyWords });
   if (story) steps.push({ key: 'h1', kind: 'hear' }, { key: 's1', kind: 'say' });
+  if (TALKS[themeId]) steps.push({ key: 'r1', kind: 'live', talk: TALKS[themeId] });
   steps.push({ key: 'boss', kind: 'boss' });
   const numbered = PATH[lv.id].filter(([id]) => !isSide(id));
   return { id: themeId, lvl: lv.id, place: index, side: isSide(themeId), n: numbered.findIndex(([id]) => id === themeId) + 1, of: numbered.length, de: theme.de, title: theme.title, words, topics, dialog, story, steps,

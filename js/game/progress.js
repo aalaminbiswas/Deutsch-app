@@ -20,11 +20,12 @@ export function unitOpen(unit) {
 }
 export function stepState(unit, step) {
   if (stepResult(unit, step)) return 'done';
+  if (step.kind === 'live') return 'open'; // also listed at #/talks, where they can be played in any order
   if (!unitOpen(unit)) return 'locked';
   if (unitPassed(unit)) return 'open';
   if (step.kind === 'boss' && !allUnitsOpen()) return 'open'; // the challenge may be tried early to open the next unit
-  // Nobody can listen and speak aloud everywhere, so the challenge does not wait for these two steps.
-  const before = unit.steps.slice(0, unit.steps.indexOf(step)).filter((s) => !['hear', 'say'].includes(s.kind)).at(-1);
+  // Nobody can listen and speak aloud everywhere, so the challenge does not wait for these steps.
+  const before = unit.steps.slice(0, unit.steps.indexOf(step)).filter((s) => !['hear', 'say', 'live'].includes(s.kind)).at(-1);
   return !before || stepResult(unit, before) ? 'open' : 'locked';
 }
 // Where to go on: the unit played last, or the next one after it that is not finished yet.
