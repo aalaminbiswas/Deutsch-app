@@ -71,6 +71,9 @@ import b2Gesellschaft from './b2/25-gesellschaft.js';
 import sideDieb from './side/b1-01-dieb.js';
 import sideFlohmarkt from './side/b1-02-flohmarkt.js';
 import sideKochduell from './side/b1-03-kochduell.js';
+import sideKrimidinner from './side/b1-04-krimidinner.js';
+import sidePatient from './side/b1-05-patient.js';
+import sidePanne from './side/b1-06-panne.js';
 
 export default {
   'b1-v-smalltalk': smalltalk,
@@ -136,4 +139,7 @@ export default {
   'b1-s-dieb': sideDieb,
   'b1-s-flohmarkt': sideFlohmarkt,
   'b1-s-kochduell': sideKochduell,
+  'b1-s-krimidinner': sideKrimidinner,
+  'b1-s-patient': sidePatient,
+  'b1-s-panne': sidePanne,
 };
