@@ -2,8 +2,8 @@
 import { both, list, situation, gap, can, mark } from './shape.js';
 
 export default {
-  basis: { words: 500, grammar: 22, exams: 0, reading: 5, listening: 5 }, // see contentOf() in js/report.js
-  exam: { now: 71, goal: 74 },
+  basis: { words: 500, grammar: 22, exams: 0, reading: 15, listening: 15 }, // see contentOf() in js/report.js
+  exam: { now: 73, goal: 75 },
   life: { now: 69, goal: 72 },
   usable: { now: 64, goal: 66 },
   grammarShare: 95, // percent of the exam syllabus
@@ -24,8 +24,8 @@ export default {
     ['দুর্ঘটনা বা হাসপাতালে কী হয়েছে বলা', 'say what happened after an accident or in hospital', 'a2-s-tomaten'],
   ], can),
   marks: list([
-    ['Lesen', [65, 75], [68, 78]],
-    ['Hören', [60, 72], [64, 74]],
+    ['Lesen', [70, 80], [72, 82]],
+    ['Hören', [66, 76], [68, 78]],
     ['Schreiben', [62, 74], [64, 76]],
     ['Sprechen', [62, 75], [64, 76]],
   ], mark),
@@ -43,6 +43,5 @@ export default {
   gaps: list([
     ['open', 'পুরো দৈর্ঘ্যের মক টেস্ট (আপাতত বন্ধ রাখা)', 'Full-length practice exams (put off for now)'],
     ['open', 'ফোন, অফিস আর আড্ডায় সাথে সাথে উত্তর দেওয়ার অনুশীলন, B1 এর মতো', 'Answering at once on the phone, at offices and in groups, as in B1'],
-    ['open', 'আরও পড়া আর শোনার টেক্সট: এখন ৫টা করে', 'More reading and listening texts: there are 5 of each now'],
   ], gap),
 };

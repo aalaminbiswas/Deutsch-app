@@ -2,7 +2,10 @@
 //   'R: sentence # place in the text'              Richtig or Falsch ('F: …')
 //   'question | right | wrong | wrong # place'     the first option is the right one
 //   'sentence with ___ | answer # place'           to be written ('a // b': both are right)
+import A2 from './texts-a2.js';
+
 export default {
+  ...A2,
   'a2-r-email': [
     'R: Lena wohnt in Köln. # Ich bin jetzt endlich in Köln!', 'F: Die ersten Wochen waren leicht. # Die ersten Wochen waren sehr anstrengend.', 'Lenas Wohnung ist im ___ Stock. | vierten # im vierten Stock', 'Wie lange fährt Lena ins Büro? | 15 Minuten | 50 Minuten | eine Stunde # nur 15 Minuten!',
     'Wann ist die Party? | am Samstag, 14. Juni | am Sonntag, 14. Juni | am Samstag, 4. Juni # Am Samstag, den 14. Juni', 'Die Party beginnt um ___ Uhr. | 19 // neunzehn # Die Party beginnt um 19 Uhr.', 'Was macht Lena zu essen? | Pizza | Salat | Suppe # ich mache Pizza', 'F: Die Wohnung hat keinen Balkon. # sie hat einen Balkon',
