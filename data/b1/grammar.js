@@ -20,7 +20,7 @@ export default [
       q('___ ich ein Kind war, wohnte ich in Sylhet.', ['Wenn', 'Als', 'Wann'], 1, 'অতীতে একটা সময় → als।', 'One period in the past → als.'),
       q('___ ich Zeit habe, lese ich ein Buch.', ['Als', 'Wenn', 'Nachdem'], 1, 'বর্তমান/বারবার → wenn।', 'Present/repeated → wenn.'),
       q('Nachdem wir gegessen ___, gingen wir ins Kino.', ['haben', 'hatten', 'sind'], 1, 'মূল বাক্য অতীত → Plusquamperfekt: hatten।', 'Main clause past → Plusquamperfekt.'),
-      q('___ du telefonierst, koche ich das Essen.', ['Während', 'Bevor', 'Als'], 0, 'একই সময়ে → während।', 'At the same time → während.'),
+      q('___ du telefonierst, koche ich das Essen.', ['Während', 'Nachdem', 'Als'], 0, 'একই সময়ে → während।', 'At the same time → während.'),
       q('Ich putze die Wohnung, ___ die Gäste kommen.', ['nachdem', 'bevor', 'seitdem'], 1, 'অতিথি আসার আগে → bevor।', 'Before the guests come → bevor.'),
     ],
   },
@@ -64,7 +64,7 @@ export default [
       q('Das Paket ___ gestern geliefert.', ['wird', 'wurde', 'ist'], 1, 'gestern → Präteritum: wurde।', 'gestern → wurde.'),
       q('Der Patient ist sofort operiert ___.', ['geworden', 'worden', 'werden'], 1, 'Passiv Perfekt → worden।', 'Passive Perfekt → worden.'),
       q('Die Hausaufgaben müssen gemacht ___.', ['werden', 'worden', 'wurden'], 0, 'Modal + Partizip + werden।', 'Modal + participle + werden.'),
-      q('Das Essen wird ___ meiner Mutter gekocht.', ['durch', 'von', 'mit'], 1, 'কর্তা → von + Dativ।', 'Agent → von + dative.'),
+      q('Das Essen wird ___ meiner Mutter gekocht.', ['durch', 'von', 'für'], 1, 'কর্তা → von + Dativ।', 'Agent → von + dative.'),
     ],
   },
   {
@@ -121,7 +121,7 @@ export default [
     tip: { bn: 'Schreiben B1 Teil 3 আর Sprechen-এ পরামর্শ দিতে "Ich würde …" আর "Du solltest …" অনেক নম্বর আনে।', en: '"Ich würde …" and "Du solltest …" score well when giving advice in the exam.' },
     exercises: [
       q('Wenn ich mehr Geld ___, würde ich reisen.', ['habe', 'hätte', 'hatte'], 1, 'অবাস্তব শর্ত → hätte।', 'Unreal → hätte.'),
-      q('Du ___ weniger arbeiten.', ['solltest', 'sollst', 'sollte'], 0, 'পরামর্শ, du → solltest।', 'Advice, du → solltest.'),
+      q('Du siehst müde aus. Du ___ weniger arbeiten. (Rat)', ['solltest', 'sollst', 'sollte'], 0, 'পরামর্শ, du → solltest।', 'Advice, du → solltest.'),
       q('Wenn ich das gewusst ___, wäre ich gekommen.', ['hätte', 'wäre', 'würde'], 0, 'wissen haben নেয় → hätte gewusst।', 'wissen takes haben → hätte gewusst.'),
       q('Ich ___ gern in Berlin wohnen.', ['werde', 'würde', 'wurde'], 1, 'ইচ্ছা → würde gern।', 'Wish → würde gern.'),
       q('Wenn er früher losgefahren ___, hätte er den Zug bekommen.', ['hätte', 'wäre', 'war'], 1, 'losfahren sein নেয় → wäre।', 'losfahren takes sein → wäre.'),
@@ -186,7 +186,7 @@ export default [
       q('Das ist das Auto ___ Nachbarn.', ['dem', 'des', 'der'], 1, 'der Nachbar → des Nachbarn (n-Deklination)।', 'der Nachbar → des Nachbarn.'),
       q('___ des Streiks fahren keine Züge.', ['Trotz', 'Wegen', 'Statt'], 1, 'কারণ → wegen।', 'Cause → wegen.'),
       q('Die Farbe ___ Jacke gefällt mir.', ['der', 'des', 'die'], 0, 'die Jacke → der Jacke।', 'die Jacke → der Jacke.'),
-      q('___ des schlechten Wetters sind wir gewandert.', ['Wegen', 'Trotz', 'Während'], 1, 'খারাপ আবহাওয়া সত্ত্বেও → trotz।', 'Despite → trotz.'),
+      q('___ des schlechten Wetters sind wir gewandert.', ['Wegen', 'Trotz', 'Statt'], 1, 'খারাপ আবহাওয়া সত্ত্বেও → trotz।', 'Despite → trotz.'),
     ],
   },
   {
