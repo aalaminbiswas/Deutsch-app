@@ -10,6 +10,10 @@ import familie from './09-familie.js';
 import freizeit from './10-freizeit.js';
 import wohnen from './11-wohnen.js';
 import reparatur from './12-reparatur.js';
+import behoerden from './13-behoerden.js';
+import gefuehle from './14-gefuehle.js';
+import gefuehle2 from './15-gefuehle2.js';
+import charakter from './16-charakter.js';
 
 export default {
   'b1-v-smalltalk': smalltalk,
@@ -24,4 +28,8 @@ export default {
   'b1-v-freizeit': freizeit,
   'b1-v-wohnen': wohnen,
   'b1-v-reparatur': reparatur,
+  'b1-v-behoerden': behoerden,
+  'b1-v-gefuehle': gefuehle,
+  'b1-v-gefuehle2': gefuehle2,
+  'b1-v-charakter': charakter,
 };
