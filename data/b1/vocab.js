@@ -84,6 +84,9 @@ export default [
     ['der Aufzug, ¨e', 'lift, elevator', 'লিফট', 'Der Aufzug ist leider kaputt.'],
     ['ruhig gelegen', 'in a quiet location', 'শান্ত এলাকায়', 'Die Wohnung ist ruhig gelegen.'],
     ['die Anzeige, -n', 'advertisement', 'বিজ্ঞাপন', 'Ich habe eine Anzeige geschrieben.'],
+    ['Das Zimmer ist noch frei.', 'The room is still available.', 'রুমটা এখনো খালি।', 'Sie haben Glück. Das Zimmer ist noch frei.'],
+    ['Wann passt es dir?', 'When suits you?', 'তোমার কখন সুবিধা?', 'Wollen wir telefonieren? Wann passt es dir?'],
+    ['Ich melde mich.', 'I\'ll be in touch.', 'আমি জানাব।', 'Ich weiß es noch nicht. Ich melde mich.'],
   ] },
   { id: 'b1-v-gesellschaft', de: 'Gesellschaft & Integration', title: { bn: 'সমাজ ও ইন্টিগ্রেশন', en: 'Society & integration' }, words: [
     ['die Gesellschaft, -en', 'society', 'সমাজ', 'Wir leben in einer vielfältigen Gesellschaft.'],
