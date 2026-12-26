@@ -400,7 +400,7 @@ export default {
     title: { bn: 'পরিবেশের জন্য কী করো', en: 'What do you do for the environment?' },
     lines: [
       ['Tim', 'Tust du im Alltag etwas für den Umweltschutz?', 'রোজকার জীবনে পরিবেশের জন্য কিছু করো?', 'Do you do anything for the environment in everyday life?'],
-      ['du', 'Ja, ich trenne den Müll und kaufe weniger Verpackung.', 'হ্যাঁ, আমি ময়লা আলাদা করি আর কম প্যাকেজিং কিনি।', 'Yes, I separate my rubbish and buy less packaging.'],
+      ['du', 'Ja, ich trenne den Müll und kaufe weniger Plastik.', 'হ্যাঁ, আমি ময়লা আলাদা করি আর কম প্লাস্টিক কিনি।', 'Yes, I separate my rubbish and buy less plastic.'],
       ['Tim', 'Und fährst du noch mit dem Auto?', 'আর এখনো কি গাড়ি চালাও?', 'And do you still drive?'],
       ['du', 'Selten. Ich nutze lieber öffentliche Verkehrsmittel.', 'কম। আমি বরং গণপরিবহন ব্যবহার করি।', 'Rarely. I prefer to use public transport.'],
       ['Tim', 'Gut! Bei uns gab es letztes Jahr eine Überschwemmung.', 'ভালো! আমাদের এখানে গত বছর বন্যা হয়েছিল।', 'Good! We had a flood here last year.'],

@@ -9,7 +9,7 @@ export default [
   ['1t Dann | v sparen | s wir | a eben | o Strom.', 'inv', 'Wir sparen dann eben Strom.'],
   ['k Aber | 1l vom Bahnhof bis hierher | v fährt | s kein Bus.', 'inv pos0 nicht', 'Aber kein Bus fährt vom Bahnhof bis hierher.'],
   ['k Einmal | l zum Hotel, | a bitte!', 'kurz kasus'],
-  ['k Ja, | 1s ich | v trenne | o den Müll || k und | v kaufe | o weniger Verpackung.', 'pos0 komp akk'],
+  ['k Ja, | 1s ich | v trenne | o den Müll || k und | v kaufe | o weniger Plastik.', 'pos0 komp akk'],
   ['t Selten. || 1s Ich | v nutze | h lieber | o öffentliche Verkehrsmittel.', 'komp kurz adj', 'Selten. Lieber nutze ich öffentliche Verkehrsmittel.'],
   ['k Schlimm! || 1s Der Klimawandel | v macht | d mir | a auch | o Sorgen.', 'datakk v2', 'Schlimm! Mir macht der Klimawandel auch Sorgen.'],
   ['1s Das | v ist | x nachhaltig || k und | v spart | a sogar | o Geld.', 'v2 pos0'],
