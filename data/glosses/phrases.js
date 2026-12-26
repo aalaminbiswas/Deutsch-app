@@ -23,6 +23,7 @@ export default {
   '[eine] nach der anderen': 'one (after the other)',
   'eine [nach] der anderen': 'after',
   'vor allem': 'above all, especially',
+  '[jeder] *N': 'every',
   'zur seite': 'aside',
   'zum spaß': 'for fun',
   'kurz vor': 'shortly before',
