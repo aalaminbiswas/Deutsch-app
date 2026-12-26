@@ -4,7 +4,7 @@ export default {
   scenes: [
     {
       title: { bn: 'একটা অদলবদল', en: 'A swap' },
-      place: 'Im Hotelbüro, Montag im Juli',
+      place: 'Im Hotelbüro, Montagmorgen',
       words: ['heiraten', 'die Verwandten (Pl.)', 'aufpassen auf', 'der Elternabend'],
       recap: ['Rafis Schwester Nasrin hat ihn angerufen: Im Dezember ist ihre Hochzeit in Dhaka. Rafi hat sofort nach Urlaub gefragt.', 'রাফির বোন নাসরিন ফোন করেছিল: ডিসেম্বরে ঢাকায় তার বিয়ে। রাফি সাথে সাথে ছুটি চেয়েছে।', "Rafi's sister Nasrin called him: her wedding is in December in Dhaka. Rafi asked for time off at once."],
       beats: [

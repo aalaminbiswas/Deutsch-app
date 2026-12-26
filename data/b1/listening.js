@@ -29,7 +29,7 @@ export default [
       { s: 'Dr. Berg', t: 'Dann sollte man nicht zu lange warten und mit dem Hausarzt sprechen.' },
     ],
     questions: [
-      q('Ein Grund für Stress ist laut Dr. Berg, dass Menschen immer erreichbar sein wollen.', RF, 0, 'প্রথম উত্তর।', 'Her first answer.'),
+      q('Ein Grund für Stress ist laut Dr. Berg, dass viele denken, sie müssen immer erreichbar sein.', RF, 0, 'প্রথম উত্তর।', 'Her first answer.'),
       q('Wann soll man das Handy ausschalten?', ['Beim Essen', 'Eine Stunde vor dem Schlafen', 'Während der Arbeit'], 1, '"eine Stunde vor dem Schlafen"।', 'One hour before sleep.'),
       q('Wie viel Bewegung empfiehlt sie mindestens?', ['10 Minuten', '20 Minuten', '1 Stunde'], 1, '"zwanzig Minuten Spazierengehen"।', '20 minutes.'),
     ] },

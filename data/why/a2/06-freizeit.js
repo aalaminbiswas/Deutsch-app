@@ -32,7 +32,7 @@ export default [
   ['1t Im Sommer | v wandern | s wir | h gern.', 'inv', 'Wir wandern im Sommer gern.', 'Wir wandern gern im Sommer.'],
   ['1s Ich | v fahre | t jeden Tag | o Rad.', 'v2', 'Jeden Tag fahre ich Rad.'],
   ['v Gehst | s du | e mit | l ins Konzert?', 'jn wechsel trenn', 'Gehst du ins Konzert mit?'],
-  ['1s Die Ausstellung im Museum | v ist | x toll.', 'v2 wechsel', 'Im Museum ist die Ausstellung toll.'],
+  ['1s Die Ausstellung im Museum | v ist | x toll.', 'v2 wechsel'],
   ['1s Ich | v treffe | r mich | p mit Freunden.', 'reflex kasus'],
   ['v Hast | s du | o Lust | p auf Kino?', 'jn verbprep'],
   ['1q Was | v hast | s du | t am Wochenende | e vor?', 'wfrage trenn'],

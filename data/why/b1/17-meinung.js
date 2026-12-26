@@ -12,7 +12,7 @@ export default [
   ['1l Da | v stimme | s ich | d dir | h auf jeden Fall | e zu.', 'inv trenn dativ', 'Ich stimme dir da auf jeden Fall zu.'],
   ['1a Meiner Meinung nach | v wäre | s die Luft | x viel besser.', 'inv irreal komp', 'Die Luft wäre meiner Meinung nach viel besser.'],
   ['1s Das | v überzeugt | o mich | n überhaupt nicht.', 'nicht v2 pron', 'Mich überzeugt das überhaupt nicht.'],
-  ['1l In Kopenhagen | v fahren | s viele Leute | h mit dem Rad | e einkaufen.', 'inv kasus', 'Viele Leute fahren in Kopenhagen mit dem Rad einkaufen.', 'In Kopenhagen fahren mit dem Rad viele Leute einkaufen.'],
+  ['1l In Kopenhagen | v fahren | s viele Leute | h mit dem Rad | e einkaufen.', 'inv kasus', 'Viele Leute fahren in Kopenhagen mit dem Rad einkaufen.'],
   // grammar: Connectors
   ['c Obwohl | s die Wohnung | x teuer | f ist, || v mieten | s wir | o sie.', 'nebenvor obwohl', 'Wir mieten sie, obwohl die Wohnung teuer ist.'],
   ['1s Sie | v spricht | o nicht nur Deutsch, | o sondern auch Französisch.', 'zweiteilig v2'],

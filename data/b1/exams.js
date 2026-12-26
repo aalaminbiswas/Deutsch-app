@@ -125,9 +125,9 @@ export default [
             q('(3)', ['deshalb', 'damit', 'weil'], 1, 'উদ্দেশ্য, ভিন্ন বাক্যাংশ → damit।', 'Purpose → damit.'),
           ] },
         { group: 'Sprachbausteine', title: 'Sprachbausteine Teil 2 · Wortschatz', instr: I('প্রতিটা ফাঁকে তালিকা থেকে সঠিক শব্দ।', 'Choose the right word for each gap.'),
-          text: 'Sehr geehrte Damen und Herren,\nich interessiere mich für die (1) ___ als Verkäuferin, die Sie in der Zeitung veröffentlicht haben. Ich habe bereits drei Jahre (2) ___ im Einzelhandel.',
+          text: 'Sehr geehrte Damen und Herren,\nich interessiere mich für die (1) ___ als Verkäuferin, die Sie in der Zeitung ausgeschrieben haben. Ich habe bereits drei Jahre (2) ___ im Einzelhandel.',
           questions: [
-            q('(1)', ['Stelle', 'Stellung', 'Ausbildung'], 0, 'চাকরির পদ = Stelle।', 'Job position = Stelle.'),
+            q('(1)', ['Stelle', 'Kündigung', 'Abteilung'], 0, 'চাকরির পদ = Stelle।', 'Job position = Stelle.'),
             q('(2)', ['Erfahrung', 'Erlebnis', 'Erholung'], 0, 'অভিজ্ঞতা = Erfahrung।', 'Experience = Erfahrung.'),
           ] },
       ] },

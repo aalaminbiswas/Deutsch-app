@@ -214,7 +214,7 @@ export default {
     lines: [
       { s: 'Vater', v: 'jonas', t: 'Na, wie war die Nacht bei euch?', std: 'Wie war die Nacht bei euch?', bn: 'তা, তোমাদের রাতটা কেমন গেল?', en: 'So, how was your night?' },
       { s: 'Mutter', v: 'mia', t: 'Frag nicht. Die Kleine war dreimal wach.', std: 'Es war eine schlechte Nacht. Unsere kleine Tochter war dreimal wach.', bn: 'জিজ্ঞেস কোরো না। ছোটটা তিনবার উঠেছে।', en: "Don't ask. The little one woke up three times." },
-      { s: 'Vater', v: 'jonas', t: 'Oh, das kenn ich! Unser Großer hat erst mit vier durchgeschlafen.', std: 'Oh, das kenne ich! Unser älterer Sohn hat erst mit vier Jahren die ganze Nacht geschlafen.', bn: 'ওহ, এটা আমার জানা! আমাদের বড়টা চার বছর বয়সে প্রথম সারারাত ঘুমিয়েছে।', en: "Oh, I know that one! Our eldest didn't sleep through until he was four." },
+      { s: 'Vater', v: 'jonas', t: 'Oh, das kenn ich! Unser Großer hat erst mit vier durchgeschlafen.', std: 'Oh, das kenne ich! Unser älterer Sohn hat erst mit vier Jahren die ganze Nacht geschlafen.', bn: 'ওহ, আমারও এমন হয়! আমাদের বড়টা চার বছর বয়সে প্রথম সারারাত ঘুমিয়েছে।', en: "Oh, I know that one! Our eldest didn't sleep through until he was four." },
       { s: 'Mutter', v: 'mia', t: 'Mit vier? Na, das kann ja heiter werden!', std: 'Mit vier Jahren? Das wird also noch lange schwierig!', bn: 'চার বছরে? তাহলে তো কপালে আরও দুঃখ আছে!', en: 'At four? Well, that sounds like fun!' },
       { s: 'Vater', v: 'jonas', t: 'Keine Sorge, das wird schon. Kommt ihr am Samstag auf den Spielplatz?', std: 'Mach dir keine Sorgen, es wird besser. Kommt ihr am Samstag auf den Spielplatz?', bn: 'চিন্তা কোরো না, ঠিক হয়ে যাবে। শনিবার খেলার মাঠে আসছ?', en: "Don't worry, it'll be fine. Are you coming to the playground on Saturday?" },
       { s: 'Mutter', v: 'mia', t: 'Mal sehen. Am Wochenende sind die Schwiegereltern da.', std: 'Ich weiß es noch nicht. Am Wochenende besuchen uns meine Schwiegereltern.', bn: 'দেখি। সপ্তাহান্তে শ্বশুর-শাশুড়ি আসছেন।', en: "We'll see. My in-laws are here at the weekend." },
@@ -231,7 +231,7 @@ export default {
       { line: 5, options: ['Ich weiß es noch nicht.', 'Ich habe es schon gesehen.', 'Ich kann nichts sehen.'] },
     ],
     words: ['Das kenn ich!', 'Das wird schon.', 'Mal sehen.'],
-    reply: { to: 1, options: [['Oh, das kenn ich! Das wird schon.', 'ওহ, এটা আমার জানা! ঠিক হয়ে যাবে।', "Oh, I know that one! It'll be fine."], ['Herzlichen Glückwunsch!', 'অভিনন্দন!', 'Congratulations!'], ['Ja, drei ist eine schöne Zahl.', 'হ্যাঁ, তিন সুন্দর একটা সংখ্যা।', 'Yes, three is a nice number.']] },
+    reply: { to: 1, options: [['Oh, das kenn ich! Das wird schon.', 'ওহ, আমারও এমন হয়! ঠিক হয়ে যাবে।', "Oh, I know that one! It'll be fine."], ['Herzlichen Glückwunsch!', 'অভিনন্দন!', 'Congratulations!'], ['Ja, drei ist eine schöne Zahl.', 'হ্যাঁ, তিন সুন্দর একটা সংখ্যা।', 'Yes, three is a nice number.']] },
     say: ['Mal sehen. Am Wochenende sind die Schwiegereltern da.', 'দেখি। সপ্তাহান্তে শ্বশুর-শাশুড়ি আসছেন।', "We'll see. My in-laws are here at the weekend."],
   },
   'b1-v-freizeit': {
@@ -267,7 +267,7 @@ export default {
       { s: 'Lea', v: 'mia', t: 'Hi! Ja, das Zimmer ist noch frei. Erzähl mal kurz: Wer bist du, was machst du so?', std: 'Hallo! Ja, das Zimmer ist noch frei. Bitte erzähle kurz: Wer bist du, und was machst du?', bn: 'হাই! হ্যাঁ, রুমটা এখনো খালি। একটু বলো তো: তুমি কে, কী করো?', en: 'Hi! Yes, the room is still available. Tell me a bit: who are you and what do you do?' },
       { s: 'Lea', v: 'mia', t: 'Klingt nett! Magst du mal vorbeikommen und dir alles angucken?', std: 'Das klingt nett! Möchtest du vorbeikommen und dir alles ansehen?', bn: 'শুনে ভালো লাগল! একবার এসে সব দেখে যাবে?', en: 'Sounds nice! Would you like to come round and have a look at everything?' },
       { s: 'Lea', v: 'mia', t: 'Morgen um sechs? Ach so, wir sind zu dritt und haben \'nen Hund. Ist das okay für dich?', std: 'Morgen um sechs? Übrigens, wir sind drei Personen und haben einen Hund. Ist das für dich in Ordnung?', bn: 'কাল ছয়টায়? ও হ্যাঁ, আমরা তিনজন, আর একটা কুকুর আছে। তোমার সমস্যা নেই তো?', en: 'Tomorrow at six? Oh, and there are three of us and a dog. Is that okay for you?' },
-      { s: 'Lea', v: 'mia', t: 'Super! Kaiserstraße 12, dritter Stock. Klingel einfach bei „WG Chaos“, haha.', std: 'Sehr gut! Kaiserstraße 12, im dritten Stock. Klingel einfach bei „WG Chaos“.', bn: 'দারুণ! কাইজারস্ট্রাসে ১২, তিনতলা। „WG Chaos“ লেখা বেলটা বাজিও, হা হা।', en: 'Great! Kaiserstraße 12, third floor. Just ring at "WG Chaos", haha.' },
+      { s: 'Lea', v: 'mia', t: 'Super! Kaiserstraße 12, dritter Stock. Klingel einfach bei „WG Chaos“, haha.', std: 'Sehr gut! Kaiserstraße 12, im dritten Stock. Klingel einfach bei „WG Chaos“.', bn: 'দারুণ! কাইজারস্ট্রাসে ১২, চারতলা। „WG Chaos“ লেখা বেলটা বাজিও, হা হা।', en: 'Great! Kaiserstraße 12, third floor. Just ring at "WG Chaos", haha.' },
     ],
     turns: [
       { line: 0, task: { bn: 'নিজের কথা বলো: নাম, কাজ বা পড়াশোনা।', en: 'Introduce yourself: name, job or studies.' }, use: 'ich', model: ['Ich bin Sami, 28, und arbeite in einem Café. Ich koche gern und bin ordentlich.', 'আমি সামি, ২৮, একটা ক্যাফেতে কাজ করি। রাঁধতে ভালোবাসি আর গোছানো মানুষ।', "I'm Sami, 28, and I work in a café. I like cooking and I'm tidy."] },

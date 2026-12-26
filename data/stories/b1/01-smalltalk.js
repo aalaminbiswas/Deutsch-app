@@ -1,13 +1,13 @@
 export default {
   title: { bn: 'অধ্যায় ১: পুরনো বন্ধু, নতুন শহর', en: 'Chapter 1: Old friend, new city' },
-  about: { bn: 'রাফি দুই মাস আগে ঢাকা থেকে কোবলেনৎসে এসেছে। এখনো সে হোস্টেলে থাকে আর একটা বাসা খুঁজছে। এই গল্পে তুমিই রাফি।', en: 'Rafi came to Koblenz from Dhaka two months ago. He still lives in a hostel and is looking for a flat. In this story you are Rafi.' },
+  about: { bn: 'রাফি গ্রীষ্মে ঢাকা থেকে কোবলেনৎসে এসেছে। এখনো সে হোস্টেলে থাকে আর একটা বাসা খুঁজছে। এই গল্পে তুমিই রাফি।', en: 'Rafi came to Koblenz from Dhaka in the summer. He still lives in a hostel and is looking for a flat. In this story you are Rafi.' },
   scenes: [
     {
       title: { bn: 'ভুল রাস্তায়', en: 'The wrong way' },
       place: 'Koblenz, Samstagmorgen',
       words: ['sich verlaufen', 'zufällig', 'Lange nicht gesehen!', "Wie läuft's?"],
       beats: [
-        { tell: ['Rafi ist vor zwei Monaten aus Dhaka nach Koblenz gekommen. Er wohnt in einem Hostel und sucht eine Wohnung.', 'রাফি দুই মাস আগে ঢাকা থেকে কোবলেনৎসে এসেছে। সে একটা হোস্টেলে থাকে আর বাসা খুঁজছে।', 'Rafi came to Koblenz from Dhaka two months ago. He lives in a hostel and is looking for a flat.'] },
+        { tell: ['Rafi ist im Sommer aus Dhaka nach Koblenz gekommen. Er wohnt in einem Hostel und sucht eine Wohnung.', 'রাফি গ্রীষ্মে ঢাকা থেকে কোবলেনৎসে এসেছে। সে একটা হোস্টেলে থাকে আর বাসা খুঁজছে।', 'Rafi came to Koblenz from Dhaka in the summer. He lives in a hostel and is looking for a flat.'] },
         { tell: ['Heute Morgen will er sich eine Wohnung in der Altstadt ansehen. Aber er kann die Straße nicht finden.', 'আজ সকালে সে শহরের পুরনো অংশে একটা বাসা দেখতে যাচ্ছে। কিন্তু রাস্তাটা খুঁজে পাচ্ছে না।', 'This morning he wants to look at a flat in the old town. But he cannot find the street.'] },
         { tell: ['Er geht links, dann rechts, dann wieder links. Jetzt steht er vor demselben Brunnen wie vorher!', 'সে বামে যায়, তারপর ডানে, তারপর আবার বামে। এখন সে আগের সেই ফোয়ারার সামনেই দাঁড়িয়ে!', 'He goes left, then right, then left again. Now he is standing at the same fountain as before!'] },
         { tell: ['Rafi hat sich verlaufen.', 'রাফি পথ হারিয়েছে।', 'Rafi is lost.'] },
@@ -195,7 +195,7 @@ export default {
         { word: 'klingeln', hook: { bn: 'শব্দটা নিজেই বেলের মতো বাজে: **kling, kling!** ফোন বাজলেও: Das Handy **klingelt**।', en: 'The word sounds like a bell: **kling, kling!** Also for phones: Das Handy **klingelt**.' } },
         { recall: 'sich trauen' },
         { real: ['Was machste so?', 'Was machst du beruflich und in deiner Freizeit?', 'ছোট একটা „so“ প্রশ্নটাকে খোলা করে দেয়: এমনিতে কী করো?', 'The little "so" keeps the question open: what do you do in general?'] },
-        { free: { bn: 'লিনাকে নিজের পরিচয় দাও: কোথা থেকে এসেছ, কত দিন এখানে, কী করো? দুই বা তিনটা বাক্য লেখো। চাইলে নিজের সত্যি কথা লেখো।', en: 'Introduce yourself to Lina: where are you from, how long have you been here, what do you do? Write two or three sentences. You can write about your real self.' }, model: ['Ich komme aus Bangladesch und wohne seit zwei Monaten in Koblenz. Im Moment lerne ich Deutsch und suche Arbeit.', 'আমি বাংলাদেশ থেকে এসেছি আর দুই মাস ধরে কোবলেনৎসে থাকি। এখন আমি জার্মান শিখছি আর কাজ খুঁজছি।', "I'm from Bangladesh and have been living in Koblenz for two months. At the moment I'm learning German and looking for work."] },
+        { free: { bn: 'লিনাকে নিজের পরিচয় দাও: কোথা থেকে এসেছ, কত দিন এখানে, কী করো? দুই বা তিনটা বাক্য লেখো। চাইলে নিজের সত্যি কথা লেখো।', en: 'Introduce yourself to Lina: where are you from, how long have you been here, what do you do? Write two or three sentences. You can write about your real self.' }, model: ['Ich komme aus Bangladesch und wohne seit dem Sommer in Koblenz. Im Moment lerne ich Deutsch und suche Arbeit.', 'আমি বাংলাদেশ থেকে এসেছি আর গ্রীষ্মকাল থেকে কোবলেনৎসে থাকি। এখন আমি জার্মান শিখছি আর কাজ খুঁজছি।', "I'm from Bangladesh and have been living in Koblenz since the summer. At the moment I'm learning German and looking for work."] },
         { recall: 'klingeln' },
         { speak: ['Ich war nervös, aber ich habe mich getraut und geklingelt.', 'আমার টেনশন হচ্ছিল, কিন্তু আমি সাহস করে বেল বাজিয়েছি।', 'I was nervous, but I dared to and rang the bell.'] },
       ],

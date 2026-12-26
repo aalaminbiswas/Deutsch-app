@@ -28,7 +28,7 @@ export default {
           ['das Zubehör', 'accessories', 'আনুষঙ্গিক জিনিস', 4, { bn: '**gehören zu** থেকে: যা কিছু জিনিসটার সাথে থাকার কথা। Plural নেই।', en: 'From **gehören zu**: everything that belongs to it. No plural.' }],
           ['die Gebrauchsanweisung, -en', 'instructions for use', 'ব্যবহারবিধি', 5, { bn: '**gebrauchen** (ব্যবহার করা) + die **Anweisung** (নির্দেশ)।', en: '**gebrauchen** (to use) + die **Anweisung** (instruction).' }],
           ['die Zeichnung, -en', 'drawing', 'আঁকা ছবি', 6, { bn: '**zeichnen** (আঁকা) + **-ung**।', en: '**zeichnen** (to draw) + **-ung**.' }],
-          ['die Breite, -n', 'width', 'চওড়া', 7, { bn: '**breit** (চওড়া) থেকে। একই রকম: hoch → die **Höhe**।', en: 'From **breit** (wide). In the same way: hoch → die **Höhe**.' }],
+          ['die Breite, -n', 'width', 'প্রস্থ, কতটা চওড়া', 7, { bn: '**breit** (চওড়া) থেকে। একই রকম: hoch → die **Höhe**।', en: 'From **breit** (wide). In the same way: hoch → die **Höhe**.' }],
           ['schmal', 'narrow', 'সরু', 8, { bn: 'উল্টো: **breit**।', en: 'The opposite: **breit**.' }],
         ],
         first: [{ ask: 'Was ist im Paket?', options: ['Bretter und Schrauben.', 'Ein fertiger Schrank.', 'Ein neues Bett.'], answer: 0 }],

@@ -1,7 +1,7 @@
 export default {
   // Verlaufen
   'ist … gekommen': 'kommen = has come, came',
-  'vor zwei monaten': 'two months ago',
+  'im sommer': 'in the summer',
   '[sich] … [ansehen]': 'sich ansehen = to look at',
   'wie vorher': 'as before',
   'rafi hat [sich verlaufen]': 'sich verlaufen = got lost',

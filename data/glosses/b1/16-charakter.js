@@ -14,7 +14,6 @@ export default {
   'etwas neues': 'something new',
   '[am] empfang': 'at the',
   'suchen mit aus': 'mit aussuchen = help to choose',
-  '[vor] einem jahr': 'ago',
   'am anfang': 'at the beginning',
   'denkt [an]': 'of',
   '[an] seinen': 'of',
