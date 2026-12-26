@@ -28,7 +28,7 @@ function lessons(lvl) {
   return unitsOf(lvl).filter((u) => !unitPassed(u) && u.n >= here.unit.n).flatMap((unit) => unit.steps.filter((s) => !stepResult(unit, s)).map((step) => ({ kind: 'lesson', unit: unit.id, step: step.key, min: stepMin(step) })));
 }
 const lessonsToday = (lvl) => unitsOf(lvl).flatMap((unit) => unit.steps.filter((s) => today(stepResult(unit, s)?.at)).map((step) => ({ kind: 'lesson', unit: unit.id, step: step.key, min: stepMin(step), done: true })));
-const libraryAt = (id) => { const s = store.get(); return Math.max(s.quiz[id]?.at || 0, s.done[id]?.at || 0, s.selfcheck[id]?.at || 0); };
+const libraryAt = (id) => { const s = store.get(); return Math.max(s.quiz[id]?.at || 0, s.done[id]?.at || 0, s.selfcheck[id]?.at || 0, s.tests[id]?.at || 0); };
 // Tasks never done come first, then the ones done longest ago. Scenes from finished units come back this way.
 function tasks(lvl, skill) {
   const { data } = level(lvl);

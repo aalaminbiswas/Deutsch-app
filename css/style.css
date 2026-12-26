@@ -436,7 +436,7 @@ table.cheat { width: 100%; border-collapse: collapse; line-height: 1.3; }
 .cheat.dense th, .cheat.dense td { padding: 8px 4px; } .cheat.dense th:first-child { padding-left: 8px; }
 .cheat.dense b { font-size: .88rem; } .cheat.dense thead b, .cheat.dense tbody th b { font-size: .74rem; } .cheat.dense small { font-size: .7rem; }
 
-/* Cheat sheet tests */
+/* Big tests */
 .cheat-passed { border-color: color-mix(in srgb, var(--ok) 55%, var(--line)); }
 .chip.passed { background: var(--ok); color: #fff; white-space: nowrap; }
 .chip.failed { white-space: nowrap; }
@@ -456,3 +456,5 @@ table.cheat { width: 100%; border-collapse: collapse; line-height: 1.3; }
 .score-big { font-size: 3rem; font-weight: 800; line-height: 1.1; color: var(--bad); } .score-big.good { color: var(--ok); }
 .ctest .result { text-align: center; }
 .ctest .wrong-list .card { margin-bottom: 8px; }
+.ctest .ask-task { font-weight: 700; margin: 0 0 8px; } .ctest .ask-line.good { color: var(--ok); }
+.level-total { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 10px 0 6px; } .level-total + .bar + p { margin: 8px 0 0; }

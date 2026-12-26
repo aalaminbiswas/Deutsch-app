@@ -1,0 +1,123 @@
+// The big test of a cheat sheet or a library topic: one question at a time, passed with 90 percent.
+import { store } from '../store.js';
+import { esc, bar, notFound } from '../ui.js';
+import CHEATS from '../../data/cheats/index.js';
+import { shuffle } from '../game/exercises.js';
+import { whyLang, langSwitch } from '../game/why.js';
+import * as C from '../big-test.js';
+import { findItem } from '../library-tests.js';
+import { speak } from '../tts.js';
+import { t } from '../i18n.js';
+
+const W = {
+  title: ['বড় পরীক্ষা', 'Big test'], intro: ['এখানকার সবকিছু থেকে ঘুরিয়ে-ফিরিয়ে {n}টা প্রশ্ন। পাস করতে {p}% বা তার বেশি লাগবে।', '{n} mixed questions on everything here. You pass with {p}% or more.'],
+  start: ['পরীক্ষা শুরু করো', 'Start the test'], again: ['আবার পরীক্ষা দাও', 'Take the test again'], go_on: ['চালিয়ে যাও', 'Continue'], practise: ['ভুলগুলো আবার করো', 'Practise the mistakes'],
+  passed: ['পাস', 'Passed'], not_yet: ['এখনও পাস হয়নি', 'Not passed yet'], best: ['সেরা ফল', 'Best result'], tries: ['পরীক্ষা দিয়েছ', 'Tests taken'],
+  check: ['মিলিয়ে দেখো', 'Check'], next: ['পরেরটা', 'Next'], result: ['ফলাফল দেখো', 'See the result'], write: ['উত্তরটা লেখো', 'Write the answer'],
+  right: ['ঠিক!', 'Right!'], wrong: ['ভুল হয়েছে', 'Not right'], yours: ['তোমার উত্তর', 'Your answer'],
+  won: ['পাস! এটা তোমার আয়ত্তে।', 'Passed! You have mastered this.'], lost: ['এবার হয়নি। {p}% লাগবে। আগে ভুলগুলো আবার করো, পাতাটা আরেকবার দেখো, তারপর আবার পরীক্ষা দাও।', 'Not this time. You need {p}%. Practise the mistakes, look at the page again, then retake the test.'],
+  drilled: ['ভুলগুলো আবার করা শেষ', 'Mistakes practised'], back: ['আগের পাতায় ফিরে যাও', 'Back to the topic'], mistakes: ['যেগুলো ভুল হয়েছে', 'Your mistakes'],
+};
+const PCT = Math.round(C.PASS * 100);
+const bn = () => whyLang() === 'bn';
+const num = (n) => (bn() ? String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]) : String(n));
+const w = (key, n = '') => W[key][bn() ? 0 : 1].replace('{n}', num(n)).replace('{p}', num(PCT));
+const text = (s) => esc(C.inLang(s, whyLang()));
+const result = (id) => store.get().tests[id];
+const pick = (o) => (bn() ? o.bn : o.en);
+const bold = (o) => esc(pick(o)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+
+// ---------- on the sheet and in the list ----------
+export function badge(id) {
+  const r = result(id);
+  if (!r?.tries) return '';
+  return C.hasPassed(id) ? `<span class="chip passed">✓ ${w('passed')} ${num(r.best)}%</span>` : `<span class="chip failed">${num(r.best)}%</span>`;
+}
+export function testCard(id, home) {
+  const n = C.testOf(id).length; const r = result(id); const run = C.loadRun(id);
+  if (!n) return '';
+  return `<div class="card test-card"><h2>🏁 ${w('title')}</h2><p class="muted">${w('intro', n)}</p>
+    ${r?.tries ? `<p>${badge(id)} ${C.hasPassed(id) ? '' : `${w('not_yet')} · `}${w('tries')}: ${num(r.tries)}</p>` : ''}
+    <a class="btn primary block" href="${home}/test">${run ? `${w('go_on')} (${num(run.given.length)}/${num(n)})` : r?.tries ? w('again') : w('start')}</a></div>`;
+}
+
+// ---------- the test ----------
+export function viewTest(id) {
+  const lib = findItem(id); const item = CHEATS.find((x) => x.id === id) || lib?.item;
+  if (!item || !C.testOf(id).length) return notFound();
+  // The text stays below the questions, and what is heard can be played again at any time.
+  const source = lib?.item.text ? `<div class="card" style="margin-top:18px"><div class="text-block" lang="de">${esc(lib.item.text)}</div></div>` : '';
+  const heard = lib?.item.lines ? `<button class="btn ghost block" data-dialog>🎧 ${t('play')}</button>` : '';
+  return `<section class="fade-in ctest"><div class="why-top"><h1>${w('title')}</h1>${langSwitch()}</div><p class="muted" lang="de">${esc(item.de)}</p>${heard}<div data-stage></div>${source}</section>`;
+}
+export function bindTest(root, id, home) {
+  const stage = root.querySelector('[data-stage]');
+  if (!stage) return;
+  const dialog = root.querySelector('[data-dialog]'); if (dialog) dialog.onclick = () => speak(findItem(id).item.lines);
+  let run = C.loadRun(id) || C.newRun(id);
+  const list = () => C.testOf(id, run.seed);
+  const line = (q, slot) => { let first = true; return text(q.text).replace(/___/g, () => { const s = first ? slot : '<span class="slot">&nbsp;</span>'; first = false; return s; }); };
+  const ask = (q, slot) => `${q.task ? `<p class="ask-task">${bold(q.task)}</p>` : ''}<div class="card">${q.say ? `<div class="ask"><button class="listen-btn" data-say="${esc(q.say)}" aria-label="${t('play')}">🔊</button></div>` : ''}${q.text ? `<div class="ask-line" lang="de">${line(q, slot)}</div>` : ''}
+    ${q.meaning ? `<div class="muted">${esc(pick(q.meaning))}</div>` : ''}${q.hint ? `<div class="muted" lang="de">✏️ ${esc(q.hint)}</div>` : ''}</div>`;
+  const answered = (q) => (q.done || q.text.split('___').length !== 2
+    ? `<div class="card"><div class="ask-line good" lang="de">${text(C.solved(q))}</div>${q.meaning ? `<div class="muted">${esc(pick(q.meaning))}</div>` : ''}</div>`
+    : ask(q, `<span class="slot good">${text(q.answers[0])}</span>`));
+
+  function question(focus) {
+    if (run.given.length === run.order.length) { done(); return; }
+    const k = run.given.length; const q = list()[run.order[k]];
+    stage.innerHTML = `${bar(k / run.order.length * 100)}<p class="muted">${num(k + 1)} / ${num(run.order.length)}</p><div data-ask>${ask(q, '<span class="slot">&nbsp;</span>')}</div>
+      ${q.options ? `<div class="opts">${shuffle(q.options).map((o) => `<button class="opt" lang="de" data-pick="${esc(o)}">${text(o)}</button>`).join('')}</div>`
+    : `<form><input class="input" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${w('write')}" aria-label="${w('write')}"><div class="umlauts" lang="de">${['ä', 'ö', 'ü', 'ß'].map((x) => `<button type="button" data-letter="${x}">${x}</button>`).join('')}</div><button class="btn primary block">${w('check')}</button></form>`}<div data-verdict></div>`;
+    const input = stage.querySelector('input');
+    if (focus) input?.focus();
+    // The keyboard stays open while a letter is added.
+    stage.querySelectorAll('[data-letter]').forEach((b) => {
+      b.onpointerdown = (e) => e.preventDefault();
+      b.onclick = () => { input.setRangeText(b.dataset.letter, input.selectionStart, input.selectionEnd, 'end'); input.focus(); };
+    });
+    stage.querySelectorAll('[data-pick]').forEach((b) => { b.onclick = () => judge(q, b.dataset.pick); });
+    if (input) stage.querySelector('form').onsubmit = (e) => { e.preventDefault(); if (input.value.trim()) judge(q, input.value.trim()); };
+  }
+
+  function judge(q, given) {
+    const ok = C.answer(id, run, given); const last = run.given.length === run.order.length;
+    stage.querySelector('.bar > i').style.width = `${run.given.length / run.order.length * 100}%`;
+    stage.querySelector('[data-ask]').innerHTML = answered(q);
+    stage.querySelectorAll('[data-pick]').forEach((b) => { b.disabled = true; b.classList.add(b.dataset.pick === q.answers[0] ? 'correct' : b.dataset.pick === given ? 'wrong' : 'rest'); });
+    stage.querySelector('form')?.remove();
+    const box = stage.querySelector('[data-verdict]');
+    box.innerHTML = `<div class="cverdict ${ok ? 'good' : ''}" role="status"><b>${ok ? `✓ ${w('right')}` : `✗ ${w('wrong')}`}</b>${ok || q.options ? '' : `<p>${w('yours')}: <span lang="de">${esc(given)}</span></p>`}<p>${esc(pick(q.why))}</p></div>
+      <button class="btn primary block" data-next>${last ? w('result') : w('next')}</button>`;
+    const next = box.querySelector('[data-next]');
+    next.onclick = () => { question(true); window.scrollTo(0, 0); };
+    next.focus({ preventScroll: true }); next.scrollIntoView({ block: 'nearest' });
+  }
+
+  function done() {
+    const r = C.finish(id, run); const given = Object.fromEntries(run.order.map((qi, k) => [qi, run.given[k]]));
+    const good = r.practice ? !r.wrong.length : r.passed;
+    const button = (action, label, main) => `<button class="btn ${main ? 'primary' : ''} block" data-go="${action}">${label}</button>`;
+    stage.innerHTML = `<div class="card result"><div class="score-big ${good ? 'good' : ''}">${r.practice ? `${num(r.right)}/${num(r.of)}` : `${num(r.pct)}%`}</div>
+        <p><b>${r.practice ? w('drilled') : `${num(r.right)} / ${num(r.of)}`}</b></p>${r.practice ? '' : `<p>${r.passed ? `🎉 ${w('won')}` : w('lost')}</p>`}</div>
+      ${r.wrong.length ? button('practice', `${w('practise')} (${num(r.wrong.length)})`, true) : ''}${r.practice || !r.passed ? button('again', w('again'), !r.wrong.length) : ''}
+      <a class="btn block" href="${home}">${w('back')}</a>
+      ${r.wrong.length ? `<h2 style="margin-top:22px">${w('mistakes')}</h2><div class="wrong-list">${r.wrong.map((qi) => { const q = list()[qi]; return `<div class="card"><b lang="de">${text(C.solved(q))}</b><div class="muted">${w('yours')}: <span lang="de">${text(given[qi])}</span></div><div class="muted">${esc(pick(q.why))}</div></div>`; }).join('')}</div>` : ''}`;
+    stage.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => { run = b.dataset.go === 'practice' ? C.practiceRun(id) : C.newRun(id); question(true); window.scrollTo(0, 0); }; });
+  }
+  question(false);
+}
+
+// ---------- writing and speaking: the learner checks the text with the list; nothing else can judge it on the phone ----------
+const S = {
+  self: ['নিজে মিলিয়ে পাস', 'Pass by self-check'],
+  write: ['অন্তত {n} শব্দ লেখো, নমুনা উত্তরের সাথে মেলাও, তারপর তালিকার সবগুলো ঠিক থাকলে টিক দাও।', 'Write at least {n} words, compare with the model answer, then tick every point that is right.'],
+  speak: ['কথা রেকর্ড করে শোনো, নমুনা উত্তরের সাথে মেলাও, তারপর তালিকার সবগুলো ঠিক থাকলে টিক দাও।', 'Record yourself and listen, compare with the model answer, then tick every point that is right.'],
+};
+export const selfCard = (item) => `<div class="card test-card" data-self><h2>🏁 ${S.self[bn() ? 0 : 1]}</h2><p class="muted">${S[item.type === 'speak' ? 'speak' : 'write'][bn() ? 0 : 1].replace('{n}', num(item.words || 1))}</p><p data-self-result>${badge(item.id)}</p></div>`;
+export function selfScore(root, item, ticked, of, words) {
+  const enough = item.type === 'speak' || words >= (item.words || 1) * 0.9;
+  if (!enough || !of || ticked / of < C.PASS || C.hasPassed(item.id)) return;
+  C.score(item.id, ticked, of);
+  root.querySelector('[data-self-result]').innerHTML = badge(item.id);
+}

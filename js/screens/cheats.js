@@ -8,8 +8,8 @@ import { UNITS } from '../game/units.js';
 import { whyLang, langSwitch } from '../game/why.js';
 import { ruleById } from '../game/why-data.js';
 import { quizHTML, bindQuiz } from './quiz.js';
-import { badge, testCard } from './cheat-test.js';
-import { hasPassed, testOf } from '../cheat-test.js';
+import { badge, testCard } from './big-test.js';
+import { hasPassed, testOf } from '../big-test.js';
 
 const bn = () => whyLang() === 'bn';
 const X = (o) => (bn() ? o.bn : o.en);
@@ -75,7 +75,7 @@ export function viewCheat(id) {
     <h2>${X(W.examples)}</h2><div class="card">${c.examples.map(([de, b, e]) => `<div class="ex-line"><div><div class="de" lang="de">${coloured(de)}</div><div class="tr">${esc(bn() ? b : e)}</div></div></div>`).join('')}</div>
     <div class="tip" style="margin-top:14px"><b>💡 ${X(W.tip)}</b><br>${bold(c.tip)}</div>
     <h2>${X(W.quiz)}</h2>${quizHTML(c.id, questions(c))}
-    ${testCard(c.id)}
+    ${testCard(c.id, `#/cheats/${c.id}`)}
     ${story.length ? `<h2>${X(W.story)}</h2><div class="card">${story.map(({ unit, line }) => `<a class="ex-line" href="#/unit/${unit.id}"><div class="grow"><div class="de" lang="de">${esc(line[0]).replace(new RegExp(c.find.source, 'g'), (m) => `<mark>${m}</mark>`)}</div><div class="tr">${esc(bn() ? line[1] : line[2])}</div><div class="tr">${unit.lvl.toUpperCase()} · ${esc(unit.de)}</div></div><span class="chev">›</span></a>`).join('')}</div>` : ''}
     ${links.length ? `<h2>${X(W.more)}</h2><div class="list">${links.map(([href, title, sub]) => `<a class="card row" href="${href}"><div class="grow"><div class="title">${esc(title)}</div><div class="sub">${esc(sub)}</div></div><span class="chev">›</span></a>`).join('')}</div>` : ''}</section>`;
 }

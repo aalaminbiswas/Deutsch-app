@@ -22,7 +22,7 @@ import { viewToday } from './screens/today.js';
 import { viewExamHome, clickExamHome } from './screens/exam-home.js';
 import { viewMore } from './screens/more.js';
 import { viewCheats, viewCheat, bindCheat, clickCheats } from './screens/cheats.js';
-import { viewCheatTest, bindCheatTest } from './screens/cheat-test.js';
+import { viewTest, bindTest } from './screens/big-test.js';
 import { viewInfoList, viewInfo } from './screens/info.js';
 
 const app = document.getElementById('app');
@@ -31,7 +31,7 @@ const app = document.getElementById('app');
 const TABS = { '': 1, path: 1, daily: 1, pruefung: 1, more: 1 }; // no back button here
 function route() {
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch { return p; } });
-  const [a, b, c, d] = parts;
+  const [a, b, c, d, e] = parts;
   if (a !== 'exam') { stopTimer(); }
   let html, nav = 'more';
   if (!a) { html = viewToday(); nav = 'today'; }
@@ -40,7 +40,7 @@ function route() {
   else if (a === 'play') html = '';
   else if (a === 'library') html = viewLibrary();
   else if (a === 'pruefung' || (a === 'level' && c === 'exam')) { html = viewExamHome(b); nav = 'exam'; }
-  else if (a === 'level' && d) html = viewItem(b, c, d);
+  else if (a === 'level' && d) html = e === 'test' ? viewTest(d) : viewItem(b, c, d);
   else if (a === 'level' && c) html = viewSection(b, c);
   else if (a === 'level') html = viewLevel(b);
   else if (a === 'exam') { html = viewExam(b, c); nav = 'exam'; }
@@ -57,7 +57,7 @@ function route() {
   else if (a === 'rules') html = b ? viewRule(b) : viewRules();
   else if (a === 'settings') html = viewSettings();
   else if (a === 'more') html = viewMore();
-  else if (a === 'cheats') html = c === 'test' ? viewCheatTest(b) : b ? viewCheat(b) : viewCheats();
+  else if (a === 'cheats') html = c === 'test' ? viewTest(b) : b ? viewCheat(b) : viewCheats();
   else html = notFound();
   if (TABS[a || '']) setBackTo(a ? `#/${a}` : '#/');
   return { html, nav, parts };
@@ -79,11 +79,12 @@ function render() {
 }
 
 function afterRender(parts) {
-  const [a, b, c, d] = parts;
+  const [a, b, c, d, e] = parts;
   if (a === 'path') bindPath(app, render);
-  if (a === 'cheats' && c === 'test') bindCheatTest(app, b);
+  if (a === 'cheats' && c === 'test') bindTest(app, b, `#/cheats/${b}`);
   else if (a === 'cheats' && b) bindCheat(app, b, render);
-  if (a === 'level' && d) bindItem(app, parts, render);
+  if (a === 'level' && e === 'test') bindTest(app, d, `#/level/${b}/${c}/${d}`);
+  else if (a === 'level' && d) bindItem(app, parts, render);
   if (a === 'exam') bindExam(parts, render);
   if (a === 'search') bindSearch(app);
   if (a === 'settings') bindSettings();
