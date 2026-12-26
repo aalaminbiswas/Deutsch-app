@@ -97,4 +97,5 @@ export default {
   'versteht [das schon]': "that (it'll be fine)",
   'bin gespannt': "am curious, can't wait to see",
   '[wird] … wütend': 'werden = will become',
+  Lesen: 'das Lesen = reading',
 };

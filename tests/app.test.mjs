@@ -95,7 +95,7 @@ test('words from memory: article or sich may be missing, a wrong article may not
   assert.equal(X.isPhrase('sich trauen') || X.isPhrase('die Ausrede'), false);
 });
 test('later scenes start with words from earlier ones', () => {
-  const [first, second, third] = unitsOf('b1')[0].steps;
+  const [first, second, third] = unitsOf('b1')[0].steps.filter((s) => s.kind === 'story');
   assert.deepEqual(first.warm, []);
   assert.deepEqual(second.warm.map((w) => w.head), ['sich verlaufen', 'zufällig']);
   assert.equal(third.warm[0].head, 'gemütlich');
@@ -158,4 +158,7 @@ test('grammar finished before the written practice existed joins the review', ()
 test('the service worker is valid JavaScript', () => {
   // A merge can leave conflict markers behind that build-sw.mjs keeps.
   assert.doesNotThrow(() => new vm.Script(fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8')));
+});
+test('every B1 unit teaches grammar and has it written', () => {
+  unitsOf('b1').forEach((u) => assert.deepEqual(['grammar', 'drill'].map((k) => u.steps.filter((s) => s.kind === k).length), [1, 1], u.id));
 });
