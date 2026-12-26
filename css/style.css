@@ -297,6 +297,20 @@ button.card { width: 100%; text-align: left; font: inherit; color: inherit; curs
 .selfcheck label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
 .selfcheck input { width: 20px; height: 20px; flex: none; margin-top: 2px; accent-color: var(--ok); }
 
+/* Checking an own text step by step */
+.text-check { margin-top: 16px; scroll-margin-top: 70px; }
+.check-card { display: grid; gap: 12px; }
+.check-card p { margin: 0; }
+.check-top { display: flex; gap: 10px; align-items: center; }
+.check-item { display: grid; gap: 8px; margin-top: 10px; padding: 12px; border-radius: 14px; background: var(--chip); }
+.check-item p { margin: 0; }
+.check-item .btn-row { margin-top: 0; }
+.check-item textarea { min-height: 76px; }
+.check-item.settled { opacity: .75; }
+.check-sentences { display: grid; gap: 8px; }
+.check-text { white-space: pre-line; line-height: 1.7; }
+.check-card mark, .check-item mark { color: inherit; background: color-mix(in srgb, #f5b301 45%, transparent); border-radius: 5px; padding: 0 3px; }
+
 /* Bottom nav */
 .bottomnav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;

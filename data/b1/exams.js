@@ -76,13 +76,13 @@ export default [
       ] },
       { id: 'schreiben', name: 'Schreiben', minutes: 60, parts: [
         { title: 'Teil 1 · E-Mail an einen Freund (ca. 80 Wörter)', instr: I('তিনটা পয়েন্ট সহ ইমেইল লেখো।', 'Write an email covering three points.'),
-          task: 'Sie haben letztes Wochenende an einem Kochkurs teilgenommen. Schreiben Sie Ihrer Freundin Lea:\n– Beschreiben Sie: Was haben Sie gekocht?\n– Begründen Sie: Warum hat es Ihnen (nicht) gefallen?\n– Machen Sie einen Vorschlag für ein gemeinsames Kochen.',
+          check: 'email', task: 'Sie haben letztes Wochenende an einem Kochkurs teilgenommen. Schreiben Sie Ihrer Freundin Lea:\n– Beschreiben Sie: Was haben Sie gekocht?\n– Begründen Sie: Warum hat es Ihnen (nicht) gefallen?\n– Machen Sie einen Vorschlag für ein gemeinsames Kochen.',
           model: 'Liebe Lea,\nstell dir vor, letztes Wochenende habe ich einen italienischen Kochkurs gemacht! Wir haben zuerst frische Nudeln gemacht und danach eine Tomatensoße und ein Tiramisu gekocht. Der Kurs hat mir sehr gut gefallen, weil der Koch alles langsam erklärt hat und die Gruppe sehr nett war. Außerdem war das Essen am Ende wirklich lecker! Hast du Lust, nächsten Samstag zusammen bei mir zu kochen? Dann zeige ich dir, wie man Nudeln selbst macht.\nLiebe Grüße\nAmin' },
         { title: 'Teil 2 · Meinung im Forum (ca. 80 Wörter)', instr: I('ফোরামে নিজের মত লেখো।', 'Write your opinion in a forum.'),
-          task: 'Thema der Sendung: „Sollte das Studium in Deutschland für alle kostenlos bleiben?" Im Gästebuch steht: „Wer studiert, verdient später mehr – also soll er auch zahlen." Schreiben Sie Ihre Meinung.',
+          check: 'opinion', task: 'Thema der Sendung: „Sollte das Studium in Deutschland für alle kostenlos bleiben?" Im Gästebuch steht: „Wer studiert, verdient später mehr – also soll er auch zahlen." Schreiben Sie Ihre Meinung.',
           model: 'Ich bin der Meinung, dass das Studium kostenlos bleiben sollte. Natürlich verdienen viele Akademiker später mehr Geld, aber sie zahlen dann auch mehr Steuern. Wenn das Studium Geld kostet, können Kinder aus armen Familien oft nicht studieren. Das finde ich ungerecht. In meinem Heimatland sind private Universitäten sehr teuer, deshalb studieren dort vor allem Kinder reicher Eltern. Bildung sollte für alle offen sein.' },
         { title: 'Teil 3 · Formelle Nachricht (ca. 40 Wörter)', instr: I('ছোট formal বার্তা লেখো।', 'Write a short formal message.'),
-          task: 'Sie können am Elternabend in der Schule Ihres Sohnes nicht teilnehmen. Schreiben Sie an die Klassenlehrerin Frau Berger: Entschuldigung, Grund, Bitte um Informationen.',
+          check: 'formal', task: 'Sie können am Elternabend in der Schule Ihres Sohnes nicht teilnehmen. Schreiben Sie an die Klassenlehrerin Frau Berger: Entschuldigung, Grund, Bitte um Informationen.',
           model: 'Sehr geehrte Frau Berger,\nleider kann ich am Dienstag nicht zum Elternabend kommen, weil ich bis 20 Uhr arbeiten muss. Könnten Sie mir bitte die wichtigsten Informationen per E-Mail schicken? Vielen Dank im Voraus.\nMit freundlichen Grüßen\nAmin Rahman' },
       ] },
       { id: 'sprechen', name: 'Sprechen', minutes: 15, parts: [
@@ -147,7 +147,7 @@ export default [
       ] },
       { id: 'schreiben', name: 'Schriftlicher Ausdruck', minutes: 30, parts: [
         { title: 'Brief (4 Leitpunkte)', instr: I('চারটা পয়েন্টসহ চিঠি লেখো। telc-এ চিঠির ধরন (ব্যক্তিগত/অফিসিয়াল) বেছে নেওয়া যায়।', 'Write a letter covering four points.'),
-          task: 'Sie haben in einer Anzeige gelesen, dass eine Sprachschule Deutschkurse am Wochenende anbietet. Schreiben Sie an die Sprachschule:\n– Grund für Ihr Schreiben\n– Ihre Deutschkenntnisse\n– Fragen zu Kurszeiten und Preis\n– Prüfungsvorbereitung',
+          check: 'telc', task: 'Sie haben in einer Anzeige gelesen, dass eine Sprachschule Deutschkurse am Wochenende anbietet. Schreiben Sie an die Sprachschule:\n– Grund für Ihr Schreiben\n– Ihre Deutschkenntnisse\n– Fragen zu Kurszeiten und Preis\n– Prüfungsvorbereitung',
           model: 'Sehr geehrte Damen und Herren,\nich habe Ihre Anzeige in der Rhein-Zeitung gelesen und interessiere mich für einen Deutschkurs am Wochenende, weil ich unter der Woche arbeite.\nIch lerne seit zwei Jahren Deutsch und habe im letzten Jahr die A2-Prüfung bestanden. Jetzt möchte ich mein Deutsch auf B1-Niveau verbessern.\nKönnten Sie mir bitte mitteilen, wann der nächste Kurs beginnt und wie viel er kostet? Außerdem würde ich gern wissen, ob man im Kurs auch auf die telc-B1-Prüfung vorbereitet wird.\nIch freue mich auf Ihre Antwort.\nMit freundlichen Grüßen\nAmin Rahman' },
       ] },
       { id: 'sprechen', name: 'Mündlicher Ausdruck', minutes: 15, parts: [

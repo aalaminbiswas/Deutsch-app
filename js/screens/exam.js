@@ -6,6 +6,7 @@ import { speak, stop } from '../tts.js';
 import { level } from '../../data/levels.js';
 import { esc, toast, notFound } from '../ui.js';
 import { scoreExam, total, passed } from '../exam-score.js';
+import { startButton, runReview } from './write-check.js';
 import { factsHTML, checklistHTML, bindChecklists } from '../selfcheck.js';
 import { discardRecording } from '../game/recorder.js';
 import { stopListening } from '../speech.js';
@@ -80,7 +81,7 @@ function answersHTML(part, key) {
 function ownTextHTML(section, part, key) {
   const text = (run.texts[key] || '').trim();
   return `<h3>${esc(part.title)}</h3>
-    ${text ? `<div class="card"><b>${t(speaking(section) ? 'my_notes' : 'my_text')}</b>${block(text)}${speaking(section) ? '' : `<div class="chips">${factsHTML(text, { words: part.words, kind: part.check })}</div>`}</div>` : ''}
+    ${text ? `<div class="card"><b>${t(speaking(section) ? 'my_notes' : 'my_text')}</b>${block(text)}${speaking(section) ? '' : `<div class="chips">${factsHTML(text, { words: part.words, kind: part.check })}</div>`}</div>${speaking(section) || !part.check ? '' : `<div class="text-check" data-review="${key}">${startButton(text)}</div>`}` : ''}
     <details class="card" style="margin:10px 0"><summary><b>${t('model_answer')}</b></summary>${block(part.model)}</details>${checklistHTML(part.check, `${run.id}/${key}`, run.ticks?.[`${run.id}/${key}`])}`;
 }
 function resultHTML(ex) {
@@ -132,8 +133,12 @@ function nextSection(ex, render) {
 export function bindExam([, lid, eid], render, root = document) {
   if (run?.id !== eid) return;
   bindChecklists(root, (id, ticked) => { run.ticks = { ...run.ticks, [id]: ticked }; keep(); });
-  if (run.phase !== 'run') return;
   const ex = examOf(lid, eid);
+  root.querySelectorAll('[data-review]').forEach((el) => {
+    const key = el.dataset.review; const [si, pi] = key.split('-'); const part = ex.sections[si].parts[pi];
+    el.querySelector('[data-review-start]').onclick = () => runReview(el, { task: { task: part.task, kind: part.check }, text: run.texts[key], save: (text) => { run.texts[key] = text; keep(); } });
+  });
+  if (run.phase !== 'run') return;
   bindTalk(root);
   root.querySelectorAll('[data-exam-text]').forEach((area) => {
     const key = area.dataset.examText; const [si, pi] = key.split('-');

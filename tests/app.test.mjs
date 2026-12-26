@@ -205,6 +205,6 @@ test('self-check counts words, greeting, closing and linking words', async () =>
   assert.deepEqual(textFacts('Liebeskummer ist schlimm, weil man traurig ist.'), { words: 7, greeting: false, closing: false, links: ['weil'] });
   const b1 = LEVELS.find((l) => l.id === 'b1').data;
   const letters = [...b1.writing, ...b1.exams.flatMap((e) => e.sections.flatMap((s) => s.parts))].filter((x) => ['email', 'formal', 'telc'].includes(x.check));
-  assert.equal(letters.length, 6);
+  assert.equal(letters.length, 9);
   for (const x of letters) { const f = textFacts(x.model); assert.ok(f.greeting && f.closing && f.links.length > 0, x.id || x.title); if (x.words) assert.ok(f.words >= x.words * 0.9 && f.words <= x.words * 1.6, `${x.title?.en || x.title}: ${f.words}`); }
 });

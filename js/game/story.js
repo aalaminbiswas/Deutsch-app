@@ -8,6 +8,7 @@ import { bindRecorder } from './scenes.js';
 import { checkOrder } from './why-data.js';
 import { whyButton } from './why.js';
 import { wrongSentence, wrongWord, wentRight } from './mistakes.js';
+import { hintsFor } from '../screens/write-check.js';
 import { glossed, glossesOn, unlock, closeGloss } from './gloss.js';
 
 const tr = ([, bn, en]) => (lang() === 'bn' ? bn : en);
@@ -202,9 +203,13 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
     free(b) {
       const el = add(task(t('story_free'), `<div class="task-q">${esc(L(b.free))}</div>${b.use ? `<div class="use-word">${t('use_word')} <b lang="de">${esc(b.use)}</b></div>` : ''}<textarea class="input" rows="3" lang="de" spellcheck="false"></textarea>`));
       const input = el.querySelector('textarea');
-      const btn = foot(t('story_compare'), () => {
+      let hinted = false;
+      const btn = foot(t('story_compare'), async () => {
         const own = input.value.trim();
         if (b.use && !X.usesWord(own, b.use)) { el.querySelector('.use-word').classList.add('missing'); return; }
+        // The first try may be corrected once, before the model gives the sentence away.
+        const hint = hinted ? '' : await hintsFor(own); hinted = true;
+        if (hint) { input.insertAdjacentHTML('afterend', hint); input.nextElementSibling.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
         el.remove();
         add(lineHTML('ich', [own, '', '']).replace(/<div class="tr" hidden><\/div>/, ''));
         add(`<div class="story-model" data-tr><div class="task-label">${t('story_model')}</div><div class="de"><span>${glossed(b.model[0])}</span>${say(b.model[0])}</div><div class="tr">${esc(tr(b.model))}</div></div>`);
