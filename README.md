@@ -12,7 +12,7 @@ It works like a game: a path of 60 units (plus short side stories that teach mor
 - **Today**: a plan for the day (30 minutes unless you change it): review and mistakes first, then the next lesson, then a listening or speaking task
 - **Learning path** for A2, B1 and B2: words, everyday conversation, grammar, then a challenge; every unit can be started, and its steps open in order
 - **Story lessons**: read, choose, write and speak your way through a scene (first in B1 unit 1, more to follow)
-- **Word trainer** with spaced repetition and your own words
+- **Word rounds**: about 8 cards at a time, mixed from new words, words due again and small games; swipe cards coloured by der, die and das; verb tenses one at a time; learned words grow in a garden
 - **"Why?" button**: after a wrong sentence, its parts in colour and the rule behind it
 - **Mistake notebook**: everything that went wrong, to practise again; the rule behind it returns in the daily review
 - **Exam**: Goethe and telc practice exams (B1 in full length), self-check lists for writing and speaking, and how ready you are per skill for both exams
@@ -52,8 +52,10 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `js/app.js` | Starts the app and opens the right screen |
 | `js/game/` | The path, lessons, stories, exercises, stars and unlocking |
 | `js/game/plan.js` | Puts together the plan for today |
+| `js/game/round.js`, `js/game/flip.js` | Word rounds: which cards and games come, the garden; the swipe card and the result |
+| `data/words/pictures.js` | Pictures for the backs of the cards |
 | `js/exam-ready.js` | How ready the learner is for each exam, per skill |
-| `js/screens/` | One file per other screen: today, exam, library, cheat sheets, word trainer, verbs, search, settings |
+| `js/screens/` | One file per other screen: today, exam, library, cheat sheets, word garden, verbs, search, settings |
 | `audio/`, `data/audio-index.js` | Recorded voices, one MP3 per text, and the generated list of them |
 | `js/tts.js` | Plays the recording of a text, or the phone's own voice if there is none |
 | `js/soundscape.js`, `data/listening-places.js` | Background noise for the listening steps, and which unit takes place where |

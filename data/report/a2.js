@@ -5,7 +5,7 @@ export default {
   basis: { words: 180, grammar: 12, exams: 0, reading: 5, listening: 5 }, // see contentOf() in js/report.js
   exam: { now: 58, goal: 60 },
   life: { now: 63, goal: 65 },
-  usable: { now: 52, goal: 54 },
+  usable: { now: 53, goal: 54 },
   grammarShare: 80, // percent of the exam syllabus
   summary: both([
     'A2 শেষ করলে দোকান, ডাক্তার বা রেস্টুরেন্টের সহজ কথা চালাতে পারবে। তবে A2 এখনো ছোট: ১০টা ইউনিট আর অল্প শব্দ। পরীক্ষার জন্য শুধু এটুকু ভরসা করার মতো নয়।',
@@ -39,7 +39,7 @@ export default {
     ['ফোনে কথা', 'On the phone', 50, 51, 'দ্রুত কথা, নাম আর নম্বর', 'fast speech, names and numbers'],
   ], situation),
   gaps: list([
-    ['planned', 'রঙিন ফ্ল্যাশকার্ড আর ছোট ছোট শব্দের খেলা', 'Colourful flashcards and small word games'],
+    ['planned', 'গল্পে চাপ দেওয়া শব্দ "+" দিয়ে নিজের রিভিউতে রাখা', 'A "+" to keep a tapped story word for your own review'],
     ['open', 'আরও শব্দ: A2 তে এখন মাত্র ১৮০টা শেখানো হয়, পরীক্ষায় প্রায় ১৩০০ শব্দ ধরা হয় (A1 সহ)', 'More words: A2 teaches only 180 now, while the exam expects about 1,300 (A1 included)'],
     ['open', 'কয়েকটা গ্রামার বিষয়, যেমন Possessivartikel, Zeitangaben (am, um, seit) আর indirekte Fragen', 'Some grammar topics, such as possessives, time phrases (am, um, seit) and indirect questions'],
     ['open', 'পুরো দৈর্ঘ্যের মক টেস্ট', 'Full-length practice exams'],

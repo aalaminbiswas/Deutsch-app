@@ -5,7 +5,7 @@ export default {
   basis: { words: 1162, grammar: 25, exams: 2, reading: 4, listening: 4 }, // see contentOf() in js/report.js
   exam: { now: 79, goal: 82 },
   life: { now: 60, goal: 61 },
-  usable: { now: 63, goal: 65 },
+  usable: { now: 64, goal: 65 },
   grammarShare: 95, // percent of the exam syllabus
   // Words of the B1 exam lists that were compared with levels A2 and B1 of the app.
   vocabulary: { checked: 1757, met: 1698, taught: 947 },
@@ -53,7 +53,7 @@ export default {
   ], situation),
   // state: 'doing' | 'planned' | 'open' (not decided) | 'you' (the app cannot do it)
   gaps: list([
-    ['planned', 'রঙিন ফ্ল্যাশকার্ড আর ছোট ছোট শব্দের খেলা', 'Colourful flashcards and small word games'],
+    ['planned', 'গল্পে চাপ দেওয়া শব্দ "+" দিয়ে নিজের রিভিউতে রাখা', 'A "+" to keep a tapped story word for your own review'],
     ['open', 'Goethe আর telc এর আরও পুরো মক টেস্ট', 'More full practice exams for Goethe and telc'],
     ['open', 'আরও লম্বা পড়া আর শোনার অনুশীলন', 'More long texts to read and listen to'],
     ['you', 'সপ্তাহে একবার কারও সাথে জার্মানে কথা, আর পরীক্ষার আগে ৫ থেকে ৬টা লেখা শিক্ষককে দেখানো', 'Speak German with someone once a week, and show 5 or 6 texts to a teacher before the exam'],

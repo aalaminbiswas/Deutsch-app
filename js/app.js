@@ -52,7 +52,7 @@ function route() {
   else if (a === 'daily' && b === 'garden') { html = viewGarden(); nav = 'daily'; }
   else if (a === 'daily' && b === 'own') { html = viewOwn(); nav = 'daily'; }
   else if (a === 'daily' && b === 'word') { html = viewWord(c); nav = 'daily'; }
-  else if (a === 'daily') { html = viewDaily(); nav = 'daily'; }
+  else if (a === 'daily' || a === 'flashcards') { html = viewDaily(); nav = 'daily'; } // #/flashcards: old links
   else if (a === 'info' && b) html = viewInfo(b);
   else if (a === 'info') html = viewInfoList();
   else if (a === 'mistakes') { html = viewMistakes(); nav = 'today'; }

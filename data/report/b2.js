@@ -5,7 +5,7 @@ export default {
   basis: { words: 450, grammar: 10, exams: 0, reading: 4, listening: 4 }, // see contentOf() in js/report.js
   exam: { now: 45, goal: 47 },
   life: { now: 51, goal: 53 },
-  usable: { now: 40, goal: 42 },
+  usable: { now: 41, goal: 42 },
   grammarShare: 65, // percent of the exam syllabus
   summary: both([
     'B2 এর ২৫টা গল্প তোমাকে কাজ, খবর আর আলোচনার ভাষা চেনাবে, আর কথা অনেক স্বাভাবিক হবে। কিন্তু পুরো B2 এর অর্ধেকের মতো কভার হয়। শুধু অ্যাপ দিয়ে B2 পরীক্ষায় পাস আশা করা ঠিক হবে না।',
@@ -40,7 +40,7 @@ export default {
     ['টিভি, খবর, পডকাস্ট', 'TV, news, podcasts', 45, 48, 'স্বাভাবিক গতির লম্বা কথা', 'long speech at natural speed'],
   ], situation),
   gaps: list([
-    ['planned', 'রঙিন ফ্ল্যাশকার্ড আর ছোট ছোট শব্দের খেলা', 'Colourful flashcards and small word games'],
+    ['planned', 'গল্পে চাপ দেওয়া শব্দ "+" দিয়ে নিজের রিভিউতে রাখা', 'A "+" to keep a tapped story word for your own review'],
     ['open', 'অনেক বেশি শব্দ: B2 তে এখন ৪৫০টা শেখানো হয়, দরকার অন্তত কয়েক গুণ', 'Many more words: B2 teaches 450 now and needs several times as many'],
     ['open', 'কয়েকটা গ্রামার বিষয়, যেমন subjektive Modalverben (soll, will, dürfte), „als ob“ আর Wortbildung', 'Some grammar topics, such as modal verbs for guesses and claims (soll, will, dürfte), "als ob" and word formation'],
     ['open', 'লম্বা পড়া আর শোনা, আর পুরো দৈর্ঘ্যের মক টেস্ট', 'Long texts and recordings, and full-length practice exams'],

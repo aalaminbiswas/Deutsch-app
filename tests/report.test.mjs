@@ -37,6 +37,7 @@ test('the report is complete and its numbers make sense', () => {
 test('the report has a date and says which levels a change belongs to', () => {
   assert.deepEqual(Object.keys(REPORT.levels), ['a2', 'b1', 'b2']);
   assert.equal(REPORT.updated, REPORT.log[0].date);
+  assert.match(REPORT.updated, /^\d{4}-\d\d-\d\dT\d\d:\d\d$/, 'date and time in Berlin');
   REPORT.log.forEach((x) => { bilingual(x, x.date); assert.ok(x.levels.length && x.levels.every((l) => REPORT.levels[l]), x.en); });
 });
 
