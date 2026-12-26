@@ -2,6 +2,8 @@
 import './setup.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
 
 const { conjugate, partizip } = await import('../js/conjugate.js');
 const { default: VERBS } = await import('../data/words/verbs.js');
@@ -86,6 +88,9 @@ test('words from memory: article or sich may be missing, a wrong article may not
   assert.equal(X.checkRecall('die Vorgesetzte', { head: 'der/die Vorgesetzte' }).note, '');
   assert.equal(X.checkRecall('Vorgesetzte', { head: 'der/die Vorgesetzte' }).note, 'article_off');
   assert.equal(X.checkRecall('die Überweisung', { head: 'die Überweisung (zum Facharzt)' }).ok, true);
+  assert.equal(X.checkRecall('warten auf', { head: 'warten auf + Akk.' }).ok, true);
+  assert.equal(X.checkRecall('dunkel', { head: 'hell / dunkel' }).note, 'whole_form');
+  assert.equal(X.checkRecall('die Behörde', { head: 'das Amt / die Behörde' }).ok, true);
   assert.equal(X.isPhrase("Wie läuft's?") && X.isPhrase('ehrlich gesagt'), true);
   assert.equal(X.isPhrase('sich trauen') || X.isPhrase('die Ausrede'), false);
 });
@@ -148,4 +153,8 @@ test('grammar finished before the written practice existed joins the review', ()
   game.steps['b1-v-familie/g1'] = { stars: 3, at: 1 };
   P.catchUpGrammar();
   assert.ok(srs.cards['g:turn:b1-g-relativ'].due <= Date.now());
+});
+test('the service worker is valid JavaScript', () => {
+  // A merge can leave conflict markers behind that build-sw.mjs keeps.
+  assert.doesNotThrow(() => new vm.Script(fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8')));
 });

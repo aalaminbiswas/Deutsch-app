@@ -45,12 +45,13 @@ export function compare(text, accepted) {
 
 // Checks a word written from memory. A missing der/die/das or sich is pointed out, not punished.
 export function checkRecall(text, w) {
-  const core = whole(w.head).replace(/\s\(.*\)$/, ''); // die Überweisung (zum Facharzt)
+  const core = whole(w.head).replace(/\s\(.*\)$|\s\+ (Akk|Dat)\.$/, ''); // die Überweisung (zum Facharzt), warten auf + Akk.
   const either = core.match(/^der\/die (.+)$/)?.[1]; // der/die Vorgesetzte
   const got = compare(text, [whole(w.head), w.head, core, ...(either ? [`der ${either}`, `die ${either}`] : [])]);
   if (got.ok) return { ok: true, note: got.typo ? 'small_typo' : '' };
-  const short = compare(text, [bare(w.head), bare(core), ...(either ? [either] : [])]);
-  return short.ok ? { ok: true, note: isNoun(w) || either ? 'article_off' : 'whole_form' } : { ok: false, note: '' };
+  const parts = core.split(' / '); // hell / dunkel: one of them, or both without the slash
+  const short = compare(text, [bare(w.head), bare(core), ...(either ? [either] : []), ...(parts.length > 1 ? [...parts, ...parts.map(bare), parts.join(' ')] : [])]);
+  return short.ok ? { ok: true, note: (isNoun(w) && parts.length < 2) || either ? 'article_off' : 'whole_form' } : { ok: false, note: '' };
 }
 // Does the learner's own sentence contain the word, in whatever form it takes?
 export const usesWord = (text, stem) => norm(text).includes(norm(stem));
