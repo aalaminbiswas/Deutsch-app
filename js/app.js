@@ -5,6 +5,7 @@ import { speak, stop } from './tts.js';
 import { migrateProgress } from './migrate.js';
 import { toast, notFound } from './ui.js';
 import { listenForTaps } from './game/gloss.js';
+import { listenForWhy } from './game/why.js';
 import { viewPath, bindPath, viewUnit } from './game/path-view.js';
 import { catchUpGrammar } from './game/progress.js';
 import { mountPlayer, unmountPlayer } from './game/player.js';
@@ -16,6 +17,7 @@ import { viewDaily, viewLearn, viewWord, clickDaily } from './screens/daily.js';
 import { viewVerbs, viewVerb, bindVerbs } from './screens/verbs.js';
 import { viewSearch, bindSearch, resetSearch } from './screens/search.js';
 import { viewSettings, bindSettings, clickSettings, changeSettings, applyTheme } from './screens/settings.js';
+import { viewMistakes, viewRules, viewRule, clickMistakes } from './screens/mistakes.js';
 import { viewInfoList, viewInfo } from './screens/info.js';
 
 const app = document.getElementById('app');
@@ -43,6 +45,8 @@ function route() {
   else if (a === 'daily') { html = viewDaily(); nav = 'daily'; }
   else if (a === 'info' && b) { html = viewInfo(b); nav = 'library'; }
   else if (a === 'info') { html = viewInfoList(); nav = 'library'; }
+  else if (a === 'mistakes') html = viewMistakes();
+  else if (a === 'rules') html = b ? viewRule(b) : viewRules();
   else if (a === 'settings') { html = viewSettings(); nav = 'settings'; }
   else html = notFound();
   return { html, nav, parts };
@@ -76,7 +80,7 @@ function afterRender(parts) {
 }
 
 // ---------- events ----------
-const CLICKS = [clickLibrary, clickFlashcards, clickDaily, clickSettings, clickExam];
+const CLICKS = [clickLibrary, clickFlashcards, clickDaily, clickSettings, clickExam, clickMistakes];
 document.addEventListener('click', (e) => {
   const sayBtn = e.target.closest('[data-say]');
   if (sayBtn) { sayBtn.classList.add('playing'); speak(sayBtn.dataset.say, { onend: () => sayBtn.classList.remove('playing') }); return; }
@@ -92,6 +96,7 @@ window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/e
 migrateProgress();
 catchUpGrammar();
 listenForTaps();
+listenForWhy(render);
 applyTheme();
 render();
 

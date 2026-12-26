@@ -5,6 +5,9 @@ import { md, esc, say, artClass } from '../ui.js';
 import * as X from './exercises.js';
 import { canRecord, discardRecording } from './recorder.js';
 import { bindRecorder } from './scenes.js';
+import { checkOrder } from './why-data.js';
+import { whyButton } from './why.js';
+import { wrongSentence, wrongWord, wentRight } from './mistakes.js';
 import { glossed, glossesOn, unlock, closeGloss } from './gloss.js';
 
 const tr = ([, bn, en]) => (lang() === 'bn' ? bn : en);
@@ -62,11 +65,13 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
   }
   // Shows the verdict in the footer; the learner's own line then joins the conversation.
   const wordOf = (head) => words.find((x) => x.head === head);
-  const verdict = (el, ok, answer, line, note) => {
+  // `typed` is what the learner built or wrote; only then can the order be explained.
+  const verdict = (el, ok, answer, line, { note = '', typed = '', sentence = null } = {}) => {
+    if (sentence) { if (ok) wentRight(`s:${sentence[0]}`); else wrongSentence(sentence, typed); }
     onScore(ok);
     el.classList.add('answered');
     if (line && parts[part].story) { el.remove(); add(lineHTML('ich', line)); }
-    foot(t('go_on'), next, { cls: ok ? 'ok' : 'bad', extra: `<div class="verdict"><b>${ok ? 'Richtig!' : t('not_quite')}</b></div>${ok && !note ? '' : `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>`}` });
+    foot(t('go_on'), next, { cls: ok ? 'ok' : 'bad', extra: `<div class="verdict"><b>${ok ? 'Richtig!' : t('not_quite')}</b></div>${ok && !note ? '' : `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>`}${sentence ? whyButton(answer, { given: ok ? '' : typed, wrong: !ok }) : ''}` });
     if (!line || !parts[part].story) reveal(el);
   };
   const choose = (el, answer, done) => {
@@ -137,8 +142,8 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
         if (!input.value.trim() || input.disabled) return;
         const r = X.checkRecall(input.value, w);
         input.disabled = true; el.querySelector('[data-hint]')?.remove();
-        if (!r.ok) onMiss(w);
-        verdict(el, r.ok, w.head, null, r.note && t(r.note));
+        if (r.ok) wentRight(w.card); else { onMiss(w); wrongWord(w.card); }
+        verdict(el, r.ok, w.head, null, { note: r.note && t(r.note) });
       };
       const btn = foot(t('check_one'), check, { disabled: true });
       input.oninput = () => { btn.disabled = !input.value.trim(); };
@@ -173,7 +178,10 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
       const tiles = X.shuffle(X.tokens(b.build[0])); const picked = [];
       const el = add(task(t('story_build'), `<div class="task-q">${esc(tr(b.build))}</div><div class="slots" data-slots></div><div class="tiles">${tiles.map((x, i) => `<button class="tile-word" data-tile="${i}">${esc(x)}</button>`).join('')}</div>`));
       const slots = el.querySelector('[data-slots]');
-      const btn = foot(t('check_one'), () => verdict(el, picked.map((i) => tiles[i]).join(' ') === X.tokens(b.build[0]).join(' '), b.build[0], b.build), { disabled: true });
+      const btn = foot(t('check_one'), () => {
+        const got = picked.map((i) => tiles[i]); const order = checkOrder(b.build[0], got);
+        verdict(el, !!order, b.build[0], b.build, { note: order === 'also' ? t('also_right') : '', typed: got.join(' '), sentence: b.build });
+      }, { disabled: true });
       const draw = () => {
         slots.innerHTML = picked.map((i) => `<button class="tile-word" data-slot="${i}">${esc(tiles[i])}</button>`).join('');
         el.querySelectorAll('[data-tile]').forEach((x) => x.classList.toggle('used', picked.includes(+x.dataset.tile)));
@@ -187,7 +195,7 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
       const input = el.querySelector('textarea');
       const btn = foot(t('check_one'), () => {
         const result = X.compare(input.value, [b.write[0], ...(b.also || [])]);
-        verdict(el, result.ok, result.ok ? result.match : b.write[0], result.ok ? [result.match, b.write[1], b.write[2]] : b.write, result.typo ? t('small_typo') : '');
+        verdict(el, result.ok, result.ok ? result.match : b.write[0], result.ok ? [result.match, b.write[1], b.write[2]] : b.write, { note: result.typo ? t('small_typo') : '', typed: input.value.trim(), sentence: b.write });
       }, { disabled: true });
       input.oninput = () => { btn.disabled = !input.value.trim(); };
     },

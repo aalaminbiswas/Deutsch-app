@@ -8,6 +8,8 @@ export const drillsOf = (topicId) => DRILLS[topicId] || [];
 const KINDS = ['fill', 'turn'];
 export const grammarCards = (topicId) => (DRILLS[topicId] ? KINDS.map((kind) => `g:${kind}:${topicId}`) : []);
 export const isGrammarCard = (id) => id.startsWith('g:');
+export const isRuleCard = (id) => id.startsWith('r:'); // a sentence rule from the mistake notebook
+export const isWordCard = (id) => !isGrammarCard(id) && !isRuleCard(id);
 
 // A different task each time the card comes back, also after a mistake.
 export function drillFor(cardId, { reps = 0, lapses = 0 } = {}) {

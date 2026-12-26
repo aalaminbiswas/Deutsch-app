@@ -21,6 +21,7 @@ function fresh() {
     exams: {},       // examId -> [{ at, score, max, sections }]
     streak: { last: null, count: 0, best: 0, days: {} }, // days: date -> activity count
     daily: { goal: 5, learned: {}, levels: ['b1', 'b2'] }, // word trainer: wordId -> date learned; levels = which levels give new words
+    mistakes: {}, // notebook: see js/game/mistakes.js
     game: { level: null, xp: 0, days: {}, steps: {} }, // path: days = date -> XP, steps = "unit/step" -> { stars, at }
   };
 }
@@ -32,6 +33,7 @@ function migrate(s) {
   out.srs = { ...f.srs, ...(s.srs || {}) };
   out.streak = { ...f.streak, ...(s.streak || {}) };
   out.daily = { ...f.daily, ...(s.daily || {}) };
+  out.mistakes = { ...(s.mistakes || {}) };
   out.game = { ...f.game, ...(s.game || {}) };
   out.schema = SCHEMA;
   return out;

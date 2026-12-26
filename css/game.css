@@ -219,3 +219,42 @@ body.playing main { padding: 0; }
 .rule-help summary { color: var(--lv); font-weight: 600; cursor: pointer; padding: 8px 2px; }
 .verdict-why { margin: 0 0 12px; font-size: 0.95rem; }
 .card + form[data-type] { margin-top: 14px; }
+
+/* Why? The parts of a sentence, its rules and the mistake notebook */
+.why-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 0 12px; padding: 0 16px; border-radius: 14px; border: 2px solid var(--line); background: var(--bg-elev); color: var(--text); font-weight: 700; }
+.why-btn.wrong { border-color: var(--lv, var(--bad)); }
+.sheet-body.why { display: flex; flex-direction: column; gap: 12px; max-height: calc(100dvh - 40px - var(--sat)); }
+.why-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.why-top h1, .why-top h2 { margin: 0; }
+.why-lang { flex: none; }
+.why-scroll { overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 8px; min-height: 0; }
+.why-scroll > * { min-width: 0; }
+.why-scroll p { margin: 0; }
+.why-scroll .task-label { margin-top: 8px; }
+.sheet-body.still { animation: none; }
+.why-right { display: flex; align-items: center; justify-content: space-between; }
+.why-right .say { width: 40px; height: 40px; }
+.why-yours { font-weight: 600; }
+.why-yours mark { background: color-mix(in srgb, var(--bad) 18%, transparent); color: inherit; border-radius: 6px; padding: 1px 5px; text-decoration: underline wavy var(--bad); text-underline-offset: 4px; }
+.parts { display: grid; gap: 10px; min-width: 0; }
+.clause { display: flex; flex-wrap: wrap; gap: 6px; }
+.part { --pc: #64748b; display: grid; align-content: space-between; padding: 5px 10px 7px; border-radius: 10px; background: color-mix(in srgb, var(--pc) 13%, var(--bg-elev)); border-bottom: 3px solid var(--pc); line-height: 1.35; }
+.part small { display: flex; align-items: center; gap: 5px; font-size: .75rem; color: color-mix(in srgb, var(--pc) 70%, var(--text)); }
+.part small i { display: grid; place-items: center; min-width: 18px; height: 18px; border-radius: 9px; background: color-mix(in srgb, var(--pc) 85%, #000); color: #fff; font-style: normal; font-weight: 700; }
+.p-verb { --pc: #dc2626; } .p-subj { --pc: #2563eb; } .p-obj { --pc: #9333ea; } .p-info { --pc: #0f766e; } .p-link { --pc: #b45309; }
+[data-theme="dark"] .part { background: color-mix(in srgb, var(--pc) 26%, var(--bg-elev)); }
+[data-theme="dark"] .part small { color: color-mix(in srgb, var(--pc) 45%, var(--text)); }
+.rule-main { padding: 12px 14px; border-radius: 14px; background: var(--chip); }
+.rule-main p { margin: 4px 0 0; }
+section > .rule-main { margin: 12px 0; } section > .rule-main p { margin: 0; }
+.rule-card { border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; }
+.rule-card summary { min-height: 44px; padding: 10px 0; cursor: pointer; }
+.rule-card summary span { display: block; color: var(--muted); font-size: .93rem; }
+.rule-card summary > span:only-child { display: inline; color: inherit; font-weight: 600; }
+.rule-body { display: grid; gap: 10px; padding-bottom: 14px; min-width: 0; }
+.rule-body > * { min-width: 0; } .rule-body p, .rule-body h3 { margin: 0; }
+.review-card.notebook-card { border-color: var(--line); }
+.mistake { display: grid; gap: 6px; }
+.mistake.solved { opacity: .8; }
+.mistake-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.mistake-foot .why-btn { margin: 4px 0 0; } .mistake-foot .hint-btn { margin-left: auto; }
