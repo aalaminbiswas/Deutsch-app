@@ -8,7 +8,7 @@ const forms = (...cells) => PERSON.map((p, i) => [p, ...cells.map((c) => c[i])])
 export default [
   // ---------- who, whom, whose ----------
   {
-    id: 'a1-pronomen', lvl: 'a1', group: 'wer', de: 'ich · mich · mir', title: T('আমি, আমাকে: সর্বনাম তিন Kasus-এ', 'I, me: pronouns in three cases'),
+    id: 'a1-pronomen', lvl: 'a1', group: 'wer', de: 'Personalpronomen', forms: 'ich · mich · mir', title: T('ব্যক্তিবাচক সর্বনাম: Nominativ, Akkusativ, Dativ', 'Personal pronouns: Nominativ, Akkusativ, Dativ'),
     tables: [{ heads: [NOM, AKK, DAT], c: ['nom', 'akk', 'dat'], rows: [
       ['', 'ich|আমি|I', 'mich|আমাকে|me', 'mir|আমাকে, আমার জন্য|to me'],
       ['', 'du|তুমি|you', 'dich|তোমাকে|you', 'dir|তোমাকে, তোমার জন্য|to you'],
@@ -33,7 +33,7 @@ export default [
     more: { rules: ['kasus', 'akk', 'dativ'] }, find: /(?<=\s)(mich|dich|mir|dir)(?=[\s.,!?])/,
   },
   {
-    id: 'a1-artikel', lvl: 'a1', group: 'wer', de: 'der · die · das', title: T('der, die, das চার Kasus-এ', 'der, die, das in the four cases'),
+    id: 'a1-artikel', lvl: 'a1', group: 'wer', de: 'Bestimmter Artikel', forms: 'der · die · das', title: T('নির্দিষ্ট আর্টিকেল, চার Kasus-এ', 'Definite article in the four cases'),
     tables: [{ by: 'row', c: ['nom', 'akk', 'dat', 'gen'], heads: ['maskulin|der|der', 'feminin|die|die', 'neutral|das|das', 'Plural|বহুবচন|plural'], rows: [
       [NOM, 'der Mann|লোকটা|the man', 'die Frau|মহিলাটা|the woman', 'das Kind|বাচ্চাটা|the child', 'die Kinder|বাচ্চারা|the children'],
       [AKK, 'den Mann|লোকটাকে|the man', 'die Frau|মহিলাটাকে|the woman', 'das Kind|বাচ্চাটাকে|the child', 'die Kinder|বাচ্চাদেরকে|the children'],
@@ -53,7 +53,7 @@ export default [
     more: { rules: ['kasus', 'genitiv'], topics: ['a2-g-dativ'] }, find: /(?<=\s)(den|dem) [A-ZÄÖÜ][a-zäöüß]+/,
   },
   {
-    id: 'a1-ein-kein', lvl: 'a1', group: 'wer', de: 'ein · eine · kein', title: T('একটা, একটাও না: ein আর kein', 'a and not a: ein and kein'),
+    id: 'a1-ein-kein', lvl: 'a1', group: 'wer', de: 'Unbestimmter Artikel und Negativartikel', forms: 'ein · eine · kein', title: T('অনির্দিষ্ট আর না-বোধক আর্টিকেল', 'Indefinite and negative article'),
     tables: [
       { by: 'row', c: ['nom', 'akk', 'dat'], heads: ['maskulin|der|der', 'feminin|die|die', 'neutral|das|das'], rows: [
         [NOM, 'ein Tisch|একটা টেবিল|a table', 'eine Lampe|একটা বাতি|a lamp', 'ein Bett|একটা বিছানা|a bed'],
@@ -79,7 +79,7 @@ export default [
     more: { rules: ['kasus', 'nicht'] }, find: /(?<=\s)(einen|keinen|keine) [A-ZÄÖÜ][a-zäöüß]+/,
   },
   {
-    id: 'a1-possessiv', lvl: 'a1', group: 'wer', de: 'mein · dein · sein', title: T('আমার, তোমার, তার', 'my, your, his'),
+    id: 'a1-possessiv', lvl: 'a1', group: 'wer', de: 'Possessivartikel', forms: 'mein · dein · sein', title: T('সম্বন্ধবাচক আর্টিকেল: কার জিনিস', 'Possessive articles: whose it is'),
     tables: [
       { heads: ['der / das|der Bruder, das Haus|der Bruder, das Haus', 'die / Plural|die Mutter, die Eltern|die Mutter, die Eltern'], c: ['', ''], rows: [
         ['ich|আমি|I', 'mein|আমার|my', 'meine|আমার|my'], ['du|তুমি|you', 'dein|তোমার|your', 'deine|তোমার|your'],
@@ -106,7 +106,7 @@ export default [
     more: { rules: ['kasus'] }, find: /(?<=\s)(meine[nmr]?|deine[nmr]?|seine[nmr]?) [A-ZÄÖÜ][a-zäöüß]+/,
   },
   {
-    id: 'a1-verben-kasus', lvl: 'a1', group: 'wer', de: 'Verb + Akkusativ / Dativ', title: T('কোন ক্রিয়ার পরে কোন Kasus', 'Which verb takes which case'),
+    id: 'a1-verben-kasus', lvl: 'a1', group: 'wer', de: 'Verben mit Akkusativ und Dativ', forms: 'sehen + Akk · helfen + Dat', title: T('কোন ক্রিয়ার পরে কোন Kasus', 'Which verb takes which case'),
     tables: [
       { title: T('Akkusativ: বেশিরভাগ ক্রিয়া', 'Akkusativ: most verbs'), heads: ['Verb|ক্রিয়া|verb', 'Beispiel|উদাহরণ|example'], c: ['', 'akk'], rows: [
         ['', 'haben|থাকা|to have', 'Ich habe einen Hund.|আমার একটা কুকুর আছে।|I have a dog.'], ['', 'brauchen|দরকার হওয়া|to need', 'Ich brauche den Schlüssel.|আমার চাবিটা দরকার।|I need the key.'],
@@ -132,7 +132,7 @@ export default [
   },
   // ---------- verbs ----------
   {
-    id: 'a1-sein-haben', lvl: 'a1', group: 'verb', de: 'sein · haben', title: T('হওয়া আর থাকা: এখন ও আগে', 'to be and to have: now and before'),
+    id: 'a1-sein-haben', lvl: 'a1', group: 'verb', de: 'Hilfsverben: sein und haben', forms: 'ich bin, war · ich habe, hatte', title: T('সহায়ক ক্রিয়া: Präsens ও Präteritum', 'Auxiliary verbs: Präsens and Präteritum'),
     tables: [
       { title: T('এখন (Präsens)', 'Now (Präsens)'), heads: ['sein|হওয়া|to be', 'haben|থাকা (আমার আছে)|to have'], c: ['nom', 'akk'], rows: forms(['bin|আমি হই, আছি|am', 'bist|তুমি হও, আছ|are', 'ist|সে হয়, আছে|is', 'sind|আমরা হই, আছি|are', 'seid|তোমরা হও, আছ|are', 'sind|তারা হয়, আছে / আপনি হন, আছেন|are'], ['habe|আমার আছে|have', 'hast|তোমার আছে|have', 'hat|তার আছে|has', 'haben|আমাদের আছে|have', 'habt|তোমাদের আছে|have', 'haben|তাদের / আপনার আছে|have']) },
       { title: T('আগে (Präteritum)', 'Before (Präteritum)'), heads: ['war|ছিল|was', 'hatte|ছিল (আমার ছিল)|had'], c: ['nom', 'akk'], rows: forms(['war|আমি ছিলাম|was', 'warst|তুমি ছিলে|were', 'war|সে ছিল|was', 'waren|আমরা ছিলাম|were', 'wart|তোমরা ছিলে|were', 'waren|তারা ছিল / আপনি ছিলেন|were'], ['hatte|আমার ছিল|had', 'hattest|তোমার ছিল|had', 'hatte|তার ছিল|had', 'hatten|আমাদের ছিল|had', 'hattet|তোমাদের ছিল|had', 'hatten|তাদের / আপনার ছিল|had']) },
@@ -150,7 +150,7 @@ export default [
     more: { topics: ['a2-g-praeteritum'], rules: ['praet'] }, find: /(?<=\s)(bin|bist|habe|hast|war)(?=\s)/,
   },
   {
-    id: 'a1-praesens', lvl: 'a1', group: 'verb', de: 'Präsens: -e, -st, -t', title: T('বর্তমান কাল: ক্রিয়ার শেষ অংশ', 'Present tense: the endings'),
+    id: 'a1-praesens', lvl: 'a1', group: 'verb', de: 'Präsens', forms: '-e · -st · -t · -en', title: T('বর্তমান কাল: নিয়মিত ক্রিয়ার শেষ অংশ', 'Present tense: endings of regular verbs'),
     tables: [{ heads: ['Endung|শেষ অংশ|ending', 'kommen|আসা|to come', 'arbeiten|কাজ করা|to work'], c: ['akk', 'verb', 'verb'], rows: forms(['-e', '-st', '-t', '-en', '-t', '-en'],
       ['komme|আসি|come', 'kommst|আসো|come', 'kommt|আসে|comes', 'kommen|আসি|come', 'kommt|আসো|come', 'kommen|আসে / আসেন|come'], ['arbeite|কাজ করি|work', 'arbeitest|কাজ করো|work', 'arbeitet|কাজ করে|works', 'arbeiten|কাজ করি|work', 'arbeitet|কাজ করো|work', 'arbeiten|কাজ করে / করেন|work']) }],
     diff: T('মূল শব্দের শেষে **t** বা **d** থাকলে মাঝে একটা **e** ঢোকে, নইলে উচ্চারণ করা যায় না: du arbeit**e**st, er find**e**t।', 'If the stem ends in **t** or **d**, an **e** slips in so it can be pronounced: du arbeit**e**st, er find**e**t.'),
@@ -166,7 +166,7 @@ export default [
     find: /(?<=\s)(wohne|wohnt|komme|kommt|arbeite|arbeitet|kommst)(?=\s)/,
   },
   {
-    id: 'a1-vokalwechsel', lvl: 'a1', group: 'verb', de: 'du fährst, er isst', title: T('যেসব ক্রিয়ার স্বর বদলায়', 'Verbs that change their vowel'),
+    id: 'a1-vokalwechsel', lvl: 'a1', group: 'verb', de: 'Verben mit Vokalwechsel', forms: 'du fährst · er isst', title: T('স্বর বদলানো ক্রিয়া', 'Verbs with a vowel change'),
     tables: [{ heads: ['ich|আমি|I', 'du|তুমি|you', 'er / sie|সে|he / she'], c: ['', 'verb', 'verb'], rows: [
       ['a → ä', 'fahre|যাই (গাড়িতে)|go', 'fährst|যাও|go', 'fährt|যায়|goes'], ['a → ä', 'schlafe|ঘুমাই|sleep', 'schläfst|ঘুমাও|sleep', 'schläft|ঘুমায়|sleeps'],
       ['e → i', 'esse|খাই|eat', 'isst|খাও|eat', 'isst|খায়|eats'], ['e → i', 'spreche|কথা বলি|speak', 'sprichst|কথা বলো|speak', 'spricht|কথা বলে|speaks'],
@@ -186,7 +186,7 @@ export default [
     find: /(?<=\s)(fährt|fährst|isst|spricht|gibt|nimmt|sieht|liest|schläft)(?=[\s.,!?])/,
   },
   {
-    id: 'a1-modalverben', lvl: 'a1', group: 'verb', de: 'können, müssen, wollen …', title: T('পারা, লাগা, চাওয়া: Modalverben', 'can, must, want: modal verbs'),
+    id: 'a1-modalverben', lvl: 'a1', group: 'verb', de: 'Modalverben', forms: 'können · müssen · wollen', title: T('মোডাল ক্রিয়া: পারা, লাগা, চাওয়া', 'Modal verbs: can, must, want'),
     tables: [
       { heads: ['können|পারা|can', 'müssen|করতেই হওয়া|must', 'wollen|চাওয়া|want'], c: ['verb', 'verb', 'verb'], rows: forms(['kann|পারি|can', 'kannst|পারো|can', 'kann|পারে|can', 'können|পারি|can', 'könnt|পারো|can', 'können|পারে / পারেন|can'], ['muss|আমাকে করতেই হবে|must', 'musst|তোমাকে করতেই হবে|must', 'muss|তাকে করতেই হবে|must', 'müssen|আমাদের করতেই হবে|must', 'müsst|তোমাদের করতেই হবে|must', 'müssen|তাদের / আপনাকে করতেই হবে|must'], ['will|চাই|want', 'willst|চাও|want', 'will|চায়|wants', 'wollen|চাই|want', 'wollt|চাও|want', 'wollen|চায় / চান|want']) },
       { heads: ['dürfen|অনুমতি থাকা|may', 'sollen|করা উচিত (কেউ বলেছে)|should', 'möchten|চাওয়া (ভদ্রভাবে)|would like'], c: ['verb', 'verb', 'verb'], rows: forms(['darf|করতে পারি (অনুমতি আছে)|may', 'darfst|করতে পারো|may', 'darf|করতে পারে|may', 'dürfen|করতে পারি|may', 'dürft|করতে পারো|may', 'dürfen|করতে পারে / পারেন|may'], ['soll|আমাকে করতে বলা হয়েছে|should', 'sollst|তোমাকে করতে বলা হয়েছে|should', 'soll|তাকে করতে বলা হয়েছে|should', 'sollen|আমাদের করতে বলা হয়েছে|should', 'sollt|তোমাদের করতে বলা হয়েছে|should', 'sollen|তাদের / আপনাকে করতে বলা হয়েছে|should'], ['möchte|চাই|would like', 'möchtest|চাও|would like', 'möchte|চায়|would like', 'möchten|চাই|would like', 'möchtet|চাও|would like', 'möchten|চায় / চান|would like']) },
@@ -204,7 +204,7 @@ export default [
     more: { topics: ['a2-g-modal'], rules: ['modal'] }, find: /(?<=\s)(kann|kannst|muss|musst|will|darf|möchte)(?=\s)/,
   },
   {
-    id: 'a1-trennbar', lvl: 'a1', group: 'verb', de: 'anrufen → ich rufe an', title: T('যে ক্রিয়া দুই ভাগ হয়', 'Verbs that split in two'),
+    id: 'a1-trennbar', lvl: 'a1', group: 'verb', de: 'Trennbare Verben', forms: 'anrufen → ich rufe an', title: T('যে ক্রিয়া দুই ভাগ হয়', 'Separable verbs'),
     tables: [{ heads: ['Verb|ক্রিয়া|verb', 'Satz|বাক্যে|in a sentence'], c: ['', 'verb'], rows: [
       ['an-', 'anrufen|ফোন করা|to call', 'Ich rufe dich an.|আমি তোমাকে ফোন করি।|I call you.'], ['auf-', 'aufstehen|ঘুম থেকে ওঠা|to get up', 'Ich stehe um sechs auf.|আমি ছয়টায় উঠি।|I get up at six.'],
       ['ein-', 'einkaufen|বাজার করা|to shop', 'Wir kaufen heute ein.|আমরা আজ বাজার করি।|We go shopping today.'], ['mit-', 'mitkommen|সাথে আসা|to come along', 'Kommst du mit?|তুমি কি সাথে আসবে?|Are you coming along?'],
@@ -223,7 +223,7 @@ export default [
     more: { topics: ['a2-g-trennbar'], rules: ['trenn'] }, find: /(?<=^|\s)([Rr]ufe|[Rr]uf|ruft|steht|stehe|[Kk]ommst|kommt|macht|[Mm]ach|fängt|sieht) [^.,!?]*(?<=\s)(an|auf|mit|aus|zu)(?=[.!?])/,
   },
   {
-    id: 'a1-perfekt', lvl: 'a1', group: 'verb', de: 'Perfekt: ich habe gemacht', title: T('অতীত, যেভাবে মুখে বলা হয়', 'The past, as people say it'),
+    id: 'a1-perfekt', lvl: 'a1', group: 'verb', de: 'Perfekt', forms: 'ich habe gemacht', title: T('অতীত কাল, যেভাবে মুখে বলা হয়', 'The past tense used in speaking'),
     tables: [
       { heads: ['haben + …|বেশিরভাগ ক্রিয়া|most verbs', 'sein + …|এক জায়গা থেকে আরেক জায়গা|from A to B'], c: ['akk', 'dat'], rows: [
         ['ge…t', 'hat gemacht|করেছে|did', 'ist gereist|ভ্রমণ করেছে|travelled'], ['ge…t', 'hat gekauft|কিনেছে|bought', 'ist gelandet|নেমেছে (প্লেন)|landed'],
@@ -244,7 +244,7 @@ export default [
     more: { topics: ['a2-g-perfekt'], rules: ['perfekt'] }, find: /(?<=\s)(habe|hat|bin|ist|haben|sind) [^.,!?]*\bge[a-zäöüß]+(t|en)(?=[.!?])/,
   },
   {
-    id: 'a1-imperativ', lvl: 'a1', group: 'verb', de: 'Komm! Kommt! Kommen Sie!', title: T('করতে বলা আর অনুরোধ', 'Telling and asking someone to do something'),
+    id: 'a1-imperativ', lvl: 'a1', group: 'verb', de: 'Imperativ', forms: 'Komm! · Kommt! · Kommen Sie!', title: T('আদেশ আর অনুরোধ', 'Commands and requests'),
     tables: [{ heads: ['du|তুমি|you', 'ihr|তোমরা|you all', 'Sie|আপনি|formal'], c: ['nom', 'akk', 'dat'], rows: [
       ['kommen|আসা|to come', 'Komm!|এসো!|Come!', 'Kommt!|এসো সবাই!|Come!', 'Kommen Sie!|আসুন!|Come!'], ['warten|অপেক্ষা করা|to wait', 'Warte!|দাঁড়াও!|Wait!', 'Wartet!|দাঁড়াও সবাই!|Wait!', 'Warten Sie!|দাঁড়ান!|Wait!'],
       ['nehmen|নেওয়া|to take', 'Nimm!|নাও!|Take!', 'Nehmt!|নাও সবাই!|Take!', 'Nehmen Sie!|নিন!|Take!'], ['fahren|চালানো|to drive', 'Fahr!|চালাও!|Drive!', 'Fahrt!|চালাও সবাই!|Drive!', 'Fahren Sie!|চালান!|Drive!'],
@@ -264,7 +264,7 @@ export default [
   },
   // ---------- sentences ----------
   {
-    id: 'a1-satzbau', lvl: 'a1', group: 'satz', de: 'Das Verb steht auf Platz 2', title: T('বাক্যে ক্রিয়া কোথায় বসে', 'Where the verb goes'),
+    id: 'a1-satzbau', lvl: 'a1', group: 'satz', de: 'Satzbau: Verbposition', forms: 'Das Verb steht auf Platz 2', title: T('বাক্য গঠন: ক্রিয়া কোথায় বসে', 'Word order: where the verb goes'),
     tables: [
       { title: T('সাধারণ বাক্য: ক্রিয়া ২ নম্বরে', 'Statement: the verb comes second'), heads: ['1|প্রথম|first', '2: Verb|ক্রিয়া|verb', 'Rest|বাকি|the rest'], c: ['', 'verb', ''], rows: [
         ['', 'Ich|আমি|I', 'lerne|শিখি|learn', 'heute Deutsch.|আজ জার্মান।|German today.'], ['', 'Heute|আজ|today', 'lerne|শিখি|learn', 'ich Deutsch.|আমি জার্মান।|I … German.'], ['', 'Wo|কোথায়|where', 'lernst|শেখো|learn', 'du Deutsch?|তুমি জার্মান?|do you … German?'],
@@ -289,7 +289,7 @@ export default [
     more: { rules: ['v2', 'inv', 'jn', 'wfrage', 'modal'] }, find: /(?<=^|[.!?] )(Heute|Morgen|Jetzt|Dann|Hier|Leider) [a-zäöüß]+ (ich|er|sie|wir|es|man)(?=\s)/,
   },
   {
-    id: 'a1-w-fragen', lvl: 'a1', group: 'satz', de: 'Wer? Was? Wo? Wann?', title: T('প্রশ্নের শব্দ', 'Question words'),
+    id: 'a1-w-fragen', lvl: 'a1', group: 'satz', de: 'W-Fragen', forms: 'wer · was · wo · wann', title: T('প্রশ্নবোধক শব্দ', 'Question words'),
     tables: [{ heads: ['Frage|প্রশ্ন|question'], c: ['verb'], rows: [
       ['Wer?|কে?|who?', 'Wer ist das?|এ কে?|Who is that?'], ['Was?|কী?|what?', 'Was machst du?|তুমি কী করছ?|What are you doing?'], ['Wo?|কোথায় (আছে)?|where?', 'Wo wohnst du?|তুমি কোথায় থাকো?|Where do you live?'],
       ['Wohin?|কোথায় (যাও)?|where to?', 'Wohin gehst du?|তুমি কোথায় যাচ্ছ?|Where are you going?'], ['Woher?|কোথা থেকে?|where from?', 'Woher kommst du?|তুমি কোথা থেকে এসেছ?|Where do you come from?'],
@@ -310,7 +310,7 @@ export default [
     more: { rules: ['wfrage'] }, find: /(?<=^|[.!?] )(Wo|Wer|Was|Wann|Woher|Wohin|Wie|Warum)(?= [^.!?]*\?)/,
   },
   {
-    id: 'a1-nicht-kein', lvl: 'a1', group: 'satz', de: 'nicht oder kein?', title: T('না বলা: nicht আর kein', 'Saying no: nicht and kein'),
+    id: 'a1-nicht-kein', lvl: 'a1', group: 'satz', de: 'Negation', forms: 'nicht · kein', title: T('না-বোধক বাক্য', 'Negative sentences'),
     tables: [
       { heads: ['kein|নেই, কোনো … না|no, not a', 'nicht|না, নয়|not'], c: ['akk', 'nom'], rows: [
         ['Wann?|কখন?|when?', 'ein … / ohne Artikel|সামনে ein বা কিছুই নেই|with ein or no article', 'alles andere|বাকি সব|everything else'],
@@ -333,7 +333,7 @@ export default [
     more: { rules: ['nicht'] }, find: /(?<=\s)(nicht|kein|keine|keinen)(?=[\s.,!?])/,
   },
   {
-    id: 'a1-konnektoren', lvl: 'a1', group: 'satz', de: 'und, aber, oder, denn', title: T('দুই বাক্য জোড়া দেওয়া', 'Joining two sentences'),
+    id: 'a1-konnektoren', lvl: 'a1', group: 'satz', de: 'Konnektoren', forms: 'und · aber · oder · denn', title: T('সংযোজক শব্দ: দুই বাক্য জোড়া দেওয়া', 'Connectors: joining two sentences'),
     tables: [{ heads: ['Beispiel|উদাহরণ|example'], c: [''], rows: [
       ['und|আর, এবং|and', 'Ich koche und du isst.|আমি রাঁধি আর তুমি খাও।|I cook and you eat.'], ['aber|কিন্তু|but', 'Ich bin müde, aber ich lerne.|আমি ক্লান্ত, কিন্তু শিখছি।|I am tired, but I am studying.'],
       ['oder|অথবা, নাকি|or', 'Kommst du oder bleibst du hier?|তুমি আসছ, নাকি এখানে থাকছ?|Are you coming or staying here?'], ['denn|কারণ|because', 'Ich komme nicht, denn ich bin krank.|আমি আসছি না, কারণ আমি অসুস্থ।|I am not coming because I am ill.'],
@@ -353,7 +353,7 @@ export default [
   },
   // ---------- time, place, numbers ----------
   {
-    id: 'a1-praepositionen', lvl: 'a1', group: 'wort', de: 'für, ohne · mit, bei, zu', title: T('Akkusativ আর Dativ-এর অব্যয়', 'Prepositions with Akkusativ or Dativ'),
+    id: 'a1-praepositionen', lvl: 'a1', group: 'wort', de: 'Präpositionen mit Akkusativ und Dativ', forms: 'für, ohne · mit, bei, zu', title: T('Akkusativ আর Dativ-এর অব্যয়', 'Prepositions with Akkusativ or Dativ'),
     tables: [
       { title: T('সবসময় Akkusativ', 'Always Akkusativ'), heads: ['Beispiel|উদাহরণ|example'], c: ['akk'], rows: [
         ['für|জন্য|for', 'für den Bruder|ভাইয়ের জন্য|for the brother'], ['ohne|ছাড়া|without', 'ohne einen Schirm|ছাতা ছাড়া|without an umbrella'], ['durch|মধ্য দিয়ে|through', 'durch den Park|পার্কের মধ্য দিয়ে|through the park'], ['gegen|বিরুদ্ধে|against', 'gegen den Regen|বৃষ্টির বিরুদ্ধে|against the rain'], ['um|চারপাশে; …টায়|around; at', 'um den Tisch|টেবিলের চারপাশে|around the table'],
@@ -376,7 +376,7 @@ export default [
     more: { topics: ['a2-g-dativ'], rules: ['kasus'] }, find: /(?<=\s)(mit|für|bei|ohne|nach|zum|zur) (de[mrn]|meine[mrn]?|mir|dich|dir|Arzt|Arbeit|Hause)(?=[\s.,!?])/,
   },
   {
-    id: 'a1-wo-wohin', lvl: 'a1', group: 'wort', de: 'Wo? im · Wohin? ins', title: T('কোথায় আছে, কোথায় যাচ্ছে', 'Where it is, where it goes'),
+    id: 'a1-wo-wohin', lvl: 'a1', group: 'wort', de: 'Wechselpräpositionen', forms: 'Wo? im · Wohin? ins', title: T('দুই Kasus-এর অব্যয়: কোথায় আছে, কোথায় যাচ্ছে', 'Two-way prepositions: where it is, where it goes'),
     tables: [{ heads: ['Wohin?|কোথায় যাচ্ছে? → Akkusativ|where to? → Akkusativ', 'Wo?|কোথায় আছে? → Dativ|where? → Dativ'], c: ['akk', 'dat'], rows: [
       ['in|ভেতরে|in', 'ins Kino|সিনেমায় (যাই)|to the cinema', 'im Kino|সিনেমায় (আছি)|at the cinema'], ['an|গায়ে, ধারে|on, at', 'an die Wand|দেয়ালে (লাগাই)|onto the wall', 'an der Wand|দেয়ালে (আছে)|on the wall'],
       ['auf|উপরে (লেগে)|on', 'auf den Tisch|টেবিলের উপর (রাখি)|onto the table', 'auf dem Tisch|টেবিলের উপর (আছে)|on the table'], ['unter|নিচে|under', 'unter das Bett|খাটের নিচে (রাখি)|under the bed', 'unter dem Bett|খাটের নিচে (আছে)|under the bed'],
@@ -397,7 +397,7 @@ export default [
     more: { topics: ['a2-g-wechsel'], rules: ['wechsel'] }, find: /(?<=\s)(ins|im|auf dem|auf den|neben der|vor dem|in den|unter dem) [A-ZÄÖÜ][a-zäöüß]+/,
   },
   {
-    id: 'a1-zeit', lvl: 'a1', group: 'wort', de: 'um, am, im: Uhr und Datum', title: T('সময়, দিন আর মাস', 'Clock, days and months'),
+    id: 'a1-zeit', lvl: 'a1', group: 'wort', de: 'Zeitangaben', forms: 'um · am · im', title: T('সময়, দিন আর মাস বলা', 'Telling the time, days and months'),
     tables: [
       { title: T('কোন সময়ের আগে কী', 'Which word for which time'), heads: ['Beispiel|উদাহরণ|example'], c: ['verb'], rows: [
         ['um|ঘড়ির সময়|clock time', 'um acht Uhr|আটটায়|at eight'], ['am|দিন, তারিখ, দিনের ভাগ|day, date, part of day', 'am Montag, am Abend|সোমবারে, সন্ধ্যায়|on Monday, in the evening'], ['im|মাস, ঋতু|month, season', 'im Mai, im Sommer|মে মাসে, গ্রীষ্মে|in May, in summer'], ['von … bis|থেকে … পর্যন্ত|from … to', 'von neun bis fünf|নয়টা থেকে পাঁচটা|from nine to five'], ['ohne|কিছু লাগে না|no word', '2026 / nächste Woche|২০২৬ সালে / আগামী সপ্তাহে|in 2026 / next week'],
@@ -420,7 +420,7 @@ export default [
     more: { rules: ['tekamolo'] }, find: /(?<=^|\s)([Uu]m (halb )?[a-zäöü]+( Uhr)?(?=[\s.,!?])|[Aa]m (Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag|Abend|Morgen)|im (Mai|Juni|Juli|August|September|Oktober|Winter|Sommer))/,
   },
   {
-    id: 'a1-zahlen', lvl: 'a1', group: 'wort', de: 'eins, zwei, drei …', title: T('সংখ্যা ০ থেকে ১০০০', 'Numbers from 0 to 1000'),
+    id: 'a1-zahlen', lvl: 'a1', group: 'wort', de: 'Zahlen', forms: 'eins · zwei · drei', title: T('সংখ্যা ০ থেকে ১০০০', 'Numbers from 0 to 1000'),
     tables: [
       { title: T('০ থেকে ১৯', '0 to 19'), heads: ['0–6|০–৬|0–6', '7–12|৭–১২|7–12', '13–19|১৩–১৯|13–19'], c: ['nom', 'akk', 'dat'], rows: [
         ['', 'null|০ শূন্য|0', 'sieben|৭ সাত|7', 'dreizehn|১৩ তেরো|13'], ['', 'eins|১ এক|1', 'acht|৮ আট|8', 'vierzehn|১৪ চৌদ্দ|14'], ['', 'zwei|২ দুই|2', 'neun|৯ নয়|9', 'fünfzehn|১৫ পনেরো|15'],
@@ -444,7 +444,7 @@ export default [
     find: /(?<=\s)(zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|zwanzig|dreißig|hundert) [A-ZÄÖÜ][a-zäöüß]+/,
   },
   {
-    id: 'a1-plural', lvl: 'a1', group: 'wort', de: 'der Tisch, die Tische', title: T('বহুবচন', 'The plural'),
+    id: 'a1-plural', lvl: 'a1', group: 'wort', de: 'Plural der Nomen', forms: 'der Tisch → die Tische', title: T('বিশেষ্যের বহুবচন', 'The plural of nouns'),
     tables: [{ heads: ['Singular|একটা|one', 'Plural|অনেকগুলো|many', 'Wann?|কখন?|when?'], c: ['nom', 'akk', ''], rows: [
       ['-e / ¨-e', 'der Tisch|টেবিল|table', 'die Tische|টেবিলগুলো|tables', 'oft der|প্রায়ই der|often der'], ['-n / -en', 'die Lampe|বাতি|lamp', 'die Lampen|বাতিগুলো|lamps', 'fast alle die|প্রায় সব die|nearly all die'],
       ['-er / ¨-er', 'das Kind|বাচ্চা|child', 'die Kinder|বাচ্চারা|children', 'oft das|প্রায়ই das|often das'], ['-s', 'das Auto|গাড়ি|car', 'die Autos|গাড়িগুলো|cars', 'fremde Wörter: -a, -o, -i|বিদেশি শব্দ|foreign words'],
@@ -463,7 +463,7 @@ export default [
     find: /(?<=\s)(zwei|drei|vier|fünf|alle|viele) [A-ZÄÖÜ][a-zäöüß]+(en|er|e|s|n)(?=[\s.,!?])/,
   },
   {
-    id: 'a1-genus', lvl: 'a1', group: 'wort', de: 'der, die oder das?', title: T('শব্দের শেষ দেখে আর্টিকেল চেনা', 'Guessing the article from the ending'),
+    id: 'a1-genus', lvl: 'a1', group: 'wort', de: 'Genus der Nomen', forms: '-ung → die · -chen → das', title: T('বিশেষ্যের লিঙ্গ: শেষ দেখে আর্টিকেল চেনা', 'Gender of nouns: guessing it from the ending'),
     tables: [
       { title: T('der (নীল)', 'der (blue)'), heads: ['Beispiel|উদাহরণ|example'], c: ['der'], rows: [
         ['-er (Person)|কাজের মানুষ|person', 'der Lehrer|শিক্ষক|teacher'], ['Tag, Monat|দিন, মাস, ঋতু|day, month, season', 'der Montag, der Mai|সোমবার, মে মাস|Monday, May'], ['-ig, -ling, -ismus', 'der Honig|মধু|honey'],

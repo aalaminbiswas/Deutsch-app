@@ -31,6 +31,8 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `index.html`, `css/` | The page and its styles |
 | `data/` | **Everything that is taught**, without any program code |
 | `data/path.js` | Order of the 60 units and the side stories, their grammar and useful phrases |
+| `data/report.js` | Progress report (Mehr): what a learner can do after B1. **Update it whenever new content changes the picture**; `tests/report.test.mjs` fails when it is out of date |
+| `data/guide.js` | "How to use this app": the slides of the tour and what each section is for |
 | `data/stories/` | Story lessons; the format is explained in `index.js`, the tests are in `a1-tests.js` |
 | `data/stories/side/` | Side stories (units `b1-s-…`): 32 new words each, which also become a vocabulary theme; the format is explained in `build.js` |
 | `data/scenes/` | Everyday scenes: listening, reading aloud, phone calls, chats; the format is explained in `index.js`, the tests are in `a1-tests.js` |

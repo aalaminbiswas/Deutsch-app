@@ -49,6 +49,7 @@ export function viewToday() {
   const date = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
   return `<section class="fade-in today lv-${gameLevel()}">
     <div class="today-head"><div><div class="muted small" lang="de">${date}</div><h1>${t(next ? 'home_hello' : 'plan_all_done')}</h1></div><span class="chip">${gameLevel().toUpperCase()}</span></div>
+    ${store.get().settings.howtoSeen ? '' : `<a class="review-card howto-card" href="#/howto"><span class="review-icon">🧭</span><span class="grow"><b>${t('howto')}</b><span>${t('howto_hint')}</span></span><span class="chev">›</span></a>`}
     <div class="card hero">
       <div class="plan-top"><div class="plan-ring" style="--p:${total ? Math.round((done / total) * 100) : 100}"><span>${plan.items.filter((i) => i.done).length}/${plan.items.length}</span></div>
         <div class="grow"><b>${t('plan')}</b><div class="muted">${next ? t('plan_left').replace('{n}', total - done) : t('plan_done_sub')}</div></div></div>
