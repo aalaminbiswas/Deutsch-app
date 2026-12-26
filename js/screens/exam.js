@@ -80,7 +80,7 @@ function ownTextHTML(section, part, key) {
   const text = (run.texts[key] || '').trim();
   return `<h3>${esc(part.title)}</h3>
     ${text ? `<div class="card"><b>${t(speaking(section) ? 'my_notes' : 'my_text')}</b>${block(text)}${speaking(section) ? '' : `<div class="chips">${factsHTML(text, { words: part.words, kind: part.check })}</div>`}</div>` : ''}
-    <details class="card" style="margin:10px 0"><summary><b>${t('model_answer')}</b></summary>${block(part.model)}</details>${checklistHTML(part.check)}`;
+    <details class="card" style="margin:10px 0"><summary><b>${t('model_answer')}</b></summary>${block(part.model)}</details>${checklistHTML(part.check, `${run.id}/${key}`, run.ticks?.[`${run.id}/${key}`])}`;
 }
 function resultHTML(ex) {
   const areas = scoreExam(ex, run.answers, run.todo); const { score, max } = total(areas);
@@ -95,7 +95,7 @@ function resultHTML(ex) {
     ${free.length ? `<h2>${t('compare_yourself')}</h2>${free.map(([s, p, key]) => ownTextHTML(s, p, key)).join('')}` : ''}
     ${asked.length ? `<h2>Lösungen</h2><div class="list">${asked.map(([, p, key]) => answersHTML(p, key)).join('')}</div>` : ''}
     <div class="btn-row"><button class="btn primary block" data-exam-reset>${t('exam_again')}</button></div>
-    <div class="btn-row"><a class="btn ghost block" href="#/level/${run.lid}/exam">←</a></div></section>`;
+    <div class="btn-row"><a class="btn ghost block" href="#/pruefung/${run.lid}">← ${t('exam')}</a></div></section>`;
 }
 
 // ---------- running ----------
@@ -130,7 +130,7 @@ function nextSection(ex, render) {
 
 export function bindExam([, lid, eid], render, root = document) {
   if (run?.id !== eid) return;
-  bindChecklists(root);
+  bindChecklists(root, (id, ticked) => { run.ticks = { ...run.ticks, [id]: ticked }; keep(); });
   if (run.phase !== 'run') return;
   const ex = examOf(lid, eid);
   root.querySelectorAll('.recorder').forEach(bindRecorder);

@@ -2,6 +2,7 @@
 import { t, L, lang } from '../i18n.js';
 import { LEVELS } from '../../data/levels.js';
 import VERBS from '../../data/words/verbs.js';
+import CHEATS from '../../data/cheats/index.js';
 import INFO from '../../data/info.js';
 import { WORDS } from '../../data/words/index.js';
 import { esc } from '../ui.js';
@@ -20,6 +21,7 @@ function buildIndex() {
     d.redemittel.forEach((r) => r.phrases.forEach((p) => idx.push({ k: p.join(' '), title: p[0], sub: `${lv.name} · ${t('redemittel')}`, href: `#/level/${lv.id}/redemittel/${r.id}` })));
   });
   WORDS.forEach((w) => idx.push({ k: `${w.de} ${w.en} ${w.bn}`, title: w.de, sub: `${t('daily')} · ${meaning(w)}`, href: `#/daily/word/${encodeURIComponent(w.id)}` }));
+  CHEATS.forEach((c) => idx.push({ k: `${c.de} ${c.title.bn} ${c.title.en} ${c.tables.flatMap((tb) => tb.rows.flat()).join(' ')}`, title: c.de, sub: `${c.lvl.toUpperCase()} · ${t('cheats')} · ${L(c.title)}`, href: `#/cheats/${c.id}` }));
   INFO.forEach((p) => idx.push({ k: `${p.de} ${p.title.bn} ${p.title.en} ${p.md}`, title: L(p.title), sub: t('info'), href: `#/info/${p.id}` }));
   VERBS.forEach((v) => idx.push({ k: `${v.inf} ${v.en} ${v.bn}`, title: v.inf, sub: t('verbs'), href: `#/verbs/${encodeURIComponent(v.inf)}` }));
   return idx;

@@ -117,14 +117,14 @@ export default [
         { title: 'Leseverstehen Teil 3 · Anzeigen', instr: I('কোন বিজ্ঞাপন মানানসই?', 'Which ad fits?'),
           text: 'A) Nachhilfe in Deutsch und Englisch, 15 €/Std., auch online\nB) Gebrauchte Waschmaschine, 2 Jahre alt, 120 €, Selbstabholung\nC) Umzugshelfer mit Transporter, Wochenende möglich, faire Preise',
           questions: [q('Sie ziehen am Samstag um und brauchen Hilfe.', ['A', 'B', 'C'], 2, 'Umzugshelfer = C।', 'Moving help = C.')] },
-        { title: 'Sprachbausteine Teil 1 · Grammatik', instr: I('চিঠির ফাঁকা জায়গায় সঠিক শব্দ বসাও।', 'Fill the gaps in the letter.'),
+        { group: 'Sprachbausteine', title: 'Sprachbausteine Teil 1 · Grammatik', instr: I('চিঠির ফাঁকা জায়গায় সঠিক শব্দ বসাও।', 'Fill the gaps in the letter.'),
           text: 'Liebe Anna,\nvielen Dank für deine Einladung! Ich freue mich sehr (1) ___ deine Hochzeit. Leider weiß ich noch nicht, (2) ___ ich am Freitag frei bekomme. Ich frage morgen meinen Chef, (3) ___ ich dir dann sofort Bescheid geben kann.',
           questions: [
             q('(1)', ['über', 'auf', 'für'], 1, 'ভবিষ্যতের অপেক্ষা → sich freuen auf।', 'Looking forward → auf.'),
             q('(2)', ['ob', 'dass', 'wenn'], 0, 'জানি না কিনা → ob।', 'Whether → ob.'),
             q('(3)', ['deshalb', 'damit', 'weil'], 1, 'উদ্দেশ্য, ভিন্ন বাক্যাংশ → damit।', 'Purpose → damit.'),
           ] },
-        { title: 'Sprachbausteine Teil 2 · Wortschatz', instr: I('প্রতিটা ফাঁকে তালিকা থেকে সঠিক শব্দ।', 'Choose the right word for each gap.'),
+        { group: 'Sprachbausteine', title: 'Sprachbausteine Teil 2 · Wortschatz', instr: I('প্রতিটা ফাঁকে তালিকা থেকে সঠিক শব্দ।', 'Choose the right word for each gap.'),
           text: 'Sehr geehrte Damen und Herren,\nich interessiere mich für die (1) ___ als Verkäuferin, die Sie in der Zeitung veröffentlicht haben. Ich habe bereits drei Jahre (2) ___ im Einzelhandel.',
           questions: [
             q('(1)', ['Stelle', 'Stellung', 'Ausbildung'], 0, 'চাকরির পদ = Stelle।', 'Job position = Stelle.'),

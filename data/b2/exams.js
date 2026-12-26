@@ -109,14 +109,14 @@ export default [
             q('Fachleute meinen, höhere Löhne allein lösen das Problem.', RF, 1, '"nicht allein in höheren Löhnen"।', 'Not wages alone.'),
             q('Welche Lösung nennen Fachleute?', ['Verlässliche Dienstpläne', 'Mehr Überstunden', 'Kürzere Ausbildung'], 0, 'নির্ভরযোগ্য শিফট-পরিকল্পনা।', 'Reliable rosters.'),
           ] },
-        { title: 'Sprachbausteine Teil 1', instr: I('ফাঁকা জায়গায় ঠিক শব্দ বসাও।', 'Fill the gap with the right word.'),
+        { group: 'Sprachbausteine', title: 'Sprachbausteine Teil 1', instr: I('ফাঁকা জায়গায় ঠিক শব্দ বসাও।', 'Fill the gap with the right word.'),
           text: 'Sehr geehrte Damen und Herren,\nich beziehe mich ___(1) Ihre Anzeige vom 12. Mai. ___(2) ich seit fünf Jahren als Elektroniker arbeite, verfüge ich über umfangreiche Erfahrung. Über eine Einladung zu einem Gespräch ___(3) ich mich sehr freuen.',
           questions: [
             q('(1)', ['auf', 'an', 'für'], 0, 'sich beziehen auf + Akk.', 'sich beziehen auf.'),
             q('(2)', ['Obwohl', 'Da', 'Damit'], 1, 'কারণ বোঝাতে Da।', 'Da = since (reason).'),
             q('(3)', ['werde', 'würde', 'wäre'], 1, 'ভদ্রতা: würde mich freuen।', 'Polite: würde.'),
           ] },
-        { title: 'Sprachbausteine Teil 2', instr: I('ঠিক শব্দ বেছে নাও।', 'Choose the right word.'),
+        { group: 'Sprachbausteine', title: 'Sprachbausteine Teil 2', instr: I('ঠিক শব্দ বেছে নাও।', 'Choose the right word.'),
           text: 'Je früher man mit dem Sparen beginnt, ___(1) mehr profitiert man vom Zinseszins. ___(2) vieler Warnungen sparen junge Menschen jedoch oft zu wenig.',
           questions: [
             q('(1)', ['desto', 'als', 'so'], 0, 'je … desto।', 'je … desto.'),

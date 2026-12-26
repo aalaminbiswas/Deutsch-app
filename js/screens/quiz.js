@@ -2,13 +2,13 @@
 import { t, L } from '../i18n.js';
 import { esc } from '../ui.js';
 
-// questions: [{q, options, answer, explain?}]
+// questions: [{q, options, answer, explain?, row?}]  row: short options side by side
 export function quizHTML(id, questions) {
   if (!questions?.length) return '';
   return `<div class="quiz" data-quiz="${esc(id)}">
     ${questions.map((q, qi) => `<div class="q" data-q="${qi}">
       <div class="qtext">${qi + 1}. ${esc(q.q)}</div>
-      <div class="opts">${q.options.map((o, oi) => `<button class="opt" data-o="${oi}">${esc(o)}</button>`).join('')}</div>
+      <div class="opts ${q.row ? 'side' : ''}">${q.options.map((o, oi) => `<button class="opt" data-o="${oi}">${esc(o)}</button>`).join('')}</div>
       <div class="fb"></div></div>`).join('')}
     <button class="btn primary block" data-check>${t('check')}</button>
     <div class="quiz-result"></div>

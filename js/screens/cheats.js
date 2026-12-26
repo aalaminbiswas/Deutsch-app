@@ -1,0 +1,81 @@
+// Cheat sheets: one grammar topic at a glance. Explanations follow the language switch of the rules.
+import { store } from '../store.js';
+import { t } from '../i18n.js';
+import { esc, md, notFound } from '../ui.js';
+import CHEATS, { GROUPS } from '../../data/cheats/index.js';
+import { LEVELS } from '../../data/levels.js';
+import { UNITS } from '../game/units.js';
+import { whyLang, langSwitch } from '../game/why.js';
+import { ruleById } from '../game/why-data.js';
+import { quizHTML, bindQuiz } from './quiz.js';
+
+const bn = () => whyLang() === 'bn';
+const X = (o) => (bn() ? o.bn : o.en);
+const W = {
+  diff: { bn: 'পার্থক্যটা কোথায়?', en: 'What is the difference?' }, examples: { bn: 'উদাহরণ', en: 'Examples' }, tip: { bn: 'মনে রাখার কৌশল', en: 'Memory tip' },
+  quiz: { bn: 'ছোট্ট কুইজ', en: 'Quick quiz' }, story: { bn: 'গল্প থেকে', en: 'From the story' }, more: { bn: 'আরও পড়ো', en: 'Read more' },
+};
+const bold = (o) => md(X(o).replace(/\*\*-(?=[a-z])/g, '**\u2011')).replace(/^<p>|<\/p>$/g, '');
+const coloured = (s) => esc(s).replace(/\[(\w+)\|([^\]]+)\]/g, '<b class="k-$1">$2</b>');
+// 'German|Bengali|English': the meaning stands under every form.
+function cell(text, tag, cls = '') {
+  if (!text) return `<${tag}></${tag}>`;
+  const [de, b, e] = text.replace(/(^|[ /¨])-(?=[a-z])/g, '$1\u2011').split('|'); const meaning = bn() ? b : e;
+  return `<${tag} class="${cls}"><b lang="de">${esc(de)}</b>${meaning && meaning !== de ? `<small>${esc(meaning)}</small>` : ''}</${tag}>`;
+}
+function tableHTML(tb) {
+  const labels = tb.rows.some((r) => r[0]);
+  const colour = (row, col) => { const c = tb.c[tb.by === 'row' ? row : col]; return c ? `k-${c}` : ''; };
+  return `${tb.title ? `<h2>${esc(X(tb.title))}</h2>` : ''}<div class="cheat-wrap"><table class="cheat ${tb.heads.length > 3 ? 'dense' : ''}"><thead><tr>${labels ? '<th></th>' : ''}${tb.heads.map((h, i) => cell(h, 'th', tb.by === 'row' ? '' : colour(0, i))).join('')}</tr></thead>
+    <tbody>${tb.rows.map(([label, ...cells], r) => `<tr>${labels ? cell(label, 'th', tb.by === 'row' ? colour(r) : '') : ''}${cells.map((c, i) => cell(c, 'td', colour(r, i))).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+// Two short sentences of the story, the easiest first, that use the form.
+export function storyLines(find) {
+  const out = [];
+  for (const unit of UNITS.filter((u) => u.story)) {
+    const lines = unit.story.scenes.flatMap((s) => s.beats.map((b) => b.line || b.build || b.write || b.tell).filter(Array.isArray));
+    const hit = lines.find(([de]) => de.split(' ').length <= 11 && find.test(de) && !out.some((x) => x.line[0] === de));
+    if (hit) out.push({ unit, line: hit });
+    if (out.length === 2) break;
+  }
+  return out;
+}
+const topicLink = (id) => { const lv = LEVELS.find((l) => l.data.grammar.some((g) => g.id === id)); const g = lv?.data.grammar.find((x) => x.id === id); return g && [`#/level/${lv.id}/grammar/${id}`, g.de, `${lv.name} · ${t('grammar')}`]; };
+const ruleLink = (id) => { const r = ruleById(id); return r && [`#/rules/${id}`, X(r.title), t('rules')]; };
+
+export function viewCheats() {
+  const lid = store.get().settings.cheatLevel;
+  const list = CHEATS.filter((c) => c.lvl === lid);
+  const card = (c) => { const q = store.get().quiz[c.id]; return `<a class="card row" href="#/cheats/${c.id}"><div class="grow"><div class="title" lang="de">${esc(c.de)}</div><div class="sub">${esc(X(c.title))}</div></div>${q ? `<span class="chip ${q.best === q.max ? 'fact-ok' : ''}">${q.best}/${q.max}</span>` : ''}<span class="chev">›</span></a>`; };
+  return `<section class="fade-in"><div class="why-top"><h1>${t('cheats')}</h1>${langSwitch()}</div><p class="muted">${t('cheats_sub')}</p>
+    <div class="seg lvl-seg">${['a1', 'a2', 'b1', 'b2'].map((l) => `<button data-cheat-level="${l}" class="${l === lid ? 'on' : ''}">${l.toUpperCase()}</button>`).join('')}</div>
+    ${list.length ? Object.entries(GROUPS).map(([id, title]) => { const own = list.filter((c) => c.group === id); return own.length ? `<div class="section-title"><h2>${esc(X(title))}</h2></div><div class="list">${own.map(card).join('')}</div>` : ''; }).join('')
+    : `<div class="card empty" style="margin-top:14px"><div class="big">📋</div>${t('cheats_coming')}</div>`}</section>`;
+}
+
+const questions = (c) => c.quiz.map((q) => ({ ...q, explain: X(q.explain), row: q.options.every((o) => o.length <= 11) }));
+export function viewCheat(id) {
+  const c = CHEATS.find((x) => x.id === id); if (!c) return notFound();
+  const story = c.find ? storyLines(c.find) : [];
+  const links = [...(c.more?.topics || []).map(topicLink), ...(c.more?.rules || []).map(ruleLink)].filter(Boolean);
+  return `<section class="fade-in cheat-page"><div class="why-top"><span class="chip cheat-lvl">${c.lvl.toUpperCase()}</span>${langSwitch()}</div>
+    <h1 lang="de">${esc(c.de)}</h1><p class="muted">${esc(X(c.title))}</p>
+    ${c.tables.map(tableHTML).join('')}
+    ${c.diff ? `<div class="cheat-diff"><b>⚖️ ${X(W.diff)}</b><p>${bold(c.diff)}</p></div>` : ''}
+    <h2>${X(W.examples)}</h2><div class="card">${c.examples.map(([de, b, e]) => `<div class="ex-line"><div><div class="de" lang="de">${coloured(de)}</div><div class="tr">${esc(bn() ? b : e)}</div></div></div>`).join('')}</div>
+    <div class="tip" style="margin-top:14px"><b>💡 ${X(W.tip)}</b><br>${bold(c.tip)}</div>
+    <h2>${X(W.quiz)}</h2>${quizHTML(c.id, questions(c))}
+    ${story.length ? `<h2>${X(W.story)}</h2><div class="card">${story.map(({ unit, line }) => `<a class="ex-line" href="#/unit/${unit.id}"><div class="grow"><div class="de" lang="de">${esc(line[0]).replace(new RegExp(c.find.source, 'g'), (m) => `<mark>${m}</mark>`)}</div><div class="tr">${esc(bn() ? line[1] : line[2])}</div><div class="tr">${unit.lvl.toUpperCase()} · ${esc(unit.de)}</div></div><span class="chev">›</span></a>`).join('')}</div>` : ''}
+    ${links.length ? `<h2>${X(W.more)}</h2><div class="list">${links.map(([href, title, sub]) => `<a class="card row" href="${href}"><div class="grow"><div class="title">${esc(title)}</div><div class="sub">${esc(sub)}</div></div><span class="chev">›</span></a>`).join('')}</div>` : ''}</section>`;
+}
+export function bindCheat(root, id, render) {
+  const c = CHEATS.find((x) => x.id === id);
+  if (c) bindQuiz(root, id, questions(c), { onScore: (score, max) => store.saveQuiz(id, score, max), onRetry: render });
+}
+export function clickCheats(e, render) {
+  const b = e.target.closest('[data-cheat-level]');
+  if (!b) return false;
+  store.setting('cheatLevel', b.dataset.cheatLevel); render();
+  return true;
+}

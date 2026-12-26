@@ -9,12 +9,15 @@ It works like a game: a path of 60 units, each finished by practising, ending in
 
 ## What it does
 
+- **Today**: a plan for the day (30 minutes unless you change it): review and mistakes first, then the next lesson, then a listening or speaking task
 - **Learning path** for A2, B1 and B2: words, everyday conversation, grammar, then a challenge; every unit can be started, and its steps open in order
 - **Story lessons**: read, choose, write and speak your way through a scene (first in B1 unit 1, more to follow)
 - **Word trainer** with spaced repetition and your own words
 - **"Why?" button**: after a wrong sentence, its parts in colour and the rule behind it
 - **Mistake notebook**: everything that went wrong, to practise again; the rule behind it returns in the daily review
-- **Library**: grammar, reading, listening, writing, verb tables and Goethe/telc practice exams (B1 in full length, with self-check lists for writing and speaking)
+- **Exam**: Goethe and telc practice exams (B1 in full length), self-check lists for writing and speaking, and how ready you are per skill for both exams
+- **Cheat sheets**: one grammar topic per page, with the Bengali or English meaning under every form (A1 so far)
+- **Library**: grammar, reading, listening, writing, useful phrases and verb tables
 - **Natural German voices** for stories, conversations, words and exams
 - Free, works offline (audio is saved as you play it, or all at once in Settings), no account. Progress stays on the phone; voice recordings are never saved or sent.
 
@@ -33,13 +36,16 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `data/glosses/` | English meanings of the words in stories and everyday scenes, shown on tap (all units); the format is explained in `index.js` |
 | `data/drills.js` | Written grammar practice per grammar topic (A2, B1 and B2); the format is explained in `drill-kinds.js` |
 | `data/b1/exams-full.js` | Full-length B1 practice exams; the format is explained at the top |
+| `data/cheats/` | Cheat sheets; the format is explained in `index.js` |
 | `data/checklists.js` | Self-check lists for writing and speaking tasks |
 | `data/dialogs/` | One conversation per unit |
 | `data/words/` | Verb tables and the combined word list |
 | `data/a2/`, `data/b1/`, `data/b2/` | Vocabulary, grammar, reading, listening, writing and exams per level |
 | `js/app.js` | Starts the app and opens the right screen |
 | `js/game/` | The path, lessons, stories, exercises, stars and unlocking |
-| `js/screens/` | One file per other screen: library, word trainer, verbs, exam, search, settings |
+| `js/game/plan.js` | Puts together the plan for today |
+| `js/exam-ready.js` | How ready the learner is for each exam, per skill |
+| `js/screens/` | One file per other screen: today, exam, library, cheat sheets, word trainer, verbs, search, settings |
 | `audio/`, `data/audio-index.js` | Recorded voices, one MP3 per text, and the generated list of them |
 | `js/tts.js` | Plays the recording of a text, or the phone's own voice if there is none |
 | `js/store.js`, `js/migrate.js` | Saved progress, and moving old progress to a new version |

@@ -3,7 +3,7 @@ import { store } from './store.js';
 import { t, lang } from './i18n.js';
 import { speak, stop } from './tts.js';
 import { migrateProgress } from './migrate.js';
-import { toast, notFound } from './ui.js';
+import { toast, notFound, setBackTo } from './ui.js';
 import { listenForTaps } from './game/gloss.js';
 import { listenForWhy } from './game/why.js';
 import { viewPath, bindPath, viewUnit } from './game/path-view.js';
@@ -18,37 +18,47 @@ import { viewVerbs, viewVerb, bindVerbs } from './screens/verbs.js';
 import { viewSearch, bindSearch, resetSearch } from './screens/search.js';
 import { viewSettings, bindSettings, clickSettings, changeSettings, applyTheme } from './screens/settings.js';
 import { viewMistakes, viewRules, viewRule, clickMistakes } from './screens/mistakes.js';
+import { viewToday } from './screens/today.js';
+import { viewExamHome, clickExamHome } from './screens/exam-home.js';
+import { viewMore } from './screens/more.js';
+import { viewCheats, viewCheat, bindCheat, clickCheats } from './screens/cheats.js';
 import { viewInfoList, viewInfo } from './screens/info.js';
 
 const app = document.getElementById('app');
 
 // ---------- router ----------
+const TABS = { '': 1, path: 1, daily: 1, pruefung: 1, more: 1 }; // no back button here
 function route() {
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch { return p; } });
   const [a, b, c, d] = parts;
   if (a !== 'exam') { stopTimer(); }
-  let html, nav = 'home';
-  if (!a) html = viewPath();
-  else if (a === 'unit') html = viewUnit(b);
+  let html, nav = 'more';
+  if (!a) { html = viewToday(); nav = 'today'; }
+  else if (a === 'path') { html = viewPath(); nav = 'path'; }
+  else if (a === 'unit') { html = viewUnit(b); nav = 'path'; }
   else if (a === 'play') html = '';
-  else if (a === 'library') { html = viewLibrary(); nav = 'library'; }
-  else if (a === 'level' && d) { html = viewItem(b, c, d); nav = 'library'; }
-  else if (a === 'level' && c) { html = viewSection(b, c); nav = 'library'; }
-  else if (a === 'level') { html = viewLevel(b); nav = 'library'; }
-  else if (a === 'exam') { html = viewExam(b, c); nav = 'library'; }
+  else if (a === 'library') html = viewLibrary();
+  else if (a === 'pruefung' || (a === 'level' && c === 'exam')) { html = viewExamHome(b); nav = 'exam'; }
+  else if (a === 'level' && d) html = viewItem(b, c, d);
+  else if (a === 'level' && c) html = viewSection(b, c);
+  else if (a === 'level') html = viewLevel(b);
+  else if (a === 'exam') { html = viewExam(b, c); nav = 'exam'; }
   else if (a === 'flashcards') { html = viewFlashcards(); nav = 'daily'; }
-  else if (a === 'verbs' && b) { html = viewVerb(b); nav = 'library'; }
-  else if (a === 'verbs') { html = viewVerbs(); nav = 'library'; }
-  else if (a === 'search') { html = viewSearch(); nav = 'search'; }
+  else if (a === 'verbs' && b) html = viewVerb(b);
+  else if (a === 'verbs') html = viewVerbs();
+  else if (a === 'search') { html = viewSearch(); nav = ''; }
   else if (a === 'daily' && b === 'learn') { html = viewLearn(); nav = 'daily'; }
   else if (a === 'daily' && b === 'word') { html = viewWord(c); nav = 'daily'; }
   else if (a === 'daily') { html = viewDaily(); nav = 'daily'; }
-  else if (a === 'info' && b) { html = viewInfo(b); nav = 'library'; }
-  else if (a === 'info') { html = viewInfoList(); nav = 'library'; }
-  else if (a === 'mistakes') html = viewMistakes();
+  else if (a === 'info' && b) html = viewInfo(b);
+  else if (a === 'info') html = viewInfoList();
+  else if (a === 'mistakes') { html = viewMistakes(); nav = 'today'; }
   else if (a === 'rules') html = b ? viewRule(b) : viewRules();
-  else if (a === 'settings') { html = viewSettings(); nav = 'settings'; }
+  else if (a === 'settings') html = viewSettings();
+  else if (a === 'more') html = viewMore();
+  else if (a === 'cheats') html = b ? viewCheat(b) : viewCheats();
   else html = notFound();
+  if (TABS[a || '']) setBackTo(a ? `#/${a}` : '#/');
   return { html, nav, parts };
 }
 
@@ -62,14 +72,15 @@ function render() {
   app.innerHTML = html;
   if (playing) mountPlayer(app, parts[1], parts[2]);
   document.querySelectorAll('.bottomnav a').forEach((el) => el.classList.toggle('active', el.dataset.nav === nav));
-  document.getElementById('backBtn').hidden = parts.length === 0;
+  document.getElementById('backBtn').hidden = parts.length < 2 && !!TABS[parts[0] || ''];
   document.getElementById('langBtn').textContent = lang() === 'bn' ? 'বাং' : 'EN';
   afterRender(parts);
 }
 
 function afterRender(parts) {
   const [a, b, , d] = parts;
-  if (!a) bindPath(app, render);
+  if (a === 'path') bindPath(app, render);
+  if (a === 'cheats' && b) bindCheat(app, b, render);
   if (a === 'level' && d) bindItem(app, parts, render);
   if (a === 'exam') bindExam(parts, render);
   if (a === 'search') bindSearch(app);
@@ -80,7 +91,7 @@ function afterRender(parts) {
 }
 
 // ---------- events ----------
-const CLICKS = [clickLibrary, clickFlashcards, clickDaily, clickSettings, clickExam, clickMistakes];
+const CLICKS = [clickLibrary, clickFlashcards, clickDaily, clickSettings, clickExam, clickExamHome, clickMistakes, clickCheats];
 document.addEventListener('click', (e) => {
   const sayBtn = e.target.closest('[data-say]');
   if (sayBtn) { sayBtn.classList.add('playing'); speak(sayBtn.dataset.say, { onend: () => sayBtn.classList.remove('playing') }); return; }

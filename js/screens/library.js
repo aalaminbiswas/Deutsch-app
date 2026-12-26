@@ -3,12 +3,9 @@ import { store } from '../store.js';
 import { t, L, lang } from '../i18n.js';
 import { speak, ttsAvailable } from '../tts.js';
 import { addCard } from '../srs.js';
-import { isWordCard } from '../game/grammar.js';
+import { plannedTask, todayPlan } from '../game/plan.js';
 import { LEVELS, SECTIONS, level } from '../../data/levels.js';
 import VERBS from '../../data/words/verbs.js';
-import INFO from '../../data/info.js';
-import RULES from '../../data/rules.js';
-import { openMistakes } from '../game/mistakes.js';
 import { EXAMPLES, wordByHead } from '../../data/words/index.js';
 import { esc, md, say, bar, artClass, plainWord, table, toast, notFound } from '../ui.js';
 import { quizHTML, bindQuiz } from './quiz.js';
@@ -38,7 +35,6 @@ function countLabel(lv, sec) {
 }
 
 export function viewLibrary() {
-  const s = store.get();
   return `<section class="fade-in">
     <h1>${t('library')}</h1><p class="muted">${t('library_sub')}</p>
     <div class="section-title"><h2>${t('levels')}</h2></div>
@@ -53,15 +49,6 @@ export function viewLibrary() {
         </a>`;
       }).join('')}
     </div>
-    <div class="section-title"><h2>${t('tools')}</h2></div>
-    <div class="grid grid-2">
-      <a class="card tile" href="#/info" style="--tc:var(--c-exam)"><div class="ic">🎓</div><h3>${t('info')}</h3><div class="count">${INFO.length} ${t('pages')}</div></a>
-      <a class="card tile" href="#/flashcards" style="--tc:var(--c-vocab)"><div class="ic">🃏</div><h3>${t('flashcards')}</h3><div class="count">${Object.keys(s.srs.cards).filter((id) => isWordCard(id)).length}</div></a>
-      <a class="card tile" href="#/verbs" style="--tc:var(--c-grammar)"><div class="ic">🔁</div><h3>${t('verbs')}</h3><div class="count">${VERBS.length}</div></a>
-      <a class="card tile" href="#/mistakes" style="--tc:var(--c-exam)"><div class="ic">📓</div><h3>${t('mistakes')}</h3><div class="count">${openMistakes().length}</div></a>
-      <a class="card tile" href="#/rules" style="--tc:var(--c-grammar)"><div class="ic">🧩</div><h3>${t('rules')}</h3><div class="count">${RULES.length}</div></a>
-      <a class="card tile" href="#/search" style="--tc:var(--c-reading)"><div class="ic">🔍</div><h3>${t('search')}</h3><div class="count">A2–B2</div></a>
-    </div>
   </section>`;
 }
 
@@ -75,7 +62,7 @@ export function viewLevel(id) {
     </div>
     <div class="section-title"><h2>${t('syllabus')}</h2></div>
     <div class="grid grid-auto">
-      ${SECTIONS.map((sec) => sec.id === 'exam' ? `<a class="card tile wide" href="#/level/${lv.id}/exam" style="--tc:${sec.color}">
+      ${SECTIONS.map((sec) => sec.id === 'exam' ? `<a class="card tile wide" href="#/pruefung/${lv.id}" style="--tc:${sec.color}">
         <div class="ic">${sec.icon}</div>
         <div class="grow"><h3>${secTitle(sec.id)}</h3><div class="chips" style="margin:4px 0 8px"><span class="chip goethe">Goethe</span><span class="chip telc">telc</span><span class="chip">${countLabel(lv, sec.id)}</span></div>
         ${bar(sectionProgress(lv, sec.id), 'lvl-' + lv.id)}</div><span class="chev">›</span>
@@ -95,15 +82,6 @@ export function viewSection(lid, sec) {
   const s = store.get();
   const head = `<h1>${lv.name} · ${secTitle(sec)}</h1>`;
   if (!items.length) return `<section class="fade-in">${head}<div class="card empty"><div class="big">🛠️</div>${t('coming')}</div></section>`;
-  if (sec === 'exam') {
-    return `<section class="fade-in">${head}<a class="card row" href="#/info" style="margin-bottom:12px"><div class="num">🎓</div><div class="grow"><div class="title">${t('info')}</div><div class="sub">${t('info_sub')}</div></div><span class="chev">›</span></a><div class="list">${items.map((ex) => {
-      const runs = s.exams[ex.id] || []; const last = runs[runs.length - 1];
-      const mins = ex.sections.reduce((n, x) => n + x.minutes, 0);
-      return `<a class="card row" href="#/exam/${lid}/${ex.id}">
-        <div class="grow"><div class="chips" style="margin-bottom:6px"><span class="chip ${ex.provider}">${ex.provider === 'goethe' ? 'Goethe' : 'telc'}</span><span class="chip">⏱ ${mins} ${t('minutes')}</span>${last ? `<span class="chip">✓ ${last.score}/${last.max}</span>` : ''}</div>
-        <div class="title">${esc(ex.de)}</div><div class="sub">${ex.sections.map((x) => x.name).join(' · ')}</div></div><span class="chev">›</span></a>`;
-    }).join('')}</div></section>`;
-  }
   return `<section class="fade-in">${head}<div class="list">${items.map((it, i) => {
     const sub = sec === 'vocab' ? `${it.words.length} ${t('words')} · ${L(it.title)}` : L(it.title);
     const chips = sec === 'writing' ? `<span class="chip">${it.type === 'speak' ? '🗣️ Sprechen' : '✍️ Schreiben'}</span> ` : '';
@@ -114,8 +92,10 @@ export function viewSection(lid, sec) {
 }
 
 function doneButton(id) {
-  const d = store.isDone(id);
-  return `<button class="btn ${d ? 'ghost' : 'primary'} block" data-done="${esc(id)}">${d ? '✓ ' + t('done') : t('mark_done')}</button>`;
+  const task = plannedTask(id);
+  const d = store.isDone(id) && !(task && !task.done); // a repeated task of today's plan can be marked again
+  return `<button class="btn ${d ? 'ghost' : 'primary'} block" data-done="${esc(id)}" data-to="${d ? '' : 1}">${d ? '✓ ' + t('done') : t('mark_done')}</button>
+    ${task ? `<a class="btn ghost block" style="margin-top:10px" href="#/">← ${t('back_to_plan')}</a>` : ''}`;
 }
 
 const factsFor = (it) => ({ words: it.words, kind: it.check });
@@ -150,7 +130,7 @@ export function viewItem(lid, sec, iid) {
       ${it.tips ? `<div class="tip" style="margin-top:12px">💡 ${esc(L(it.tips))}</div>` : ''}
       <h2>${t('practice')}</h2><textarea class="input" placeholder="${t(it.type === 'speak' ? 'your_notes' : 'your_text')}" data-draft="${esc(it.id)}">${esc(localStorage.getItem('draft:' + it.id) || '')}</textarea>
       ${it.type === 'speak' ? recorderHTML() : `<div class="chips" data-facts>${factsHTML(localStorage.getItem('draft:' + it.id) || '', factsFor(it))}</div>`}
-      <h2>${t('model_answer')}</h2><details class="card"><summary><b>${t('show_answer')}</b></summary><div class="text-block" style="margin-top:10px">${esc(it.model)}</div><div class="btn-row">${ttsAvailable() ? `<button class="btn ghost" data-say="${esc(it.model)}">🔊 ${t('play')}</button>` : ''}</div></details>${checklistHTML(it.check)}`;
+      <h2>${t('model_answer')}</h2><details class="card"><summary><b>${t('show_answer')}</b></summary><div class="text-block" style="margin-top:10px">${esc(it.model)}</div><div class="btn-row">${ttsAvailable() ? `<button class="btn ghost" data-say="${esc(it.model)}">🔊 ${t('play')}</button>` : ''}</div></details>${checklistHTML(it.check, it.id)}`;
   } else if (sec === 'redemittel') {
     body = `<div class="card">${it.phrases.map((p) => `<div class="ex-line">${say(p[0].replace(/…/g, ''))}<div><div class="de">${esc(p[0])}</div><div class="tr">${esc(lang() === 'bn' ? p[2] : p[1])}</div></div></div>`).join('')}</div>`;
   }
@@ -172,7 +152,7 @@ export function bindItem(root, [, lid, sec, iid], render) {
 
 export function clickLibrary(e, render) {
   const done = e.target.closest('[data-done]');
-  if (done) { store.markDone(done.dataset.done, !store.isDone(done.dataset.done)); render(); return true; }
+  if (done) { store.markDone(done.dataset.done, !!done.dataset.to); todayPlan(); render(); return true; }
   const addAll = e.target.closest('[data-addall]');
   if (!addAll) return false;
   const th = LEVELS.flatMap((l) => l.data.vocab).find((x) => x.id === addAll.dataset.addall);
