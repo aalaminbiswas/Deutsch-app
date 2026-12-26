@@ -10,7 +10,7 @@ export const useGlosses = (unitId) => { unit = unitId && hasGlosses(unitId) ? un
 export const glossesOn = () => unit !== null;
 
 // The longer words of an entry such as "Bescheid sagen / geben"; short ones say too little about it.
-const keyWords = (entry) => split(entry).map((w) => w.word.toLowerCase()).filter((w) => w.length > 5);
+const keyWords = (entry) => split(entry).map((w) => w.word.toLowerCase()).filter((w) => w.length > 4);
 
 // German text as HTML in which every word with a meaning can be tapped.
 // `secret` lists words that are being asked for: they show no meaning until unlock() is called.

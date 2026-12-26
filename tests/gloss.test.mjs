@@ -39,12 +39,22 @@ test('the sentence decides the meaning', () => {
   assert.equal(meaning('Rafi legt auf und atmet aus.', three, 'legt'), 'auflegen = hangs up');
   assert.equal(meaning('Sie setzen sich in die Küche.', two, 'Sie'), 'Sie = they');
   assert.equal(meaning('Können Sie das bitte buchstabieren?', three, 'Sie'), 'Sie = you (polite)');
+  // Rules of the program, in any unit
+  assert.equal(meaning('Um neun kommt Aylin zurück.', one, 'zurück'), 'zurückkommen = to come back');
+  assert.equal(meaning('Rafi setzt sich auf das Sofa.', one, 'sich'), 'sich setzen = to sit down');
+  assert.equal(meaning('Rafi steckt die Karte hinein und tippt seine PIN ein.', one, 'ein'), 'eintippen = to type in');
+  assert.equal(meaning('Ich habe einen Bruder, der in Berlin arbeitet.', one, 'der'), 'der = who, which, that');
+  assert.equal(meaning('Ich weiß nicht, ob sie bestanden haben.', one, 'sie'), 'sie = they');
+  assert.equal(meaning('Er sieht sie jeden Tag.', one, 'sie'), 'sie = her, it');
+  assert.equal(meaning('Der Kaffee ist zu teuer.', one, 'zu'), 'zu = too');
 });
 
+// Guessed from the whole scene; the word itself is not in the sentence shown.
+const NOT_IN_SENTENCE = ['die Ratenzahlung'];
 test('a word that is being asked for stays locked', () => {
   for (const id of Object.keys(UNITS)) {
     useGlosses(id);
-    for (const b of STORIES[id].scenes.flatMap((s) => s.practice).filter((x) => x.guess)) {
+    for (const b of STORIES[id].scenes.flatMap((s) => s.practice).filter((x) => x.guess && !NOT_IN_SENTENCE.includes(x.guess))) {
       assert.match(glossed(b.tell[0], [b.guess]), /data-locked/, `${id}: ${b.guess} in "${b.tell[0]}"`);
     }
   }
