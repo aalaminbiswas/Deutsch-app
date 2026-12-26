@@ -10,6 +10,8 @@ const hash = crypto.createHash('sha1'); files.forEach((f) => hash.update(f).upda
 const version = hash.digest('hex').slice(0, 10);
 const swPath = path.join(root, 'sw.js');
 let sw = fs.readFileSync(swPath, 'utf8');
+// After a merge conflict in sw.js, keep one side: everything that differs is generated below anyway.
+sw = sw.replace(/<<<<<<< .*\n([\s\S]*?)=======\n[\s\S]*?>>>>>>> .*\n/g, '$1');
 sw = sw.replace(/const VERSION = '.*?';/, `const VERSION = '${version}';`)
        .replace(/const FILES = \[[\s\S]*?\];/, `const FILES = [\n  './',\n${files.map((f) => `  './${f}',`).join('\n')}\n];`);
 fs.writeFileSync(swPath, sw);

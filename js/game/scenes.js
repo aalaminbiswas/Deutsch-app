@@ -3,6 +3,7 @@
 import { t, L, lang } from '../i18n.js';
 import { esc, say } from '../ui.js';
 import { speak, stop } from '../tts.js';
+import { glossed, glossesOn } from './gloss.js';
 import { shuffle, intro, meaningOf, recall } from './exercises.js';
 import { canRecord, startRecording, stopRecording, discardRecording } from './recorder.js';
 
@@ -48,24 +49,24 @@ export const sceneLesson = (scene, words, pool) => LESSON[scene.mode](scene, wor
 const playBtn = (label = t('listen_play')) => `<button class="play-scene" data-play>▶ <span>${label}</span></button>`;
 const opts = (list) => `<div class="opts game-opts">${list.map((x, i) => `<button class="opt" data-pick="${i}">${esc(x)}</button>`).join('')}</div>`;
 const name = (l) => (l.s === 'du' ? t('you') : esc(l.s));
-const lineHTML = (l) => `<div class="script-line"><div class="who">${name(l)}</div><div class="de"><b>${esc(l.t)}</b>${say(l.t)}</div>${l.std ? `<div class="std">✎ ${esc(l.std)}</div>` : ''}<div class="tr">${esc(tr([l.bn, l.en]))}</div></div>`;
+const lineHTML = (l) => `<div class="script-line"><div class="who">${name(l)}</div><div class="de"><b>${glossed(l.t)}</b>${say(l.t)}</div>${l.std ? `<div class="std">✎ <span>${glossed(l.std)}</span></div>` : ''}<div class="tr">${esc(tr([l.bn, l.en]))}</div></div>`;
 const plain = (lines, label = 'listen_cannot') => `<div class="hear-text" data-text hidden>${lines.map((l) => `<p><b>${name(l)}:</b> ${esc(l.t)}</p>`).join('')}</div><button class="hint-btn" data-show>${t(label)}</button>`;
-const bubble = (l) => `<div class="bubble ${l.s === 'du' ? 'mine' : ''}"><div class="who">${name(l)}</div><div class="de">${esc(l.t)}</div></div>`;
+const bubble = (l) => `<div class="bubble ${l.s === 'du' ? 'mine' : ''}"><div class="who">${name(l)}</div><div class="de"><span>${l.own ? esc(l.t) : glossed(l.t)}</span></div></div>`;
 const where = (scene) => `<div class="where">📍 ${esc(L(scene.where))}</div>`;
 
 export const SCENE_SCREENS = {
   scenestart: { title: 'scene_new', html: ({ scene, info }) => `<h2>${esc(L(scene.title))}</h2>${where(scene)}<p>${t(info)}</p>` },
-  readline: { title: 'read_loud', html: (e) => `<div class="muted">${e.i + 1} / ${e.scene.lines.length}</div><p class="read-line" lang="de">${esc(e.line.t)}</p><div data-after hidden><div class="script">${lineHTML(e.line)}</div></div>` },
+  readline: { title: 'read_loud', html: (e) => `<div class="muted">${e.i + 1} / ${e.scene.lines.length}</div><p class="read-line" lang="de">${glossed(e.line.t)}</p><div data-after hidden><div class="script">${lineHTML(e.line)}</div></div>` },
   readask: { title: 'listen_ask', html: (e) => `<h2 class="q-text">${esc(L(e.q))}</h2>${opts(e.options.map(tr))}${plain(e.scene.lines, 'show_text')}`, answer: (e) => tr(e.options[e.answer]) },
   written: { title: 'written_how', html: (e) => `<div class="card"><div class="guess-line"><p class="gap-line">${esc(e.line.t)}</p>${say(e.line.t)}</div></div>${opts(e.options)}`, answer: (e) => e.options[e.answer] },
   phoneturn: { title: 'phone_turn', html: (e) => `<div class="chat">${e.scene.lines.slice(0, e.line).map(bubble).join('')}</div>${playBtn()}${plain([e.scene.lines[e.line]])}${opts(e.options.map((o) => o[0]))}`, answer: (e) => `${e.options[e.answer][0]} = ${tr(e.options[e.answer].slice(1))}` },
-  chatturn: { title: 'chat_turn', html: (e) => `<div class="chat">${e.scene.lines.slice(0, e.i + 1).map((l, i) => bubble(l) + (e.sent[i] ? bubble({ s: 'du', t: e.sent[i] }) : '')).join('')}</div><p class="muted chat-tr">${esc(tr([e.scene.lines[e.i].bn, e.scene.lines[e.i].en]))}</p><p class="chat-task">✍️ ${esc(L(e.turn.task))}</p><textarea class="input" rows="2" lang="de" autocapitalize="sentences" spellcheck="false" placeholder="${t('type_ph')}"></textarea><div data-model></div>` },
+  chatturn: { title: 'chat_turn', html: (e) => `<div class="chat">${e.scene.lines.slice(0, e.i + 1).map((l, i) => bubble(l) + (e.sent[i] ? bubble({ s: 'du', t: e.sent[i], own: true }) : '')).join('')}</div><p class="muted chat-tr">${esc(tr([e.scene.lines[e.i].bn, e.scene.lines[e.i].en]))}</p><p class="chat-task">✍️ ${esc(L(e.turn.task))}</p><textarea class="input" rows="2" lang="de" autocapitalize="sentences" spellcheck="false" placeholder="${t('type_ph')}"></textarea><div data-model></div>` },
   hearscene: { title: 'listen_first', html: ({ scene }) => `<h2>${esc(L(scene.title))}</h2>${where(scene)}<p class="muted">${t('listen_info')}</p>${playBtn()}${plain(scene.lines)}` },
   hearask: { title: 'listen_ask', html: (e) => `${playBtn(t('listen_again'))}${plain(e.scene.lines)}<h2 class="q-text">${esc(L(e.q))}</h2>${opts(e.options.map(tr))}`, answer: (e) => tr(e.options[e.answer]) },
   hearline: { title: 'listen_exact', html: (e) => `${playBtn()}${opts(e.options)}`, answer: (e) => (e.line.std ? `${e.options[e.answer]} = ${e.line.std}` : e.options[e.answer]) },
-  script: { title: 'listen_script', html: ({ scene }) => `<p class="muted">${t('listen_script_info')}</p><div class="script">${scene.lines.map(lineHTML).join('')}</div>` },
+  script: { title: 'listen_script', html: ({ scene }) => `<p class="muted">${t('listen_script_info')}${glossesOn() ? ` ${t('gloss_hint')}` : ''}</p><div class="script">${scene.lines.map(lineHTML).join('')}</div>` },
   hearreply: { title: 'story_reply', html: (e) => `${playBtn()}${plain([e.line])}${opts(e.options.map((o) => o[0]))}`, answer: (e) => e.options[e.answer][0] },
-  shadow: { title: 'listen_shadow', html: ({ text }) => `<div class="card"><div class="guess-line"><p class="gap-line">${esc(text[0])}</p>${say(text[0])}</div><div class="muted">${esc(tr([text[1], text[2]]))}</div></div>${canRecord() ? `<button class="btn ghost block" data-rec>${t('rec_start')}</button><audio controls hidden></audio>` : ''}` },
+  shadow: { title: 'listen_shadow', html: ({ text }) => `<div class="card"><div class="guess-line"><p class="gap-line">${glossed(text[0])}</p>${say(text[0])}</div><div class="muted">${esc(tr([text[1], text[2]]))}</div></div>${canRecord() ? `<button class="btn ghost block" data-rec>${t('rec_start')}</button><audio controls hidden></audio>` : ''}` },
   hearagain: { title: 'listen_last', html: ({ scene }) => `${where(scene)}${playBtn()}<div class="opts game-opts">${['all', 'most', 'little'].map((k) => `<button class="opt" data-feel="${k}">${t(`feel_${k}`)}</button>`).join('')}</div>` },
 };
 export const SCENE_PASSIVE = ['scenestart', 'readline', 'chatturn', 'hearscene', 'script', 'shadow', 'hearagain'];
@@ -114,9 +115,9 @@ export function bindSceneScreen(e, { stage, foot, next, answered }) {
         return;
       }
       e.sent[e.i] = text;
-      stage.querySelector('.chat').insertAdjacentHTML('beforeend', bubble({ s: 'du', t: text }));
+      stage.querySelector('.chat').insertAdjacentHTML('beforeend', bubble({ s: 'du', t: text, own: true }));
       input.remove();
-      stage.querySelector('[data-model]').innerHTML = `<div class="card"><div class="muted">${t('chat_model')}</div><div class="guess-line"><p class="gap-line">${esc(model[0])}</p>${say(model[0])}</div><div class="muted">${esc(tr(model.slice(1)))}</div></div>`;
+      stage.querySelector('[data-model]').innerHTML = `<div class="card"><div class="muted">${t('chat_model')}</div><div class="guess-line"><p class="gap-line">${glossed(model[0])}</p>${say(model[0])}</div><div class="muted">${esc(tr(model.slice(1)))}</div></div>`;
       foot(t('go_on'), next, { cls: 'ok' });
     }, { disabled: true });
     input.oninput = () => { send.disabled = !input.value.trim(); };

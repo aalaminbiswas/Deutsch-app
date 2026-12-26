@@ -5,6 +5,7 @@ import { md, esc, say, artClass } from '../ui.js';
 import * as X from './exercises.js';
 import { canRecord, discardRecording } from './recorder.js';
 import { bindRecorder } from './scenes.js';
+import { glossed, glossesOn, unlock, closeGloss } from './gloss.js';
 
 const tr = ([, bn, en]) => (lang() === 'bn' ? bn : en);
 const TASKS = ['order', 'ask', 'reply', 'build', 'write', 'truth', 'recall'];
@@ -15,16 +16,16 @@ export const taskCount = (scene) => [...(scene.warm || []), ...scene.beats, ...s
 
 const avatar = (who) => `<span class="avatar av-${who.toLowerCase()}" aria-hidden="true">${who === 'ich' ? 'R' : esc(who[0])}</span>`;
 // The learner's own words have no translation, and no speaker button: there is no recording of them.
-const lineHTML = (who, l) => `<div class="story-line ${who === 'ich' ? 'mine' : ''}">${avatar(who)}<div class="bubble" data-tr><div class="who">${who === 'ich' ? `Rafi (${t('you')})` : esc(who)}</div><div class="de"><span>${esc(l[0])}</span>${l[1] ? say(l[0]) : ''}</div><div class="tr" hidden>${esc(tr(l))}</div></div></div>`;
-const tellHTML = (l) => `<div class="story-tell" data-tr><div class="de"><span>${esc(l[0])}</span>${say(l[0])}</div><div class="tr" hidden>${esc(tr(l))}</div></div>`;
+const lineHTML = (who, l) => `<div class="story-line ${who === 'ich' ? 'mine' : ''}">${avatar(who)}<div class="bubble" data-tr><div class="who">${who === 'ich' ? `Rafi (${t('you')})` : esc(who)}</div><div class="de"><span>${l[1] ? glossed(l[0]) : esc(l[0])}</span>${l[1] ? say(l[0]) : ''}</div><div class="tr" hidden>${esc(tr(l))}</div></div></div>`;
+const tellHTML = (l, secret) => `<div class="story-tell" data-tr><div class="de"><span>${glossed(l[0], secret)}</span>${say(l[0])}</div><div class="tr" hidden>${esc(tr(l))}</div></div>`;
 const task = (label, body) => `<div class="story-task" data-task><div class="task-label">${label}</div>${body}</div>`;
 const options = (list) => `<div class="opts">${list.map(([i, text]) => `<button class="opt" data-pick="${i}">${esc(text)}</button>`).join('')}</div>`;
 
 export function playScene({ stage, foot, scene, words, onProgress, onScore, onMiss, onDone }) {
-  const recap = scene.recap ? `<div class="story-recap" data-tr><div class="task-label">${t('story_before')}</div><div class="de"><span>${esc(scene.recap[0])}</span>${say(scene.recap[0])}</div><div class="tr" hidden>${esc(tr(scene.recap))}</div></div>` : '';
+  const recap = scene.recap ? `<div class="story-recap" data-tr><div class="task-label">${t('story_before')}</div><div class="de"><span>${glossed(scene.recap[0])}</span>${say(scene.recap[0])}</div><div class="tr" hidden>${esc(tr(scene.recap))}</div></div>` : '';
   const parts = [
     { beats: scene.warm || [], head: '' },
-    { beats: scene.beats, head: `<div class="story-place">${esc(scene.place)}</div><p class="story-hint">${t('story_hint')}</p>${recap}`, story: true },
+    { beats: scene.beats, head: `<div class="story-place">${esc(scene.place)}</div><p class="story-hint">${t(glossesOn() ? 'story_hint_word' : 'story_hint')}</p>${recap}`, story: true },
     { beats: scene.practice, head: `<h2>${t('practice_title')}</h2><p class="story-hint">${t('practice_info')}</p>` },
   ].filter((p) => p.beats.length);
   const total = parts.reduce((n, p) => n + p.beats.length, 0);
@@ -48,7 +49,7 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
   };
   const go = (label = t('go_on')) => foot(label, next);
   function next() {
-    discardRecording();
+    discardRecording(); closeGloss();
     onProgress(done / total);
     if (at >= parts[part].beats.length) {
       if (++part >= parts.length) { onDone(); return; }
@@ -94,11 +95,11 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
       });
     },
     loud(b) {
-      const el = add(task(`${esc(b.who)} · ${t('read_loud')}`, `<div class="task-q">${esc(b.line[0])}</div>`));
+      const el = add(task(`${esc(b.who)} · ${t('read_loud')}`, `<div class="task-q">${glossed(b.line[0])}</div>`));
       foot(t('read_done'), () => { el.remove(); add(lineHTML(b.who, b.line)); go(); });
     },
     real(b) {
-      add(`<div class="real"><div class="task-label">${t('real_title')}</div><div class="real-row"><span>🗣️</span><b>${esc(b.real[0])}</b>${say(b.real[0])}</div><div class="real-row"><span>✎</span><span>${esc(b.real[1])}</span></div><div class="tr">${esc(tr(b.real.slice(1)))}</div></div>`);
+      add(`<div class="real"><div class="task-label">${t('real_title')}</div><div class="real-row"><span>🗣️</span><b>${glossed(b.real[0])}</b>${say(b.real[0])}</div><div class="real-row"><span>✎</span><span>${glossed(b.real[1])}</span></div><div class="tr">${esc(tr(b.real.slice(1)))}</div></div>`);
       go();
     },
     tip(b) { add(`<div class="tip story-tip">${md(L(b.tip))}</div>`); go(); },
@@ -109,21 +110,21 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
     },
     // The word appears in its sentence and the learner guesses first. A wrong guess costs nothing.
     guess(b) {
-      const line = add(tellHTML(b.tell));
+      const line = add(tellHTML(b.tell, [b.guess]));
       line.removeAttribute('data-tr'); // the translation would give the answer away
       const el = add(task(t('story_guess'), `<div class="task-q">${esc(b.guess)}</div>${options(X.shuffle(b.options.map((o, i) => [i, lang() === 'bn' ? o[0] : o[1]])))}`));
       choose(el, b.answer, (ok) => {
         el.classList.add('answered');
-        line.setAttribute('data-tr', '');
+        line.setAttribute('data-tr', ''); unlock(line);
         foot(t('go_on'), next, { cls: ok ? 'ok' : 'calm', extra: `<div class="verdict"><b>${t(ok ? 'guess_right' : 'guess_wrong')}</b></div>` });
         reveal(el);
       });
     },
     truth(b) {
-      const el = add(task(t(b.sense ? 'story_sense' : 'story_truth'), `<div data-tr><div class="de task-q"><span>${esc(b.truth[0])}</span>${say(b.truth[0])}</div><div class="tr" hidden>${esc(tr(b.truth))}</div></div><div class="truth">${[[1, 'yes'], [0, 'no']].map(([i, k]) => `<button class="opt" data-pick="${i}">${t(`${b.sense ? 'sense' : 'truth'}_${k}`)}</button>`).join('')}</div>`));
+      const el = add(task(t(b.sense ? 'story_sense' : 'story_truth'), `<div data-tr><div class="de task-q"><span>${glossed(b.truth[0], scene.words)}</span>${say(b.truth[0])}</div><div class="tr" hidden>${esc(tr(b.truth))}</div></div><div class="truth">${[[1, 'yes'], [0, 'no']].map(([i, k]) => `<button class="opt" data-pick="${i}">${t(`${b.sense ? 'sense' : 'truth'}_${k}`)}</button>`).join('')}</div>`));
       choose(el, b.answer ? 1 : 0, (ok) => {
         onScore(ok);
-        el.classList.add('answered');
+        el.classList.add('answered'); unlock(el);
         foot(t('go_on'), next, { cls: ok ? 'ok' : 'bad', extra: `<div class="verdict"><b>${t(ok ? 'good_job' : 'not_this')}</b></div><div class="verdict-answer">${md(L(b.why))}</div>` });
         reveal(el);
       });
@@ -161,7 +162,7 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
       }; });
     },
     ask(b) {
-      const el = add(task(t('ex_question'), `<div class="task-q">${esc(b.ask)}</div>${options(X.shuffle(b.options.map((o, i) => [i, o])))}`));
+      const el = add(task(t('ex_question'), `<div class="task-q">${glossed(b.ask)}</div>${options(X.shuffle(b.options.map((o, i) => [i, o])))}`));
       choose(el, b.answer, (ok) => verdict(el, ok, b.options[b.answer]));
     },
     reply(b) {
@@ -198,13 +199,13 @@ export function playScene({ stage, foot, scene, words, onProgress, onScore, onMi
         if (b.use && !X.usesWord(own, b.use)) { el.querySelector('.use-word').classList.add('missing'); return; }
         el.remove();
         add(lineHTML('ich', [own, '', '']).replace(/<div class="tr" hidden><\/div>/, ''));
-        add(`<div class="story-model" data-tr><div class="task-label">${t('story_model')}</div><div class="de"><span>${esc(b.model[0])}</span>${say(b.model[0])}</div><div class="tr">${esc(tr(b.model))}</div></div>`);
+        add(`<div class="story-model" data-tr><div class="task-label">${t('story_model')}</div><div class="de"><span>${glossed(b.model[0])}</span>${say(b.model[0])}</div><div class="tr">${esc(tr(b.model))}</div></div>`);
         go();
       }, { disabled: true });
       input.oninput = () => { btn.disabled = input.value.trim().split(/\s+/).length < 2; };
     },
     speak(b) {
-      const el = add(task(t('story_speak'), `<div class="de speak-line"><span>${esc(b.speak[0])}</span>${say(b.speak[0])}</div><div class="tr">${esc(tr(b.speak))}</div>
+      const el = add(task(t('story_speak'), `<div class="de speak-line"><span>${glossed(b.speak[0])}</span>${say(b.speak[0])}</div><div class="tr">${esc(tr(b.speak))}</div>
         ${canRecord() ? `<button class="btn ghost block" data-rec>${t('rec_start')}</button><audio controls hidden></audio>` : ''}`));
       bindRecorder(el);
       foot(t('said_it'), () => { el.classList.add('answered'); el.querySelectorAll('[data-rec], audio').forEach((x) => x.remove()); next(); });

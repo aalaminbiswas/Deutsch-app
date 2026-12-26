@@ -1,0 +1,1 @@
+export default ['Rafi', 'Tom', 'Lina', 'Mia', 'Nora', 'Murat', 'Lisa', 'Tim', 'Peter', 'Krause', 'Weber', 'Rahman', 'Vogel', 'Dhaka', 'Koblenz', 'Heidelberg', 'WhatsApp', 'Pling', 'R', 'A', 'H', 'M', 'N', 'HotelamRheinWebergutenTagwaskannichfürSietun'];
