@@ -11,6 +11,7 @@ import { meaning } from './word.js';
 let searchIndex = null;
 function buildIndex() {
   const idx = [];
+  CHEATS.forEach((c) => idx.push({ k: `${c.de} ${c.title.bn} ${c.title.en} ${c.tables.flatMap((tb) => tb.rows.flat()).join(' ')}`, title: c.de, sub: `${c.lvl.toUpperCase()} · ${t('cheats')} · ${L(c.title)}`, href: `#/cheats/${c.id}` }));
   LEVELS.forEach((lv) => {
     const d = lv.data;
     d.grammar.forEach((g) => idx.push({ k: `${g.de} ${g.title.en} ${g.title.bn}`, title: g.de, sub: `${lv.name} · ${t('grammar')}`, href: `#/level/${lv.id}/grammar/${g.id}` }));
@@ -21,7 +22,6 @@ function buildIndex() {
     d.redemittel.forEach((r) => r.phrases.forEach((p) => idx.push({ k: p.join(' '), title: p[0], sub: `${lv.name} · ${t('redemittel')}`, href: `#/level/${lv.id}/redemittel/${r.id}` })));
   });
   WORDS.forEach((w) => idx.push({ k: `${w.de} ${w.en} ${w.bn}`, title: w.de, sub: `${t('daily')} · ${meaning(w)}`, href: `#/daily/word/${encodeURIComponent(w.id)}` }));
-  CHEATS.forEach((c) => idx.push({ k: `${c.de} ${c.title.bn} ${c.title.en} ${c.tables.flatMap((tb) => tb.rows.flat()).join(' ')}`, title: c.de, sub: `${c.lvl.toUpperCase()} · ${t('cheats')} · ${L(c.title)}`, href: `#/cheats/${c.id}` }));
   INFO.forEach((p) => idx.push({ k: `${p.de} ${p.title.bn} ${p.title.en} ${p.md}`, title: L(p.title), sub: t('info'), href: `#/info/${p.id}` }));
   VERBS.forEach((v) => idx.push({ k: `${v.inf} ${v.en} ${v.bn}`, title: v.inf, sub: t('verbs'), href: `#/verbs/${encodeURIComponent(v.inf)}` }));
   return idx;
