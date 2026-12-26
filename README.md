@@ -5,7 +5,7 @@ It works like a game: a path of 60 units (plus short side stories that teach mor
 
 **Open the app: https://deutsch-app-opal.vercel.app** (on a phone, choose "Add to Home Screen" to install it)
 
-![The learning path and an interactive story lesson](docs/screens.png)
+![Today, the story path, the word garden and the overview](docs/screens.png)
 
 ## What it does
 
@@ -34,6 +34,7 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | --- | --- |
 | `index.html`, `css/` | The page and its styles |
 | `data/` | **Everything that is taught**, without any program code |
+| `img/`, `fonts/`, `js/icons.js`, `js/art.js` | 3D pictures, the two typefaces, line icons, and which unit shows which picture |
 | `data/path.js` | Order of the 60 units and the side stories, their grammar and useful phrases |
 | `data/report.js`, `data/report/` | Progress report (Mehr): what a learner can do after A2, B1 and B2, in everyday life and in the exam. **Update it, with its date, in every change that adds content or a feature**; `tests/report.test.mjs` fails when it is out of date |
 | `data/guide.js` | "How to use this app": the slides of the tour and what each section is for |

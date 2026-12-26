@@ -75,6 +75,7 @@ function render() {
   const { html, nav, parts } = route();
   const playing = parts[0] === 'play';
   document.body.classList.toggle('playing', playing);
+  document.body.classList.toggle('home', !parts.length); // the picture of the town reaches under the top bar
   unmountPlayer();
   app.innerHTML = html;
   if (playing) mountPlayer(app, parts[1], parts[2]);
@@ -113,6 +114,7 @@ document.getElementById('backBtn').onclick = () => (history.length > 1 ? history
 document.getElementById('langBtn').onclick = () => { store.setting('lang', lang() === 'bn' ? 'en' : 'bn'); render(); };
 document.getElementById('themeBtn').onclick = () => {
   const cur = document.documentElement.dataset.theme; store.setting('theme', cur === 'dark' ? 'light' : 'dark'); applyTheme();
+  if (document.body.classList.contains('home')) render(); // another picture of the town
 };
 window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/exam')) leaveExam(); discardRecording(); stopListening(); render(); window.scrollTo(0, 0); });
 migrateProgress();

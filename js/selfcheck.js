@@ -4,6 +4,7 @@ import CHECKLISTS from '../data/checklists.js';
 import { t, lang } from './i18n.js';
 import { esc } from './ui.js';
 import { store } from './store.js';
+import { icon } from './icons.js';
 
 const LINKS = ['weil', 'dass', 'wenn', 'obwohl', 'damit', 'deshalb', 'deswegen', 'trotzdem', 'außerdem', 'denn', 'als', 'bevor', 'nachdem',
   'während', 'falls', 'sodass', 'seitdem', 'zuerst', 'danach', 'dann', 'schließlich', 'einerseits', 'andererseits', 'zum Beispiel', 'meiner Meinung nach'];
@@ -21,7 +22,7 @@ const LETTERS = ['email', 'formal', 'telc', 'note', 'request', 'complaint'];
 
 export function factsHTML(text, { words, kind }) {
   const f = textFacts(text);
-  const chip = (ok, label) => `<span class="chip ${ok ? 'fact-ok' : ''}">${ok ? '✓ ' : ''}${label}</span>`;
+  const chip = (ok, label) => `<span class="chip ${ok ? 'fact-ok' : ''}">${ok ? `${icon('check')} ` : ''}${label}</span>`;
   return [
     chip(words ? f.words >= words * 0.9 : f.words > 0, `${f.words}${words ? ` / ${words}` : ''} ${t('words')}`),
     ...(LETTERS.includes(kind) ? [chip(f.greeting, t('fact_greeting')), chip(f.closing, t('fact_closing'))] : []),

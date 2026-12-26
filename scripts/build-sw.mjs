@@ -2,7 +2,7 @@
 //   node scripts/build-sw.mjs
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const include = ['index.html', 'manifest.webmanifest', 'css', 'js', 'data', 'icons'];
+const include = ['index.html', 'manifest.webmanifest', 'css', 'js', 'data', 'fonts', 'icons', 'img'];
 const files = [];
 const walk = (p) => { const s = fs.statSync(path.join(root, p)); if (s.isDirectory()) fs.readdirSync(path.join(root, p)).sort().forEach((f) => walk(path.join(p, f))); else files.push(p.split(path.sep).join('/')); };
 include.forEach(walk);

@@ -6,6 +6,8 @@ import { WORDS, wordById } from '../../data/words/index.js';
 import { STAGES, garden, dueWords, newWords, learnedToday, dailyLevels } from '../game/round.js';
 import { esc, bar, notFound, toast } from '../ui.js';
 import { wordHead, wordDetail } from './word.js';
+import { icon } from '../icons.js';
+import { img } from '../art.js';
 
 const ROWS = [[2, 6], [1, 8], [0, 9]]; // stage and most plants per row, the trees at the back
 const settings = () => {
@@ -14,7 +16,7 @@ const settings = () => {
     <label class="lbl">${t('daily_goal')}</label><div class="seg">${[5, 10, 15, 20].map((n) => `<button data-goal="${n}" class="${goal === n ? 'on' : ''}">${n}</button>`).join('')}</div>
     <label class="lbl">${t('word_levels')}</label><div class="seg">${['a2', 'b1', 'b2'].map((l) => `<button data-dlvl="${l}" class="${dailyLevels().includes(l) ? 'on' : ''}">${l.toUpperCase()} <span class="muted small">${WORDS.filter((w) => w.lvl === l).length}</span></button>`).join('')}</div></details>`;
 };
-const link = (href, icon, title, sub) => `<a class="card row word-link" href="${href}"><span class="review-icon">${icon}</span><div class="grow"><div class="title">${title}</div><div class="sub">${sub}</div></div><span class="chev">›</span></a>`;
+const link = (href, pic, title, sub) => `<a class="card row word-link" href="${href}"><span class="review-icon">${icon(pic)}</span><div class="grow"><div class="title">${title}</div><div class="sub">${sub}</div></div><span class="chev">${icon('chev')}</span></a>`;
 
 export function viewDaily() {
   const { goal } = store.get().daily;
@@ -24,14 +26,14 @@ export function viewDaily() {
   const more = due || newWords(1).length;
   const own = store.get().srs.custom.length;
   return `<section class="fade-in words-home"><h1>${t('garden')}</h1>
-    <a class="garden" href="#/daily/garden" aria-label="${t('garden_all')}"><i class="orb" aria-hidden="true"></i>
+    <a class="garden" href="#/daily/garden" aria-label="${t('garden_all')}">${img('garden', 'garden-pic')}
       ${total ? `<div class="plants" aria-hidden="true">${ROWS.map(([stage, n]) => `<div class="bed bed-${stage}">${beds[stage].slice(0, n).map(() => `<span>${STAGES[stage]}</span>`).join('')}</div>`).join('')}</div>` : `<p>${t('garden_empty')}</p>`}</a>
-    <div class="garden-counts">${STAGES.map((icon, i) => `<div><b>${icon} ${beds[i].length}</b><span>${t(`stage_${i}`)}</span></div>`).join('')}</div>
-    <div class="card round-card"><div class="row" style="padding:0"><div class="grow"><b>${t('new_today')}: ${done} / ${goal}</b><div class="muted small">${due ? t('round_due').replace('{n}', due) : t('round_no_due')}</div></div><div style="font-size:1.8rem" aria-hidden="true">${done >= goal ? '🏆' : '🃏'}</div></div>
+    <div class="garden-counts">${STAGES.map((plant, i) => `<div>${plant}<b>${beds[i].length}</b><span>${t(`stage_${i}`)}</span></div>`).join('')}</div>
+    <div class="card round-card"><div class="row" style="padding:0"><div class="grow"><b>${t('new_today')}: ${done} / ${goal}</b><div class="muted small">${due ? t('round_due').replace('{n}', due) : t('round_no_due')}</div></div>${img(done >= goal ? 'cup' : 'cards', 'review-art')}</div>
       ${bar(Math.min(100, (done / goal) * 100))}
-      ${more ? `<a class="btn game block" href="#/play/words">${t('round_start')} →</a><div class="muted small round-note">${t('round_info')}</div>` : `<p class="muted">${t('all_learned')}</p>`}</div>
-    ${link('#/daily/garden', '🌳', t('garden_all'), `${total} ${t('words')}`)}
-    ${link('#/daily/own', '✍️', t('add_word'), own ? `${own} ${t('words')}` : t('own_words_sub'))}
+      ${more ? `<a class="btn game block" href="#/play/words">${icon('play')} ${t('round_start')}</a><div class="muted small round-note">${t('round_info')}</div>` : `<p class="muted">${t('all_learned')}</p>`}</div>
+    ${link('#/daily/garden', 'tree', t('garden_all'), `${total} ${t('words')}`)}
+    ${link('#/daily/own', 'pen', t('add_word'), own ? `${own} ${t('words')}` : t('own_words_sub'))}
     ${settings()}</section>`;
 }
 

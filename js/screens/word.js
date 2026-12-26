@@ -2,6 +2,7 @@
 import { t, lang } from '../i18n.js';
 import { conjugate, PERSONS } from '../conjugate.js';
 import { esc, say, artClass } from '../ui.js';
+import { icon } from '../icons.js';
 
 export const TENSE_NAME = {
   'Präsens': { bn: 'বর্তমান কাল', en: 'present' },
@@ -41,7 +42,7 @@ export function wordDetail(w, { compact = false } = {}) {
   } else if (w.ex?.length) body = `<div class="card">${w.ex.map(exLine).join('')}</div>`;
   const fam = w.fam?.length ? `<h3 style="margin-top:16px">${t('word_family')}</h3><div class="chips">${w.fam.map((f) => `<span class="chip">${esc(f)}</span>`).join('')}</div>` : '';
   const own = localStorage.getItem('sent:' + w.id) || '';
-  const sentence = compact ? (own ? `<div class="tip" style="margin-top:12px">✍️ ${esc(own)}</div>` : '')
+  const sentence = compact ? (own ? `<div class="tip" style="margin-top:12px">${icon('pen')} ${esc(own)}</div>` : '')
     : `<h3 style="margin-top:16px">${t('own_sentence')}</h3><textarea class="input small-ta" data-sent="${esc(w.id)}" placeholder="${t('own_sentence_ph')}">${esc(own)}</textarea>`;
   return `<div class="word-detail">${body}${fam}${sentence}</div>`;
 }

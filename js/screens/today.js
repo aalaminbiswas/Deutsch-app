@@ -8,8 +8,9 @@ import { todayPlan, itemHref, itemLocked, itemStep } from '../game/plan.js';
 import { openMistakes, mistakes } from '../game/mistakes.js';
 import { stepTitle, unitLabel } from '../game/path-view.js';
 import { xpToday, gameLevel } from '../game/progress.js';
+import { icon } from '../icons.js';
+import { img, townNow, KIND_ART } from '../art.js';
 
-const KIND_ICON = { review: '🔁', mistakes: '📓', lesson: '📖', listen: '🎧', speak: '🗣️' };
 
 function titles(item) {
   if (item.kind === 'review') return [t('review_today'), t('review_why')];
@@ -23,9 +24,21 @@ function titles(item) {
 function itemHTML(item, now) {
   const [title, sub] = titles(item);
   const locked = itemLocked(item);
-  const body = `<span class="plan-mark">${item.done ? '✓' : KIND_ICON[item.skill || item.kind]}</span><span class="grow"><b>${esc(title)}</b><span>${esc(locked ? t('plan_locked') : sub)}</span></span><span class="plan-min">${item.min} ${t('minutes')}</span>`;
+  const body = `<span class="plan-art">${img(KIND_ART[item.skill || item.kind])}</span>${item.done || locked ? `<span class="plan-mark">${icon(item.done ? 'check' : 'lock')}</span>` : ''}
+    <b>${esc(title)}</b><span class="plan-sub">${esc(locked ? t('plan_locked') : sub)}</span><span class="plan-min">${item.min} ${t('minutes')}</span>`;
   const cls = `plan-item ${item.done ? 'done' : now ? 'now' : ''}`;
   return `<li>${locked ? `<div class="${cls} waiting">${body}</div>` : `<a class="${cls}" href="${itemHref(item)}">${body}</a>`}</li>`;
+}
+
+// What comes next, in big letters over the town.
+function heroHTML(next, done) {
+  const [title, sub] = next ? titles(next) : [t('plan_all_done'), t('plan_done_sub')];
+  const lesson = next && ['lesson', 'task'].includes(next.kind); // here the name of the step says more than "New lesson"
+  const date = new Date().toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+  return `<div class="scene">${img(townNow(document.documentElement.dataset.theme === 'dark'), 'scene-pic')}
+    <div class="scene-top"><span class="pill" lang="de">${date}</span><span class="pill hot" title="${t('streak')}">${icon('flame')}${store.streakNow()}</span></div>
+    <div class="scene-text"><span class="scene-label">${lesson ? esc(title) : t(next ? 'home_hello' : 'plan')}</span><h1>${esc(lesson ? sub : title)}</h1>${lesson ? '' : `<p>${esc(sub)}</p>`}
+      <a class="btn game block" href="${next ? itemHref(next) : '#/path'}">${icon('play')} ${t(!next ? 'plan_more' : done ? 'continue' : 'plan_start')}</a></div></div>`;
 }
 
 const DAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
@@ -35,7 +48,7 @@ function weekHTML() {
   return `<div class="week">${DAYS.map((name, i) => {
     const d = new Date(now); d.setDate(d.getDate() + i - at);
     const on = days[`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`];
-    return `<span class="${on ? 'on' : ''} ${i === at ? 'today' : ''}"><i>${on ? '✓' : ''}</i>${name}</span>`;
+    return `<span class="${on ? 'on' : ''} ${i === at ? 'today' : ''}"><i>${on ? icon('check') : ''}</i>${name}</span>`;
   }).join('')}</div>`;
 }
 
@@ -46,20 +59,13 @@ export function viewToday() {
   const next = plan.items.find((i) => !i.done);
   const wrong = openMistakes().length; const due = dueIds().length;
   const reviewed = !plan.items.some((i) => i.kind === 'review' && !i.done);
-  const date = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
-  return `<section class="fade-in today lv-${gameLevel()}">
-    <div class="today-head"><div><div class="muted small" lang="de">${date}</div><h1>${t(next ? 'home_hello' : 'plan_all_done')}</h1></div><span class="chip">${gameLevel().toUpperCase()}</span></div>
-    ${store.get().settings.howtoSeen ? '' : `<a class="review-card howto-card" href="#/howto"><span class="review-icon">🧭</span><span class="grow"><b>${t('howto')}</b><span>${t('howto_hint')}</span></span><span class="chev">›</span></a>`}
-    <div class="card hero">
-      <div class="plan-top"><div class="plan-ring" style="--p:${total ? Math.round((done / total) * 100) : 100}"><span>${plan.items.filter((i) => i.done).length}/${plan.items.length}</span></div>
-        <div class="grow"><b>${t('plan')}</b><div class="muted">${next ? t('plan_left').replace('{n}', total - done) : t('plan_done_sub')}</div></div></div>
-      ${weekHTML()}
-      <div class="today-stats"><span>🔥 ${store.streakNow()} ${t('streak')}</span><span>⚡ ${xpToday()} XP</span></div>
-      <a class="btn game block" href="${next ? itemHref(next) : '#/path'}">${t(!next ? 'plan_more' : done ? 'continue' : 'plan_start')} →</a>
-    </div>
-    <div class="section-title"><h2>${t('plan')}</h2><a class="muted small plan-change" href="#/settings">${plan.minutes} ${t('minutes')} · ${t('plan_change')}</a></div>
+  const card = (href, pic, title, sub, cls = '') => `<a class="review-card ${cls}" href="${href}">${pic}<span class="grow"><b>${title}</b><span>${sub}</span></span><span class="chev">${icon('chev')}</span></a>`;
+  return `<section class="fade-in today lv-${gameLevel()}">${heroHTML(next, done)}
+    ${store.get().settings.howtoSeen ? '' : card('#/howto', `<span class="review-icon">${icon('compass')}</span>`, t('howto'), t('howto_hint'), 'howto-card')}
+    <div class="section-title"><h2>${t('plan')}</h2><span class="muted small">${plan.items.filter((i) => i.done).length}/${plan.items.length}${next ? ` · ${t('plan_left').replace('{n}', total - done)}` : ''}</span></div>
     <ol class="plan">${plan.items.map((i) => itemHTML(i, i === next)).join('')}</ol>
-    ${reviewed && due ? `<a class="review-card" href="#/play/review"><span class="review-icon">🔁</span><span class="grow"><b>${t('review_rest')}: ${due}</b><span>${t('review_why')}</span></span><span class="chev">›</span></a>` : ''}
-    ${mistakes().length ? `<a class="review-card notebook-card" href="#/mistakes"><span class="review-icon">📓</span><span class="grow"><b>${t('mistakes')}${wrong ? `: ${wrong}` : ''}</b><span>${t(wrong ? 'mistakes_open_card' : 'mistakes_all_ok')}</span></span><span class="chev">›</span></a>` : ''}
+    <div class="card week-card">${weekHTML()}<div class="today-stats"><span>${icon('bolt')} ${xpToday()} XP</span><a class="plan-change" href="#/settings">${plan.minutes} ${t('minutes')} · ${t('plan_change')}</a></div></div>
+    ${reviewed && due ? card('#/play/review', img('cards', 'review-art'), `${t('review_rest')}: ${due}`, t('review_why')) : ''}
+    ${mistakes().length ? card('#/mistakes', img('notebook', 'review-art'), `${t('mistakes')}${wrong ? `: ${wrong}` : ''}`, t(wrong ? 'mistakes_open_card' : 'mistakes_all_ok'), 'notebook-card') : ''}
   </section>`;
 }

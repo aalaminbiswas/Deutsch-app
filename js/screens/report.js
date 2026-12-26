@@ -6,6 +6,7 @@ import { contentOf, progressOf } from '../report.js';
 import { unitById } from '../game/units.js';
 import { unitPassed, gameLevel } from '../game/progress.js';
 import { esc, bar, md } from '../ui.js';
+import { icon } from '../icons.js';
 
 const PASS = 60;
 const mid = (x) => (Array.isArray(x) ? (x[0] + x[1]) / 2 : x);
@@ -22,7 +23,7 @@ const row = (name, now, goal, extra = '', pass = false) => `<div class="rep-row"
 const mine = (key, a, b) => `<div class="rep-mine"><b>${a}<span>/${b}</span></b>${t(key)}</div>`;
 
 // All levels at a glance: everyday life next to the exam.
-const compare = (current) => `<div class="card rep-levels">${legend()}${LEVELS.map(({ id, name }) => { const r = REPORT.levels[id]; return `<a href="#/report/${id}" class="lv-${id} ${id === current ? 'on' : ''}" ${id === current ? 'aria-current="true"' : ''}><b class="rep-lv">${name}</b><div>${row(`🗣️ ${t('rep_daily')}`, r.life.now, r.life.goal)}${row(`🎓 ${t('rep_syllabus')}`, r.exam.now, r.exam.goal)}</div></a>`; }).join('')}<p class="muted small">${t('rep_compare_note')}</p></div>`;
+const compare = (current) => `<div class="card rep-levels">${legend()}${LEVELS.map(({ id, name }) => { const r = REPORT.levels[id]; return `<a href="#/report/${id}" class="lv-${id} ${id === current ? 'on' : ''}" ${id === current ? 'aria-current="true"' : ''}><b class="rep-lv">${name}</b><div>${row(`${icon('talk')} ${t('rep_daily')}`, r.life.now, r.life.goal)}${row(`${icon('cap')} ${t('rep_syllabus')}`, r.exam.now, r.exam.goal)}</div></a>`; }).join('')}<p class="muted small">${t('rep_compare_note')}</p></div>`;
 
 export function viewReport(id) {
   const lid = REPORT.levels[id] ? id : gameLevel();
@@ -30,7 +31,7 @@ export function viewReport(id) {
   const has = contentOf(lid); const me = progressOf(lid);
   const v = r.vocabulary;
   return `<section class="fade-in report lv-${lid}"><h1>${t('report')}</h1>
-    <p class="rep-date">🗓️ ${t('rep_updated')}: <b>${date(REPORT.updated, { day: '2-digit', month: '2-digit', year: 'numeric' })}, ${time(REPORT.updated)} Uhr</b></p>
+    <p class="rep-date">${icon('cal')} ${t('rep_updated')}: <b>${date(REPORT.updated, { day: '2-digit', month: '2-digit', year: 'numeric' })}, ${time(REPORT.updated)} Uhr</b></p>
     <p class="muted small">${t('rep_estimate')}</p>
     ${compare(lid)}
     <h2 class="rep-level-title">${t('rep_title').replace('{l}', name)}</h2>
@@ -43,7 +44,7 @@ export function viewReport(id) {
       <a class="btn primary block" href="#/">${t(me.share ? 'continue' : 'start')} →</a></div>
 
     ${title('rep_can')}
-    <div class="card rep-can">${r.can.map((c) => { const done = unitPassed(unitById(c.unit)); return `<a href="#/unit/${c.unit}" class="${done ? 'done' : ''}"><i>${done ? '✓' : ''}</i><span>${esc(L(c))}</span><em>›</em></a>`; }).join('')}<p class="muted small">${t('rep_can_note')}</p></div>
+    <div class="card rep-can">${r.can.map((c) => { const done = unitPassed(unitById(c.unit)); return `<a href="#/unit/${c.unit}" class="${done ? 'done' : ''}"><i>${done ? icon('check') : ''}</i><span>${esc(L(c))}</span><em>${icon('chev')}</em></a>`; }).join('')}<p class="muted small">${t('rep_can_note')}</p></div>
 
     ${title('rep_exam')}
     <div class="card">${legend()}${r.marks.map((x) => row(`<span lang="de">${esc(x.de)}</span>`, x.now, x.goal, '', true)).join('')}
