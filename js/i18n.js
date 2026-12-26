@@ -234,7 +234,6 @@ const S = {
   rep_std_exams: { bn: '{n}টা পুরো মক টেস্ট, Goethe আর telc এর নিয়মে।', en: '{n} full practice exams in the Goethe and telc format.' },
   rep_gaps: { bn: 'যে ফাঁকগুলো এখনো আছে', en: 'What is still missing' },
   rep_doing: { bn: 'চলছে', en: 'In progress' }, rep_planned: { bn: 'আসছে', en: 'Planned' }, rep_open: { bn: 'ঠিক হয়নি', en: 'Not decided' }, rep_you: { bn: 'অ্যাপের বাইরে', en: 'Outside the app' },
-  rep_log: { bn: 'কী কী বদলেছে', en: 'What has changed' },
   rep_terms: { bn: 'হিসাবটা খাটে যদি A1 এর ভিত্তি আগে থেকে থাকে, প্রতিদিন প্রায় ৩০ মিনিট পড়া হয় আর রিভিউ বাদ না যায়।', en: 'This holds if you know A1 already, study about 30 minutes a day and do not skip the review.' },
   // how to use this app
   howto: { bn: 'অ্যাপটা কীভাবে ব্যবহার করব', en: 'How to use this app' },
