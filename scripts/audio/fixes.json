@@ -39,8 +39,7 @@
     "say": "Kommen."
   },
   "teuer": {
-    "take": 2,
-    "say": "Teuer!"
+    "take": 3
   },
   "je … desto": {
     "take": 2,
