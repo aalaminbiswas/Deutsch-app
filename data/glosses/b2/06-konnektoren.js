@@ -1,0 +1,18 @@
+export default {
+  'ohne … zu': 'without (doing)',
+  'stock': 'der Stock = walking stick',
+  '[streicht] vier seiten auf eine [zusammen]': 'zusammenstreichen = cuts down',
+  'stehen geblieben': 'stehen bleiben = stood still',
+  '[nickt] ihm [zu]': 'zunicken = nods at',
+  'ich [daran]': 'in it',
+  '[geht] nahe an das bild [heran]': 'herangehen = goes up to',
+  '[rührt] das boot [an]': 'anrühren = touches',
+  '[geht] im lärm [unter]': 'untergehen = gets lost',
+  '[hält] der grüne bus': 'halten = stops',
+  '[sie] gehörte karl': 'it',
+  'wenn schon denn schon': 'then do it properly',
+  'du bist mir einer': "you're a funny one!",
+  'kurz und gut': 'in short',
+  'kurz gesagt': 'in short',
+  'passt [die]': 'it',
+};

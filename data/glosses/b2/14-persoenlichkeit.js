@@ -1,0 +1,15 @@
+export default {
+  'der [flügel]': 'der Flügel = grand piano',
+  'tut nur immer so': 'so tun = just pretends',
+  '[traut sich] deshalb gar nichts [zu]': 'sich zutrauen = has confidence',
+  '[nimmt] ihm sanft den laptop [weg]': 'wegnehmen = takes away',
+  '[Sie] haben ja': 'you (polite)',
+  'flügel': 'der Flügel = grand piano',
+  'regnet in eimern': 'is pouring with rain',
+  'punkt acht': "eight o'clock sharp",
+  'kalte füße': 'cold feet (scared)',
+  'na also': 'there you go!',
+  'na los': 'come on!',
+  '[Sie] sind gekommen': 'you (polite)',
+  '[Sie] hatten recht': 'you (polite)',
+};
