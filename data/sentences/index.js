@@ -9,9 +9,10 @@
 // The examples of the grammar topics, the cheat sheets and the useful phrases carry their own translation: not here.
 // tests/sentences.test.mjs names every sentence that is still missing.
 import grammar from './grammar.js';
+import cheatsA1 from './cheats-a1.js';
 import cheatsA2 from './cheats-a2.js';
 import cheatsB1 from './cheats-b1.js';
 import library from './library.js';
 import exams from './exams.js';
 
-export default { ...grammar, ...cheatsA2, ...cheatsB1, ...library, ...exams };
+export default { ...grammar, ...cheatsA1, ...cheatsA2, ...cheatsB1, ...library, ...exams };

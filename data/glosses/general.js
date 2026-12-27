@@ -1,5 +1,10 @@
 // Meanings that depend on the sentence, for all pages outside the stories. Format: index.js.
 export default {
+  // newer A1 cheat sheets (gern, dates, clock time, adjectives)
+  'am liebsten': 'best, most of all', '[noch] lieber': 'even', '[isst] du': 'essen = eat', 'ist [das] ihr auto': 'that, this', 'trinkst [du] lieber': 'you',
+  '[trinkst] du': 'trinken = do you drink', '[höre] gern': 'hören = listen to', '[hörst] du am': 'hören = do you listen to', 'nicht [leicht] er': 'light', 'er ist [langsam]': 'slow',
+  'Uhr [frei]': 'free', 'juli [frei]': 'off (no work)', '[um] fünfzehn uhr': 'at (time)', 'ist [viertel]': 'quarter', 'um [viertel]': 'quarter', 'viertel [nach]': 'past', 'zehn [vor]': 'to',
+  'fünf [nach] halb': 'past', 'halb sieben': 'half past six', 'halb neun': 'half past eight', '[wohnen] sie': 'wohnen = live', '[post] ist dort': 'post office',
   // A2 cheat sheets
   // exceptions of the A1 and B1 cheat sheets
   'hier [hält] der bus': 'halten = stops', '[bis] zum bahnhof': 'as far as', '[zu] weihnachten': 'at', 'wie [heißt] du': 'heißen = are called', 'etwas anderes': 'something else', '[auf] deutsch': 'in',
