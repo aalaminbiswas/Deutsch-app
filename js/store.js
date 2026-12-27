@@ -14,7 +14,7 @@ function fresh() {
     deviceId: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()),
     createdAt: Date.now(),
     updatedAt: Date.now(),
-    settings: { lang: 'bn', theme: 'auto', speed: 1, dailyGoal: 20, openUnits: true, planMinutes: 30, examLevel: 'b1', howtoSeen: false, speech: true, myLevel: 'all' }, // myLevel: see js/my-level.js
+    settings: { lang: 'bn', theme: 'auto', look: 'game', speed: 1, dailyGoal: 20, openUnits: true, planMinutes: 30, examLevel: 'b1', howtoSeen: false, speech: true, myLevel: 'all' }, // myLevel: see js/my-level.js
     done: {},        // lessonId -> { at, score? }
     quiz: {},        // lessonId -> { best, last, at }
     srs: { cards: {}, custom: [] }, // cardId -> { ease, interval, due, reps, lapses, at }

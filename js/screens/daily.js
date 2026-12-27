@@ -9,6 +9,7 @@ import { esc, bar, notFound, toast } from '../ui.js';
 import { wordHead, wordDetail } from './word.js';
 import { icon } from '../icons.js';
 import { landscape, tile } from '../art.js';
+import { simple } from '../look.js';
 import { talkingCouple } from '../couple.js';
 
 const ROWS = [[2, 6], [1, 8], [0, 9]]; // stage and most plants per row, the flowers at the back
@@ -27,8 +28,8 @@ export function viewDaily() {
   const more = due || newWords(1).length;
   const own = store.get().srs.custom.length;
   return `<section class="fade-in words-home"><h1>${t('garden')}</h1>
-    <a class="garden${total ? '' : ' empty-bed'}" href="#/daily/garden" aria-label="${t('garden_all')}">${landscape('garten', 'garden-pic')}${total ? '' : talkingCouple('small')}
-      ${total ? `<div class="plants" aria-hidden="true">${ROWS.map(([stage, n]) => `<div class="bed bed-${stage}">${beds[stage].slice(0, n).map(() => `<span>${STAGES[stage]}</span>`).join('')}</div>`).join('')}</div>` : `<p>${t('garden_empty')}</p>`}</a>
+    ${simple() ? '' : `<a class="garden${total ? '' : ' empty-bed'}" href="#/daily/garden" aria-label="${t('garden_all')}">${landscape('garten', 'garden-pic')}${total ? '' : talkingCouple('small')}
+      ${total ? `<div class="plants" aria-hidden="true">${ROWS.map(([stage, n]) => `<div class="bed bed-${stage}">${beds[stage].slice(0, n).map(() => `<span>${STAGES[stage]}</span>`).join('')}</div>`).join('')}</div>` : `<p>${t('garden_empty')}</p>`}</a>`}
     <div class="garden-counts">${STAGES.map((plant, i) => `<div>${plant}<b>${beds[i].length}</b><span>${t(`stage_${i}`)}</span></div>`).join('')}</div>
     <div class="card round-card"><div class="row" style="padding:0"><div class="grow"><b>${t('new_today')}: ${done} / ${goal}</b><div class="muted small">${due ? t('round_due').replace('{n}', due) : t('round_no_due')}</div></div>${tile(done >= goal ? 'trophy' : 'cards', done >= goal ? 'teal' : 'berry')}</div>
       ${bar(Math.min(100, (done / goal) * 100))}

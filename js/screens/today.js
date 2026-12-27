@@ -9,6 +9,7 @@ import { stepTitle, unitLabel } from '../game/path-view.js';
 import { xpToday, gameLevel } from '../game/progress.js';
 import { icon } from '../icons.js';
 import { landscape, tile, FLAME, STAR, KIND_ICON } from '../art.js';
+import { simple } from '../look.js';
 import { talkingCouple, nextScene } from '../couple.js';
 
 function titles(item) {
@@ -32,9 +33,10 @@ function itemHTML(item, now) {
 // The couple on the bank of the Rhine, who talk by themselves; a tap brings the next joke. Below them: what to do next.
 function heroHTML(next, done) {
   const [title, sub] = next ? titles(next) : [t('plan_all_done'), t('plan_done_sub')];
-  return `<div class="hero">${landscape('heute')}
+  const top = simple() ? `<div class="today-head"><h1>Heute</h1><span class="muted">${store.streakNow()} ${t('streak')}</span></div>` : `<div class="hero">${landscape('heute')}
     <div class="scene-top"><span class="pill" title="${t('streak')}">${FLAME}${store.streakNow()}</span><span class="pill" title="XP">${STAR}${xpToday()}</span></div>
-    ${talkingCouple('says-hello')}<button class="hero-tap" data-joke aria-label="${t('next_joke')}"></button></div>
+    ${talkingCouple('says-hello')}<button class="hero-tap" data-joke aria-label="${t('next_joke')}"></button></div>`;
+  return `${top}
     <div class="next-up"><span class="scene-label">${esc(title)}</span><h1>${esc(sub)}</h1>
       <a class="btn game block" href="${next ? itemHref(next) : '#/path'}">${icon('play')} ${t(!next ? 'plan_more' : done ? 'continue' : 'plan_start')}</a></div>`;
 }

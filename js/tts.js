@@ -2,6 +2,8 @@
 import { store } from './store.js';
 import { mix, canMix } from './soundscape.js';
 import { audioKey } from './audio-key.js';
+import { toast } from './ui.js';
+import { t } from './i18n.js';
 import CLIPS, { MB } from '../data/audio-index.js';
 
 export const AUDIO_MB = MB;
@@ -9,6 +11,8 @@ export const AUDIO_MB = MB;
 // A recording is named "key" or "key.2" for a newer take of the same text.
 const clips = new Map(CLIPS.map((name) => [name.split('.')[0], name]));
 const clipOf = (text) => clips.get(audioKey(text));
+// Has this text been recorded, or would the phone's own voice have to read it?
+export const isRecorded = (text) => !!clipOf(text);
 const url = (name) => `audio/${name}.mp3`;
 
 let voices = [];
@@ -23,7 +27,8 @@ export const hasGermanVoice = () => voices.length > 0 || clips.size > 0;
 const CACHE = 'audio';
 const openCache = async () => { try { return await caches.open(CACHE); } catch { return null; } };
 
-// The recording as a Blob. It stays on the phone after the first time.
+// The recording as a Blob, or null if it cannot be loaded (after a second try). It stays on the phone after the first time.
+const loadClip = (name) => fetchClip(name).catch(() => fetchClip(name)).catch(() => null);
 async function fetchClip(name) {
   const cache = await openCache();
   const hit = await cache?.match(url(name));
@@ -126,7 +131,7 @@ export async function speak(input, { place, onend, from = 0, onready } = {}) {
     player.src = SILENCE;
     player.play().catch(() => {});
   }
-  let blobs = lines.map((l) => { const name = clipOf(l.t); return name ? fetchClip(name).catch(() => null) : null; });
+  let blobs = lines.map((l) => { const name = clipOf(l.t); return name ? loadClip(name) : null; });
   const whole = place && await inPlace(lines.map((l) => l.t), await Promise.all(blobs), lines.map((l) => l.early || 0), place);
   if (current !== run) return;
   if (whole) blobs = [whole];
@@ -140,15 +145,22 @@ export async function speak(input, { place, onend, from = 0, onready } = {}) {
   while (run.i < blobs.length) {
     const blob = await blobs[run.i];
     if (current !== run) return;
-    const say = () => speakLine(lines[run.i].t, speakers.indexOf(lines[run.i].s || ''), run);
-    try {
-      if (blob) await playClip(blob, run, at); else await say();
-    } catch { if (current === run && !whole) await say(); }
+    // The phone's own voice only reads what has no recording (words the learner typed). If a recording
+    // cannot be loaded or played, the learner is told so instead of hearing a robot.
+    if (!blob && !clipOf(lines[run.i].t)) await speakLine(lines[run.i].t, speakers.indexOf(lines[run.i].s || ''), run);
+    else if (!blob) { fail(run); return; } else {
+      try { await playClip(blob, run, at); } catch { if (current === run) { fail(run); return; } }
+    }
     if (current !== run) return;
     if (run.jump) { ({ i: run.i, at } = run.jump); run.jump = null; } else { run.i++; at = 0; }
   }
   current = null;
   onend?.({ finished: true, at: 0 });
+}
+function fail(run) {
+  if (current !== run) return;
+  toast(t(navigator.onLine === false ? 'sound_offline' : 'sound_failed'));
+  stop();
 }
 export function stop() {
   const run = current; const at = playhead(); current = null;

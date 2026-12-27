@@ -26,6 +26,8 @@ function headOf(base) {
   const stem = small.replace(/e[nrsm]?$/, '');
   return !Object.hasOwn(ADJECTIVES, small) && Object.hasOwn(ADJECTIVES, stem) ? stem : small;
 }
+// The head of the own word that '+' makes of it, or null if the word lists have it: the recordings need these too (scripts/kept-words.mjs).
+export const ownHead = (base) => (listed(base) || listed(headOf(base)) ? null : headOf(base));
 const cardOf = (base) => {
   const word = listed(base) || listed(headOf(base));
   if (word) return `w:${word.id}`;
