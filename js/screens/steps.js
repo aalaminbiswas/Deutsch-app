@@ -50,16 +50,19 @@ function askHTML(block, at, open = false) {
     <p class="step-say" role="status">${open ? rich(both(...block.ok)) : ''}</p>`;
 }
 
-export const hasSteps = (id) => !!STEPS[id];
+// Explained from beginning to end (A2); the other sheets have only the pile of exceptions.
+export const hasSteps = (id) => !!STEPS[id]?.goal;
+export const hasExceptions = (id) => !hasSteps(id) && !!STEPS[id];
 const count = (id, kind) => STEPS[id].parts.filter((x) => x.kind === kind).length;
-export const stepsLine = (id) => (hasSteps(id) ? `<div class="sub step-mark"><span class="u">${both(...KIND.u.name)} ${num(count(id, 'u'))}</span><span class="m">${both(...KIND.m.name)} ${num(count(id, 'm'))}</span><span class="x">${both(...KIND.x.name)} ${num(count(id, 'x'))}</span></div>` : '');
-
 const PILES = ['u', 'm', 'x'];
+export const stepsLine = (id) => (STEPS[id] ? `<div class="sub step-mark">${PILES.filter((kind) => count(id, kind)).map((kind) => `<span class="${kind}">${both(...KIND[kind].name)} ${num(count(id, kind))}</span>`).join('')}</div>` : '');
+
 const open = new Map(); // 'sheet id kind': the card that lies on top of this pile, kept until the app is closed
 const cardAt = (id, kind) => open.get(`${id} ${kind}`) || 0;
-const footHTML = (kind, at, of) => `<button class="btn ghost" data-card="${at - 1}" ${at ? '' : 'disabled'} aria-label="${both('আগের কার্ড', 'Card before')}">${icon('chev', 'flip')}</button>
+const AFTER = { u: 'm', m: 'x', x: 'b' }; // the last card of a pile leads on to this part
+const footHTML = (kind, at, of, last) => `<button class="btn ghost" data-card="${at - 1}" ${at ? '' : 'disabled'} aria-label="${both('আগের কার্ড', 'Card before')}">${icon('chev', 'flip')}</button>
   <span><b>${num(at + 1)} / ${num(of)}</b><small>${both('পাশে সোয়াইপ করো', 'Swipe sideways')}</small></span>
-  ${at + 1 < of ? `<button class="btn" data-card="${at + 1}">${both('পরেরটা', 'Next')} ${icon('chev')}</button>` : `<button class="btn" data-to-part="${{ u: 'm', m: 'x', x: 'b' }[kind]}">${both(...KIND[{ u: 'm', m: 'x', x: 'b' }[kind]].name)} ${icon('chev', 'down')}</button>`}`;
+  ${at + 1 < of ? `<button class="btn" data-card="${at + 1}">${both('পরেরটা', 'Next')} ${icon('chev')}</button>` : last ? `<button class="btn" data-card="0" ${of > 1 ? '' : 'disabled'}>${both('আবার প্রথমটা', 'First again')}</button>` : `<button class="btn" data-to-part="${AFTER[kind]}">${both(...KIND[AFTER[kind]].name)} ${icon('chev', 'down')}</button>`}`;
 
 export function stepsBox(sheet, tableHTML) {
   const lesson = STEPS[sheet.id];
@@ -71,8 +74,9 @@ export function stepsBox(sheet, tableHTML) {
     if (!cards.length) return '';
     return `<div class="step-deck ${kind}" data-deck="${kind}" data-part="${kind}"><div class="deck-head"><h2>${icon(KIND[kind].icon)} ${both(...KIND[kind].name)}</h2><small>${both(...KIND[kind].about)}</small></div>
       <div class="deck-cards">${cards.map((part, i) => `<section class="step-part ${kind}" ${i === at ? '' : 'hidden'}>${inner(part)}</section>`).join('')}</div>
-      <div class="deck-foot">${footHTML(kind, at, cards.length)}</div></div>`;
+      <div class="deck-foot">${footHTML(kind, at, cards.length, !lesson.goal)}</div></div>`;
   };
+  if (!lesson.goal) return PILES.map(pile).join('');
   return `<p class="step-goal">${both('শেষ করলে তুমি নিজে বলতে পারবে:', 'At the end you can say this yourself:')}</p>${line(lesson.goal)}
     ${PILES.map(pile).join('')}
     ${lesson.parts.filter((x) => x.kind === 'b').map((part) => `<section class="step-part b" data-part="b"><p class="step-tag">${both(...KIND.b.name)}</p>${inner(part)}</section>`).join('')}`;
@@ -90,7 +94,7 @@ function bindDeck(deck, id) {
   const show = (n) => {
     open.set(`${id} ${kind}`, n);
     cards.forEach((card, i) => { card.hidden = i !== n; card.classList.remove('under', 'fly'); card.style.transform = ''; });
-    deck.querySelector('.deck-foot').innerHTML = footHTML(kind, n, cards.length);
+    deck.querySelector('.deck-foot').innerHTML = footHTML(kind, n, cards.length, !STEPS[id].goal);
     ready(cards[n]); from = null; busy = false;
     if (deck.getBoundingClientRect().top < 0) deck.scrollIntoView();
   };
@@ -135,7 +139,7 @@ function bindDeck(deck, id) {
 }
 
 export function bindSteps(root, id) {
-  if (!hasSteps(id)) return;
+  if (!STEPS[id]) return;
   const asks = STEPS[id].parts.flatMap((part) => part.blocks).filter((b) => b.ask);
   const go = {}; root.querySelectorAll('[data-deck]').forEach((deck) => { go[deck.dataset.deck] = bindDeck(deck, id); });
   root.addEventListener('click', (e) => {

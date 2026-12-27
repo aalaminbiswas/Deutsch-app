@@ -12,7 +12,7 @@ import { quizHTML, bindQuiz } from './quiz.js';
 import { badge, testCard } from './big-test.js';
 import { hasPassed, testOf } from '../big-test.js';
 import { icon } from '../icons.js';
-import { hasSteps, stepsBox, stepsLine, bindSteps } from './steps.js';
+import { hasSteps, hasExceptions, stepsBox, stepsLine, bindSteps } from './steps.js';
 
 const bn = () => lang() === 'bn';
 const X = L;
@@ -74,6 +74,7 @@ export function viewCheat(id) {
     <h1 lang="de">${esc(c.de)}</h1><p class="muted">${esc(X(c.title))}<br><span class="cheat-forms" lang="de">${esc(c.forms)}</span></p>
     ${hasSteps(c.id) ? stepsBox(c, tableHTML) : c.tables.map((tb) => tableHTML(tb)).join('')}
     ${c.diff && !hasSteps(c.id) ? `<div class="cheat-diff"><b>${icon('scales')} ${X(W.diff)}</b><p>${bold(c.diff)}</p></div>` : ''}
+    ${hasExceptions(c.id) ? stepsBox(c, tableHTML) : ''}
     <h2>${X(W.examples)}</h2><div class="card">${c.examples.map(([de, b, e]) => `<div class="ex-line">${listen(de)}<div><div class="de" lang="de">${words(de)}</div><div class="tr">${esc(both(b, e))}</div></div></div>`).join('')}</div>
     ${hasSteps(c.id) ? '' : `<div class="tip" style="margin-top:14px"><b>${icon('bulb')} ${X(W.tip)}</b><br>${bold(c.tip)}</div>`}
     <h2>${X(W.quiz)}</h2>${quizHTML(c.id, questions(c))}

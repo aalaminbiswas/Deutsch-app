@@ -40,4 +40,6 @@ export default {
   // A2 cheat sheets
   Leihst: 'leihen = are lending', Schickst: 'schicken = are sending', Keks: 'der Keks = biscuit', zugemacht: 'zumachen = closed', Pilot: 'der Pilot = pilot', Konntest: 'können = were able to', musstest: 'müssen = had to', Musstet: 'müssen = had to', Spinnen: 'die Spinne = spiders', Einkauf: 'der Einkauf = shopping', umgestiegen: 'umsteigen = changed (trains)', aufstehe: 'aufstehen = get up', frühstücke: 'frühstücken = have breakfast', Aachen: 'Aachen = a city near Cologne', Siemens: 'Siemens = a German company', gestartet: 'starten = started', Everest: 'der Everest = Mount Everest', Max: "Max = a man's name", Wievielte: 'der Wievielte = which date',
   Wäschst: 'waschen = are washing', Räum: 'aufräumen = tidy up!', steig: 'einsteigen = get on!', wärmsten: 'warm = warmest', heißesten: 'heiß = hottest', einundzwanzigste: 'twenty-first', ältesten: 'alt = oldest', zwölfte: 'twelfth', zwölften: 'twelfth', siebten: 'seventh', fünfundzwanzigsten: 'twenty-fifth', einunddreißigste: 'thirty-first',
+  // exceptions of the B1 cheat sheets
+  Herzen: 'das Herz = heart', hing: 'hängen = was hanging',
 };

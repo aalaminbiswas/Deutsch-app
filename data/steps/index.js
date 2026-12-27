@@ -5,7 +5,8 @@
 // Rules for the texts: short sentences, no pictures or comparisons that need an explanation themselves, first an
 // example, then the rule, always how Bengali (or English) does it, and why something can only be memorised.
 //   { sheet id: { goal: [German, Bengali, English], parts: [part, ...] } }
-//   U(Bengali, English, block, ...)  understand      M(...)  memorise      X(...)  an exception, kept in a2-ausnahmen.js      B(...)  put it together, in steps
+//   U(Bengali, English, block, ...)  understand      M(...)  memorise      X(...)  an exception, kept in <level>-ausnahmen.js      B(...)  put it together, in steps
+// The sheets of A1 and B1 are not explained in cards, they only have exceptions: { sheet id: { parts: [X(...), ...] } }, without a goal.
 // blocks (**bold** and the coloured [dat|dem] work in all texts):
 //   p     a paragraph [Bengali, English]
 //   s     a sentence [German, Bengali, English], with sound
@@ -20,7 +21,11 @@ import verb from './a2-verb.js';
 import satz from './a2-satz.js';
 import wort from './a2-wort.js';
 import exceptions from './a2-ausnahmen.js';
+import a1Exceptions from './a1-ausnahmen.js';
+import b1Exceptions from './b1-ausnahmen.js';
 
 const lessons = { ...wer, ...verb, ...satz, ...wort };
 // The exceptions stand behind the yellow parts and before the sentence of one's own.
-export default Object.fromEntries(Object.entries(lessons).map(([id, { goal, parts }]) => [id, { goal, parts: [...parts.slice(0, -1), ...(exceptions[id] || []), parts.at(-1)] }]));
+const explained = Object.entries(lessons).map(([id, { goal, parts }]) => [id, { goal, parts: [...parts.slice(0, -1), ...(exceptions[id] || []), parts.at(-1)] }]);
+const onlyExceptions = Object.entries({ ...a1Exceptions, ...b1Exceptions }).map(([id, parts]) => [id, { parts }]);
+export default Object.fromEntries([...explained, ...onlyExceptions]);

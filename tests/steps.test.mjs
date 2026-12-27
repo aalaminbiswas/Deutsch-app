@@ -2,12 +2,14 @@
 import './setup.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-const { default: STEPS } = await import('../data/steps/index.js');
+const { default: ALL } = await import('../data/steps/index.js');
 const { default: CHEATS } = await import('../data/cheats/index.js');
 const { blocksOf, askedSentence, answered } = await import('../js/step-sentences.js');
 const { viewCheat } = await import('../js/screens/cheats.js');
 const { store } = await import('../js/store.js');
 
+// The sheets that are explained from beginning to end; the others have only exceptions.
+const STEPS = Object.fromEntries(Object.entries(ALL).filter(([, lesson]) => lesson.goal));
 const BN = /[\u0980-\u09ff]/;
 const sheet = (id) => CHEATS.find((c) => c.id === id);
 
@@ -35,8 +37,8 @@ test('nothing of the sheet is lost: every table is in a yellow part, difference 
 });
 
 test('all texts exist in both languages', () => {
-  for (const [id, lesson] of Object.entries(STEPS)) {
-    const pairs = [lesson.goal.slice(1), ...lesson.parts.map((x) => x.title), ...blocksOf(lesson).flatMap((b) => [b.p, b.skip, b.s?.slice(1), b.ask, b.ok, b.hint, ...(b.ol || [])])].filter(Boolean);
+  for (const [id, lesson] of Object.entries(ALL)) {
+    const pairs = [lesson.goal?.slice(1), ...lesson.parts.map((x) => x.title), ...blocksOf(lesson).flatMap((b) => [b.p, b.skip, b.s?.slice(1), b.ask, b.ok, b.hint, ...(b.ol || [])])].filter(Boolean);
     pairs.forEach(([bn, en]) => { assert.ok(bn && en && !BN.test(en), `${id}: ${en}`); });
     JSON.stringify(lesson).match(/\[(\w+)\|/g)?.forEach((x) => assert.match(x, /^\[(nom|akk|dat|verb)\|$/, id));
   }
@@ -53,7 +55,7 @@ test('the page shows it in both languages without raw marks', () => {
   store.reset();
   for (const lang of ['bn', 'en']) {
     store.setting('whyLang', lang); store.setting('lang', lang);
-    for (const id of Object.keys(STEPS)) assert.doesNotMatch(viewCheat(id).replace(/<[^>]*>/g, ' '), /undefined|\*\*|\[(nom|akk|dat|verb)\|/, `${id} ${lang}`);
+    for (const id of Object.keys(ALL)) assert.doesNotMatch(viewCheat(id).replace(/<[^>]*>/g, ' '), /undefined|\*\*|\[(nom|akk|dat|verb)\|/, `${id} ${lang}`);
   }
 });
 
@@ -70,7 +72,17 @@ test('three separate piles: one card of each is seen, nothing is lost', () => {
 });
 
 test('an exception is short: one or two paragraphs and at most two sentences', () => {
-  for (const [id, { parts }] of Object.entries(STEPS)) for (const { blocks } of parts.filter((x) => x.kind === 'x')) {
+  for (const [id, { parts }] of Object.entries(ALL)) for (const { blocks } of parts.filter((x) => x.kind === 'x')) {
     assert.ok(blocks[0].p && blocks.filter((b) => b.s).length <= 2 && blocks.length <= 4, id);
+  }
+});
+
+test('every A1 and B1 sheet has its pile of exceptions, below its tables', () => {
+  for (const c of CHEATS.filter((x) => x.lvl !== 'a2')) {
+    assert.ok(ALL[c.id]?.parts.length >= 2 && ALL[c.id].parts.every((x) => x.kind === 'x'), c.id);
+    const html = viewCheat(c.id);
+    assert.deepEqual(html.split('data-deck="').slice(1).map((x) => x[0]), ['x'], c.id);
+    assert.ok(html.indexOf('<table') < html.indexOf('data-deck'), c.id);
+    assert.doesNotMatch(html, /data-to-part/, c.id);
   }
 });
