@@ -1,7 +1,7 @@
 // The speaking step of a unit: say lines of the story after the speaker, take part in a conversation, then talk freely.
 // The phone writes down what it understood (js/speech.js) and the words are compared kindly (js/spoken.js).
 // Nothing is ever called wrong here: other wording can be just as right, and the service mishears things too.
-import { t, L, lang } from '../i18n.js';
+import { t, L, both } from '../i18n.js';
 import { esc, say } from '../ui.js';
 import { stop } from '../tts.js';
 import { speechOn, speechExists, speechProblem, listen, finishListening, canFinish, stopListening } from '../speech.js';
@@ -12,7 +12,7 @@ import { bindRecorder, recorderHTML } from './scenes.js';
 import { discardRecording } from './recorder.js';
 import { icon } from '../icons.js';
 
-const tr = ([, bn, en]) => (lang() === 'bn' ? bn : en);
+const tr = ([, bn, en]) => both(bn, en);
 export const CLEAR = 0.75; // share of the words that must have been understood
 const MAX_WORDS = 11;
 

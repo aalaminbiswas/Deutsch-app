@@ -1,6 +1,6 @@
 // Library: levels, their sections and single topics (grammar, vocabulary, reading ...).
 import { store } from '../store.js';
-import { t, L, lang } from '../i18n.js';
+import { t, L, both } from '../i18n.js';
 import { ttsAvailable } from '../tts.js';
 import { playOn } from '../play-button.js';
 import { addCard } from '../srs.js';
@@ -113,7 +113,7 @@ export function viewItem(lid, sec, iid) {
   } else if (sec === 'vocab') {
     body = `<button class="btn ghost block" data-addall="${esc(it.id)}">＋ ${t('add_cards')}</button>
       <div class="list" style="margin-top:12px">${it.words.map((w) => `<div class="card word-row">${say(plainWord(w[0]))}
-        <div class="grow"><div class="w ${artClass(w[0])}">${esc(w[0])}</div><div class="m">${esc(lang() === 'bn' ? w[2] : w[1])}</div>${w[3] ? `<div class="m">„${esc(w[3])}“ ${say(w[3])}<br>${esc((EXAMPLES[w[3]] || [])[lang() === 'bn' ? 0 : 1] || '')}</div>` : ''}</div></div>`).join('')}</div>`;
+        <div class="grow"><div class="w ${artClass(w[0])}">${esc(w[0])}</div><div class="m">${esc(both(w[2], w[1]))}</div>${w[3] ? `<div class="m">„${esc(w[3])}“ ${say(w[3])}<br>${esc(both(...(EXAMPLES[w[3]] || ['', ''])) || '')}</div>` : ''}</div></div>`).join('')}</div>`;
   } else if (sec === 'reading') {
     body = `<div class="card"><div class="text-block">${esc(it.text)}</div><div class="btn-row">${ttsAvailable() ? `<button class="btn ghost" data-say="${esc(it.text)}">${icon('speaker')} ${t('play')}</button>` : ''}</div></div>
       <h2>${t('practice')}</h2>${quizHTML(it.id, it.questions)}`;
@@ -130,7 +130,7 @@ export function viewItem(lid, sec, iid) {
       ${it.type === 'speak' ? talkHTML() : `<div class="chips" data-facts>${factsHTML(localStorage.getItem('draft:' + it.id) || '', factsFor(it))}</div><div class="text-check" data-review>${startButton(localStorage.getItem('draft:' + it.id) || '')}</div>`}
       <h2>${t('model_answer')}</h2><details class="card"><summary><b>${t('show_answer')}</b></summary><div class="text-block" style="margin-top:10px">${esc(it.model)}</div><div class="btn-row">${ttsAvailable() ? `<button class="btn ghost" data-say="${esc(it.model)}">${icon('speaker')} ${t('play')}</button>` : ''}</div></details>${checklistHTML(it.check, it.id)}${selfCard(it)}`;
   } else if (sec === 'redemittel') {
-    body = `<div class="card">${it.phrases.map((p) => `<div class="ex-line">${say(p[0].replace(/…/g, ''))}<div><div class="de">${esc(p[0])}</div><div class="tr">${esc(lang() === 'bn' ? p[2] : p[1])}</div></div></div>`).join('')}</div>`;
+    body = `<div class="card">${it.phrases.map((p) => `<div class="ex-line">${say(p[0].replace(/…/g, ''))}<div><div class="de">${esc(p[0])}</div><div class="tr">${esc(both(p[2], p[1]))}</div></div></div>`).join('')}</div>`;
   }
   return `<section class="fade-in lesson">${top}${body}${testCard(it.id, `#/level/${lid}/${sec}/${it.id}`)}<div style="margin-top:18px">${doneButton(it.id)}</div></section>`;
 }

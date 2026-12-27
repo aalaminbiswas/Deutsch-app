@@ -1,11 +1,11 @@
 // Lesson player: shows one exercise at a time, gives feedback, repeats mistakes at the end.
 // Sound plays only when the learner taps a speaker button, never by itself.
 import { store } from '../store.js';
-import { t, L, lang } from '../i18n.js';
+import { t, L, both } from '../i18n.js';
 import { stop, hasGermanVoice } from '../tts.js';
 import { dueIds, review } from '../srs.js';
 import { WORDS, wordById } from '../../data/words/index.js';
-import { esc, md, say, artClass, table, backTo, speedBtn } from '../ui.js';
+import { langButton, esc, md, say, artClass, table, backTo, speedBtn } from '../ui.js';
 import { unitById } from './units.js';
 import * as X from './exercises.js';
 import { playScene, leaveScene, taskCount } from './story.js';
@@ -33,7 +33,7 @@ const REVIEW_GRAMMAR = 5; // places kept for grammar, however many words are wai
 const REVIEW_RULES = 3; // and for the rules behind wrong sentences
 const PRACTICE_SIZE = 10; // mistakes practised in one go
 const PRAISE = ['Super!', 'Genau!', 'Prima!', 'Richtig!', 'Sehr gut!', 'Klasse!'];
-const tr = (o) => (lang() === 'bn' ? o.bn : o.en);
+const tr = (o) => both(o.bn, o.en);
 
 let run = null; // the lesson being played
 
@@ -139,7 +139,7 @@ function start(root, setup) {
     return;
   }
   root.innerHTML = `<div class="player lv-${run.unit?.lvl || gameLevel()}">
-    <div class="player-top"><button class="icon-btn" data-quit aria-label="${t('leave')}">${icon('x')}</button>${run.marks ? '<div class="segs" data-segs></div><span class="combo" data-combo></span>' : '<div class="bar"><i></i></div>'}${speedBtn()}</div>
+    <div class="player-top"><button class="icon-btn" data-quit aria-label="${t('leave')}">${icon('x')}</button>${run.marks ? '<div class="segs" data-segs></div><span class="combo" data-combo></span>' : '<div class="bar"><i></i></div>'}${speedBtn()}${langButton()}</div>
     <div class="stage" data-stage></div>
     <div class="player-foot" data-foot></div>
     <div class="sheet" data-leave hidden><div class="sheet-body"><p>${t('leave_q')}</p><button class="btn game block" data-stay>${t('stay')}</button><a class="btn ghost block" style="margin-top:10px" href="${backTo()}">${t('leave')}</a></div></div></div>`;

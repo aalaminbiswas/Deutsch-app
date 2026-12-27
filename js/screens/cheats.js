@@ -1,19 +1,19 @@
 // Cheat sheets: one grammar topic at a glance. Explanations follow the language switch of the rules.
 import { store } from '../store.js';
-import { t } from '../i18n.js';
+import { t, L, lang, both } from '../i18n.js';
 import { esc, md, bar, notFound } from '../ui.js';
 import CHEATS, { GROUPS } from '../../data/cheats/index.js';
 import { LEVELS } from '../../data/levels.js';
 import { UNITS } from '../game/units.js';
-import { whyLang, langSwitch } from '../game/why.js';
+import { langSwitch } from '../game/why.js';
 import { ruleById } from '../game/why-data.js';
 import { quizHTML, bindQuiz } from './quiz.js';
 import { badge, testCard } from './big-test.js';
 import { hasPassed, testOf } from '../big-test.js';
 import { icon } from '../icons.js';
 
-const bn = () => whyLang() === 'bn';
-const X = (o) => (bn() ? o.bn : o.en);
+const bn = () => lang() === 'bn';
+const X = L;
 const num = (n) => (bn() ? String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]) : n);
 const W = {
   passed: { bn: 'পাস করা শিট', en: 'Sheets passed' },
@@ -25,7 +25,7 @@ const coloured = (s) => esc(s).replace(/\[(\w+)\|([^\]]+)\]/g, '<b class="k-$1">
 // 'German|Bengali|English': the meaning stands under every form.
 function cell(text, tag, cls = '') {
   if (!text) return `<${tag}></${tag}>`;
-  const [de, b, e] = text.replace(/(^|[ /¨])-(?=[a-z])/g, '$1\u2011').split('|'); const meaning = bn() ? b : e;
+  const [de, b, e] = text.replace(/(^|[ /¨])-(?=[a-z])/g, '$1\u2011').split('|'); const meaning = both(b, e);
   return `<${tag} class="${cls}"><b lang="de">${esc(de)}</b>${meaning && meaning !== de ? `<small>${esc(meaning)}</small>` : ''}</${tag}>`;
 }
 function tableHTML(tb) {
@@ -73,11 +73,11 @@ export function viewCheat(id) {
     <h1 lang="de">${esc(c.de)}</h1><p class="muted">${esc(X(c.title))}<br><span class="cheat-forms" lang="de">${esc(c.forms)}</span></p>
     ${c.tables.map(tableHTML).join('')}
     ${c.diff ? `<div class="cheat-diff"><b>${icon('scales')} ${X(W.diff)}</b><p>${bold(c.diff)}</p></div>` : ''}
-    <h2>${X(W.examples)}</h2><div class="card">${c.examples.map(([de, b, e]) => `<div class="ex-line"><div><div class="de" lang="de">${coloured(de)}</div><div class="tr">${esc(bn() ? b : e)}</div></div></div>`).join('')}</div>
+    <h2>${X(W.examples)}</h2><div class="card">${c.examples.map(([de, b, e]) => `<div class="ex-line"><div><div class="de" lang="de">${coloured(de)}</div><div class="tr">${esc(both(b, e))}</div></div></div>`).join('')}</div>
     <div class="tip" style="margin-top:14px"><b>${icon('bulb')} ${X(W.tip)}</b><br>${bold(c.tip)}</div>
     <h2>${X(W.quiz)}</h2>${quizHTML(c.id, questions(c))}
     ${testCard(c.id, `#/cheats/${c.id}`)}
-    ${story.length ? `<h2>${X(W.story)}</h2><div class="card">${story.map(({ unit, line }) => `<a class="ex-line" href="#/unit/${unit.id}"><div class="grow"><div class="de" lang="de">${esc(line[0]).replace(new RegExp(c.find.source, 'g'), (m) => `<mark>${m}</mark>`)}</div><div class="tr">${esc(bn() ? line[1] : line[2])}</div><div class="tr">${unit.lvl.toUpperCase()} · ${esc(unit.de)}</div></div><span class="chev">${icon('chev')}</span></a>`).join('')}</div>` : ''}
+    ${story.length ? `<h2>${X(W.story)}</h2><div class="card">${story.map(({ unit, line }) => `<a class="ex-line" href="#/unit/${unit.id}"><div class="grow"><div class="de" lang="de">${esc(line[0]).replace(new RegExp(c.find.source, 'g'), (m) => `<mark>${m}</mark>`)}</div><div class="tr">${esc(both(line[1], line[2]))}</div><div class="tr">${unit.lvl.toUpperCase()} · ${esc(unit.de)}</div></div><span class="chev">${icon('chev')}</span></a>`).join('')}</div>` : ''}
     ${links.length ? `<h2>${X(W.more)}</h2><div class="list">${links.map(([href, title, sub]) => `<a class="card row" href="${href}"><div class="grow"><div class="title">${esc(title)}</div><div class="sub">${esc(sub)}</div></div><span class="chev">${icon('chev')}</span></a>`).join('')}</div>` : ''}</section>`;
 }
 export function bindCheat(root, id, render) {

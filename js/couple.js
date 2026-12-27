@@ -2,7 +2,7 @@
 // couple('happy') returns the drawing; wake(root) sets every couple with data-play in motion; react(el, ok) answers an exercise.
 // What they say is in data/jokes.js.
 // Everything that moves is a CSS variable or a data attribute; the movements themselves are in css/world.css.
-import { lang } from './i18n.js';
+import { both } from './i18n.js';
 import { SCENES, RIGHT, WRONG, ASIDE } from '../data/jokes.js';
 
 // ---------- the drawing ----------
@@ -82,7 +82,7 @@ function draw(name, list) {
   try { localStorage.setItem(BAG, JSON.stringify(bags)); } catch { /* full: a joke may come twice */ }
   return list[i];
 }
-const said = ([who, bn, en]) => [who, lang() === 'bn' ? bn : en];
+const said = ([who, bn, en]) => [who, both(bn, en)];
 
 // ---------- motion ----------
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
