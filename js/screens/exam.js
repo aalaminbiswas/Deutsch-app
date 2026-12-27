@@ -6,8 +6,9 @@ import { stop } from '../tts.js';
 import { playOn } from '../play-button.js';
 import { level } from '../../data/levels.js';
 import { esc, toast, notFound } from '../ui.js';
+import { words, help, listen, passage, textBox, transcript } from '../german.js';
 import { levelLine } from '../level-progress.js';
-import { scoreExam, total, passed } from '../exam-score.js';
+import { scoreExam, total, passed, filledText } from '../exam-score.js';
 import { startButton, runReview } from './write-check.js';
 import { factsHTML, checklistHTML, bindChecklists } from '../selfcheck.js';
 import { discardRecording } from '../game/recorder.js';
@@ -15,7 +16,8 @@ import { stopListening } from '../speech.js';
 import { bindTalk, talkHTML } from '../game/speaking.js';
 import { icon } from '../icons.js';
 
-// { id, lid, phase: 'run' | 'result', todo: [section numbers], at, left (ms), answers, texts, plays }
+// { id, lid, phase: 'run' | 'result', todo: [section numbers], at, left (ms), answers, texts, plays, help }
+// help: words can be tapped and sentences translated during the test too; off at first, as in the real exam
 let run = null;
 const keyOf = (id) => `draft:exam:${id}`; // "draft:" keys are part of the backup
 const keep = () => { if (run) localStorage.setItem(keyOf(run.id), JSON.stringify(run)); };
@@ -45,11 +47,11 @@ const playLabel = (part, key) => (part.plays ? `${icon('play')} ${t('play')} · 
 const playButton = (part, key) => `<button class="btn ghost" data-exam-audio="${key}" ${part.plays && (run.plays[key] || 0) >= part.plays ? 'disabled' : ''}>${playLabel(part, key)}</button>`;
 
 function questionHTML(part, q, key) {
-  return `${q.audio ? playButton(part, key) : ''}<div class="q" data-eq="${key}"><div class="qtext">${esc(q.q)}</div><div class="opts ${part.short ? `short ${q.options.some((o) => o.length > 2) ? 'wide' : ''}` : ''}">${q.options.map((o, i) => `<button class="opt ${run.answers[key] === i ? 'sel' : ''}" data-eo="${i}">${esc(o)}</button>`).join('')}</div></div>`;
+  return `${q.audio ? playButton(part, key) : ''}<div class="q" data-eq="${key}"><div class="qtext">${run.help ? `<div data-tr>${words(q.q)}${help(q.q)}</div>` : esc(q.q)}</div><div class="opts ${part.short ? `short ${q.options.some((o) => o.length > 2) ? 'wide' : ''}` : ''}">${q.options.map((o, i) => `<button class="opt ${run.answers[key] === i ? 'sel' : ''}" data-eo="${i}">${esc(o)}</button>`).join('')}</div></div>`;
 }
 function taskHTML(section, part, key) {
   const text = run.texts[key] || '';
-  return `<div class="card"><div class="de task">${esc(part.task)}</div></div>
+  return `<div class="card"><div class="de task" lang="de">${run.help ? passage(part.task) : esc(part.task)}</div></div>
     <textarea class="input" style="margin-top:10px" data-exam-text="${key}" placeholder="${t(speaking(section) ? 'your_notes' : 'your_text')}">${esc(text)}</textarea>
     ${speaking(section) ? talkHTML()
     : `<div class="chips" data-facts="${key}">${factsHTML(text, { words: part.words })}</div>`}`;
@@ -58,8 +60,9 @@ function runHTML(ex) {
   const si = run.todo[run.at]; const s = ex.sections[si];
   return `<section class="fade-in">
     <div class="timer" id="timer"><span>${esc(s.name)} · ${run.at + 1}/${run.todo.length}</span><span class="t" id="tleft">--:--</span></div>
+    <button class="pill-btn exam-help" data-exam-help aria-pressed="${!!run.help}">${icon('globe')} ${t(run.help ? 'exam_help_on' : 'exam_help_off')}</button>
     ${s.parts.map((p, pi) => `<div style="margin-top:18px"><h2>${esc(p.title)}</h2><p class="muted">${esc(L(p.instr))}</p>
-      ${p.text ? block(p.text) : ''}${p.audio ? playButton(p, `${si}-${pi}`) : ''}
+      ${p.text ? (run.help ? textBox(p.text, { sound: '' }) : block(p.text)) : ''}${p.audio ? playButton(p, `${si}-${pi}`) : ''}
       ${p.task ? taskHTML(s, p, `${si}-${pi}`) : ''}
       ${(p.questions || []).map((q, qi) => questionHTML(p, q, `${si}-${pi}-${qi}`)).join('')}
     </div>`).join('')}
@@ -72,12 +75,12 @@ function answersHTML(part, key) {
   let right = 0;
   const rows = part.questions.map((q, qi) => {
     const a = run.answers[`${key}-${qi}`]; const ok = a === q.answer; if (ok) right++;
-    return `<div class="exam-answer"><div class="qtext">${ok ? icon('check') : icon('x')} ${esc(q.q)}</div>
-      <div class="small">${ok ? '' : `${a != null ? `<s>${esc(q.options[a])}</s> → ` : ''}`}<b>${esc(q.options[q.answer])}</b></div>
+    return `<div class="exam-answer"><div class="qtext" data-tr>${ok ? icon('check') : icon('x')} ${words(q.q)}${help(q.q, { sound: listen(q.q) })}</div>
+      <div class="small">${ok ? '' : `${a != null ? `<s>${esc(q.options[a])}</s> → ` : ''}`}<b>${passage(q.options[q.answer])}</b></div>
       ${q.explain ? `<div class="feedback">${esc(L(q.explain))}</div>` : ''}</div>`;
   }).join('');
   const lines = [...(part.audio || []), ...part.questions.flatMap((q) => q.audio || [])];
-  const source = part.text ? block(part.text) : lines.length ? `<div class="text-block">${lines.map((l) => `<b>${esc(l.s)}:</b> ${esc(l.t)}`).join('\n')}</div>` : '';
+  const source = part.text ? textBox(part.text, { sound: filledText(part) }) : lines.length ? transcript(lines) : '';
   return `<details class="card exam-part"><summary><b>${esc(part.title)}</b> <span class="chip">${right}/${part.questions.length}</span></summary>
     ${source ? `<details><summary class="muted">${t(part.text ? 'show_text' : 'show_transcript')}</summary>${source}</details>` : ''}${rows}</details>`;
 }
@@ -85,7 +88,7 @@ function ownTextHTML(section, part, key) {
   const text = (run.texts[key] || '').trim();
   return `<h3>${esc(part.title)}</h3>
     ${text ? `<div class="card"><b>${t(speaking(section) ? 'my_notes' : 'my_text')}</b>${block(text)}${speaking(section) ? '' : `<div class="chips">${factsHTML(text, { words: part.words, kind: part.check })}</div>`}</div>${speaking(section) || !part.check ? '' : `<div class="text-check" data-review="${key}">${startButton(text)}</div>`}` : ''}
-    <details class="card" style="margin:10px 0"><summary><b>${t('model_answer')}</b></summary>${block(part.model)}</details>${checklistHTML(part.check, `${run.id}/${key}`, run.ticks?.[`${run.id}/${key}`])}`;
+    <details class="card" style="margin:10px 0"><summary><b>${t('model_answer')}</b></summary>${textBox(part.model)}</details>${checklistHTML(part.check, `${run.id}/${key}`, run.ticks?.[`${run.id}/${key}`])}`;
 }
 function resultHTML(ex) {
   const areas = scoreExam(ex, run.answers, run.todo); const { score, max } = total(areas);
@@ -182,6 +185,7 @@ export function clickExam(e, render) {
     leaveSection(); run = null; localStorage.removeItem(keyOf(eid)); render(); window.scrollTo(0, 0); return true;
   }
   if (run?.phase !== 'run') return false;
+  if (e.target.closest('[data-exam-help]')) { run.help = !run.help; keep(); const y = window.scrollY; render(); window.scrollTo(0, y); return true; }
   const option = e.target.closest('[data-eo]');
   if (option) {
     const qEl = option.closest('[data-eq]'); qEl.querySelectorAll('.opt').forEach((x) => x.classList.toggle('sel', x === option));

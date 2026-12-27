@@ -41,3 +41,17 @@ export function spokenOf(text) {
   const list = sentencesIn(text);
   return list.every(WHOLE) ? list : [];
 }
+
+// A line of a longer text in pieces that are shown and translated one by one: [{ text, tr: [Bengali, English] | null }].
+// Together the pieces are the whole line. A line that only makes sense as a whole stays in one piece.
+const GOES_ON = /^[^\p{L}\d]*\p{Ll}/u; // „Bitte kommen Sie!“ sagt er.
+export function piecesOf(line) {
+  const pieces = [];
+  const parts = sentencesOf(line);
+  parts.forEach((s, i) => {
+    const text = line.slice(i ? s.from : 0, parts[i + 1]?.from); const tr = translationOf(s.text); const last = pieces.at(-1);
+    if (last && !tr && (GOES_ON.test(text) || /\d\.\s*$/.test(last.text))) last.text += text; else pieces.push({ text, tr });
+  });
+  const whole = pieces.length > 1 && !pieces.every((p) => p.tr) && translationOf(line);
+  return whole ? [{ text: line, tr: whole }] : pieces.length ? pieces : [{ text: line, tr: null }];
+}

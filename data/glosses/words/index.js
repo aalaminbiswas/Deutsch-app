@@ -5,6 +5,7 @@ import verbs from './verbs.js';
 import nouns from './nouns.js';
 import adjectives from './adjectives.js';
 import pages, { adjectives as pageAdjectives, participles } from './pages.js';
+import texts from './texts.js';
 import { A2_THEMES, B1_THEMES } from '../../stories/side/index.js';
 
 const words = { ...basic };
@@ -34,7 +35,7 @@ for (const [de, en] of [...A2_THEMES, ...B1_THEMES].flatMap((th) => th.words)) {
 }
 
 // The words of the other pages come last, so that they never change a meaning in a story.
-for (const [form, meaning] of Object.entries(pages)) add(form, meaning);
+for (const [form, meaning] of [...Object.entries(pages), ...Object.entries(texts)]) add(form, meaning);
 for (const [base, meaning] of Object.entries(pageAdjectives)) adjectives[base] ??= meaning;
 for (const [base, meaning] of Object.entries(participles)) { add(base, meaning); for (const end of ['e', 'en', 'er', 'es', 'em']) add(base + end, `${base} = ${meaning}`); }
 

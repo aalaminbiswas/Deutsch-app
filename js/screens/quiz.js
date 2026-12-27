@@ -1,7 +1,7 @@
 // Multiple-choice quiz used on grammar, reading and listening pages.
 import { t, L } from '../i18n.js';
 import { esc } from '../ui.js';
-import { words, help, listen } from '../german.js';
+import { words, help, listen, passage } from '../german.js';
 import { icon } from '../icons.js';
 
 // questions: [{q, options, answer, explain?, row?}]  row: short options side by side
@@ -20,7 +20,7 @@ export function quizHTML(id, questions) {
 }
 // Answered: the options are text now, no buttons.
 export function readable(buttons, textOf) {
-  buttons.forEach((b) => { const el = document.createElement('div'); el.className = b.className; el.innerHTML = words(textOf(b)); b.replaceWith(el); });
+  buttons.forEach((b) => { const el = document.createElement('div'); el.className = b.className; const text = textOf(b); el.innerHTML = /\{/.test(text) ? words(text) : passage(text).trim(); b.replaceWith(el); });
 }
 // After a change of language the page is drawn again; the answers stay.
 let kept = null; // { id, picks, checked } of the quiz on the page

@@ -78,7 +78,7 @@ const START = 'deutsch-app:heute'; // the last "Heute", shown by index.html whil
 let shown = location.hash.replace(/^#?\/?/, '') ? null : localStorage.getItem(START);
 
 // These pages use the texts of the stories or the translations of the sentences, which arrive a moment after the app itself.
-const WITH_TEXT = ['play', 'level', 'cheats', 'rules', 'mistakes'];
+const WITH_TEXT = ['play', 'level', 'cheats', 'rules', 'mistakes', 'exam'];
 function waitForText() {
   app.innerHTML = '<div class="boot"><img src="icons/icon-192.png" alt=""></div>';
   loadText().then(render, () => {

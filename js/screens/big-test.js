@@ -1,7 +1,7 @@
 // The big test of a cheat sheet or a library topic: one question at a time, passed with 90 percent.
 import { store } from '../store.js';
 import { esc, bar, notFound, say } from '../ui.js';
-import { words, help, listen } from '../german.js';
+import { words, help, listen, textBox, transcript } from '../german.js';
 import { readable } from './quiz.js';
 import CHEATS from '../../data/cheats/index.js';
 import { shuffle } from '../game/exercises.js';
@@ -54,8 +54,8 @@ export function viewTest(id) {
   const lib = findItem(id); const item = CHEATS.find((x) => x.id === id) || lib?.item;
   if (!item || !C.testOf(id).length) return notFound();
   // The text stays below the questions, and what is heard can be played again at any time.
-  const source = lib?.item.text ? `<div class="card" style="margin-top:18px"><div class="text-block" lang="de">${esc(lib.item.text)}</div></div>` : '';
-  const heard = lib?.item.lines ? `<button class="btn ghost block" data-dialog>${icon('ear')} ${t('play')}</button><details class="transcript"><summary>${t('show_transcript')}</summary><div class="card script">${lib.item.lines.map((l) => `<p>${l.s ? `<b>${esc(l.s)}:</b> ` : ''}<span lang="de">${esc(l.t)}</span></p>`).join('')}</div></details>` : '';
+  const source = lib?.item.text ? `<div class="card" style="margin-top:18px">${textBox(lib.item.text)}</div>` : '';
+  const heard = lib?.item.lines ? `<button class="btn ghost block" data-dialog>${icon('ear')} ${t('play')}</button><details class="transcript"><summary>${t('show_transcript')}</summary>${transcript(lib.item.lines)}</details>` : '';
   return `<section class="fade-in ctest"><div class="why-top"><h1>${w('title')}</h1>${langSwitch()}</div><p class="muted" lang="de">${esc(item.de)}</p><p class="muted small">${t('gloss_hint')}</p>${heard}<div data-stage></div>${source}</section>`;
 }
 export function bindTest(root, id, home) {

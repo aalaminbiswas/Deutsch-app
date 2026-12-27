@@ -14,7 +14,7 @@ It works like a game: a path of 60 units (plus short side stories that teach mor
 - **Learning path** for A2, B1 and B2: words, everyday conversation, grammar, then a challenge; every unit can be started, and its steps open in order
 - **Story lessons**: read, choose, write and speak your way through a scene (first in B1 unit 1, more to follow)
 - **Word rounds**: about 8 cards at a time, mixed from new words, words due again and small games; swipe cards coloured by der, die and das; verb tenses one at a time; learned words grow in a garden; a "+" on any tapped word keeps it for review
-- **Meanings everywhere**: in stories, grammar, cheat sheets and tests a tap on a word shows its English meaning, and a button translates or plays the whole sentence
+- **Meanings everywhere**: in stories, grammar, cheat sheets, reading, listening, tests and practice exams a tap on a word shows its English meaning, and a button translates or plays the whole sentence; in a practice exam this is off until the learner turns it on
 - **"Why?" button**: after a wrong sentence, its parts in colour and the rule behind it
 - **Mistake notebook**: everything that went wrong, to practise again; the rule behind it returns in the daily review
 - **Exam**: Goethe and telc practice exams (B1 in full length), self-check lists for writing and speaking, and how ready you are per skill for both exams
