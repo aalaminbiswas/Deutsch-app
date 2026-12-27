@@ -1,10 +1,11 @@
 // The explanation of a cheat sheet in plain words, shown at the top of it (js/screens/steps.js).
-// Every part is a card; the learner swipes from one to the next. Keep a part short.
+// Every part is a card. The cards to understand, to memorise and the exceptions are three separate piles; the learner swipes
+// from one card to the next. Keep a part short.
 // It keeps two things apart: violet = to be understood once, yellow = to be learned by heart.
 // Rules for the texts: short sentences, no pictures or comparisons that need an explanation themselves, first an
 // example, then the rule, always how Bengali (or English) does it, and why something can only be memorised.
 //   { sheet id: { goal: [German, Bengali, English], parts: [part, ...] } }
-//   U(Bengali, English, block, ...)  understand      M(...)  memorise      B(...)  put it together, in steps
+//   U(Bengali, English, block, ...)  understand      M(...)  memorise      X(...)  an exception, kept in a2-ausnahmen.js      B(...)  put it together, in steps
 // blocks (**bold** and the coloured [dat|dem] work in all texts):
 //   p     a paragraph [Bengali, English]
 //   s     a sentence [German, Bengali, English], with sound
@@ -18,5 +19,8 @@ import wer from './a2-wer.js';
 import verb from './a2-verb.js';
 import satz from './a2-satz.js';
 import wort from './a2-wort.js';
+import exceptions from './a2-ausnahmen.js';
 
-export default { ...wer, ...verb, ...satz, ...wort };
+const lessons = { ...wer, ...verb, ...satz, ...wort };
+// The exceptions stand behind the yellow parts and before the sentence of one's own.
+export default Object.fromEntries(Object.entries(lessons).map(([id, { goal, parts }]) => [id, { goal, parts: [...parts.slice(0, -1), ...(exceptions[id] || []), parts.at(-1)] }]));
