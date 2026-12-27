@@ -28,6 +28,7 @@ import { levelLine } from '../level-progress.js';
 import { PASS, stepState, starsFor, finishStep, finishReview, gameLevel } from './progress.js';
 import { icon } from '../icons.js';
 import { balloon, CHEST, RAYS, STAR } from '../art.js';
+import { simple } from '../look.js';
 import { couple, comment, aside, confetti } from '../couple.js';
 import { answerTip } from '../tips.js';
 import { helpButton, bindHelp } from './help-button.js';
@@ -452,13 +453,13 @@ function finish() {
   root.querySelector('.bar > i').style.width = '100%';
   $('[data-stage]').innerHTML = `<div class="finish fade-in">
     <h1>${boss ? t(won ? 'boss_won' : 'boss_lost') : t('lesson_done')}</h1>
-    ${won ? `<button class="chest" data-chest aria-label="${t('chest')}">${RAYS}${CHEST}${(step ? [1, 2, 3] : [1]).map((i) => `<span class="chest-star ${!step || i <= stars ? '' : 'off'}" style="--n:${step ? i - 2 : 0}">${STAR}</span>`).join('')}<b class="chest-hint">${t('chest')}</b></button>` : `<div class="couple-box"><div class="couple-talk"></div>${couple('oops')}</div>`}
+    ${won && simple() ? (step ? `<div class="finish-stars">${[1, 2, 3].map((i) => `<i class="${i <= stars ? 'on' : ''}">${icon('star')}</i>`).join('')}</div>` : '') : won ? `<button class="chest" data-chest aria-label="${t('chest')}">${RAYS}${CHEST}${(step ? [1, 2, 3] : [1]).map((i) => `<span class="chest-star ${!step || i <= stars ? '' : 'off'}" style="--n:${step ? i - 2 : 0}">${STAR}</span>`).join('')}<b class="chest-hint">${t('chest')}</b></button>` : `<div class="couple-box"><div class="couple-talk"></div>${couple('oops')}</div>`}
     <div class="finish-stats">${step?.kind === 'say' ? (asked ? `<div><b>${firstTry}/${asked}</b><span>${t('say_clear')}</span></div>` : '') : `<div><b>${Math.round(share * 100)}%</b><span>${t('first_try')}</span></div>`}<div><b>+${xp}</b><span>XP</span></div><div><b>${store.streakNow()}</b><span>${t('streak')}</span></div></div>
     ${won && step ? levelLine(unit.lvl) : ''}
     ${won && step?.words ? `<div class="finish-words"><b>${t('back_tomorrow')}</b><div>${step.words.map((w) => `<span>${esc(w.head)}</span>`).join('')}</div></div>` : ''}</div>`;
   if (won) {
     foot(t('go_on'), () => { location.hash = backTo(); });
-    $('[data-chest]').onclick = (ev) => { if (ev.currentTarget.classList.contains('opened')) return; ev.currentTarget.classList.add('opened'); confetti(50, 0.35); setTimeout(() => confetti(30, 0.35), 350); };
+    if (!simple()) $('[data-chest]').onclick = (ev) => { if (ev.currentTarget.classList.contains('opened')) return; ev.currentTarget.classList.add('opened'); confetti(50, 0.35); setTimeout(() => confetti(30, 0.35), 350); };
   } else {
     foot(t('try_again'), () => { const { root: r, unit: u, step: s } = run; mountPlayer(r, u.id, s.key); });
     $('[data-foot]').insertAdjacentHTML('beforeend', `<a class="btn ghost block" style="margin-top:10px" href="${backTo()}">${t('go_back')}</a>`);

@@ -4,6 +4,7 @@
 // Everything that moves is a CSS variable or a data attribute; the movements themselves are in css/world.css.
 import { both, twin } from './i18n.js';
 import { esc, bold } from './ui.js';
+import { simple } from './look.js';
 import { unitTip } from './tips.js';
 import { SCENES, RIGHT, WRONG, ASIDE, WOW, HELLO, ENDS, ENDS_OF } from '../data/jokes.js';
 
@@ -92,11 +93,13 @@ function laughing(pair, fx) { laughs++; return [pair.replace(/\blaugh\b/g, () =>
 
 // attrs: data-play lets them act on their own; data-play="unit id" lets them talk about that unit.
 export function couple(pose = 'still', attrs = '') {
+  if (simple()) return '';
   const [pair, fx = ''] = anyOf(TOGETHER[pose]); const [his, hers] = poses(pair);
   return `<svg class="couple" viewBox="0 -20 360 310" aria-hidden="true" data-fx="${fx}" ${attrs}><g transform="translate(4)">${drawn(HIM, 'him', his)}</g><g transform="translate(177 48) scale(.83)">${drawn(HER, 'her', hers)}</g>${FX}</svg>`;
 }
-// The couple with a speech bubble over it.
-export const talkingCouple = (cls = '', unit = '') => `<div class="couple-box ${cls}" aria-hidden="true"><div class="couple-talk"></div>${couple('still', `data-play="${unit}"`)}</div>`;
+// The couple with a speech bubble over it. In the simple look only what they teach is left: one tip about the unit.
+export const talkingCouple = (cls = '', unit = '') => (simple() ? (unit ? `<div class="coach"><div class="coach-say">${tipText(unit)}</div></div>` : '') : `<div class="couple-box ${cls}" aria-hidden="true"><div class="couple-talk"></div>${couple('still', `data-play="${unit}"`)}</div>`);
+const tipText = (unit) => { const [bn, en] = unitTip(unit).text.map(bold); return both(bn, en); };
 
 // ---------- jokes ----------
 // Every joke comes once before one is heard again, also after the app was closed.
@@ -210,9 +213,9 @@ function coach(root, html, cls = '') {
 }
 // After an answer: the reason or something worth knowing, sometimes with a joke in front. `tip` comes from js/tips.js.
 export function comment(root, ok, tip) {
-  const joke = Math.random() < 0.35 ? (ok ? draw('right', RIGHT) : draw('wrong', WRONG)).slice(1, 3) : null;
+  const joke = !simple() && Math.random() < 0.35 ? (ok ? draw('right', RIGHT) : draw('wrong', WRONG)).slice(1, 3) : null;
   coach(root, tip.text.map((x, i) => (joke ? `<b class="coach-joke">${esc(joke[i])}</b> ` : '') + bold(x)));
-  const el = root.lastElementChild.querySelector('.couple');
+  const el = root.lastElementChild.querySelector('.couple'); if (!el) return;
   if (seen) seen.observe(el);
   const [pair, fx] = anyOf(TOGETHER[ok ? (Math.random() < 0.3 ? 'five' : 'happy') : Math.random() < 0.5 ? 'blame' : 'oops']);
   act(el, ...poses(pair), fx);
@@ -222,14 +225,14 @@ export function comment(root, ok, tip) {
 export function aside(root, unit) {
   const { text } = unitTip(unit);
   coach(root, text.map(bold), 'on-look');
-  const el = root.lastElementChild.querySelector('.couple');
+  const el = root.lastElementChild.querySelector('.couple'); if (!el) return;
   if (seen) seen.observe(el);
   act(el, ...poses(Math.random() < 0.5 ? 'explain/listen' : 'listen/explain'));
 }
 
 const COLOURS = ['#ff8a1f', '#ffc62b', '#e23a70', '#0f9d8a', '#7a4fe0', '#3fb4f0'];
 export function confetti(n = 24, y = 0.6) {
-  if (calm()) return;
+  if (calm() || simple()) return;
   const box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
   document.body.append(box);
   for (let i = 0; i < n; i++) {

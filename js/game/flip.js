@@ -6,6 +6,7 @@ import { TENSE_NAME } from '../screens/word.js';
 import { PERSONS } from '../conjugate.js';
 import { STAGES, cardStage, meetWord, rateFlip } from './round.js';
 import { gap } from './exercises.js';
+import { soundOf } from './sound-of.js';
 import { store } from '../store.js';
 import { icon } from '../icons.js';
 
@@ -28,7 +29,7 @@ function back(e) {
   return `${pic ? `<div class="flip-pic" aria-hidden="true">${pic}</div>` : ''}
     <div class="flip-word ${long(w.head)}" lang="de">${esc(w.head)}</div><div class="flip-meaning">${esc(tr(w))}</div>
     ${tense ? `<div class="flip-forms" lang="de">${tense.forms.map((f, i) => `<div><span>${PERSONS[i]}</span><b>${esc(f)}</b></div>`).join('')}</div>` : ''}
-    ${s ? `<div class="flip-ex"><div><b lang="de">${marked}</b>${s.tr ? `<span>${esc(s.tr)}</span>` : ''}</div>${say(s.de)}</div>` : ''}`;
+    ${s ? `<div class="flip-ex"><div><b lang="de">${marked}</b>${s.tr ? `<span>${esc(s.tr)}</span>` : ''}</div>${soundOf(s.de) ? say(soundOf(s.de)) : ''}</div>` : ''}`;
 }
 function front({ w, tense, reverse, fresh }) {
   const hint = t(fresh ? 'flip_guess' : tense ? 'flip_tense' : reverse ? 'flip_german' : 'flip_think');
