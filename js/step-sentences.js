@@ -1,9 +1,8 @@
-// The German sentences of a story lesson (data/steps/). No DOM here: also used by the recordings and the tests.
-export const TAG = /\[(\w+)\|([^\]]*)\]/g; // a coloured word: [dat|dem]
-export const chairText = (list, end = '.') => (end ? list.join(' ').replace(TAG, '$2') + end : '');
-
-// The sentences of a card as they are heard, with their translation.
-export const sentencesOfCard = (card) => [
-  ...(card.lines || []).map(([de, bn, en]) => [de.replace('___', card.ask?.options[0]), bn, en]),
-  ...(card.chairs && chairText(card.chairs[0], card.chairs[3]) ? [[chairText(card.chairs[0], card.chairs[3]), card.chairs[1], card.chairs[2]]] : []),
-];
+// The German sentences in the explanation of a cheat sheet (data/steps/). No DOM here: also used by the recordings and the tests.
+const HAS_GAP = /___/;
+export const blocksOf = (lesson) => lesson.parts.flatMap((part) => part.blocks);
+// Sentences with their translation: [German, Bengali, English].
+export const sentencesOfLesson = (lesson) => [lesson.goal, ...blocksOf(lesson).filter((b) => b.s).map((b) => b.s)];
+// The sentence of a question with a gap, without the hint behind it; null for a question in the learner's own language.
+export const askedSentence = (block) => (HAS_GAP.test(block.ask[0]) && !block.options[0].includes('|') ? block.ask[0].replace(/\([^)]*\)/g, '').trim() : null);
+export const answered = (block) => askedSentence(block).replace('___', block.options[0]);

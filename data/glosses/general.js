@@ -1,6 +1,7 @@
 // Meanings that depend on the sentence, for all pages outside the stories. Format: index.js.
 export default {
   // A2 cheat sheets
+  '[am] dritten Mai': 'on the', '[am] fünften Mai': 'on the', 'ich [will] einen': 'wollen = want',
   'immer [laut] Musik': 'loud, loudly', 'nicht [laut] sein': 'loud, loudly', 'Musstet [ihr]': 'you (all)', 'für [Geschichte]': 'history', 'ich [leihe] dir': 'leihen = lend',
   '[beeilt] euch': 'sich beeilen = hurry up', 'nicht [wohl]': 'well', 'der [Nähe]': 'die Nähe = nearby', '[Erst] machen': 'first', 'welches [Fach]': 'das Fach = subject (at school)',
   'sein Auto [verkauft]': 'verkaufen = sold', '[Dürfte] ich': 'dürfen = could, may (polite)', 'mich [vorstellen]': 'sich vorstellen = to introduce (myself)', 'ist [zu] salzig': 'too', 'den Zug [nach]': 'to',

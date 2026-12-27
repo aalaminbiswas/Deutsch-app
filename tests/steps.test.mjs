@@ -1,54 +1,58 @@
-// Story lessons of the cheat sheets. Run with: node --test tests/*.test.mjs
+// The explanations at the top of the cheat sheets. Run with: node --test tests/*.test.mjs
 import './setup.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 const { default: STEPS } = await import('../data/steps/index.js');
 const { default: CHEATS } = await import('../data/cheats/index.js');
-const { icon } = await import('../js/icons.js');
-const { isPerson, placeOf } = await import('../js/screens/steps.js');
-const { sentencesOfCard } = await import('../js/step-sentences.js');
+const { blocksOf, askedSentence, answered } = await import('../js/step-sentences.js');
+const { viewCheat } = await import('../js/screens/cheats.js');
 const { store } = await import('../js/store.js');
 
 const BN = /[\u0980-\u09ff]/;
-const cards = Object.entries(STEPS).flatMap(([id, list]) => list.map((c, i) => ({ c, at: `${id} ${i + 1}` })));
+const sheet = (id) => CHEATS.find((c) => c.id === id);
 
-test('every A2 sheet has a story lesson, and every lesson a sheet', () => {
+test('every A2 sheet has an explanation, and every explanation a sheet', () => {
   assert.deepEqual(CHEATS.filter((c) => c.lvl === 'a2' && !STEPS[c.id]).map((c) => c.id), []);
-  assert.deepEqual(Object.keys(STEPS).filter((id) => !CHEATS.some((c) => c.id === id)), []);
+  assert.deepEqual(Object.keys(STEPS).filter((id) => !sheet(id)), []);
 });
 
-test('a lesson begins with a story, has games and ends with one thing to remember', () => {
-  for (const [id, list] of Object.entries(STEPS)) {
-    assert.equal(list[0].part, 'story', id);
-    assert.ok(list.filter((c) => c.ask).length >= 3, `${id}: questions`);
-    assert.ok(list.at(-1).part === 'end' && list.at(-1).table && list.at(-1).note, id);
+test('first something to understand, then to memorise, at the end a sentence of one’s own', () => {
+  for (const [id, { parts }] of Object.entries(STEPS)) {
+    const kinds = parts.map((x) => x.kind).join('');
+    assert.match(kinds, /^u+m+b$/, id);
+    assert.ok(blocksOf({ parts }).some((b) => b.ask), `${id}: no question`);
+    assert.ok(parts.at(-1).blocks.some((b) => b.ol) && parts.at(-1).blocks.some((b) => b.s), `${id}: no steps`);
+  }
+});
+
+test('nothing of the sheet is lost: every table is in a yellow part, difference and tip are there', () => {
+  for (const [id, lesson] of Object.entries(STEPS)) {
+    const yellow = lesson.parts.filter((x) => x.kind === 'm').flatMap((x) => x.blocks);
+    assert.deepEqual(yellow.filter((b) => 't' in b).map((b) => b.t).sort(), sheet(id).tables.map((_, i) => i), id);
+    // The explanation of the adjectives says what is in its "diff" step by step.
+    for (const name of id === 'a2-adjektiv' ? ['tip'] : ['diff', 'tip']) assert.equal(blocksOf(lesson).filter((b) => b.sheet === name).length, sheet(id)[name] ? 1 : 0, `${id}: ${name}`);
   }
 });
 
 test('all texts exist in both languages', () => {
-  for (const { c, at } of cards) {
-    const pairs = [c.say, c.note, c.ask?.ok, c.ask?.hint, ...(c.lines || []).map((l) => l.slice(1)), c.chairs?.slice(1, 3)].filter(Boolean);
-    pairs.forEach(([bn, en]) => { assert.match(bn, BN, at); assert.ok(en && !BN.test(en), `${at}: ${en}`); });
-    JSON.stringify(c).match(/\[(\w+)\|/g)?.forEach((x) => assert.match(x, /^\[(nom|akk|dat|verb)\|$/, at));
+  for (const [id, lesson] of Object.entries(STEPS)) {
+    const pairs = [lesson.goal.slice(1), ...lesson.parts.map((x) => x.title), ...blocksOf(lesson).flatMap((b) => [b.p, b.skip, b.s?.slice(1), b.ask, b.ok, b.hint, ...(b.ol || [])])].filter(Boolean);
+    pairs.forEach(([bn, en]) => { assert.ok(bn && en && !BN.test(en), `${id}: ${en}`); });
+    JSON.stringify(lesson).match(/\[(\w+)\|/g)?.forEach((x) => assert.match(x, /^\[(nom|akk|dat|verb)\|$/, id));
   }
 });
 
-test('questions have different options, a gap has a question, pictures exist', () => {
-  for (const { c, at } of cards) {
-    if (c.ask) assert.ok(c.ask.options.length >= 2 && new Set(c.ask.options).size === c.ask.options.length, at);
-    if (JSON.stringify(c.lines || '').includes('___')) assert.ok(c.ask && !c.ask.options[0].includes('|'), at);
-    sentencesOfCard(c).forEach(([de]) => assert.doesNotMatch(de, /___|undefined/, at));
-    (c.scene || []).forEach((x) => { const name = x.split('|')[0]; assert.ok(isPerson(name) || !icon(name).includes('undefined'), `${at}: ${name}`); });
-    if (c.table) assert.ok(c.table.every((r) => r.length <= c.table[0].length), at);
+test('questions have different options, a gap has one German answer', () => {
+  for (const [id, lesson] of Object.entries(STEPS)) for (const b of blocksOf(lesson).filter((x) => x.ask)) {
+    assert.ok(b.options.length >= 2 && new Set(b.options).size === b.options.length, `${id}: ${b.ask[0]}`);
+    if (askedSentence(b)) assert.doesNotMatch(answered(b), /___|undefined|[\u0980-\u09ff]/, id);
   }
 });
 
-test('a lesson goes on where it was left', () => {
+test('the page shows it in both languages without raw marks', () => {
   store.reset();
-  assert.deepEqual(placeOf('a2-dativ'), { at: 0, far: 0 });
-  store.get().steps['a2-dativ'] = { at: 4, far: 6 };
-  store.importJSON(store.exportJSON());
-  assert.equal(placeOf('a2-dativ').at, 4);
-  store.get().steps['a2-dativ'] = { at: 99, far: 99 }; // the lesson has become shorter
-  assert.equal(placeOf('a2-dativ').at, STEPS['a2-dativ'].length - 1);
+  for (const lang of ['bn', 'en']) {
+    store.setting('whyLang', lang); store.setting('lang', lang);
+    for (const id of Object.keys(STEPS)) assert.doesNotMatch(viewCheat(id).replace(/<[^>]*>/g, ' '), /undefined|\*\*|\[(nom|akk|dat|verb)\|/, `${id} ${lang}`);
+  }
 });

@@ -1,7 +1,7 @@
 // Runs on Vercel at every deployment (vercel.json), not on your own computer: the app also works without it.
 // The app is about 250 small files. A phone asks for them one after another, which makes the start slow,
 // so this puts them into one file, js/app.js, the long story texts into js/stories.json, the translations
-// of the sentences into js/sentences.json and the story lessons of the cheat sheets into js/steps.json.
+// of the sentences into js/sentences.json and the explanations of the cheat sheets into js/steps.json.
 //   node scripts/build.mjs <folder>     builds a copy into that folder, to try it out
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
@@ -27,7 +27,7 @@ fs.writeFileSync(path.join(work, 'data/stories/index.js'), `export default ${JSO
 const { default: _, ...lists } = await import(path.join(root, 'data/stories/side/index.js'));
 fs.writeFileSync(path.join(work, 'data/stories/side/index.js'), Object.entries(lists).map(([name, value]) => `export const ${name} = ${JSON.stringify(value)};`).join('\n'));
 
-// The story lessons of the cheat sheets are only needed there.
+// The explanations of the cheat sheets are only needed there.
 const { default: steps } = await import(path.join(root, 'data/steps/index.js'));
 fs.writeFileSync(path.join(work, 'data/steps/index.js'), 'export default {};');
 
