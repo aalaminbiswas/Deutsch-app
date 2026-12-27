@@ -24,7 +24,7 @@ test('every word on these pages has a meaning', () => {
 test('every question of the tests has a translation', () => {
   const ids = [...CHEATS.map((c) => c.id), ...LEVELS.flatMap(({ data }) => data.grammar.map((g) => g.id))];
   const missing = ids.flatMap((id) => testOf(id).filter((q) => !q.meaning && spokenOf(solved(q)).length && !translationOf(solved(q))).map((q) => `${id}: ${solved(q)}`))
-    .filter((x) => !/[\u0980-\u09ff]/.test(x));
+    .filter((x) => !/[\u0980-\u09ff]/.test(x.replace(/\{[^{}]*\}/g, '')));
   assert.deepEqual(missing, []);
 });
 

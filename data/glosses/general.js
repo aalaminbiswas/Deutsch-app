@@ -45,4 +45,19 @@ export default {
   // you, her, their
   '[ihrer] anzeige': 'your (polite)', '[ihr] seid': 'you (all)', 'konntet [ihr]': 'you (all)', 'interessiert [ihr]': 'you (all)', 'ärgert [ihr]': 'you (all)',
   'sprecht [ihr]': 'you (all)', 'ruft [ihr] uns': 'you (all)', 'hört [ihr]': 'you (all)', 'arbeitet [ihr]': 'you (all)', 'lest [ihr]': 'you (all)', '[ihr] lasst': 'you (all)', '[ihr] fahrt': 'you (all)',
+  // B1 cheat sheets
+  'des neuen [büros]': 'das Büro = office', 'bruder [studiert]': 'studieren = is a student, studies', 'den [jungen]': 'der Junge = boy', 'dem [jungen]': 'der Junge = boy', 'netten [kollegen]': 'der Kollege = colleague', 'den [kollegen]': 'der Kollege = colleague',
+  'dem [kollegen]': 'der Kollege = colleague', 'einem [kunden]': 'der Kunde = customer', 'dem [kunden]': 'der Kunde = customer', 'einen [studenten]': 'der Student = student', 'den [patienten]': 'der Patient = patient', 'den [löwen]': 'der Löwe = lion',
+  'einem [menschen]': 'der Mensch = person', 'der [kranke]': 'der Kranke = sick man', 'dem [kranken]': 'der Kranke = sick person', 'lehrerin ist [deutsche]': 'German (woman)', 'ein [verwandter]': 'der Verwandte = relative', 'meines [chefs]': 'der Chef = boss\'s',
+  '[wegen] des': 'because of', '[während] des': 'during', '[während] der': 'during', 'eines [autos]': 'das Auto = car', 'meines [autos]': 'das Auto = car\'s', 'mit [denen]': 'whom',
+  'bei [denen]': 'whom', 'alles, [was]': 'that', 'etwas, [was]': 'that', 'nicht [magst]': 'mögen = like', 'dir … [merken]': 'sich merken = remember', 'nicht [schwer]': 'hard, difficult',
+  'ist [schwer] eine': 'hard, difficult', 'text ist so [schwer]': 'hard, difficult', 'keine [karten]': 'die Karte = tickets', 'das ist [einfach]': 'easy', '[machte] gestern': 'machen = did', 'schnell [gelaufen]': 'laufen = run',
+  'ich [gelaufen]': 'laufen = walked', 'mich [darum] kümmern': 'of it', 'mich [darum] bat': 'for it', 'im stau [stehen]': 'to stand, be stuck', '[werden] dich vermissen': 'werden = will', 'würde ich [ja] sagen': 'yes',
+  'schneit [ja]': '(shows surprise)', 'wir [grillen]': 'to have a barbecue', 'sonntag [grillen]': 'to have a barbecue', '[flügel] hätte': 'der Flügel = wings', 'im büro [gelassen]': 'lassen = left', '[lasst] ihr die tür': 'lassen = leave',
+  'wem … [telefoniert]': 'telefonieren = talked on the phone', '[redet] ihr': 'reden = talk', '[worauf] wartest': 'what … for', '[woran] denkst': 'what … of', 'freue mich … [darauf]': 'to it (look forward to it)', '[der] fallende': 'the',
+  '[der] gefallene': 'the', '[sollte] es regnen': 'sollen = should', 'um neun uhr [ab]': 'abfahren = left', 'der strom [fiel aus]': 'ausfallen = failed, went out', '[zwar]': 'it is true (…, but)', '[je] weniger': 'the … (je … desto)',
+  '[je] größer': 'the … (je … desto)', 'desto [teurer]': 'more expensive', 'desto [nervöser]': 'more nervous', 'desto [ruhiger]': 'calmer', 'nicht [sicher]': 'sure', 'zu [hoch]': 'high',
+  'ja [klar]': 'of course', 'doch [klar]': 'of course', '[doch] einfach': 'just (friendly)', 'dich [doch]': 'do (friendly)', '[mal] kurz': 'just (friendly)', '[fühlen] wir uns': 'sich fühlen = feel',
+  'wir uns hier [wohl]': 'good, at home', 'den termin zu [erfahren]': 'to find out', 'mit dem auto [nach]': 'to', 'zum [trinken]': 'das Trinken = (for) drinking', 'im [dunkeln]': 'das Dunkel = (in the) dark',
+  '[lasst] den hund': 'lassen = leave', 'alles [stehen]': 'stehen lassen = leave behind', '[wir] uns hier': 'we', 'wir [uns] hier wohl': 'sich fühlen = feel', 'desto [müder]': 'more tired', '[magst] keinen fisch': 'mögen = like', '[machte] ich den führerschein': 'machen = got (my licence)',
 };

@@ -1,4 +1,4 @@
-// Cheat sheets: one grammar topic at a glance, shown under Mehr. Listed per level (A1 too, for the basics).
+// Cheat sheets: one grammar topic at a glance, shown under Mehr. Listed per level (A1 too, for the basics; A2 and B2 have none yet).
 //   id, lvl, group (id from GROUPS), de, title { bn, en }, forms
 //           de and title are the name of the grammar topic, never its forms; forms ('ich · mich · mir') stands small below
 //   tables: [{ title?, heads: [head, ...], rows: [[label, cell, ...], ...], c?: [colour, ...], by?: 'row' }]
@@ -10,10 +10,12 @@
 //   tip { bn, en }    a memory hook
 //   quiz: 5 questions { q, options, answer, explain }
 //   more: grammar topics (ids of data/*/grammar.js) and rules (ids of data/rules.js), both optional
-//   find: RegExp      finds sentences of the A2 story that use the form
+//   find: RegExp      finds sentences of the stories that use the form
 //   The big test of a sheet is in <level>-tests.js.
 import a1 from './a1.js';
 import a1Tests from './a1-tests.js';
+import b1 from './b1.js';
+import b1Tests from './b1-tests.js';
 
 export const GROUPS = {
   wer: { bn: 'সর্বনাম, আর্টিকেল ও Kasus', en: 'Pronouns, articles and cases' },
@@ -21,5 +23,5 @@ export const GROUPS = {
   satz: { bn: 'বাক্য গঠন', en: 'Building sentences' },
   wort: { bn: 'সময়, জায়গা, সংখ্যা', en: 'Time, place, numbers' },
 };
-export const TESTS = { ...a1Tests };
-export default [...a1];
+export const TESTS = { ...a1Tests, ...b1Tests };
+export default [...a1, ...b1];

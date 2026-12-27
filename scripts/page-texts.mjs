@@ -4,7 +4,7 @@ import { LEVELS } from '../data/levels.js';
 import CHEATS from '../data/cheats/index.js';
 import DRILLS from '../data/drills.js';
 import { WORDS } from '../data/words/index.js';
-import { testOf, solved, inLang } from '../js/big-test.js';
+import { testOf, solved } from '../js/big-test.js';
 import { spokenOf } from '../js/sentences.js';
 
 const uncoloured = (s) => s.replace(/\[\w+\|([^\]]+)\]/g, '$1');
@@ -15,7 +15,7 @@ const asked = (q) => q.q.replace('___', q.options[q.answer]);
 // 'questions' are heard sentence by sentence; the texts of the other pages were recorded as a whole.
 export function pageTexts() {
   const topics = LEVELS.flatMap(({ data }) => data.grammar);
-  const test = (id, written) => testOf(id).filter((q) => !q.done === written).map((q) => inLang(solved(q), 'bn'));
+  const test = (id, written) => testOf(id).filter((q) => !q.done === written).map((q) => solved(q).replace(/\s*\{[^{}]*\}/g, ''));
   const pages = {
     grammar: topics.flatMap((g) => [...g.examples.map((e) => e.de), ...test(g.id, false), ...(DRILLS[g.id] || []).flatMap((d) => [d.de, d.given, d.model?.de])]),
     questions: [...topics.flatMap((g) => [...g.exercises.map(asked), ...test(g.id, true)]), ...CHEATS.flatMap((c) => [...c.examples.map(([de]) => uncoloured(de)), ...c.quiz.map(asked), ...test(c.id, true)])],

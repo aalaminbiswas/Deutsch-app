@@ -10,8 +10,8 @@ export default {
   // Words of the B1 exam lists that were compared with levels A2 and B1 of the app.
   vocabulary: { checked: 1757, met: 1698, taught: 947 },
   summary: both([
-    'A2 আর B1 মন দিয়ে শেষ করলে চেনা পরিস্থিতিতে নিজের কথা বলতে আর অন্যের কথা বুঝতে পারবে। পরীক্ষায় পাস সম্ভব, তবে এখনো নিশ্চিত নয়। গ্রামার প্রায় পুরোটা আছে, পরীক্ষার শব্দও এখন প্রায় সব গল্পে আসে। শোনা আর বলার অনুশীলনও প্রতিটা ইউনিটে আছে, আর ফোন, অফিস ও আড্ডার জন্য আছে ১২টা সরাসরি কথোপকথন। এখন সবচেয়ে বড় ফাঁক নিজে লেখা, আর আসল মানুষের সাথে কথা বলার অভ্যাস।',
-    'If you finish A2 and B1 with care, you can speak for yourself and understand others in familiar situations. Passing the exam is possible, but not certain yet. Grammar is almost complete, and nearly all exam words now appear in the stories. Every unit also has listening and speaking practice, and there are 12 live talks for phone calls, offices and groups. The biggest gaps now are writing on your own and the habit of talking to real people.',
+    'A2 আর B1 মন দিয়ে শেষ করলে চেনা পরিস্থিতিতে নিজের কথা বলতে আর অন্যের কথা বুঝতে পারবে। পরীক্ষায় পাস সম্ভব, তবে এখনো নিশ্চিত নয়। গ্রামার প্রায় পুরোটা আছে, ২৭টা চিট শিট আর তাদের বড় টেস্টে বারবার ঝালিয়ে নেওয়া যায়। পরীক্ষার শব্দও এখন প্রায় সব গল্পে আসে। শোনা আর বলার অনুশীলনও প্রতিটা ইউনিটে আছে, আর ফোন, অফিস ও আড্ডার জন্য আছে ১২টা সরাসরি কথোপকথন। এখন সবচেয়ে বড় ফাঁক নিজে লেখা, আর আসল মানুষের সাথে কথা বলার অভ্যাস।',
+    'If you finish A2 and B1 with care, you can speak for yourself and understand others in familiar situations. Passing the exam is possible, but not certain yet. Grammar is almost complete, and 27 cheat sheets with big tests let you go over it again and again. Nearly all exam words now appear in the stories. Every unit also has listening and speaking practice, and there are 12 live talks for phone calls, offices and groups. The biggest gaps now are writing on your own and the habit of talking to real people.',
   ]),
   // What you will be able to do: [Bengali, English, unit]. Gets a tick when the unit is passed.
   can: list([
@@ -30,7 +30,7 @@ export default {
   ], can),
   // Likely marks in the exams; 60 is the pass line.
   marks: list([
-    ['Sprachbausteine (telc)', [65, 75], [70, 80]],
+    ['Sprachbausteine (telc)', [67, 77], [70, 80]],
     ['Lesen', [55, 65], [65, 75]],
     ['Hören', [58, 68], [65, 75]],
     ['Schreiben', [48, 63], [56, 70]],
