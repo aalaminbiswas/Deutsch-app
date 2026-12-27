@@ -2,8 +2,11 @@
 // The poses are the names in js/couple.js (POSE), "his/hers". Add a scene here and it turns up everywhere by itself.
 //   SCENES  little plays for "Heute", the map and the other pages, by mood: fight, tease, laugh, sulk (they make up at the end).
 //           A line is [who, Bengali, English, 'his/hers', effect]
+//   HELLO   how Herr Brezel and Frau Jilapi introduce themselves when the app is opened
+//   ENDS    how a play ends: a few more lines, the last value is how many seconds one stays; ENDS_OF: which ones fit which mood
 //   RIGHT, WRONG  one line after an answer in a lesson
-//   ASIDE   what they say while the learner is thinking
+//   ASIDE   a single remark, when motion is switched off on the phone
+//   WOW     the answer of the other one to a tip in a lesson
 export const SCENES = {
   fight: [
     [ // der or die?
@@ -254,3 +257,77 @@ export const ASIDE = [
   ['h', 'Los, los! আমরা গুনছি না!', "Los, los! We're not counting!"], ['w', 'মাথা ঠান্ডা রাখো, আমি ওকে সামলাচ্ছি!', "Stay cool, I'll handle him!"],
   ['h', 'হিন্ট লাগবে? আমারও লাগবে!', 'Need a hint? Me too!'], ['w', 'তুমি ভাবো, আমরা ঝগড়া করি!', 'You think, we argue!'],
 ];
+// What the other one says to a tip about German (js/tips.js): [Bengali, English]
+export const WOW = [
+  ['সত্যি? আমি তো জানতাম না!', "Really? I didn't know that!"], ['এটা তো আমিই তোমাকে শিখিয়েছি!', 'I taught you that!'], ['লিখে রাখো, কাল ভুলে যাবে!', "Write it down, you'll forget it!"],
+  ['Echt? তাহলে এত দিন ভুল বলেছি!', 'Echt? Then I always said it wrong!'], ['Genau! একদম ঠিক।', 'Genau! Exactly.'], ['আবার বলো, আমি চা আনছিলাম!', 'Say that again, I was getting tea!'],
+  ['Aha! এখন সব পরিষ্কার!', 'Aha! Now it all makes sense!'], ['প্রফেসর সাহেব শুরু করলেন!', 'Here comes the professor!'], ['বাহ, আজ তুমি কাজের কথা বললে!', 'Wow, something useful from you!'],
+  ['Moment! আরেকবার, আস্তে!', 'Moment! Once more, slowly!'], ['এটা পরীক্ষায় আসবেই!', 'That will be in the exam!'], ['Krass! ভাষাটা পাগল!', 'Krass! What a crazy language!'],
+];
+
+export const HELLO = [
+  [
+    ['h', 'Hallo! Ich bin Herr Brezel.', 'Hallo! Ich bin Herr Brezel.', 'proud/bored'],
+    ['w', 'আর আমি Frau Jilapi। ওর চেয়ে মিষ্টি!', 'And I am Frau Jilapi. Sweeter than him!', 'oh/win'],
+    ['h', 'আমার গায়ে কিন্তু লবণ আছে!', 'But I come with salt!', 'explain/laugh', 'ha'],
+    ['w', 'তাই তো কেউ দুইটা খায় না!', 'That is why nobody eats two!', 'ashamed/tease', 'ha'],
+  ],
+  [
+    ['w', 'আমি Frau Jilapi। আড়াই প্যাঁচ!', 'I am Frau Jilapi. Two and a half twists!', 'listen/proud'],
+    ['h', 'Und ich bin Herr Brezel. তিন প্যাঁচ!', 'Und ich bin Herr Brezel. Three twists!', 'proud/oh'],
+    ['w', 'তোমার প্যাঁচ শুধু জুতার ফিতায়!', 'Your only twist is in your shoelaces!', 'caught/laugh', 'ha'],
+  ],
+  [
+    ['h', 'Herr Brezel. Ich bin der Chef hier.', 'Herr Brezel. Ich bin der Chef hier.', 'proud/listen'],
+    ['w', 'Frau Jilapi. Ich bin die Chefin vom Chef.', 'Frau Jilapi. Ich bin die Chefin vom Chef.', 'oh/proud'],
+    ['h', 'ঠিক আছে, আমি চা বানাই...', 'Fine, I will make the tea…', 'ashamed/win', 'ha'],
+  ],
+  [
+    ['h', 'Herr Brezel! শব্দটা die Brezel, কিন্তু আমি পুরুষ!', 'Herr Brezel! The word is die Brezel, but I am a man!', 'explain/listen'],
+    ['w', 'জার্মান ভাষা তোমাকে চিনে ফেলেছে!', 'The German language has seen through you!', 'oh/tease', 'ha'],
+    ['h', 'আর Frau Jilapi? der, die না das?', 'And Frau Jilapi? der, die or das?', 'ask/think'],
+    ['w', 'die Königin!', 'die Königin!', 'bored/proud', 'love'],
+  ],
+  [
+    ['w', 'আমি Frau Jilapi। গরম গরম রাগ করি!', 'I am Frau Jilapi. I get angry while still hot!', 'listen/proud'],
+    ['h', 'আমি Herr Brezel। ঠান্ডা হলেও শক্ত থাকি!', 'I am Herr Brezel. Even cold, I stay tough!', 'proud/bored'],
+    ['w', 'শক্ত না, বাসি!', 'Not tough. Stale!', 'caught/shout', 'angry'],
+    ['h', 'Willkommen! দেখলে কী সহ্য করি?', 'Willkommen! See what I live with?', 'explain/laugh', 'ha'],
+  ],
+  [
+    ['h', 'Guten Tag! Herr Brezel, Bart und Brille.', 'Guten Tag! Herr Brezel, Bart und Brille.', 'proud/listen'],
+    ['w', 'দাড়ি আর চশমা বাদ দিলে কী থাকে?', 'Take away beard and glasses, what is left?', 'oh/tease'],
+    ['h', 'শুধু ক্ষুধা!', 'Only hunger!', 'laugh/laugh', 'ha'],
+    ['w', 'আমি Frau Jilapi। বুদ্ধিটা আমার দায়িত্বে।', 'I am Frau Jilapi. The brains are my department.', 'ashamed/proud'],
+  ],
+  [
+    ['w', 'আমাকে চেনো? Frau Jilapi!', 'Do you know me? Frau Jilapi!', 'listen/happy'],
+    ['h', 'আমার নাম বলো না কেন?', 'Why do you not say my name?', 'sulk/whistle'],
+    ['w', 'আচ্ছা! আর এটা আমার Herr Brezel, নাশতার সময় কিনেছি।', 'All right! And this is my Herr Brezel, I bought him at breakfast.', 'oh/tease', 'ha'],
+    ['h', 'Im Angebot war ich nicht!', 'Im Angebot war ich nicht!', 'shout/laugh', 'angry'],
+  ],
+  [
+    ['h', 'Herr Brezel hier! আজ আমি ভুল করব না।', 'Herr Brezel here! Today I will make no mistakes.', 'proud/listen'],
+    ['w', 'Frau Jilapi hier! এটাই তোমার প্রথম ভুল।', 'Frau Jilapi here! That was your first one.', 'oh/win', 'ha'],
+    ['h', 'Los geht’s, bevor sie weiterzählt!', 'Los geht’s, bevor sie weiterzählt!', 'panic/laugh', 'ha'],
+  ],
+];
+
+export const ENDS = {
+  punch: [['', '', '', 'ashamed/windup', '', 0.7], ['', '', '', 'hit/punch', 'pow', 0.9], ['h', 'এতগুলো তারা কোথা থেকে এলো?', 'Where do all these stars come from?', 'dizzy/punchDone', 'dizzy', 3]],
+  propose: [['h', 'Willst du mich heiraten?', 'Willst du mich heiraten?', 'kneel/wow', '', 2.4], ['w', 'আমরা তো বিবাহিত!', 'We are already married!', 'kneel/moved', '', 2.2], ['h', 'Dann noch einmal!', 'Dann noch einmal!', 'kneelHappy/meltFar', 'love', 2.6]],
+  slipper: [['w', 'আমার জুতা কোথায়?', 'Where is my slipper?', 'caught/aim', 'angry', 1.8], ['', '', '', 'duck/thrown', 'shoe', 1.1], ['h', 'Daneben!', 'Daneben!', 'win/grr', 'spark', 2]],
+  dance: [['', '', '', 'dance/danceShut', 'music', 1.5], ['', '', '', 'danceShut/dance', 'music', 1.5]],
+  selfie: [['h', 'Bitte lächeln!', 'Bitte lächeln!', 'selfie/model', '', 1.7], ['', '', '', 'selfie/model', 'flash', 0.4], ['w', 'আমার চোখ বন্ধ ছিল! আবার!', 'My eyes were shut! Again!', 'ashamed/scold', '', 2.2]],
+  rain: [['', '', '', 'soaked/pout', 'rain', 2.6]],
+  tongue: [['w', 'Ätsch!', 'Ätsch!', 'oh/tongue', '', 2.2]],
+  treat: [['h', 'শেষ জিলাপিটা তোমার!', 'The last jilapi is yours!', 'treat/wow', '', 2.2], ['w', 'Endlich ein kluger Mann!', 'Endlich ein kluger Mann!', 'treat/meltFar', 'love', 2.4]],
+  beard: [['h', 'Aua! Mein Bart!', 'Aua! Mein Bart!', 'pulled/pull', 'spark', 2.4]],
+  hug: [['', '', '', 'hug/hug', 'love', 2.4]],
+  five: [['', '', '', 'five/five', 'stars', 1.8]],
+  bow: [['', '', '', 'bow/bow', '', 1.8]],
+};
+export const ENDS_OF = {
+  fight: ['punch', 'slipper', 'rain', 'beard', 'propose', 'tongue'], tease: ['punch', 'tongue', 'slipper', 'selfie', 'beard'],
+  laugh: ['dance', 'selfie', 'five', 'bow', 'treat', 'hug'], sulk: ['propose', 'treat', 'hug', 'dance', 'rain'], hello: ['bow', 'five', 'dance', 'punch', 'selfie'],
+};

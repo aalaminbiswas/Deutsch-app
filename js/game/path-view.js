@@ -7,7 +7,8 @@ import { stepState, stepResult, unitOpen, unitPassed, allUnitsOpen, currentStep,
 import { icon } from '../icons.js';
 import { banner, unitIcon } from '../art.js';
 import { couple } from '../couple.js';
-import { mapSVG, mapHeight, stopAt, riversOf, BOAT } from './map.js';
+import { mapSVG, mapHeight, stopAt, riversOf, BOAT, GONDOLA, cars } from './map.js';
+import { startTraffic } from './traffic.js';
 
 // Each kind of step has its own line icon.
 const STEP_ICON = { words: 'words', listen: 'ear', read: 'speaker', phone: 'phone', chat: 'chat', story: 'book', grammar: 'grammar', drill: 'drill', hear: 'ear', say: 'mic', live: 'group', talk: 'talk', boss: 'trophy' };
@@ -60,6 +61,7 @@ export function viewPath() {
     </div>
     <div class="map" style="aspect-ratio:400/${mapHeight(n)}">${mapSVG(n)}${cur ? '' : `<div class="map-done">${t('level_done')}</div>`}
       ${river ? `<div class="boat" style="top:${(river / mapHeight(n)) * 100}%">${BOAT}</div>` : ''}
+      ${cars(n).map(([ax, ay, bx, by], i) => `<div class="gondola" style="left:${ax / 4}%;top:${(ay / mapHeight(n)) * 100}%;--dx:${(bx - ax) / 4};--dy:${(by - ay) / 4};animation-delay:${i % 2 * -4}s">${GONDOLA}</div>`).join('')}
       ${all.map((u, i) => stopHTML(u, i, all, cur)).join('')}
       <div class="map-couple couple-box" data-at="${here}" style="${placeCouple(besideStop(here, n), n)}" aria-hidden="true"><div class="couple-talk"></div>${couple('still', 'data-play')}</div></div>
   </section>
@@ -111,7 +113,8 @@ function walkTo(root, i, n, then) {
 export function bindPath(root, rerender) {
   const all = unitsOf(gameLevel());
   const at = root.querySelector('.stop.now') || root.querySelector('.stop:last-of-type');
-  if (at) window.scrollTo(0, window.scrollY + at.getBoundingClientRect().top - window.innerHeight * 0.55);
+  if (at) window.scrollTo(0, window.scrollY + at.getBoundingClientRect().top - window.innerHeight * 0.6);
+  startTraffic(root.querySelector('.map'), all.length);
   root.querySelector('.path').addEventListener('click', (e) => {
     const l = e.target.closest('[data-glvl]');
     if (l) { setGameLevel(l.dataset.glvl); rerender(); return; }

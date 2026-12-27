@@ -32,7 +32,7 @@ export function playScene({ stage, foot, scene, words, unit, onProgress, onScore
   const recap = scene.recap ? `<div class="story-recap" data-tr><div class="task-label">${t('story_before')}</div><div class="de"><span>${glossed(scene.recap[0])}</span>${say(scene.recap[0])}</div><div class="tr" hidden>${esc(tr(scene.recap))}</div></div>` : '';
   const parts = [
     { beats: scene.warm || [], head: '' },
-    { beats: scene.beats, head: `<div class="story-pic">${banner(unit, talkingCouple('small'))}</div><div class="story-place">${esc(scene.place)}</div><p class="story-hint">${t(glossesOn() ? 'story_hint_word' : 'story_hint')}</p>${recap}`, story: true },
+    { beats: scene.beats, head: `<div class="story-pic">${banner(unit, talkingCouple('small', unit))}</div><div class="story-place">${esc(scene.place)}</div><p class="story-hint">${t(glossesOn() ? 'story_hint_word' : 'story_hint')}</p>${recap}`, story: true },
     { beats: scene.practice, head: `<h2>${t('practice_title')}</h2><p class="story-hint">${t('practice_info')}</p>` },
   ].filter((p) => p.beats.length);
   const total = parts.reduce((n, p) => n + p.beats.length, 0);
@@ -70,12 +70,12 @@ export function playScene({ stage, foot, scene, words, unit, onProgress, onScore
   // Shows the verdict in the footer; the learner's own line then joins the conversation.
   const wordOf = (head) => words.find((x) => x.head === head);
   // `typed` is what the learner built or wrote; only then can the order be explained.
-  const verdict = (el, ok, answer, line, { note = '', typed = '', sentence = null } = {}) => {
+  const verdict = (el, ok, answer, line, { note = '', typed = '', sentence = null, w = null, why = '' } = {}) => {
     if (sentence) { if (ok) wentRight(`s:${sentence[0]}`); else wrongSentence(sentence, typed); }
     onScore(ok);
     el.classList.add('answered');
     if (line && parts[part].story) { el.remove(); add(lineHTML('ich', line)); }
-    foot(t('go_on'), next, { cls: ok ? 'ok' : 'bad', extra: `<div class="verdict"><b>${ok ? 'Richtig!' : t('not_quite')}</b></div>${ok && !note ? '' : `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>`}${sentence ? whyButton(answer, { given: ok ? '' : typed, wrong: !ok }) : ''}` });
+    foot(t('go_on'), next, { cls: ok ? 'ok' : 'bad', extra: `<div class="verdict"><b>${ok ? 'Richtig!' : t('not_quite')}</b></div>${ok && !note ? '' : `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>`}${sentence ? whyButton(answer, { given: ok ? '' : typed, wrong: !ok }) : ''}`, about: { de: sentence?.[0], typed, w, why } });
     if (!line || !parts[part].story) reveal(el);
   };
   const choose = (el, answer, done) => {
@@ -134,7 +134,7 @@ export function playScene({ stage, foot, scene, words, unit, onProgress, onScore
       choose(el, b.answer ? 1 : 0, (ok) => {
         onScore(ok);
         el.classList.add('answered'); unlock(el);
-        foot(t('go_on'), next, { cls: ok ? 'ok' : 'bad', extra: `<div class="verdict"><b>${t(ok ? 'good_job' : 'not_this')}</b></div><div class="verdict-answer">${md(L(b.why))}</div>` });
+        foot(t('go_on'), next, { cls: ok ? 'ok' : 'bad', extra: `<div class="verdict"><b>${t(ok ? 'good_job' : 'not_this')}</b></div>`, about: { why: b.why } });
         reveal(el);
       });
     },
@@ -147,7 +147,7 @@ export function playScene({ stage, foot, scene, words, unit, onProgress, onScore
         const r = X.checkRecall(input.value, w);
         input.disabled = true; el.querySelector('[data-hint]')?.remove();
         if (r.ok) wentRight(w.card); else { onMiss(w); wrongWord(w.card); }
-        verdict(el, r.ok, w.head, null, { note: r.note && t(r.note) });
+        verdict(el, r.ok, w.head, null, { note: r.note && t(r.note), w });
       };
       const btn = foot(t('check_one'), check, { disabled: true });
       input.oninput = () => { btn.disabled = !input.value.trim(); };

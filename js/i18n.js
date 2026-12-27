@@ -142,7 +142,6 @@ const S = {
   word_of_day: { bn: 'আজকের শব্দ', en: 'Word of the day' },
   tense: { bn: 'কাল', en: 'Tense' },
   // the couple, the map, the chest and the mountain
-  mood_fight: { bn: 'ঝগড়া', en: 'Quarrel' }, mood_tease: { bn: 'খুনসুটি', en: 'Teasing' }, mood_laugh: { bn: 'হাসাহাসি', en: 'Jokes' }, mood_sulk: { bn: 'অভিমান', en: 'Sulking' },
   next_joke: { bn: 'আরেকটা মজা', en: 'Another joke' },
   chest: { bn: 'সিন্দুকে চাপ দাও', en: 'Tap the chest' },
   climb: { bn: '{lvl} চূড়ায় ওঠা', en: 'Climb to {lvl}' },
@@ -550,12 +549,16 @@ export function exchanged(text, to = lang()) {
   }
   return out === text ? null : out;
 }
+// A text whose bold words stand elsewhere in the other language: the element keeps both versions.
+const twins = new WeakMap(); // element → [Bengali, English] as HTML
+export function twin(el, bn, en) { twins.set(el, [bn, en]); el.dataset.twin = ''; el.innerHTML = lang() === 'bn' ? bn : en; }
 const before = new WeakMap(); // text node → what it showed in the other language
 // Changes the language of a page that must not be drawn again, because the learner is in the middle of a task.
 export function translateTexts(root) {
   const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const nodes = [];
   const german = (el) => { const box = el.closest('[data-hint], [lang="de"], .de, svg, textarea, [data-lang]'); return box && root.contains(box) && !box.matches('[data-hint]'); }; // the page itself is marked as German
-  while (walk.nextNode()) if (!german(walk.currentNode.parentElement)) nodes.push(walk.currentNode);
+  while (walk.nextNode()) if (!walk.currentNode.parentElement.closest('[data-twin]') && !german(walk.currentNode.parentElement)) nodes.push(walk.currentNode);
+  root.querySelectorAll('[data-twin]').forEach((el) => { if (twins.has(el)) twin(el, ...twins.get(el)); });
   nodes.forEach((n) => {
     const last = before.get(n); // back to exactly what stood here
     const text = last?.now === n.data ? last.was : exchanged(n.data);

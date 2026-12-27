@@ -63,7 +63,8 @@ const ruleCard = (rule, open) => `<details class="rule-card" ${open ? 'open' : '
 export const langSwitch = () => `<div class="seg why-lang">${[['bn', 'বাংলা'], ['en', 'English']].map(([v, name]) => `<button data-lang-to="${v}" class="${lang() === v ? 'on' : ''}">${name}</button>`).join('')}</div>`;
 
 const yours = (given, d) => `<p class="why-yours" lang="de">${tokens(given).map((x, i) => (d.bad.includes(i) ? `<mark>${esc(x)}</mark>` : esc(x))).join(' ')}</p>`;
-export const verdictOf = (d) => inline(w(d.kind).replace('{a}', d.a).replace('{b}', d.b));
+export const verdictTexts = (d) => W[d.kind].map((x) => x.replace('{a}', d.a).replace('{b}', d.b)); // [Bengali, English]
+export const verdictOf = (d) => inline(both(...verdictTexts(d)));
 
 function sheetHTML(de, given) {
   const e = whyOf(de); const d = given ? diagnose(de, given) : null;
