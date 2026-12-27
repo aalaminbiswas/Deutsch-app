@@ -13,9 +13,10 @@
 //     then one of
 //     pick   { options: [[de, bn, en], ...], why: { bn, en } }   which answer fits; the first one is right
 //     say    { task: { bn, en }, models: [[de, bn, en], ...] }   say it yourself; every model counts as right
+import { ofLevel } from '../../js/my-level.js';
 import phone from './b1-phone.js';
 import office from './b1-office.js';
 import group from './b1-group.js';
 
 export const KINDS = { phone: 'phone', office: 'building', group: 'group' };
-export default { ...phone, ...office, ...group };
+export default ofLevel({ ...phone, ...office, ...group });

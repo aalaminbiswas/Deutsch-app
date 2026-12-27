@@ -1,6 +1,8 @@
 // Extra questions for the big test of every grammar topic. They come on top of the topic's exercises, its written
 // practice (data/*/drills.js) and its examples. Same format as data/cheats/a1-tests.js: { topic: [[why bn, why en, [question]]] }
-export default {
+import { ofLevel } from '../../js/my-level.js';
+
+export default ofLevel({
   'a2-g-perfekt': [['haben/sein ২ নম্বরে, Partizip II একদম শেষে। চলাচল আর অবস্থা বদলে sein। be-, ver-, er- আর -ieren হলে ge- নেই।', 'haben/sein second, Partizip II last. Movement and change of state take sein. No ge- with be-, ver-, er- and -ieren.', [
     'Wir haben den Brief ___. (schreiben) | geschrieben', 'Ich habe dich nicht ___. (verstehen) | verstanden', 'Er hat den ganzen Abend ___. (telefonieren) | telefoniert', '___ ihr gestern ins Kino gegangen? | Seid', 'Der Zug ist schon ___. (abfahren) | abgefahren', 'Lina ___ im Bus eingeschlafen. | ist | hat | wird', 'Ich ___. | habe gestern lange gearbeitet | habe gearbeitet gestern lange | bin gestern lange gearbeitet', 'Wir haben unsere Freunde ___. (einladen) | eingeladen',
   ]]],
@@ -172,4 +174,4 @@ export default {
   'b2-g-praepgen': [['aufgrund = কারণে, innerhalb = এর মধ্যে, außerhalb = এর বাইরে, mithilfe = সাহায্যে, bezüglich = বিষয়ে, angesichts = বিবেচনায়, anstelle = বদলে। সব Genitiv।', 'aufgrund = due to, innerhalb = within, außerhalb = outside, mithilfe = with the help of, bezüglich = regarding, angesichts = in view of, anstelle = instead of. All take the Genitiv.', [
     '___ eines Unfalls ist die Straße gesperrt. {কারণে~due to} | Aufgrund // Wegen', 'Antworten Sie bitte innerhalb ___ Monats. (ein) | eines', '___ der Öffnungszeiten ist niemand da. {বাইরে~outside} | Außerhalb', '___ einer App lerne ich Wörter. {সাহায্যে~with the help of} | Mithilfe', '___ Ihrer Anfrage teilen wir Ihnen Folgendes mit. {বিষয়ে~regarding} | Bezüglich', 'aufgrund ___ Krankheit (seine) | seiner', 'angesichts ___ Lage (die) | der', '___ des Chefs kam seine Assistentin. {বদলে~instead of} | Anstelle // Statt // Anstatt', 'innerhalb | von zwei Wochen | vor zwei Wochen | in zwei Wochen', 'aufgrund ___ | des Streiks | dem Streik | den Streik', 'mithilfe ___ Wörterbuchs (ein) | eines',
   ]]],
-};
+});

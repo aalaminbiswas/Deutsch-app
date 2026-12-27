@@ -9,13 +9,14 @@ import { wordHead, wordDetail } from './word.js';
 import { icon } from '../icons.js';
 import { landscape, tile } from '../art.js';
 import { talkingCouple } from '../couple.js';
+import { onlyLevel } from '../my-level.js';
 
 const ROWS = [[2, 6], [1, 8], [0, 9]]; // stage and most plants per row, the flowers at the back
 const settings = () => {
   const { goal } = store.get().daily;
   return `<details class="card word-settings"><summary>${t('word_settings')}</summary>
     <label class="lbl">${t('daily_goal')}</label><div class="seg">${[5, 10, 15, 20].map((n) => `<button data-goal="${n}" class="${goal === n ? 'on' : ''}">${n}</button>`).join('')}</div>
-    <label class="lbl">${t('word_levels')}</label><div class="seg">${['a2', 'b1', 'b2'].map((l) => `<button data-dlvl="${l}" class="${dailyLevels().includes(l) ? 'on' : ''}">${l.toUpperCase()} <span class="muted small">${WORDS.filter((w) => w.lvl === l).length}</span></button>`).join('')}</div></details>`;
+    <label class="lbl">${t('word_levels')}</label>${onlyLevel ? `<p class="muted small">${t('word_levels_only').replace('{l}', onlyLevel.toUpperCase())}</p>` : `<div class="seg">${['a2', 'b1', 'b2'].map((l) => `<button data-dlvl="${l}" class="${dailyLevels().includes(l) ? 'on' : ''}">${l.toUpperCase()} <span class="muted small">${WORDS.filter((w) => w.lvl === l).length}</span></button>`).join('')}</div>`}</details>`;
 };
 const link = (href, pic, colour, title, sub) => `<a class="card row word-link" href="${href}">${tile(pic, colour)}<div class="grow"><div class="title">${title}</div><div class="sub">${sub}</div></div><span class="chev">${icon('chev')}</span></a>`;
 

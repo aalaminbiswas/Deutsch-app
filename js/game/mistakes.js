@@ -4,10 +4,10 @@
 //   n = how often it went wrong, ok = when it went right again (0 = still open)
 // The rule behind a wrong sentence gets a review card 'r:<rule>' and comes back from the next day on.
 import { store } from '../store.js';
-import { askTomorrow } from '../srs.js';
+import { askTomorrow, dueIds } from '../srs.js';
 import { UNITS } from './units.js';
 import { unitOpen } from './progress.js';
-import { drillsOf } from './grammar.js';
+import { drillsOf, isRuleCard } from './grammar.js';
 import { shuffle, tokens } from './exercises.js';
 import { diagnose, whyOf, allWhy, ruleById } from './why-data.js';
 
@@ -63,6 +63,11 @@ function translations() {
   });
   return known;
 }
+// What waits for review today. A sentence rule that only a locked level has sentences for waits until that level is open again.
+let ruled = null;
+const canAsk = (rule) => (ruled ||= new Set(allWhy().flatMap((e) => e.rules.slice(0, 2)))).has(rule) || openMistakes().some((m) => m.rule === rule);
+export const dueNow = () => dueIds().filter((id) => !isRuleCard(id) || canAsk(id.slice(2)));
+
 export const sentencesOf = (rule) => allWhy().filter((e) => e.rules.slice(0, 2).includes(rule)).map((e) => ({ ...translations().get(e.de), unit: e.unit })).filter((s) => s.de && tokens(s.de).length >= 3 && tokens(s.de).length <= 10);
 
 // The review of a rule: first the sentence that went wrong, later other sentences built the same way.

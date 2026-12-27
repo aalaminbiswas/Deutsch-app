@@ -1,11 +1,10 @@
 // Start screen "Heute": the plan for today, streak and the mistake notebook.
 import { store } from '../store.js';
 import { t, L } from '../i18n.js';
-import { dueIds } from '../srs.js';
 import { level } from '../../data/levels.js';
 import { esc } from '../ui.js';
 import { todayPlan, itemHref, itemLocked, itemStep } from '../game/plan.js';
-import { openMistakes, mistakes } from '../game/mistakes.js';
+import { openMistakes, mistakes, dueNow } from '../game/mistakes.js';
 import { stepTitle, unitLabel } from '../game/path-view.js';
 import { xpToday, gameLevel } from '../game/progress.js';
 import { icon } from '../icons.js';
@@ -62,7 +61,7 @@ export function viewToday() {
   const total = plan.items.reduce((n, i) => n + i.min, 0);
   const done = plan.items.filter((i) => i.done).reduce((n, i) => n + i.min, 0);
   const next = plan.items.find((i) => !i.done);
-  const wrong = openMistakes().length; const due = dueIds().length;
+  const wrong = openMistakes().length; const due = dueNow().length;
   const reviewed = !plan.items.some((i) => i.kind === 'review' && !i.done);
   const card = (href, pic, title, sub, cls = '') => `<a class="review-card ${cls}" href="${href}">${pic}<span class="grow"><b>${title}</b><span>${sub}</span></span><span class="chev">${icon('chev')}</span></a>`;
   return `<section class="fade-in today lv-${gameLevel()}">${heroHTML(next, done)}

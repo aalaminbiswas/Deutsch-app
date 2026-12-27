@@ -4,7 +4,7 @@ import { t, L, both } from '../i18n.js';
 import { playOn } from '../play-button.js';
 import { addCard } from '../srs.js';
 import { plannedTask, todayPlan } from '../game/plan.js';
-import { LEVELS, SECTIONS, level } from '../../data/levels.js';
+import { LEVELS, ALL_LEVELS, SECTIONS, level } from '../../data/levels.js';
 import VERBS from '../../data/words/verbs.js';
 import { EXAMPLES, wordByHead } from '../../data/words/index.js';
 import { esc, md, say, bar, artClass, plainWord, table, toast, notFound, speedBtn } from '../ui.js';
@@ -17,6 +17,8 @@ import { isFinished, isPassed, itemsOf, levelProgress, percent, sectionProgress 
 import { badge, testCard, selfCard, selfScore } from './big-test.js';
 import { icon } from '../icons.js';
 import { sheetsOf, sheetsPassed } from './cheats.js';
+import { isOpen } from '../my-level.js';
+import { savedShare } from '../switch-level.js';
 
 const secTitle = (id) => t(id);
 
@@ -31,14 +33,21 @@ function countLabel(lv, sec) {
 const sheetCount = (lvl) => `${both(String(sheetsOf(lvl).length).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]), sheetsOf(lvl).length)}${both('টা চিট শিট', ' cheat sheets')}`;
 const sheetsBar = (lvl) => { const [passed, of] = sheetsPassed(lvl); return { text: `${t('passed_short')}: ${passed}/${of}`, pct: passed / of * 100 }; };
 
+// A level that is not chosen in the settings: only its name and how far it is.
+const lockedCard = (id, name, de, desc) => `<a class="card level-card shut ${id}" href="#/locked/${id}/library"><span class="chip tag">${icon('lock')}</span><div class="lvl">${name}</div>
+  <div class="lvl-sub"><b>${esc(de)}</b> · ${esc(desc)}</div><div class="small muted">${t('level_card_locked')}</div>${savedShare(id) ? bar(savedShare(id), 'lvl-' + id) : ''}</a>`;
+
 export function viewLibrary() {
-  const a1 = sheetsBar('a1');
+  const base = ['Grundlagen', both('ভুলে যাওয়া ভিত্তি ঝালাই', 'Brush up the basics')];
+  const a1 = isOpen('a1') && sheetsBar('a1');
   return `<section class="fade-in">
     <h1>${t('library')}</h1><p class="muted">${t('library_sub')}</p>
     <div class="grid" style="margin-top:16px">
-      <a class="card level-card a1" href="#/level/a1"><span class="chip tag">${percent(a1.pct)}%</span><div class="lvl">A1</div>
-        <div class="lvl-sub"><b>Grundlagen</b> · ${both('ভুলে যাওয়া ভিত্তি ঝালাই', 'Brush up the basics')}</div><div class="small muted">${sheetCount('a1')} · ${a1.text}</div>${bar(a1.pct, 'lvl-a1')}</a>
-      ${LEVELS.map((lv) => {
+      ${!a1 ? lockedCard('a1', 'A1', ...base) : `<a class="card level-card a1" href="#/level/a1"><span class="chip tag">${percent(a1.pct)}%</span><div class="lvl">A1</div>
+        <div class="lvl-sub"><b>${base[0]}</b> · ${base[1]}</div><div class="small muted">${sheetCount('a1')} · ${a1.text}</div>${bar(a1.pct, 'lvl-a1')}</a>`}
+      ${ALL_LEVELS.map(({ id }) => {
+        const lv = level(id);
+        if (!lv) { const x = ALL_LEVELS.find((l) => l.id === id); return lockedCard(id, x.name, x.de, L(x.desc)); }
         const p = levelProgress(lv);
         return `<a class="card level-card ${lv.id}" href="#/level/${lv.id}">
           <span class="chip tag">${percent(p.pct)}%</span>

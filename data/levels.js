@@ -1,15 +1,16 @@
-import a2 from './a2/index.js';
-import b1 from './b1/index.js';
-import b2 from './b2/index.js';
+import DATA from './level-data.js';
+import { isOpen } from '../js/my-level.js';
 
-export const LEVELS = [
+// Name and description of every level, also of the ones that are locked and not loaded.
+export const ALL_LEVELS = [
   { id: 'a2', name: 'A2', de: 'Grundlegende Kenntnisse', title: { bn: 'বেসিক থেকে একটু এগিয়ে', en: 'Elementary' },
-    desc: { bn: 'দৈনন্দিন কথাবার্তা, অতীত কাল, পরিবার, কেনাকাটা, ডাক্তার', en: 'Everyday talk, past tense, family, shopping, doctor' }, data: a2 },
+    desc: { bn: 'দৈনন্দিন কথাবার্তা, অতীত কাল, পরিবার, কেনাকাটা, ডাক্তার', en: 'Everyday talk, past tense, family, shopping, doctor' } },
   { id: 'b1', name: 'B1', de: 'Fortgeschrittene Sprachverwendung', title: { bn: 'স্বাধীনভাবে কথা বলা', en: 'Intermediate' },
-    desc: { bn: 'কাজ, মতামত, চিঠি, Nebensätze, Passiv', en: 'Work, opinions, letters, subordinate clauses, passive' }, data: b1 },
+    desc: { bn: 'কাজ, মতামত, চিঠি, Nebensätze, Passiv', en: 'Work, opinions, letters, subordinate clauses, passive' } },
   { id: 'b2', name: 'B2', de: 'Selbständige Sprachverwendung', title: { bn: 'আত্মবিশ্বাসী জার্মান', en: 'Upper intermediate' },
-    desc: { bn: 'আলোচনা, যুক্তি, Konjunktiv, অফিসিয়াল লেখা', en: 'Discussion, argumentation, Konjunktiv, formal writing' }, data: b2 },
+    desc: { bn: 'আলোচনা, যুক্তি, Konjunktiv, অফিসিয়াল লেখা', en: 'Discussion, argumentation, Konjunktiv, formal writing' } },
 ];
+export const LEVELS = ALL_LEVELS.filter((l) => isOpen(l.id)).map((l) => ({ ...l, data: DATA[l.id] }));
 export const level = (id) => LEVELS.find((l) => l.id === id);
 
 // Section definitions shared by all levels.

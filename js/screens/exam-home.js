@@ -1,12 +1,14 @@
 // "Prüfung": how ready the learner is for Goethe and telc, practice exams, writing and speaking tasks.
 import { store } from '../store.js';
 import { t, L } from '../i18n.js';
-import { LEVELS, level } from '../../data/levels.js';
+import { level } from '../../data/levels.js';
 import { esc, bar, notFound } from '../ui.js';
 import { SKILLS, readiness } from '../exam-ready.js';
 import { icon } from '../icons.js';
 import { cloud } from '../art.js';
 import { couple } from '../couple.js';
+import { onlyLevel } from '../my-level.js';
+import { levelButtons } from '../switch-level.js';
 
 const PROVIDERS = [['telc', 'telc'], ['goethe', 'Goethe']];
 // The mountain: one camp for each skill, green once it is good enough for the exam. The switch shows the other exam.
@@ -51,13 +53,13 @@ function taskCard(lid, w) {
 }
 
 export function viewExamHome(param) {
-  const lid = param || store.get().settings.examLevel; const lv = level(lid);
+  const lid = param || onlyLevel || store.get().settings.examLevel; const lv = level(lid);
   if (!lv) return notFound();
   const list = (title, items) => (items.length ? `<div class="section-title"><h2>${title}</h2></div><div class="list">${items.join('')}</div>` : '');
   const exams = (full) => lv.data.exams.filter((e) => !!e.full === full).map((e) => examCard(lid, e));
   const lists = lv.data.writing.some((w) => w.check) ? `, ${t('with_lists')}` : '';
   const tasks = (type) => lv.data.writing.filter((w) => (w.type === 'speak') === (type === 'speak')).map((w) => taskCard(lid, w));
-  return `<section class="fade-in lv-${lid}"><div class="today-head"><h1>${t('exam')}</h1><div class="seg lvl-seg">${LEVELS.map((l) => `<button data-exam-level="${l.id}" class="${l.id === lid ? 'on' : ''}">${l.name}</button>`).join('')}</div></div>
+  return `<section class="fade-in lv-${lid}"><div class="today-head"><h1>${t('exam')}</h1><div class="seg lvl-seg">${levelButtons(lid, 'exam-level', 'pruefung')}</div></div>
     ${mountainHTML(lid)}<div class="section-title"><h2>${t('ready')}</h2><span class="muted small">${t('ready_sub')}</span></div>${readyHTML(lid)}
     ${list(t('exams_full'), exams(true))}${list(t('exams_short'), exams(false))}
     ${list(t('task_write') + lists, tasks('write'))}${list(t('task_speak') + lists, tasks('speak'))}

@@ -26,3 +26,18 @@ export default {
   'b1-s-insel': [1, 'outside'], 'b1-s-patient': [0, 'outside'], 'b1-s-praktikant': [1, 'office'], 'b1-s-panne': [0, 'street'], 'b1-s-erfindung': [1, 'home'],
   'b1-s-socken': [1, 'home'], 'b1-s-tante': [2, 'party'],
 };
+
+// Murmuring in the background of busy places: lines from B1 conversations, whose recordings exist;
+// always the same few, so that they are on the phone after the first time. Written out here, because
+// the conversations themselves are only loaded with their level.
+export const CROWD = [
+  'Da stimme ich dir auf jeden Fall zu.',
+  'Und was wäre für dich der größte Vorteil?',
+  'Meiner Meinung nach wäre die Luft viel besser.',
+  'Ja, ich trenne den Müll und kaufe weniger Plastik.',
+  'Und fährst du noch mit dem Auto?',
+  'Selten. Ich nutze lieber öffentliche Verkehrsmittel.',
+  'Seit zwei Jahren. Am Anfang war alles fremd.',
+  'Hast du dich inzwischen an das Leben hier gewöhnt?',
+  'Ja, aber manchmal vermisse ich meine Heimat.',
+];

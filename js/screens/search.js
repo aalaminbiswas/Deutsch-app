@@ -8,6 +8,7 @@ import { WORDS } from '../../data/words/index.js';
 import { esc } from '../ui.js';
 import { meaning } from './word.js';
 import { icon } from '../icons.js';
+import { isOpen } from '../my-level.js';
 
 let searchIndex = null;
 function buildIndex() {
@@ -22,7 +23,7 @@ function buildIndex() {
     d.writing.forEach((r) => idx.push({ k: `${r.de} ${r.task}`, title: r.de, sub: `${lv.name} · ${t('writing')}`, href: `#/level/${lv.id}/writing/${r.id}` }));
     d.redemittel.forEach((r) => r.phrases.forEach((p) => idx.push({ k: p.join(' '), title: p[0], sub: `${lv.name} · ${t('redemittel')}`, href: `#/level/${lv.id}/redemittel/${r.id}` })));
   });
-  WORDS.forEach((w) => idx.push({ k: `${w.de} ${w.en} ${w.bn}`, title: w.de, sub: `${t('daily')} · ${meaning(w)}`, href: `#/daily/word/${encodeURIComponent(w.id)}` }));
+  WORDS.filter((w) => isOpen(w.lvl)).forEach((w) => idx.push({ k: `${w.de} ${w.en} ${w.bn}`, title: w.de, sub: `${t('daily')} · ${meaning(w)}`, href: `#/daily/word/${encodeURIComponent(w.id)}` }));
   INFO.forEach((p) => idx.push({ k: `${p.de} ${p.title.bn} ${p.title.en} ${p.md}`, title: L(p.title), sub: t('info'), href: `#/info/${p.id}` }));
   VERBS.forEach((v) => idx.push({ k: `${v.inf} ${v.en} ${v.bn}`, title: v.inf, sub: t('verbs'), href: `#/verbs/${encodeURIComponent(v.inf)}` }));
   return idx;

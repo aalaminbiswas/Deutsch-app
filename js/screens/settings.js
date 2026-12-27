@@ -8,12 +8,15 @@ import { speechExists } from '../speech.js';
 import { speechNote } from '../game/speaking.js';
 import { PLAN_MINUTES } from '../game/plan.js';
 import { icon } from '../icons.js';
+import { CHOICES, myLevel } from '../my-level.js';
+import { levelName } from '../switch-level.js';
 
 export function viewSettings() {
   const s = store.get().settings;
   const seg = (name, opts) => `<div class="seg">${opts.map(([v, label]) => `<button data-set="${name}" data-val="${v}" class="${String(s[name]) === String(v) ? 'on' : ''}">${label}</button>`).join('')}</div>`;
   return `<section class="fade-in"><h1>${t('settings')}</h1>
-    <div class="card"><label class="lbl">${t('plan_minutes')}</label>${seg('planMinutes', PLAN_MINUTES.map((n) => [n, `${n} ${t('minutes')}`]))}
+    <div class="card"><label class="lbl">${t('my_level')}</label><div class="seg">${CHOICES.map((c) => `<button data-my-level="${c}" class="${c === myLevel ? 'on' : ''}">${levelName(c)}</button>`).join('')}</div><p class="muted small" style="margin:8px 0 0">${t('my_level_note')}</p>
+      <label class="lbl">${t('plan_minutes')}</label>${seg('planMinutes', PLAN_MINUTES.map((n) => [n, `${n} ${t('minutes')}`]))}
       <label class="lbl">${t('language')}</label>${seg('lang', [['bn', 'বাংলা'], ['en', 'English']])}
       <label class="lbl">${t('theme')}</label>${seg('theme', [['light', t('light')], ['dark', t('dark')], ['auto', t('auto')]])}
       <label class="lbl">${t('speech_rate')}</label>${seg('speed', SPEEDS.map((n) => [n, `${n}×`]))}
@@ -57,6 +60,9 @@ export function applyTheme() {
   document.documentElement.dataset.theme = th;
 }
 
+// A backup or a reset can bring another level (js/my-level.js), which is loaded at the start of the app.
+const restart = (render) => { if (store.get().settings.myLevel === myLevel) render(); else location.reload(); };
+
 export function clickSettings(e, render) {
   const set = e.target.closest('[data-set]');
   if (set) {
@@ -70,11 +76,11 @@ export function clickSettings(e, render) {
     return true;
   }
   if (!e.target.closest('[data-reset]')) return false;
-  if (confirm(t('reset_q'))) { store.reset(); dropAllLessons(); render(); }
+  if (confirm(t('reset_q'))) { store.reset(); dropAllLessons(); restart(render); }
   return true;
 }
 export function changeSettings(e, render) {
   const file = e.target.matches('[data-import]') && e.target.files[0];
   if (!file) return;
-  file.text().then((txt) => { try { store.importJSON(txt); applyTheme(); toast('✓'); render(); } catch { toast('Datei ungültig'); } });
+  file.text().then((txt) => { try { store.importJSON(txt); applyTheme(); toast('✓'); restart(render); } catch { toast('Datei ungültig'); } });
 }

@@ -17,8 +17,9 @@
 //            [{ line, task, use, model }]  reply to a message; `use` must appear in it     chat
 //   reply:   { to, options }          answer line number `to`; options [[de, bn, en], ...]  listen, read
 //   say:     [de, bn, en]             say it aloud at full speed                            listen, read, phone
+import { ofLevel } from '../../js/my-level.js';
 import a2 from './a2.js';
 import b1 from './b1.js';
 import b2 from './b2.js';
 
-export default { ...a2, ...b1, ...b2 };
+export default ofLevel({ ...a2, ...b1, ...b2 });

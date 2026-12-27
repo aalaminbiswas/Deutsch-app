@@ -1,7 +1,7 @@
 // "Progress report": how much of the level the learner has after finishing it, for the exam and for everyday life.
 import { t, L } from '../i18n.js';
 import REPORT from '../../data/report.js';
-import { level, LEVELS } from '../../data/levels.js';
+import { level, LEVELS, ALL_LEVELS } from '../../data/levels.js';
 import { contentOf, progressOf } from '../report.js';
 import { unitById } from '../game/units.js';
 import { unitPassed, gameLevel } from '../game/progress.js';
@@ -26,7 +26,7 @@ const mine = (key, a, b) => `<div class="rep-mine"><b>${a}<span>/${b}</span></b>
 const compare = (current) => `<div class="card rep-levels">${legend()}${LEVELS.map(({ id, name }) => { const r = REPORT.levels[id]; return `<a href="#/report/${id}" class="lv-${id} ${id === current ? 'on' : ''}" ${id === current ? 'aria-current="true"' : ''}><b class="rep-lv">${name}</b><div>${row(`${icon('talk')} ${t('rep_daily')}`, r.life.now, r.life.goal)}${row(`${icon('cap')} ${t('rep_syllabus')}`, r.exam.now, r.exam.goal)}</div></a>`; }).join('')}<p class="muted small">${t('rep_compare_note')}</p></div>`;
 
 // The work plan: what comes next and why, what is too much, and what is missing before everybody can use the app.
-const names = (levels) => levels.map((id) => level(id).name).join(' · ');
+const names = (levels) => levels.map((id) => ALL_LEVELS.find((l) => l.id === id).name).join(' · ');
 const item = (chip, text, small, cls = '') => `<div class="rep-plan"><span class="chip ${cls}">${chip}</span><div><b>${esc(text)}</b>${small ? `<small>${esc(small)}</small>` : ''}</div></div>`;
 const point = (x) => `<div class="rep-check ${x.ok ? 'ok' : ''}">${icon(x.ok ? 'check' : 'clock')}<div>${esc(L(x.what))}${x.why ? `<small>${esc(L(x.why))}</small>` : ''}</div></div>`;
 const planHTML = ({ teacher, product, next, extra }) => `${title('rep_next')}

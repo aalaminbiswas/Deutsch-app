@@ -9,6 +9,7 @@ import { isWordCard } from './grammar.js';
 import { wentRight } from './mistakes.js';
 import * as X from './exercises.js';
 import { PLANTS } from '../art.js';
+import { onlyLevel } from '../my-level.js';
 
 const CARDS = 7; // and a game of pairs at the end
 const PAIRS = 5;
@@ -40,7 +41,7 @@ export function garden() {
 }
 
 // ---------- new words ----------
-export const dailyLevels = () => { const l = store.get().daily.levels; return l && l.length ? l : ['a2', 'b1', 'b2']; };
+export const dailyLevels = () => { if (onlyLevel) return [onlyLevel]; const l = store.get().daily.levels; return l && l.length ? l : ['a2', 'b1', 'b2']; };
 export const learnedToday = () => Object.values(store.get().daily.learned).filter((d) => d === store.today()).length;
 export const dueWords = () => dueIds().filter(isWordCard).map(reviewWord).filter(Boolean);
 

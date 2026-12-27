@@ -12,6 +12,7 @@
 //   more: grammar topics (ids of data/*/grammar.js) and rules (ids of data/rules.js), both optional
 //   find: RegExp      finds sentences of the stories that use the form
 //   The big test of a sheet is in <level>-tests.js.
+import { isOpen, ofLevel } from '../../js/my-level.js';
 import a1 from './a1.js';
 import a1Tests from './a1-tests.js';
 import a2 from './a2.js';
@@ -25,5 +26,5 @@ export const GROUPS = {
   satz: { bn: 'বাক্য গঠন', en: 'Building sentences' },
   wort: { bn: 'সময়, জায়গা, সংখ্যা', en: 'Time, place, numbers' },
 };
-export const TESTS = { ...a1Tests, ...a2Tests, ...b1Tests };
-export default [...a1, ...a2, ...b1];
+export const TESTS = ofLevel({ ...a1Tests, ...a2Tests, ...b1Tests });
+export default [...a1, ...a2, ...b1].filter((c) => isOpen(c.lvl));

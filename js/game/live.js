@@ -5,7 +5,8 @@ import { esc, md, say } from '../ui.js';
 import { playOn } from '../play-button.js';
 import { shuffle } from './exercises.js';
 import { glossed } from './gloss.js';
-import { CROWD, PLACE_ICON } from './listening.js';
+import { PLACE_ICON } from './listening.js';
+import { CROWD } from '../../data/listening-places.js';
 import { bindSpeakScreen } from './speaking.js';
 import { icon } from '../icons.js';
 

@@ -2,9 +2,10 @@
 //   'R: sentence # place in the text'              Richtig or Falsch ('F: …')
 //   'question | right | wrong | wrong # place'     the first option is the right one
 //   'sentence with ___ | answer # place'           to be written ('a // b': both are right)
+import { ofLevel } from '../../js/my-level.js';
 import A2 from './texts-a2.js';
 
-export default {
+export default ofLevel({
   ...A2,
   'a2-r-email': [
     'R: Lena wohnt in Köln. # Ich bin jetzt endlich in Köln!', 'F: Die ersten Wochen waren leicht. # Die ersten Wochen waren sehr anstrengend.', 'Lenas Wohnung ist im ___ Stock. | vierten # im vierten Stock', 'Wie lange fährt Lena ins Büro? | 15 Minuten | 50 Minuten | eine Stunde # nur 15 Minuten!',
@@ -110,4 +111,4 @@ export default {
     'Bei welcher Firma hat er sich beworben? | Techno Systems | Lange Elektro | Neuwied Systems # der Firma Techno Systems', 'Er hat sich als ___ beworben. | Elektroniker # Ihre Bewerbung als Elektroniker', 'In welcher Abteilung arbeitet Frau Lange? | in der Personalabteilung | in der Werkstatt | im Verkauf # von der Personalabteilung', 'Wann ist der neue Termin? | Donnerstag, 10:30 Uhr | Dienstag, 10:30 Uhr | Donnerstag, 14:00 Uhr # Donnerstag, der 14., um 10:30 Uhr',
     'F: Das Gespräch ist in der Zentrale. # nicht in der Zentrale statt, sondern in unserem Werk in Neuwied', 'Bis wann soll er zurückrufen? | bis Montag | bis Dienstag | bis Donnerstag # Rufen Sie mich bitte bis Montag zurück', 'F: Kopien der Zeugnisse reichen. # Ihre Zeugnisse im Original', 'R: Die Firma möchte ihn kennenlernen. # zu einem Vorstellungsgespräch einladen',
   ],
-};
+});
