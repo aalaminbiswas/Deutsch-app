@@ -3,7 +3,7 @@ import { both, list, situation, gap, can, mark } from './shape.js';
 
 export default {
   basis: { words: 500, grammar: 22, exams: 0, reading: 15, listening: 15 }, // see contentOf() in js/report.js
-  exam: { now: 73, goal: 75 },
+  exam: { now: 73, goal: 78 },
   life: { now: 69, goal: 72 },
   usable: { now: 64, goal: 66 },
   grammarShare: 95, // percent of the exam syllabus
@@ -26,8 +26,8 @@ export default {
   marks: list([
     ['Lesen', [70, 80], [72, 82]],
     ['Hören', [66, 76], [68, 78]],
-    ['Schreiben', [62, 74], [64, 76]],
-    ['Sprechen', [62, 75], [64, 76]],
+    ['Schreiben', [62, 74], [67, 79]],
+    ['Sprechen', [62, 75], [67, 79]],
   ], mark),
   examNotes: list([
     ['**মক টেস্ট এখনো ছোট।** Goethe আর telc এর একটা করে আছে, আসল পরীক্ষার চেয়ে কম প্রশ্ন নিয়ে।', '**The practice exams are still short.** There is one for Goethe and one for telc, with fewer questions than the real ones.'],
@@ -42,6 +42,5 @@ export default {
   ], situation),
   gaps: list([
     ['open', 'পুরো দৈর্ঘ্যের মক টেস্ট (আপাতত বন্ধ রাখা)', 'Full-length practice exams (put off for now)'],
-    ['open', 'ফোনে আর অফিসে দ্রুত কথা বুঝে উত্তর দেওয়ার অনুশীলন এখনো কম', 'Little practice yet in answering fast speech on the phone and at offices'],
   ], gap),
 };

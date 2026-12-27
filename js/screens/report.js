@@ -25,6 +25,16 @@ const mine = (key, a, b) => `<div class="rep-mine"><b>${a}<span>/${b}</span></b>
 // All levels at a glance: everyday life next to the exam.
 const compare = (current) => `<div class="card rep-levels">${legend()}${LEVELS.map(({ id, name }) => { const r = REPORT.levels[id]; return `<a href="#/report/${id}" class="lv-${id} ${id === current ? 'on' : ''}" ${id === current ? 'aria-current="true"' : ''}><b class="rep-lv">${name}</b><div>${row(`${icon('talk')} ${t('rep_daily')}`, r.life.now, r.life.goal)}${row(`${icon('cap')} ${t('rep_syllabus')}`, r.exam.now, r.exam.goal)}</div></a>`; }).join('')}<p class="muted small">${t('rep_compare_note')}</p></div>`;
 
+// The work plan: what comes next and why, what is too much, and what is missing before everybody can use the app.
+const names = (levels) => levels.map((id) => level(id).name).join(' · ');
+const item = (chip, text, small, cls = '') => `<div class="rep-plan"><span class="chip ${cls}">${chip}</span><div><b>${esc(text)}</b>${small ? `<small>${esc(small)}</small>` : ''}</div></div>`;
+const planHTML = ({ next, extra, ready }) => `${title('rep_next')}
+    <div class="card"><p class="muted small">${t('rep_next_note')}</p>${next.map((x) => item(t(`rep_${x.state}`), L(x.what), `${names(x.levels)} · ${L(x.why)}`, x.state)).join('')}</div>
+    ${title('rep_extra')}
+    <div class="card"><p class="muted small">${t('rep_extra_note')}</p>${extra.map((x) => item(t(`rep_${x.state}`), L(x.what), L(x.why), x.state)).join('')}</div>
+    ${title('rep_ready')}
+    <div class="card">${ready.map((x) => `<div class="rep-check ${x.ok ? 'ok' : ''}">${icon(x.ok ? 'check' : 'clock')}<span>${esc(L(x.what))}</span></div>`).join('')}</div>`;
+
 export function viewReport(id) {
   const lid = REPORT.levels[id] ? id : gameLevel();
   const r = REPORT.levels[lid]; const name = level(lid).name;
@@ -34,6 +44,7 @@ export function viewReport(id) {
     <p class="rep-date">${icon('cal')} ${t('rep_updated')}: <b>${date(REPORT.updated, { day: '2-digit', month: '2-digit', year: 'numeric' })}, ${time(REPORT.updated)} Uhr</b></p>
     <p class="muted small">${t('rep_estimate')}</p>
     ${compare(lid)}
+    ${planHTML(REPORT.plan)}
     <h2 class="rep-level-title">${t('rep_title').replace('{l}', name)}</h2>
     <div class="grid grid-2">${big('rep_covered', r.exam)}${big('rep_usable', r.usable)}</div>
     <div class="card">${md(L(r.summary))}</div>
@@ -60,7 +71,7 @@ export function viewReport(id) {
       <li><b>${t('exam')}:</b> ${t(has.exams ? 'rep_std_exams' : 'rep_std_short').replace('{n}', has.exams || level(lid).data.exams.length)}</li></ul></div>
 
     ${title('rep_gaps')}
-    <div class="card rep-gaps">${r.gaps.map((g) => `<div><span class="chip ${g.state}">${t(`rep_${g.state}`)}</span><span>${esc(L(g))}</span></div>`).join('')}</div>
+    <div class="card rep-gaps">${[...REPORT.plan.next.filter((x) => x.levels.includes(lid)).map((x) => ({ state: x.state, ...x.what })), ...r.gaps].map((g) => `<div><span class="chip ${g.state}">${t(`rep_${g.state}`)}</span><span>${esc(L(g))}</span></div>`).join('')}</div>
 
     <p class="muted small" style="margin-top:16px">${t('rep_terms')}</p></section>`;
 }

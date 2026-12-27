@@ -75,11 +75,13 @@ const SILENCE = 'data:audio/wav;base64,UklGRoUAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfA
 let player = null;
 let current = null; // { onend } of what is playing now
 
-function playClip(blob, run) {
+function playClip(blob, run, at) {
   return new Promise((resolve, reject) => {
     const src = URL.createObjectURL(blob);
     const done = (fn) => (v) => { URL.revokeObjectURL(src); fn(v); };
     player.onended = done(resolve); player.onerror = done(reject); run.cancel = done(resolve);
+    run.waiting = at; // a position can only be set once the length is known
+    player.onloadedmetadata = () => { if (at) player.currentTime = at; run.waiting = null; };
     player.src = src;
     player.playbackRate = speed();
     player.play().catch(done(reject));
@@ -110,42 +112,74 @@ async function inPlace(texts, blobs, early, { name, level, crowd = [] }) {
   if (blob) mixed = { key, blob };
   return blob;
 }
-export async function speak(input, { place, onend } = {}) {
+// from: seconds to start at; onready(length) is called when the length in seconds is known (only if everything is recorded);
+// onend({ finished, at }): finished is false when stop() ended it, at is the position then.
+export async function speak(input, { place, onend, from = 0, onready } = {}) {
   stop();
   const lines = Array.isArray(input) ? input : [{ t: input }];
-  const run = { onend, get rate() { return speed() * NORMAL; } };
+  const run = { onend, i: 0, waiting: 0, get rate() { return speed() * NORMAL; } };
   current = run;
   const speakers = [...new Set(lines.map((l) => l.s || ''))];
   if (clips.size) {
     player ||= new Audio();
-    player.onended = player.onerror = null;
+    player.onended = player.onerror = player.onloadedmetadata = null;
     player.src = SILENCE;
     player.play().catch(() => {});
   }
-  const blobs = lines.map((l) => { const name = clipOf(l.t); return name ? fetchClip(name).catch(() => null) : null; });
+  let blobs = lines.map((l) => { const name = clipOf(l.t); return name ? fetchClip(name).catch(() => null) : null; });
   const whole = place && await inPlace(lines.map((l) => l.t), await Promise.all(blobs), lines.map((l) => l.early || 0), place);
   if (current !== run) return;
-  if (whole) {
-    await playClip(whole, run).catch(() => {});
+  if (whole) blobs = [whole];
+  const measured = Promise.all(blobs).then((all) => {
+    if (current !== run || !all.every(Boolean)) return;
+    run.lengths = all.map(seconds);
+    onready?.(total(run.lengths));
+  });
+  let at = 0;
+  if (from) { await measured; if (current !== run) return; if (run.lengths) ({ i: run.i, at } = clipAt(run.lengths, from)); }
+  while (run.i < blobs.length) {
+    const blob = await blobs[run.i];
     if (current !== run) return;
-    current = null; onend?.();
-    return;
-  }
-  for (let i = 0; i < lines.length; i++) {
-    const blob = blobs[i] && await blobs[i];
-    if (current !== run) return;
+    const say = () => speakLine(lines[run.i].t, speakers.indexOf(lines[run.i].s || ''), run);
     try {
-      if (blob) await playClip(blob, run); else await speakLine(lines[i].t, speakers.indexOf(lines[i].s || ''), run);
-    } catch { if (current === run) await speakLine(lines[i].t, speakers.indexOf(lines[i].s || ''), run); }
+      if (blob) await playClip(blob, run, at); else await say();
+    } catch { if (current === run && !whole) await say(); }
     if (current !== run) return;
+    if (run.jump) { ({ i: run.i, at } = run.jump); run.jump = null; } else { run.i++; at = 0; }
   }
   current = null;
-  onend?.();
+  onend?.({ finished: true, at: 0 });
 }
 export function stop() {
-  const run = current; current = null;
+  const run = current; const at = playhead(); current = null;
   if (hasSpeech) speechSynthesis.cancel();
   player?.pause();
   run?.cancel?.();
-  run?.onend?.();
+  run?.onend?.({ finished: false, at });
+}
+
+// ---------- position in a long recording ----------
+// A conversation is several recordings, one after another; for the learner it is one with one length.
+const BYTES_PER_SECOND = 5000; // the MP3 files have a constant 40 kbit/s (scripts/audio/generate.py)
+const seconds = (blob) => blob.seconds ?? blob.size / BYTES_PER_SECOND;
+const total = (lengths) => lengths.reduce((a, b) => a + b, 0);
+// Which recording is heard at this second, and where in it.
+export function clipAt(lengths, sec) {
+  let i = 0; let at = Math.max(0, sec);
+  while (i < lengths.length - 1 && at >= lengths[i]) { at -= lengths[i]; i++; }
+  return { i, at: Math.min(at, Math.max(0, lengths[i] - 0.3)) };
+}
+// Seconds from the start, 0 while the length is not known yet.
+export function playhead() {
+  if (!current?.lengths) return 0;
+  const { lengths, i, jump, waiting } = current;
+  if (jump) return total(lengths.slice(0, jump.i)) + jump.at;
+  return total(lengths.slice(0, i)) + Math.min(lengths[i] ?? 0, waiting ?? player.currentTime);
+}
+export function seek(sec) {
+  const run = current;
+  if (!run?.lengths) return;
+  const to = clipAt(run.lengths, sec);
+  if (to.i === run.i && run.waiting === null) { player.currentTime = to.at; return; }
+  run.jump = to; run.cancel?.();
 }

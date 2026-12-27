@@ -23,7 +23,7 @@ It works like a game: a path of 60 units (plus short side stories that teach mor
 - **Live talks** (B1): phone calls, offices and talk in a group. The others speak without text, sometimes at the same time, and the learner answers at once; "Wie bitte?" gets the same in simpler words
 - **Writing** with a step-by-step check: every point of the task, verb position, verb forms, articles, spelling; the app points at a place and the learner corrects it
 - **Library**: grammar, reading, listening, writing, useful phrases and verb tables
-- **Natural German voices** for stories, conversations, words and exams; a second tap on a play button stops the sound
+- **Natural German voices** for stories, conversations, words and exams; a second tap on a play button stops the sound, and long recordings have a bar to drag
 - Free, works offline (audio is saved as you play it, or all at once in Settings), no account. Progress stays on the phone; voice recordings are never saved or sent. Only checking your speech uses the phone's own online service (Google or Apple); it can be switched off in Settings.
 
 ## How it is organised

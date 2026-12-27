@@ -4,6 +4,7 @@
 //   TZ=Europe/Berlin date +%FT%H:%M   There is no list of changes in the report: the learner does not want one.
 // Counts of units, words, tasks … come from the content by themselves. The percentages are estimates by hand.
 // tests/report.test.mjs fails when the content has moved away from `basis`, so that the report is not forgotten.
+//   3. `plan` (data/report/plan.js): compare again, take out what is done, and choose the next work from it.
 // In each level:
 //   exam        how much of the exam syllabus is covered: grammar, words and kinds of tasks
 //   life        everyday communication: the average of `situations`
@@ -15,8 +16,10 @@
 import a2 from './report/a2.js';
 import b1 from './report/b1.js';
 import b2 from './report/b2.js';
+import plan from './report/plan.js';
 
 export default {
-  updated: '2026-12-27T00:49', // Berlin time
+  updated: '2026-12-27T01:42', // Berlin time
+  plan, // what Claude does next, what could go, and whether the app is ready for everybody
   levels: { a2, b1, b2 },
 };
