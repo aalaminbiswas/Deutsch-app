@@ -16,14 +16,14 @@ function take(bad, run = C.newRun(ID)) {
   return C.finish(ID, run);
 }
 
-test('every sheet has a well-formed test, mostly written answers', () => {
+test('every sheet has a well-formed test, every question with options', () => {
   assert.deepEqual(Object.keys(TESTS), CHEATS.map((c) => c.id));
   CHEATS.forEach((c) => {
     const qs = C.testOf(c.id);
     assert.ok(qs.length >= 20, `${c.id}: ${qs.length} questions`);
     qs.forEach((q) => {
       assert.ok(q.why.bn && q.why.en && q.answers[0], `${c.id}: ${q.text}`);
-      assert.ok(q.options || q.text.split('___').length === 2, `${c.id}: one gap needed: ${q.text}`);
+      assert.ok(q.options?.length >= 2, `${c.id}: no options: ${q.text}`);
       assert.equal(new Set(q.options).size, q.options?.length || 0, `${c.id}: same option twice: ${q.text}`);
       assert.doesNotMatch(C.inLang(C.solved(q), 'en'), /[{}~|]|[\u0980-\u09ff]/, `${c.id}: ${q.text}`);
     });
@@ -68,6 +68,9 @@ test('an unfinished test is kept, wrong endings do not count as typos', () => {
   take(0); assert.equal(C.loadRun(ID), null);
   const q = { answers: ['fährst'] };
   assert.ok(C.isRight(q, 'Faehrst ')); assert.ok(!C.isRight(q, 'fahrst')); assert.ok(!C.isRight(q, 'fährt'));
+  // A test begun when the answers were still written goes on with what was written.
+  const chosen = { options: ['Ich', 'Mich'], answers: ['Ich'] };
+  assert.ok(C.isRight(chosen, 'Ich')); assert.ok(C.isRight(chosen, 'ich')); assert.ok(!C.isRight(chosen, 'Mich')); assert.ok(!C.isRight(chosen, 'du'));
 });
 
 // ---------- library ----------

@@ -11,7 +11,7 @@ export const PASS = 0.9; // share of right answers needed
 // '{বাংলা~English}' follows the language of the explanations.
 export const inLang = (text, lang) => text.replace(/\{([^~{}]*)~([^{}]*)\}/g, (_, bn, en) => (lang === 'bn' ? bn : en));
 
-// 'question | answer' has to be written, 'question | right | wrong | wrong' is chosen.
+// 'question | right | wrong | wrong' is chosen (all of the cheat sheets), 'question | answer' has to be written.
 export function parseTest(groups) {
   return groups.flatMap(([bn, en, list]) => list.map((line) => {
     const [text, right, ...wrong] = line.split(' | ').map((s) => s.trim());
@@ -28,7 +28,8 @@ export function testOf(id, seed = 0) {
 
 // Endings are what is tested here, so there is no mercy for typos. Capital letters and ae/oe/ue/ss do not matter.
 export const isRight = (q, given) => {
-  if (q.options) return given === q.answers[0];
+  // An answer that is not among the options was written before the question got them (an unfinished test on the phone).
+  if (q.options?.includes(given)) return given === q.answers[0];
   return q.check ? q.check(given || '') : q.answers.some((a) => norm(a) === norm(given || ''));
 };
 export function solved(q, answer = q.answers[0]) {
