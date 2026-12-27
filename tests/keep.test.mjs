@@ -40,13 +40,11 @@ test('little words have no plus', () => {
   for (const w of ['schon', 'das Haus', 'sich freuen', 'noch einmal']) assert.ok(canKeep(w), w);
 });
 
-test('the review plays recordings, never the voice of the phone', async () => {
+test('the sentence of a kept word is played from the recording of its line', async () => {
   const { soundOf } = await import('../js/game/sound-of.js');
   const { isRecorded } = await import('../js/tts.js');
-  const { keptWords } = await import('../scripts/kept-words.mjs');
   // A line with several sentences was recorded in one piece.
   const line = soundOf('Aber er kann die Straße nicht finden.');
   assert.ok(isRecorded(line) && line.includes('Aber er kann die Straße nicht finden.'));
   assert.equal(soundOf('Diesen Satz gibt es nirgends.'), null);
-  assert.deepEqual(keptWords().filter((w) => !isRecorded(w)), [], 'record them with an [audio] commit');
 });

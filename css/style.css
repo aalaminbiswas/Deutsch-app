@@ -314,6 +314,14 @@ button.card { width: 100%; text-align: left; font: inherit; color: inherit; curs
 .empty .big { font-size: 2.6rem; color: var(--accent); }
 .seg { display: inline-flex; background: var(--chip); border-radius: 24px; padding: 4px; gap: 2px; }
 .seg button { border: none; background: transparent; color: var(--muted); min-height: 38px; padding: 5px 14px; border-radius: 20px; font-weight: 700; font-size: .95rem; }
+.seg button.shut { opacity: .6; } .seg button.shut svg { width: 14px; height: 14px; margin-right: 3px; vertical-align: -2px; }
+.level-card.shut .lvl, .level-card.shut .lvl-sub { opacity: .55; } .level-card.shut .tag svg { width: 18px; height: 18px; display: block; }
+.level-switches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.level-switches button { display: grid; justify-items: center; gap: 2px; padding: 10px 4px; border-radius: 16px; border: 2px solid var(--line); background: transparent; color: var(--muted); font-weight: 700; }
+.level-switches b { font-size: 1.15rem; } .level-switches span { font-size: .85rem; }
+.level-switches [aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+[data-level-go] > * { margin: 12px 0 0; }
+.locked-level h1 { margin: 6px 0; } .locked-level .btn { margin-top: 10px; }
 .seg button.on { background: var(--bg-elev); color: var(--text); }
 [data-theme="dark"] .seg { background: var(--bg-elev); } [data-theme="dark"] .card .seg { background: var(--bg); }
 [data-theme="dark"] .seg button.on { background: var(--text); color: var(--bg); }

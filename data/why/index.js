@@ -8,6 +8,7 @@
 //   t when?            w why?                 h how?                  l where?                n negation
 //   a comment, small word                     q question word         k outside the sentence (ja, aber, Entschuldigung …)
 // Rules are ids from data/rules.js, the most important one first. No recordings are needed for this text.
+import { ofLevel } from '../../js/my-level.js';
 import smalltalk from './b1/01-smalltalk.js';
 import verbenAlltag from './b1/02-verben-alltag.js';
 import telefon from './b1/03-telefon.js';
@@ -101,7 +102,7 @@ import sideStreik from './side/b1-20-streik.js';
 import sideFilm from './side/b1-21-film.js';
 import sideHaus from './side/b1-22-haus.js';
 
-export default {
+export default ofLevel({
   'b1-v-smalltalk': smalltalk,
   'b1-v-verben-alltag': verbenAlltag,
   'b1-v-telefon': telefon,
@@ -194,4 +195,4 @@ export default {
   'b1-s-streik': sideStreik,
   'b1-s-film': sideFilm,
   'b1-s-haus': sideHaus,
-};
+});

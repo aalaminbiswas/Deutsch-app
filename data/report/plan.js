@@ -30,7 +30,7 @@ export default {
     [false, ['কোন লেভেল থেকে শুরু করবে, তার ছোট পরীক্ষা', 'A short test that tells a new learner where to start']],
     [false, ['সপ্তাহের ছবি: কতটুকু শেখা হলো, কোথায় দুর্বল', 'A picture of the week: how much you learned and where you are weak']],
     [false, ['ফোন বদলালে অগ্রগতি সহজে ফিরে পাওয়া (এখন শুধু সেটিংস থেকে ফাইল)', 'Getting your progress back easily on a new phone (now only a file from the settings)']],
-    [false, ['খোলার সময় শুধু দরকারি অংশ লোড করা', 'Loading only what is needed at the start']],
+    [true, ['সেটিংসে নিজের এক বা একাধিক লেভেল বাছলে শুধু সেগুলোই লোড হয় আর দেখা যায়', 'With your levels chosen in the settings, only those are loaded and shown']],
     [false, ['নানা রকম আসল ফোনে পরীক্ষা, আর জার্মানভাষীর চোখে পাঠ দেখানো', 'Tests on different real phones, and a check of the lessons by a native speaker']],
   ].map(point),
   next: [
@@ -54,7 +54,7 @@ export default {
   extra: [
     ['ask', ['সরাসরি কথা (B1 এর ১২টা)', 'Live talks (12 in B1)'], ['কীভাবে ব্যবহার করতে হয়, তা সহজে বোঝা যায় না। নতুন করে বোঝানো যায়, অথবা বাদ দেওয়া যায়।', 'It is not easy to see how this part works. It could be explained better, or go.']],
     ['ask', ['B1 এর ২টা পুরোনো ছোট মক টেস্ট', '2 old short practice exams in B1'], ['পুরো মাপের মক টেস্ট আসার পর এগুলোর কাজ প্রায় শেষ।', 'The full-length exams do the same job better.']],
-    ['lighter', ['B2 এর পাঠ', 'The B2 lessons'], ['অ্যাপের মূল ফাইলের প্রায় চার ভাগের এক ভাগ, অথচ A2 আর B1 পড়ার সময় লাগে না। বাদ নয়, শুধু দরকারের সময় লোড করা ভালো হবে।', 'About a quarter of the main file, but not needed while you learn A2 and B1. It should stay, but load only when it is opened.']],
+    ['keep', ['B2 এর পাঠ', 'The B2 lessons'], ['সেটিংসে A2 বা B1 বাছলে এগুলো আর লোড হয় না, তাই অ্যাপ ভারী করে না।', 'With A2 or B1 chosen in the settings they are not loaded any more, so they do not slow the app down.']],
     ['keep', ['A1, A2 আর B1 এর চিট শিট', 'The A1, A2 and B1 cheat sheets'], ['অ্যাপে A1 নেই, তাই ভুলে যাওয়া ভিত্তি দেখার এটাই একমাত্র জায়গা। A2 আর B1 এর শিটগুলো পুরো গ্রামার এক পাতা করে মনে করিয়ে দেয়।', 'The app has no A1 level, so this is the only place to look up the basics. The A2 and B1 sheets bring back the whole grammar, one page at a time.']],
   ].map(extra),
 };

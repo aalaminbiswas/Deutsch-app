@@ -3,8 +3,7 @@
 import { t, L, both } from '../i18n.js';
 import { esc, say } from '../ui.js';
 import { playOn } from '../play-button.js';
-import PLACES from '../../data/listening-places.js';
-import DIALOGS from '../../data/dialogs/index.js';
+import PLACES, { CROWD } from '../../data/listening-places.js';
 import { shuffle, tokens } from './exercises.js';
 import { compareWritten } from '../spoken.js';
 import { checkOrder } from './why-data.js';
@@ -13,8 +12,6 @@ import { icon } from '../icons.js';
 
 const tr = ([, bn, en]) => both(bn, en);
 export const PLACE_ICON = { cafe: icon('cup'), party: icon('group'), office: icon('building'), station: icon('train'), street: icon('car'), outside: icon('tree'), home: icon('home'), phone: icon('phone') };
-// The people in the background: always the same few recordings, so that they are on the phone after the first time.
-export const CROWD = ['b1-v-meinung', 'b1-v-umwelt', 'b1-v-gesellschaft'].flatMap((id) => DIALOGS[id].lines.slice(1, 4).map((l) => l[1]));
 const MAX_WORDS = { a2: 8, b1: 10, b2: 12 };
 
 const textOf = (b) => b.line || b.tell || b.build || b.write;

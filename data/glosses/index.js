@@ -16,6 +16,7 @@
 //   names.js      names and sounds that need no meaning
 // What sie, ihr, der, zu, nach … mean in a sentence is worked out in js/game/gloss-lookup.js.
 // To add a unit: a file in its level's folder (it may start empty), a line here, then run the test. "every word of the glossed units has a meaning" lists what is missing.
+import { ofLevel } from '../../js/my-level.js';
 import phrases from './phrases.js';
 export { default as TALKS } from './talks.js';
 export { default as GENERAL } from './general.js';
@@ -117,7 +118,7 @@ export { default as SEPARABLE, PREFIXES } from './separable.js';
 export { default as NAMES } from './names.js';
 export const PHRASES = phrases; // for all units, after the unit's own
 
-export default {
+export default ofLevel({
   'b1-v-smalltalk': smalltalk,
   'b1-v-verben-alltag': verbenAlltag,
   'b1-v-telefon': telefon,
@@ -210,4 +211,4 @@ export default {
   'b2-v-recht': b2Recht,
   'b2-v-umwelt': b2Umwelt,
   'b2-v-gesellschaft': b2Gesellschaft,
-};
+});

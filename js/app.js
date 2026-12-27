@@ -33,6 +33,7 @@ import { viewCheats, viewCheat, bindCheat } from './screens/cheats.js';
 import { keepQuiz } from './screens/quiz.js';
 import { viewTest, bindTest } from './screens/big-test.js';
 import { viewInfoList, viewInfo } from './screens/info.js';
+import { clickLevel, lockedLevel, sayChanged, tellOffline, viewLocked } from './switch-level.js';
 
 const app = document.getElementById('app');
 
@@ -49,7 +50,9 @@ function route() {
   const [a, b, c, d, e] = parts;
   if (a !== 'exam') { stopTimer(); }
   let html, nav = 'more';
-  if (!a) { html = viewToday(); nav = 'today'; }
+  const locked = lockedLevel(parts);
+  if (locked) { html = viewLocked(locked, a === 'locked' ? `#/${c || ''}` : ''); nav = { unit: 'path', play: 'path', exam: 'exam', pruefung: 'exam', report: 'more' }[a] || (a === 'locked' && { path: 'path', pruefung: 'exam', talks: 'more' }[c]) || 'library'; }
+  else if (!a) { html = viewToday(); nav = 'today'; }
   else if (a === 'path') { html = viewPath(); nav = 'path'; }
   else if (a === 'unit') { html = viewUnit(b); nav = 'path'; }
   else if (a === 'play') html = '';
@@ -76,7 +79,7 @@ function route() {
   else if (a === 'cheats') { html = c === 'test' ? viewTest(b) : b ? viewCheat(b) : viewLibrary(); nav = 'library'; } // #/cheats: old links
   else html = notFound();
   if (TABS[a || ''] || a === 'talks') setBackTo(a ? `#/${a}` : '#/');
-  return { html, nav, parts };
+  return { html, nav, parts, locked };
 }
 
 const START = 'deutsch-app:heute'; // the last "Heute", shown by index.html while the app is still loading
@@ -97,8 +100,8 @@ function render() {
   stop();
   forgetTexts();
   resetSearch();
-  const { html, nav, parts } = route();
-  const playing = parts[0] === 'play';
+  const { html, nav, parts, locked } = route();
+  const playing = parts[0] === 'play' && !locked;
   document.body.classList.toggle('playing', playing);
   document.body.dataset.tab = nav;
   document.body.classList.toggle('home', !parts.length && !simple()); // the picture reaches under the top bar
@@ -110,7 +113,7 @@ function render() {
   document.querySelectorAll('.bottomnav a').forEach((el) => el.classList.toggle('active', el.dataset.nav === nav));
   document.getElementById('backBtn').hidden = parts.length < 2 && !!TABS[parts[0] || ''];
   drawLang();
-  afterRender(parts);
+  if (locked) wake(app); else afterRender(parts);
 }
 
 // The same language everywhere. In the middle of a task only the texts change: nothing that was answered or written is lost.
@@ -141,7 +144,7 @@ function afterRender(parts) {
 }
 
 // ---------- events ----------
-const CLICKS = [clickGerman, clickToday, clickLibrary, clickDaily, clickSettings, clickExam, clickExamHome, clickMistakes, clickHowto];
+const CLICKS = [clickLevel, clickGerman, clickToday, clickLibrary, clickDaily, clickSettings, clickExam, clickExamHome, clickMistakes, clickHowto];
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-speed]')) { nextSpeed(); document.querySelectorAll('[data-speed]').forEach((b) => { b.textContent = `${speed()}×`; }); return; }
   if (e.target.closest('[data-lang]')) { setLang(lang() === 'bn' ? 'en' : 'bn'); return; }
@@ -168,11 +171,12 @@ listenForTaps();
 listenForWhy(setLang);
 applyTheme();
 render();
+sayChanged();
 setTimeout(() => loadText().catch(() => {}), 200); // after the first screen is drawn
 
 // ---------- offline and updates ----------
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('sw.js').then((reg) => {
+  tellOffline().then(() => navigator.serviceWorker.register('sw.js')).then((reg) => {
     if (!navigator.serviceWorker.controller) reg.addEventListener('updatefound', () => {
       reg.installing?.addEventListener('statechange', (ev) => { if (ev.target.state === 'activated') toast(t('offline_ready')); });
     });

@@ -17,7 +17,7 @@ export const isPassed = (sec, item) => (sec === 'exam' ? fullRuns(item).some((r)
 
 // A grammar topic or word theme that was learned on the path need not be opened in the library again.
 function learnedOnPath(lv, sec, item) {
-  if (sec === 'vocab') { const unit = unitsOf(lv.id).find((u) => u.id === item.id); return !!unit && unitPassed(unit); }
+  if (sec === 'vocab') { const unit = unitsOf(lv.id).find((u) => u.id === item.id); return unit ? unitPassed(unit) : !!store.get().game.steps[`${item.id}/boss`]; } // the unit of a locked level is not loaded
   return sec === 'grammar' && unitsOf(lv.id).some((u) => u.steps.some((s) => s.kind === 'grammar' && s.topic === item && stepResult(u, s)));
 }
 export function isFinished(lv, sec, item) {
