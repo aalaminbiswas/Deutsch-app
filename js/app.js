@@ -147,6 +147,8 @@ document.addEventListener('click', (e) => {
   CLICKS.some((click) => click(e, render));
 });
 document.addEventListener('change', (e) => changeSettings(e, render));
+// Android: a long press on a link or button opens no menu (iPhone: see css/style.css). The right mouse button still works.
+document.addEventListener('contextmenu', (e) => { if (e.pointerType !== 'mouse' && e.target.closest?.('a, button')) e.preventDefault(); });
 // Lernweg tapped while the map is open: back to the unit the learner is in.
 document.querySelector('.bottomnav [data-nav="path"]').onclick = (e) => { if (location.hash === '#/path') { e.preventDefault(); showCurrent(app); } };
 document.getElementById('backBtn').onclick = () => (history.length > 1 ? history.back() : (location.hash = '#/'));
