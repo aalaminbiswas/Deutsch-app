@@ -1,0 +1,44 @@
+/* ===== The book theme (Settings, "Theme"): the same pages, pictures and icons as the game theme, in the colours of a printed coursebook.
+   Only colours belong in this file: whoever changes the theme must find everything where it was. ===== */
+[data-look="simple"] {
+  --p-blue: #00719a; --p-green: #4c7f22; --p-berry: #b52654; --p-violet: #74499c; --p-orange: #b9540b; --p-teal: #1c7f74; /* the inks */
+  --night: #00506d;
+  --coral: var(--p-blue); --coral-d: #00506d; --on-coral: #fff; --sun: #f0ab2e;
+  --vio: var(--p-violet); --vio-d: #523070; --berry: var(--p-berry); --berry-d: #82173a; --teal: var(--p-green); --teal-d: #345a15;
+  --bg: #fbf6ea; --bg-elev: #fffdf7; --text: #2b2720; --muted: #655e50; --line: #e3d8c0; --chip: #f1e9d6;
+  --panel: var(--p-blue); --on-panel: #fff;
+  --accent: var(--p-blue); --on-accent: #fff; --accent-soft: #dcecf0;
+  --ok: #46761f; --on-ok: #fff; --ok-d: #345a15; --ok-soft: #e4eed3; --bad: var(--p-berry); --on-bad: #fff; --bad-soft: #f8dfe5;
+  --a2: #46761f; --a2-soft: #e4eed3; --b1: var(--p-blue); --b1-soft: #dcecf0; --b2: var(--p-violet); --b2-soft: #eae0f1;
+  --c-grammar: var(--p-orange); --c-vocab: var(--p-berry); --c-reading: #46761f; --c-listening: var(--p-teal); --c-writing: var(--p-violet); --c-redemittel: var(--p-teal); --c-exam: var(--p-blue);
+  --sky1: #8fd0de; --sky2: #fbf0d6; --river: #3f9fbd; --river2: #86c9da; --land: #b9cf7e; --land2: #9dbb5c; --hill: #7da548; --road: #fdf3da; --roadd: #d3b981; --river-deep: #1f7f9f; --bank: #efdfb8; --far: #a9c8cf; --window: #7fb4c4; --wall: #f6ead0; --wall2: #ecd9b2; --floor: #cfa877;
+  --todo: #fffdf7; --todo-d: #d6c8a8; --shut: #e2d8c2; --shut-d: #bfb193;
+}
+[data-look="simple"][data-theme="dark"] {
+  --night: #12303a;
+  --coral: #6cc4e0; --coral-d: #3b8ba6; --on-coral: #10242b;
+  --bg: #1d1a15; --bg-elev: #28241c; --text: #f3ead8; --muted: #b9ae98; --line: #453e31; --chip: #353024;
+  --panel: #1d4c5e;
+  --accent: #6cc4e0; --on-accent: #10242b; --accent-soft: #213a42;
+  --ok: #a9cf72; --on-ok: #1a2608; --ok-d: #75993f; --ok-soft: #313b20; --bad: #f08fac; --on-bad: #33101b; --bad-soft: #482530;
+  --a2: #a9cf72; --a2-soft: #313b20; --b1: #6cc4e0; --b1-soft: #213a42; --b2: #c4a2e3; --b2-soft: #392c45;
+  --c-grammar: #f3a765; --c-vocab: #f08fac; --c-reading: #a9cf72; --c-listening: #79cfc2; --c-writing: #c4a2e3; --c-redemittel: #79cfc2; --c-exam: #6cc4e0;
+  --sky1: #14303b; --sky2: #3f5a5c; --river: #22627a; --river2: #4a93aa; --land: #4c5f2e; --land2: #3f5126; --hill: #34461f; --road: #c9b98f; --roadd: #85764f; --river-deep: #184b5f; --bank: #7a6d4d; --far: #2f4a50; --window: #ffd760; --wall: #40382a; --wall2: #332c20; --floor: #6d5638;
+  --todo: #4a4333; --todo-d: #2c271d; --shut: #37312a; --shut-d: #231f18;
+}
+
+/* Colours that the pages and drawings carry themselves */
+[data-look="simple"] .chest { background: var(--panel); }
+[data-look="simple"] :is(.avatar, .av-ich) { background: var(--p-blue); color: #fff; } [data-look="simple"] .av-tom { background: var(--p-green); } [data-look="simple"] .av-lina { background: var(--p-berry); }
+[data-look="simple"] .art-das { color: #46761f; } [data-look="simple"] .k-das { --k: #46761f; }
+[data-look="simple"][data-theme="dark"] .art-das { color: #a9cf72; } [data-look="simple"][data-theme="dark"] .k-das { --k: #a9cf72; }
+[data-look="simple"] .flip-throw.art-der { --c1: #00719a; --c2: #00506d; } [data-look="simple"] .flip-throw.art-die { --c1: #b52654; --c2: #82173a; } [data-look="simple"] .flip-throw.art-das { --c1: #46761f; --c2: #345a15; }
+[data-look="simple"] .flip-throw.art-verb { --c1: #74499c; --c2: #523070; } [data-look="simple"] .flip-throw.art-other { --c1: #b9540b; --c2: #843a05; }
+[data-look="simple"] .flip-face.plain { --c1: #00607f; --c2: #00445b; } [data-look="simple"] .flip .say { color: #00719a; }
+[data-look="simple"] :is(.cheat-page, .step-mark) { --step-u: #dcecf0; --step-ut: #005a7b; } [data-look="simple"][data-theme="dark"] :is(.cheat-page, .step-mark) { --step-u: #213a42; --step-ut: #9bdcf0; }
+[data-look="simple"] svg:not(.couple) [fill="#7a4fe0"] { fill: #7b54a5; } [data-look="simple"] svg:not(.couple) [fill="#0f9d8a"] { fill: #6a9f35; } [data-look="simple"] svg:not(.couple) [fill="#6fd6c5"] { fill: #b7d58c; }
+[data-look="simple"] svg:not(.couple) [fill="#e23a70"] { fill: #c02a5b; } [data-look="simple"] svg:not(.couple) [fill="#ff8a1f"] { fill: #e8842a; } [data-look="simple"] svg:not(.couple) [fill="#8f77d6"] { fill: #3f9fbd; }
+
+/* Without the two characters: no speech bubble corner, and the picture on "Heute" needs less height */
+[data-look="simple"] .coach-say::before { display: none; } [data-look="simple"] .said .prompt::before { display: none; }
+[data-look="simple"] .hero { height: calc(250px + var(--sat)); }

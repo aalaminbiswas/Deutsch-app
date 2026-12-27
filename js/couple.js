@@ -2,9 +2,9 @@
 // couple('happy') returns the drawing; wake(root) sets every couple with data-play in motion;
 // comment(root, ok, tip) answers an exercise. What they say is in data/jokes.js and data/tips.js.
 // Everything that moves is a CSS variable or a data attribute; the movements themselves are in css/world.css.
+import { simple } from './look.js';
 import { both, twin } from './i18n.js';
 import { esc, bold } from './ui.js';
-import { simple } from './look.js';
 import { unitTip } from './tips.js';
 import { SCENES, RIGHT, WRONG, ASIDE, WOW, HELLO, ENDS, ENDS_OF } from '../data/jokes.js';
 
@@ -97,9 +97,8 @@ export function couple(pose = 'still', attrs = '') {
   const [pair, fx = ''] = anyOf(TOGETHER[pose]); const [his, hers] = poses(pair);
   return `<svg class="couple" viewBox="0 -20 360 310" aria-hidden="true" data-fx="${fx}" ${attrs}><g transform="translate(4)">${drawn(HIM, 'him', his)}</g><g transform="translate(177 48) scale(.83)">${drawn(HER, 'her', hers)}</g>${FX}</svg>`;
 }
-// The couple with a speech bubble over it. In the simple look only what they teach is left: one tip about the unit.
-export const talkingCouple = (cls = '', unit = '') => (simple() ? (unit ? `<div class="coach"><div class="coach-say">${tipText(unit)}</div></div>` : '') : `<div class="couple-box ${cls}" aria-hidden="true"><div class="couple-talk"></div>${couple('still', `data-play="${unit}"`)}</div>`);
-const tipText = (unit) => { const [bn, en] = unitTip(unit).text.map(bold); return both(bn, en); };
+// The couple with a speech bubble over it.
+export const talkingCouple = (cls = '', unit = '') => simple() ? '' : `<div class="couple-box ${cls}" aria-hidden="true"><div class="couple-talk"></div>${couple('still', `data-play="${unit}"`)}</div>`;
 
 // ---------- jokes ----------
 // Every joke comes once before one is heard again, also after the app was closed.
@@ -231,8 +230,10 @@ export function aside(root, unit) {
 }
 
 const COLOURS = ['#ff8a1f', '#ffc62b', '#e23a70', '#0f9d8a', '#7a4fe0', '#3fb4f0'];
+// The book theme: the tip about the unit as a line of its own, where the game theme has it in the speech bubble.
+export const tipBox = (unit) => { const [bn, en] = unitTip(unit).text.map(bold); return `<div class="coach"><div class="coach-say">${both(bn, en)}</div></div>`; };
 export function confetti(n = 24, y = 0.6) {
-  if (calm() || simple()) return;
+  if (calm()) return;
   const box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
   document.body.append(box);
   for (let i = 0; i < n; i++) {
