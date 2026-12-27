@@ -10,7 +10,7 @@ const { WORDS, CURATED } = await import('../data/words/index.js');
 const { PICTURED, pictureOf } = await import('../data/words/pictures.js');
 const { conjugate } = await import('../js/conjugate.js');
 
-const reset = () => { store.reset(); store.get().daily.levels = ['a2', 'b1', 'b2']; };
+const reset = () => store.reset();
 const due = (ids, reps) => ids.forEach((id) => { store.get().srs.cards[`w:${id}`] = { ease: 2.5, interval: 1, reps, lapses: 0, due: 0, at: 0 }; store.get().daily.learned[id] = '2026-01-01'; });
 const verbs = CURATED.filter((w) => w.t === 'v');
 const others = WORDS.filter((w) => w.t !== 'v');
@@ -41,9 +41,9 @@ test('a new word is shown first and asked later in the same round', () => {
   assert.ok(!R.newWords(10).some((w) => w.id === fresh[0].w.id));
 });
 
-test('new words come only from the chosen levels', () => {
+test('new words come from all levels in turn, also with an earlier choice of one level', () => {
   reset(); store.get().daily.levels = ['b2'];
-  assert.ok(R.newWords(20).every((w) => WORDS.find((x) => x.id === w.id).lvl === 'b2'));
+  assert.deepEqual([...new Set(R.newWords(12).map((w) => WORDS.find((x) => x.id === w.id).lvl))].sort(), ['a2', 'b1', 'b2']);
 });
 
 test('the tenses of a verb come one at a time, and only after the word itself', () => {

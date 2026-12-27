@@ -5,7 +5,7 @@
 //   fix   the right word or words, when there is only one    rule  id of a rule in data/rules.js
 import VERBS from '../data/words/verbs.js';
 import { WORDS as VOCAB } from '../data/words/index.js';
-import { LEVELS } from '../data/levels.js';
+import READ_WORDS from '../data/read-words.js';
 import { WORDS as GLOSSES, INFINITIVES, ADJECTIVES, NAMES } from '../data/glosses/index.js';
 import COMMON from '../data/noun-genders.js';
 import { praesens, praeteritum, konjunktiv2, partizip } from './conjugate.js';
@@ -206,7 +206,7 @@ function oneOff(a, b) {
 for (const inf of infinitives) if (/(en|ern|eln)$/.test(inf) && !NOT_VERBS.has(inf)) {
   praesens({ inf }).concat(partizip({ inf })).forEach((f) => known.add(f));
 }
-for (const { data } of LEVELS) for (const { text, lines = [] } of [...data.reading, ...data.listening]) for (const x of [text, ...lines.map((l) => l.t)].join(' ').match(/[\p{L}-]+/gu)) known.add(x);
+READ_WORDS.forEach((w) => known.add(w));
 genders.forEach((_, noun) => known.add(noun));
 const longWords = [...known].filter((w) => w.length > 4);
 const guesses = new Map();

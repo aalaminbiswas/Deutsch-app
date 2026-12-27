@@ -3,10 +3,9 @@
 //   kind 'review' | 'mistakes' | 'lesson' (unit, step) | 'task' (unit + step of a scene, or sec + id from the library)
 // The plan is made once a day, so that finished work stays visible with a tick instead of being replaced.
 import { store } from '../store.js';
-import { dueIds } from '../srs.js';
 import { level } from '../../data/levels.js';
 import { unitById, unitsOf } from './units.js';
-import { openMistakes } from './mistakes.js';
+import { openMistakes, dueNow } from './mistakes.js';
 import { gameLevel, currentStep, stepResult, stepState, unitPassed } from './progress.js';
 
 export const PLAN_MINUTES = [15, 30, 45, 60];
@@ -49,7 +48,7 @@ function fill(kept, minutes, lvl) {
   const steps = lessons(lvl).filter((l) => !items.some((i) => i.unit === l.unit && i.step === l.step));
   const reserve = has('lesson') || !steps.length ? 0 : steps[0].min; // the first lesson always has a place
   const add = (item, spare = 0) => { if (item && item.min + spare <= left()) items.push(item); };
-  const due = Math.min(15, dueIds().length); const wrong = Math.min(10, openMistakes().length);
+  const due = Math.min(15, dueNow().length); const wrong = Math.min(10, openMistakes().length);
   if (due && !has('review')) add({ kind: 'review', min: between(due * 0.4, 2, 6) }, reserve);
   if (wrong && !has('mistakes')) add({ kind: 'mistakes', min: between(wrong * 0.5, 2, 5) }, reserve);
   if (reserve) add(steps.shift());
@@ -65,7 +64,7 @@ function fill(kept, minutes, lvl) {
 
 // ---------- today's plan ----------
 function finished(item) {
-  if (item.kind === 'review') return !dueIds().length;
+  if (item.kind === 'review') return !dueNow().length;
   if (item.kind === 'mistakes') return !openMistakes().length;
   if (item.sec) return today(libraryAt(item.id));
   const { unit, step } = stepOf(item);

@@ -1,6 +1,6 @@
 // Search over all content.
 import { t, L, lang } from '../i18n.js';
-import { LEVELS } from '../../data/levels.js';
+import { LEVELS, WORD_LEVELS } from '../../data/levels.js';
 import VERBS from '../../data/words/verbs.js';
 import CHEATS from '../../data/cheats/index.js';
 import INFO from '../../data/info.js';
@@ -16,12 +16,12 @@ function buildIndex() {
   LEVELS.forEach((lv) => {
     const d = lv.data;
     d.grammar.forEach((g) => idx.push({ k: `${g.de} ${g.title.en} ${g.title.bn}`, title: g.de, sub: `${lv.name} · ${t('grammar')}`, href: `#/level/${lv.id}/grammar/${g.id}` }));
-    d.vocab.forEach((th) => th.words.forEach((w) => idx.push({ k: w.join(' '), title: w[0], sub: `${lv.name} · ${lang() === 'bn' ? w[2] : w[1]}`, href: `#/level/${lv.id}/vocab/${th.id}` })));
     d.reading.forEach((r) => idx.push({ k: `${r.de} ${r.text}`, title: r.de, sub: `${lv.name} · ${t('reading')}`, href: `#/level/${lv.id}/reading/${r.id}` }));
     d.listening.forEach((r) => idx.push({ k: `${r.de} ${r.title.en}`, title: r.de, sub: `${lv.name} · ${t('listening')}`, href: `#/level/${lv.id}/listening/${r.id}` }));
     d.writing.forEach((r) => idx.push({ k: `${r.de} ${r.task}`, title: r.de, sub: `${lv.name} · ${t('writing')}`, href: `#/level/${lv.id}/writing/${r.id}` }));
     d.redemittel.forEach((r) => r.phrases.forEach((p) => idx.push({ k: p.join(' '), title: p[0], sub: `${lv.name} · ${t('redemittel')}`, href: `#/level/${lv.id}/redemittel/${r.id}` })));
   });
+  WORD_LEVELS.forEach((lv) => lv.data.vocab.forEach((th) => th.words.forEach((w) => idx.push({ k: w.join(' '), title: w[0], sub: `${lv.name} · ${lang() === 'bn' ? w[2] : w[1]}`, href: `#/level/${lv.id}/vocab/${th.id}` }))));
   WORDS.forEach((w) => idx.push({ k: `${w.de} ${w.en} ${w.bn}`, title: w.de, sub: `${t('daily')} · ${meaning(w)}`, href: `#/daily/word/${encodeURIComponent(w.id)}` }));
   INFO.forEach((p) => idx.push({ k: `${p.de} ${p.title.bn} ${p.title.en} ${p.md}`, title: L(p.title), sub: t('info'), href: `#/info/${p.id}` }));
   VERBS.forEach((v) => idx.push({ k: `${v.inf} ${v.en} ${v.bn}`, title: v.inf, sub: t('verbs'), href: `#/verbs/${encodeURIComponent(v.inf)}` }));

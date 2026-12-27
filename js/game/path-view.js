@@ -10,6 +10,7 @@ import { banner, unitIcon } from '../art.js';
 import { couple } from '../couple.js';
 import { mapSVG, mapHeight, stopAt, riversOf, BOAT, GONDOLA, cars } from './map.js';
 import { startTraffic } from './traffic.js';
+import { levelButtons } from '../switch-level.js';
 
 // Each kind of step has its own line icon.
 const STEP_ICON = { words: 'words', listen: 'ear', read: 'speaker', phone: 'phone', chat: 'chat', story: 'book', grammar: 'grammar', drill: 'drill', hear: 'ear', say: 'mic', live: 'group', talk: 'talk', boss: 'trophy' };
@@ -59,7 +60,7 @@ export function viewPath() {
   const y = stopAt(here, n).y; const river = riversOf(n).sort((a, b) => Math.abs(a - y) - Math.abs(b - y))[0];
   return `<section class="path lv-${lvl}">
     <div class="path-top"><h1>${t('path_title')}</h1>
-      <div class="seg lvl-seg">${['a2', 'b1', 'b2'].map((l) => `<button data-glvl="${l}" class="${l === lvl ? 'on' : ''}">${l.toUpperCase()}</button>`).join('')}</div>
+      <div class="seg lvl-seg">${levelButtons(lvl, 'glvl', 'path')}</div>
       ${levelLine(lvl)}
     </div>
     <div class="map" style="aspect-ratio:400/${mapHeight(n)}">${mapSVG(n)}${cur ? '' : `<div class="map-done">${t('level_done')}</div>`}

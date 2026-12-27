@@ -4,6 +4,7 @@ import { addCard, review } from '../srs.js';
 import { UNITS, unitsOf } from './units.js';
 import { grammarCards } from './grammar.js';
 import { allPaused } from './paused.js';
+import { openOr } from '../my-level.js';
 
 const game = () => store.get().game;
 const key = (unit, step) => `${unit.id}/${step.key}`;
@@ -42,7 +43,7 @@ export function currentStep(lvl) {
 }
 
 export const xpToday = () => game().days[store.today()] || 0;
-export const gameLevel = () => game().level || [...store.get().daily.levels].sort()[0] || 'a2';
+export const gameLevel = () => openOr(game().level || [...store.get().daily.levels].sort()[0]);
 export function setGameLevel(l) { game().level = l; store.save(); }
 
 export function starsFor(mistakes) { return mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1; }

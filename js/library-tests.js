@@ -1,6 +1,6 @@
 // Builds the big test of a library topic from its own content plus the extra questions in data/tests/.
 // The question at a given place is always the same one (mistakes are remembered by place); only the wrong options change with `seed`.
-import { LEVELS } from '../data/levels.js';
+import { WORD_LEVELS } from '../data/levels.js';
 import { themeWords } from '../data/words/index.js';
 import GRAMMAR from '../data/tests/grammar.js';
 import TEXTS from '../data/tests/texts.js';
@@ -106,7 +106,7 @@ const text = (item) => [...item.questions.map(mcq), ...(TEXTS[item.id] || []).ma
 
 const BUILD = { grammar, vocab, redemittel, reading: text, listening: text };
 export function findItem(id) {
-  for (const lv of LEVELS) for (const sec of [...Object.keys(BUILD), 'writing']) { const item = lv.data[sec].find((x) => x.id === id); if (item) return { lv, sec, item }; }
+  for (const lv of WORD_LEVELS) for (const sec of [...Object.keys(BUILD), 'writing']) { const item = lv.data[sec]?.find((x) => x.id === id); if (item) return { lv, sec, item }; }
   return null;
 }
 export function libraryTest(id, seed) {
