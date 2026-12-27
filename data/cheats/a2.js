@@ -530,7 +530,7 @@ export default [
         ['', 'hinter|পেছনে|behind', 'hinter das Haus|বাড়ির পেছনে (যাচ্ছি)|behind the house', 'hinter dem Haus|বাড়ির পেছনে (আছি)|behind the house'],
       ] },
     ],
-    diff: T('বাংলায় দুটোতেই একই শব্দ: টেবিল**ে** রাখি, টেবিল**ে** আছে। জার্মানে আলাদা: auf **den** Tisch (জিনিসটা নড়ে সেখানে পৌঁছায়) · auf **dem** Tisch (আগে থেকেই আছে)।', 'English often uses one word: on the table. German asks whether something **moves there**: auf **den** Tisch (it arrives) · auf **dem** Tisch (it is already there).'),
+    diff: T('বাংলায় দুটোতেই একই শব্দ: **টেবিলে** রাখি, **টেবিলে** আছে। জার্মানে আলাদা: auf **den** Tisch (জিনিসটা নড়ে সেখানে পৌঁছায়) · auf **dem** Tisch (আগে থেকেই আছে)।', 'English often uses one word: on the table. German asks whether something **moves there**: auf **den** Tisch (it arrives) · auf **dem** Tisch (it is already there).'),
     examples: [['Stell die Milch bitte [akk|in den Kühlschrank]!', 'দুধটা ফ্রিজে রাখো, প্লিজ!', 'Put the milk in the fridge, please!'], ['Der Schlüssel liegt [dat|unter der Zeitung].', 'চাবিটা খবরের কাগজের নিচে।', 'The key is under the newspaper.'], ['Wir sitzen [dat|auf dem Balkon].', 'আমরা বারান্দায় বসে আছি।', 'We are sitting on the balcony.']],
     tip: T('**Wo?** (আছে) → de**m**, de**r**। **Wohin?** (যাচ্ছে) → de**n**, di**e**, da**s**। আর stell**en**, leg**en** করি আমি; steh**en**, lieg**en** করে জিনিসটা।', '**Wo?** (it is there) → de**m**, de**r**. **Wohin?** (it goes there) → de**n**, di**e**, da**s**. I do stellen and legen; the thing does stehen and liegen.'),
     quiz: [
