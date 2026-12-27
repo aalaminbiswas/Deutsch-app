@@ -28,12 +28,15 @@ const compare = (current) => `<div class="card rep-levels">${legend()}${LEVELS.m
 // The work plan: what comes next and why, what is too much, and what is missing before everybody can use the app.
 const names = (levels) => levels.map((id) => level(id).name).join(' · ');
 const item = (chip, text, small, cls = '') => `<div class="rep-plan"><span class="chip ${cls}">${chip}</span><div><b>${esc(text)}</b>${small ? `<small>${esc(small)}</small>` : ''}</div></div>`;
-const planHTML = ({ next, extra, ready }) => `${title('rep_next')}
+const point = (x) => `<div class="rep-check ${x.ok ? 'ok' : ''}">${icon(x.ok ? 'check' : 'clock')}<div>${esc(L(x.what))}${x.why ? `<small>${esc(L(x.why))}</small>` : ''}</div></div>`;
+const planHTML = ({ teacher, product, next, extra }) => `${title('rep_next')}
     <div class="card"><p class="muted small">${t('rep_next_note')}</p>${next.map((x) => item(t(`rep_${x.state}`), L(x.what), `${names(x.levels)} · ${L(x.why)}`, x.state)).join('')}</div>
     ${title('rep_extra')}
     <div class="card"><p class="muted small">${t('rep_extra_note')}</p>${extra.map((x) => item(t(`rep_${x.state}`), L(x.what), L(x.why), x.state)).join('')}</div>
-    ${title('rep_ready')}
-    <div class="card">${ready.map((x) => `<div class="rep-check ${x.ok ? 'ok' : ''}">${icon(x.ok ? 'check' : 'clock')}<span>${esc(L(x.what))}</span></div>`).join('')}</div>`;
+    ${title('rep_teacher')}
+    <div class="card"><p class="muted small">${t('rep_views_note')}</p>${teacher.map(point).join('')}</div>
+    ${title('rep_product')}
+    <div class="card">${product.map(point).join('')}</div>`;
 
 export function viewReport(id) {
   const lid = REPORT.levels[id] ? id : gameLevel();

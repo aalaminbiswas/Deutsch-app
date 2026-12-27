@@ -1,25 +1,51 @@
-// The work plan in the progress report: Claude compares the learning material with everyday life and the exam syllabus,
-// writes down here what is needed and what is too much, and takes the next work from the top of `next`.
-// next    in the order of the work: { levels, state: 'doing' | 'planned', what, why }. Finished work is taken out.
-// extra   what could go: { state: 'keep' | 'ask' | 'lighter', what, why }. Nothing is removed without the learner's yes.
-// ready   is the app ready for everybody: { ok, what }
+// The work plan in the progress report. Claude looks at the app from two sides, writes down here what is there and what is missing,
+// and puts the work into an order. The learner is asked before each piece of work starts.
+// teacher  as a German teacher and researcher: { ok, what, why } what makes learning work, and whether the app has it
+// product  as the manager of a software team: { ok, what, why? } what somebody who wants to learn a language needs from an app
+// next     in the order of the work: { levels, state: 'doing' | 'planned', what, why }. Finished work is taken out.
+// extra    what could go: { state: 'keep' | 'ask' | 'lighter', what, why }. Nothing is removed without the learner's yes.
 import { both } from './shape.js';
 
 const work = ([state, levels, what, why]) => ({ state, levels, what: both(what), why: both(why) });
 const extra = ([state, what, why]) => ({ state, what: both(what), why: both(why) });
+const point = ([ok, what, why]) => ({ ok, what: both(what), why: why && both(why) });
 
 export default {
+  teacher: [
+    [true, ['মনে করে করে শেখা, আর ঠিক সময়ে রিভিউ', 'Recalling from memory, and review at the right time'], ['শব্দ, বাক্য আর গ্রামার কয়েক দিন পরপর ফিরে আসে।', 'Words, sentences and grammar come back after some days.']],
+    [true, ['বোঝা যায় এমন গল্প, একটানা কাহিনি', 'Stories you can follow, with one long plot'], ['নতুন শব্দ আলাদা তালিকায় নয়, ঘটনার ভেতরে আসে।', 'New words come inside a story, not in a list.']],
+    [true, ['ভুলের কারণ সাথে সাথে জানা', 'Knowing at once why something is wrong'], ['"কেন?" বোতাম, নিয়মের কার্ড আর ভুলের খাতা।', 'The "Why?" button, rule cards and the mistake notebook.']],
+    [false, ['পুরো বাক্য একসাথে মুখস্থ', 'Learning whole phrases'], ['তৈরি বাক্য মাথায় থাকলে কথা বলতে কম আটকায়। ফোন, অফিস বা কাজের জন্য এখনো কোনো তালিকা নেই।', 'With ready phrases you get stuck less when you speak. There is no list yet for the phone, offices or work.']],
+    [false, ['উচ্চারণের কান আর মুখের ব্যায়াম', 'Pronunciation practice for ear and mouth'], ['ü আর u, ö আর o, ch আর sch: আগে পার্থক্য শুনতে শেখা, তারপর বলা। অ্যাপে এর আলাদা অনুশীলন নেই।', 'ü and u, ö and o, ch and sch: first hear the difference, then say it. The app has no practice for this.']],
+    [false, ['দ্রুত বলা', 'Speaking fast'], ['একই কথা প্রতিবার কম সময়ে বললে গতি বাড়ে। গবেষণায় এটা কাজ করতে দেখা গেছে, অ্যাপে এখনো নেই।', 'Saying the same thing again in less time makes you faster. Studies found that it works; the app does not have it yet.']],
+    [false, ['চেনা গল্প বারবার শোনা', 'Hearing known stories again'], ['বাসে বা রান্নার সময় শুধু কান দিয়ে। গল্পের কণ্ঠ আছে, কিন্তু একটানা শোনার ব্যবস্থা নেই।', 'On the bus or while cooking, only by ear. The recordings exist, but you cannot play a story in one go.']],
+    [false, ['নিজে লেখা', 'Writing on your own'], ['লেখার নম্বর সবচেয়ে দুর্বল, অথচ A2 এ মাত্র ৩টা আর B1 এ ৪টা লেখার কাজ আছে।', 'Writing has the lowest likely marks, but A2 has only 3 writing tasks and B1 only 4.']],
+  ].map(point),
+  product: [
+    [true, ['প্রতিদিনের পরিকল্পনা, ধাপে ধাপে পথ, শেখার খেলা', 'A plan for each day, a path step by step, learning games']],
+    [true, ['ইন্টারনেট ছাড়া চলে, নিজে নিজে আপডেট হয়', 'Works offline and updates itself']],
+    [true, ['বাংলা আর ইংরেজি ব্যাখ্যা, স্বাভাবিক কণ্ঠ', 'Explanations in Bengali and English, natural voices']],
+    [false, ['কোন লেভেল থেকে শুরু করবে, তার ছোট পরীক্ষা', 'A short test that tells a new learner where to start']],
+    [false, ['সপ্তাহের ছবি: কতটুকু শেখা হলো, কোথায় দুর্বল', 'A picture of the week: how much you learned and where you are weak']],
+    [false, ['ফোন বদলালে অগ্রগতি সহজে ফিরে পাওয়া (এখন শুধু সেটিংস থেকে ফাইল)', 'Getting your progress back easily on a new phone (now only a file from the settings)']],
+    [false, ['খোলার সময় শুধু দরকারি অংশ লোড করা', 'Loading only what is needed at the start']],
+    [false, ['নানা রকম আসল ফোনে পরীক্ষা, আর জার্মানভাষীর চোখে পাঠ দেখানো', 'Tests on different real phones, and a check of the lessons by a native speaker']],
+  ].map(point),
   next: [
-    ['doing', ['a2', 'b1'], ['রোজকার কথার রেডিমেড বাক্য: ফোন, অফিস, অভিযোগ, প্রতিবেশী, কাজ, আড্ডা', 'Ready-made phrases for everyday talk: phone, offices, complaints, neighbours, work, small talk'],
-      ['এখন প্রতি লেভেলে মাত্র ৬টা বিষয়ের বাক্য আছে, ফোন আর অফিসের একটাও নেই। তৈরি বাক্য মুখস্থ থাকলে কথা বলতে গিয়ে আটকাতে হয় না।', 'Each level has phrases for only 6 topics, and none for the phone or offices. With ready phrases you get stuck less when you speak.']],
+    ['planned', ['a2', 'b1'], ['রোজকার কথার রেডিমেড বাক্য: ফোন, অফিস, অভিযোগ, প্রতিবেশী, কাজ, আড্ডা', 'Ready-made phrases for everyday talk: phone, offices, complaints, neighbours, work, small talk'],
+      ['রোজকার কথা বলাই মূল লক্ষ্য, আর এতে সবচেয়ে তাড়াতাড়ি ফল আসবে।', 'Everyday talk is the main goal, and this helps soonest.']],
+    ['planned', ['a2', 'b1'], ['উচ্চারণের খেলা: কোন শব্দটা শুনলে, তারপর নিজে বলো', 'A pronunciation game: which word did you hear, then say it yourself'],
+      ['ঠিক উচ্চারণ না হলে জানা শব্দও অন্যরা বোঝে না। চার রকম কণ্ঠ আছে, তাই কান ভালো তৈরি হবে।', 'If the sound is wrong, people do not understand even words you know. The app has four voices, which trains the ear better.']],
     ['planned', ['a2', 'b1'], ['আরও লেখার কাজ: মেসেজ, ইমেইল, মতামত, আবেদন', 'More writing tasks: messages, emails, opinions, requests'],
-      ['লেখার নম্বর সবচেয়ে দুর্বল, অথচ A2 এ মাত্র ৩টা আর B1 এ ৪টা লেখার কাজ আছে।', 'Writing has the lowest likely marks, but A2 has only 3 writing tasks and B1 only 4.']],
-    ['planned', ['a2', 'b1'], ['অফিসের ছোট চিঠি পড়া: কর, বীমা, ভাড়া, স্কুল', 'Reading short official letters: tax, insurance, rent, school'],
-      ['জার্মানিতে এগুলো প্রায়ই আসে, আর দুই লেভেলেই চিঠির ভাষা কঠিন থেকে যায়।', 'They come often in Germany, and the language of letters stays hard at both levels.']],
-    ['planned', ['a2', 'b1'], ['পরীক্ষার বলার অংশের আরও কাজ', 'More tasks for the speaking part of the exam'],
-      ['প্রতি লেভেলে মাত্র ৩টা আছে, তাই একই বিষয় বারবার আসে।', 'There are only 3 per level, so the same topics come again and again.']],
-    ['planned', ['a2', 'b1'], ['হঠাৎ বদলের ছোট ঘোষণা শোনা: ট্রেন, দোকান, অফিস', 'Listening to short announcements of sudden changes: trains, shops, offices'],
-      ['ঘোষণা বোঝা এখনো দুর্বল জায়গাগুলোর একটা।', 'Understanding announcements is still one of the weaker points.']],
+      ['পরীক্ষায় সবচেয়ে বেশি নম্বর এখানেই বাড়ানো যায়।', 'This is where the most exam marks can be won.']],
+    ['planned', ['a2', 'b1'], ['গল্প শোনার মোড: শেষ করা গল্প একটানা শোনা', 'Listening mode: finished stories in one go'],
+      ['কণ্ঠ আগে থেকেই আছে, তাই অ্যাপ ভারী হবে না।', 'The recordings are already there, so the app does not get heavier.']],
+    ['planned', ['a2', 'b1'], ['দ্রুত বলার খেলা, আর পরীক্ষার বলার অংশের আরও বিষয়', 'A fast speaking game, and more topics for the speaking exam'],
+      ['প্রতি লেভেলে বলার কাজ মাত্র ৩টা, তাই একই বিষয় বারবার আসে।', 'There are only 3 speaking tasks per level, so the same topics come again and again.']],
+    ['planned', ['a2', 'b1'], ['অফিসের ছোট চিঠি পড়া, হঠাৎ বদলের ঘোষণা শোনা', 'Short official letters to read, announcements of sudden changes to hear'],
+      ['দুই লেভেলেই এগুলো কঠিন থেকে যায়।', 'Both stay hard at both levels.']],
+    ['planned', ['a2', 'b1'], ['শুরুর লেভেল পরীক্ষা আর সপ্তাহের ছবি', 'The starting test and the picture of the week'],
+      ['নতুন কেউ এলে কোথা থেকে শুরু করবে জানবে, আর নিজের উন্নতি দেখলে আগ্রহ থাকে।', 'A new learner knows where to start, and seeing progress keeps you going.']],
   ].map(work),
   extra: [
     ['ask', ['সরাসরি কথা (B1 এর ১২টা)', 'Live talks (12 in B1)'], ['কীভাবে ব্যবহার করতে হয়, তা সহজে বোঝা যায় না। নতুন করে বোঝানো যায়, অথবা বাদ দেওয়া যায়।', 'It is not easy to see how this part works. It could be explained better, or go.']],
@@ -27,12 +53,4 @@ export default {
     ['lighter', ['B2 এর পাঠ', 'The B2 lessons'], ['অ্যাপের মূল ফাইলের প্রায় চার ভাগের এক ভাগ, অথচ A2 আর B1 পড়ার সময় লাগে না। বাদ নয়, শুধু দরকারের সময় লোড করা ভালো হবে।', 'About a quarter of the main file, but not needed while you learn A2 and B1. It should stay, but load only when it is opened.']],
     ['keep', ['A1 এর চিট শিট', 'The A1 cheat sheets'], ['অ্যাপে A1 নেই, তাই ভুলে যাওয়া ভিত্তি দেখার এটাই একমাত্র জায়গা।', 'The app has no A1 level, so this is the only place to look up the basics.']],
   ].map(extra),
-  ready: [
-    [true, ['ইন্টারনেট ছাড়া চলে, নিজে নিজে আপডেট হয়', 'Works offline and updates itself']],
-    [true, ['বাংলা আর ইংরেজি ব্যাখ্যা, স্বাভাবিক কণ্ঠ', 'Explanations in Bengali and English, natural voices']],
-    [false, ['কোন লেভেল থেকে শুরু করবে, তার ছোট একটা পরীক্ষা', 'A short test that tells a new learner where to start']],
-    [false, ['ফোন বদলালে বা হারালে অগ্রগতি ফিরে পাওয়ার সহজ উপায় (এখন শুধু সেটিংস থেকে ফাইল)', 'An easy way to get your progress back on a new phone (now only a file from the settings)']],
-    [false, ['নানা রকম আসল ফোনে পরীক্ষা', 'Tests on different real phones']],
-    [false, ['জার্মান শিক্ষক বা জার্মানভাষীর চোখে পাঠ দেখানো (এখন শুধু Claude দেখেছে)', 'A check of the lessons by a German teacher or native speaker (so far only Claude has checked them)']],
-  ].map(([ok, what]) => ({ ok, what: both(what) })),
 };
