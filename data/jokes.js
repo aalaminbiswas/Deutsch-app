@@ -3,6 +3,7 @@
 //   SCENES  little plays for "Heute", the map and the other pages, by mood: fight, tease, laugh, sulk (they make up at the end).
 //           A line is [who, Bengali, English, 'his/hers', effect]
 //   HELLO   how Herr Brezel and Frau Jilapi introduce themselves when the app is opened
+//   ENDS    how a play ends: a few more lines, the last value is how many seconds one stays; ENDS_OF: which ones fit which mood
 //   RIGHT, WRONG  one line after an answer in a lesson
 //   ASIDE   a single remark, when motion is switched off on the phone
 //   WOW     the answer of the other one to a tip in a lesson
@@ -311,3 +312,22 @@ export const HELLO = [
     ['h', 'Los geht’s, bevor sie weiterzählt!', 'Los geht’s, bevor sie weiterzählt!', 'panic/laugh', 'ha'],
   ],
 ];
+
+export const ENDS = {
+  punch: [['', '', '', 'ashamed/windup', '', 0.7], ['', '', '', 'hit/punch', 'pow', 0.9], ['h', 'এতগুলো তারা কোথা থেকে এলো?', 'Where do all these stars come from?', 'dizzy/punchDone', 'dizzy', 3]],
+  propose: [['h', 'Willst du mich heiraten?', 'Willst du mich heiraten?', 'kneel/wow', '', 2.4], ['w', 'আমরা তো বিবাহিত!', 'We are already married!', 'kneel/moved', '', 2.2], ['h', 'Dann noch einmal!', 'Dann noch einmal!', 'kneelHappy/meltFar', 'love', 2.6]],
+  slipper: [['w', 'আমার জুতা কোথায়?', 'Where is my slipper?', 'caught/aim', 'angry', 1.8], ['', '', '', 'duck/thrown', 'shoe', 1.1], ['h', 'Daneben!', 'Daneben!', 'win/grr', 'spark', 2]],
+  dance: [['', '', '', 'dance/danceShut', 'music', 1.5], ['', '', '', 'danceShut/dance', 'music', 1.5]],
+  selfie: [['h', 'Bitte lächeln!', 'Bitte lächeln!', 'selfie/model', '', 1.7], ['', '', '', 'selfie/model', 'flash', 0.4], ['w', 'আমার চোখ বন্ধ ছিল! আবার!', 'My eyes were shut! Again!', 'ashamed/scold', '', 2.2]],
+  rain: [['', '', '', 'soaked/pout', 'rain', 2.6]],
+  tongue: [['w', 'Ätsch!', 'Ätsch!', 'oh/tongue', '', 2.2]],
+  treat: [['h', 'শেষ জিলাপিটা তোমার!', 'The last jilapi is yours!', 'treat/wow', '', 2.2], ['w', 'Endlich ein kluger Mann!', 'Endlich ein kluger Mann!', 'treat/meltFar', 'love', 2.4]],
+  beard: [['h', 'Aua! Mein Bart!', 'Aua! Mein Bart!', 'pulled/pull', 'spark', 2.4]],
+  hug: [['', '', '', 'hug/hug', 'love', 2.4]],
+  five: [['', '', '', 'five/five', 'stars', 1.8]],
+  bow: [['', '', '', 'bow/bow', '', 1.8]],
+};
+export const ENDS_OF = {
+  fight: ['punch', 'slipper', 'rain', 'beard', 'propose', 'tongue'], tease: ['punch', 'tongue', 'slipper', 'selfie', 'beard'],
+  laugh: ['dance', 'selfie', 'five', 'bow', 'treat', 'hug'], sulk: ['propose', 'treat', 'hug', 'dance', 'rain'], hello: ['bow', 'five', 'dance', 'punch', 'selfie'],
+};
