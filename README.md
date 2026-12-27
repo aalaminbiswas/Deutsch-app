@@ -13,12 +13,13 @@ It works like a game: a path of 60 units (plus short side stories that teach mor
 - **Today**: a plan for the day (30 minutes unless you change it): review and mistakes first, then the next lesson, then a listening or speaking task
 - **Learning path** for A2, B1 and B2: words, everyday conversation, grammar, then a challenge; every unit can be started, and its steps open in order
 - **Story lessons**: read, choose, write and speak your way through a scene (first in B1 unit 1, more to follow)
-- **Word rounds**: about 8 cards at a time, mixed from new words, words due again and small games; swipe cards coloured by der, die and das; verb tenses one at a time; learned words grow in a garden; a "+" on any tapped story word keeps it for review
+- **Word rounds**: about 8 cards at a time, mixed from new words, words due again and small games; swipe cards coloured by der, die and das; verb tenses one at a time; learned words grow in a garden; a "+" on any tapped word keeps it for review
+- **Meanings everywhere**: in stories, grammar, cheat sheets and tests a tap on a word shows its English meaning, and a button translates or plays the whole sentence
 - **"Why?" button**: after a wrong sentence, its parts in colour and the rule behind it
 - **Mistake notebook**: everything that went wrong, to practise again; the rule behind it returns in the daily review
 - **Exam**: Goethe and telc practice exams (B1 in full length), self-check lists for writing and speaking, and how ready you are per skill for both exams
 - **Big test for every library topic**: grammar, words (listening, gaps, choice, writing), texts and phrases, passed with 90 percent; writing and speaking with a self-check list. The level page shows the total: every path step, topic, test and practice exam counts
-- **Cheat sheets**: one grammar topic per page, with the Bengali or English meaning under every form (A1 so far), and a test on every form and rule that is passed with 90 percent
+- **Cheat sheets**: one grammar topic per page, with the Bengali or English meaning under every form (A1 and B1 so far), and a test on every form and rule that is passed with 90 percent
 - **Listening** in every unit: conversations in noisy places (mixed on the phone), spoken short forms and dictation, with adjustable speed
 - **Speaking** in every unit: repeat lines, take part in a conversation, talk freely, and see which words the phone understood
 - **Live talks** (B1): phone calls, offices and talk in a group. The others speak without text, sometimes at the same time, and the learner answers at once; "Wie bitte?" gets the same in simpler words
@@ -43,15 +44,16 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `data/path.js` | Order of the 60 units and the side stories, their grammar and useful phrases |
 | `data/report.js`, `data/report/` | Progress report (Mehr): what a learner can do after A2, B1 and B2, in everyday life and in the exam. **Update it, with its date, in every change that adds content or a feature**; `tests/report.test.mjs` fails when it is out of date |
 | `data/guide.js` | "How to use this app": the slides of the tour and what each section is for |
-| `data/stories/` | Story lessons; the format is explained in `index.js`, the tests are in `a1-tests.js` |
+| `data/stories/` | Story lessons; the format is explained in `index.js` |
 | `data/stories/side/` | Side stories (units `a2-s-…` and `b1-s-…`): 32 new words each, which also become a vocabulary theme; the format is explained in `build.js` |
-| `data/scenes/` | Everyday scenes: listening, reading aloud, phone calls, chats; the format is explained in `index.js`, the tests are in `a1-tests.js` |
+| `data/scenes/` | Everyday scenes: listening, reading aloud, phone calls, chats; the format is explained in `index.js` |
 | `data/why/`, `data/rules.js` | The "Why?" explanations: sentences cut into parts, and the rules they follow; the format is explained in `index.js` and at the top of `rules.js` |
-| `data/glosses/` | English meanings of the words in stories and everyday scenes, shown on tap (all units); the format is explained in `index.js`, the tests are in `a1-tests.js` |
+| `data/glosses/` | English meanings of the words in all German texts, shown on tap; the format is explained in `index.js` |
+| `data/sentences/` | Translations of the sentences outside the stories (tests and exercises); the format is explained in `index.js` |
 | `data/drills.js` | Written grammar practice per grammar topic (A2, B1 and B2); the format is explained in `drill-kinds.js` |
 | `data/b1/exams-full.js` | Full-length B1 practice exams; the format is explained at the top |
 | `data/tests/` | Extra questions for the big tests of grammar topics and texts; the tests are put together in `js/library-tests.js` |
-| `data/cheats/` | Cheat sheets; the format is explained in `index.js`, the tests are in `a1-tests.js` |
+| `data/cheats/` | Cheat sheets; the format is explained in `index.js`, the tests are in `a1-tests.js` and `b1-tests.js` |
 | `data/checklists.js` | Self-check lists for writing and speaking tasks |
 | `data/talks/` | Live talks; the format is explained in `index.js`, the lesson is `js/game/live.js`. Each belongs to a unit, and all are listed under More |
 | `data/dialogs/` | One conversation per unit |
@@ -59,6 +61,7 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `data/a2/`, `data/b1/`, `data/b2/` | Vocabulary, grammar, reading, listening, writing and exams per level |
 | `js/app.js` | Starts the app and opens the right screen |
 | `js/game/` | The path, lessons, stories, exercises, stars and unlocking |
+| `js/german.js` | German text outside the lessons: words to tap, translation and sound of a sentence |
 | `js/game/plan.js` | Puts together the plan for today |
 | `js/game/round.js`, `js/game/flip.js` | Word rounds: which cards and games come, the garden; the swipe card and the result |
 | `data/words/pictures.js` | Pictures for the backs of the cards |

@@ -2,6 +2,7 @@
 import { t, lang } from '../i18n.js';
 import { conjugate, PERSONS } from '../conjugate.js';
 import { esc, say, artClass } from '../ui.js';
+import { words } from '../german.js';
 import { icon } from '../icons.js';
 
 export const TENSE_NAME = {
@@ -14,7 +15,7 @@ export const TENSE_NAME = {
 };
 const TYPE_LABEL = { v: 'Verb', n: 'Nomen', a: 'Adjektiv', x: 'Wort' };
 export const meaning = (w) => (lang() === 'bn' ? w.bn || w.en : w.en || w.bn);
-const exLine = (e) => `<div class="ex-line">${say(e[0])}<div><div class="de">${esc(e[0])}</div>${e[1] || e[2] ? `<div class="tr">${esc(lang() === 'bn' ? e[1] || e[2] : e[2] || e[1])}</div>` : ''}</div></div>`;
+const exLine = (e) => `<div class="ex-line">${say(e[0])}<div><div class="de">${words(e[0])}</div>${e[1] || e[2] ? `<div class="tr">${esc(lang() === 'bn' ? e[1] || e[2] : e[2] || e[1])}</div>` : ''}</div></div>`;
 
 export function wordHead(w) {
   return `<div class="word-hero card"><div class="chips"><span class="chip">${TYPE_LABEL[w.t]}</span><span class="chip">${(w.lvl || '').toUpperCase()}</span>${w.theme ? `<span class="chip">${esc(w.theme)}</span>` : ''}</div>

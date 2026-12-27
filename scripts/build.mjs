@@ -1,6 +1,7 @@
 // Runs on Vercel at every deployment (vercel.json), not on your own computer: the app also works without it.
 // The app is about 250 small files. A phone asks for them one after another, which makes the start slow,
-// so this puts them into one file, js/app.js, and the long story texts into js/stories.json.
+// so this puts them into one file, js/app.js, the long story texts into js/stories.json and the translations
+// of the sentences into js/sentences.json.
 //   node scripts/build.mjs <folder>     builds a copy into that folder, to try it out
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
@@ -26,9 +27,13 @@ fs.writeFileSync(path.join(work, 'data/stories/index.js'), `export default ${JSO
 const { default: _, ...lists } = await import(path.join(root, 'data/stories/side/index.js'));
 fs.writeFileSync(path.join(work, 'data/stories/side/index.js'), Object.entries(lists).map(([name, value]) => `export const ${name} = ${JSON.stringify(value)};`).join('\n'));
 
+const { default: sentences } = await import(path.join(root, 'data/sentences/index.js'));
+fs.writeFileSync(path.join(work, 'data/sentences/index.js'), 'export default null;');
+
 // 2. All JavaScript in one file, and the styles inside the page: the first screen needs only the page itself.
 esbuild(work, ['js/app.js', '--bundle', '--format=esm', `--outfile=${path.join(out, 'js/app.js')}`]);
 fs.writeFileSync(path.join(out, 'js/stories.json'), JSON.stringify(texts));
+fs.writeFileSync(path.join(out, 'js/sentences.json'), JSON.stringify(sentences));
 const page = path.join(out, 'index.html');
 fs.writeFileSync(page, fs.readFileSync(page, 'utf8').replace(/<link rel="stylesheet" href="(css\/[a-z]+\.css)">/g, (_, file) => `<style>${esbuild(root, [file]).replaceAll('../', '')}</style>`));
 

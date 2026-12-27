@@ -1,19 +1,26 @@
 // Multiple-choice quiz used on grammar, reading and listening pages.
 import { t, L } from '../i18n.js';
 import { esc } from '../ui.js';
+import { words, help, listen } from '../german.js';
 import { icon } from '../icons.js';
 
 // questions: [{q, options, answer, explain?, row?}]  row: short options side by side
+const answersOf = (q) => (q.q.includes('___') ? [q.options[q.answer]] : []);
+const solved = (q) => q.q.replace('___', q.options[q.answer]);
 export function quizHTML(id, questions) {
   if (!questions?.length) return '';
   return `<div class="quiz" data-quiz="${esc(id)}">
     ${questions.map((q, qi) => `<div class="q" data-q="${qi}">
-      <div class="qtext">${qi + 1}. ${esc(q.q)}</div>
+      <div data-tr><div class="qtext">${qi + 1}. ${words(q.q, { answers: answersOf(q) })}</div>${help(solved(q))}</div>
       <div class="opts ${q.row ? 'side' : ''}">${q.options.map((o, oi) => `<button class="opt" data-o="${oi}">${esc(o)}</button>`).join('')}</div>
       <div class="fb"></div></div>`).join('')}
     <button class="btn primary block" data-check>${t('check')}</button>
     <div class="quiz-result"></div>
   </div>`;
+}
+// Answered: the options are text now, no buttons.
+export function readable(buttons, textOf) {
+  buttons.forEach((b) => { const el = document.createElement('div'); el.className = b.className; el.innerHTML = words(textOf(b)); b.replaceWith(el); });
 }
 // After a change of language the page is drawn again; the answers stay.
 let kept = null; // { id, picks, checked } of the quiz on the page
@@ -46,6 +53,13 @@ export function bindQuiz(root, id, questions, { onScore, onRetry }) {
       if (picks[qi] === q.answer) score++;
       else if (picks[qi] != null) opts[picks[qi]].classList.add('wrong');
       if (q.explain) qEl.querySelector('.fb').innerHTML = `<div class="feedback">${esc(L(q.explain))}</div>`;
+    });
+    // Nothing is secret any more: the whole sentence can be heard, the options can be read word by word.
+    questions.forEach((q, qi) => {
+      const qEl = quiz.querySelector(`[data-q="${qi}"]`); const text = qEl.querySelector('[data-tr]');
+      const shown = text.querySelector('.tr')?.hidden === false;
+      text.innerHTML = `<div class="qtext">${qi + 1}. ${words(q.q, { answers: answersOf(q), open: true })}</div>${help(solved(q), { sound: listen(solved(q)), shown })}`;
+      readable(qEl.querySelectorAll('.opt'), (b) => q.options[b.dataset.o]);
     });
     const btn = quiz.querySelector('[data-check]'); btn.innerHTML = icon('loop'); btn.dataset.retry = '1';
     quiz.querySelector('.quiz-result').innerHTML = `<p class="muted" style="text-align:center;margin-top:10px"><b>${score} / ${questions.length}</b></p>`;

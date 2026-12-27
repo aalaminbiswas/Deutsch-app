@@ -34,9 +34,9 @@ test('every sheet has a well-formed test, every question with options', () => {
 test('every short form in the tables is asked for', () => {
   CHEATS.forEach((c) => {
     const seen = norm(C.testOf(c.id).map((q) => C.solved(q)).join(' ').replace(/[^\p{L}\p{N}]+/gu, ' ')).split(' ');
-    const forms = c.tables.flatMap((tb) => tb.rows.flatMap((r) => r.slice(1))).map((x) => norm(x.split('|')[0].replace(/\(.*\)/, '').replace(/[^\p{L}\p{N}]+/gu, ' '))).filter((x) => x && x.split(' ').length <= 2);
+    const forms = c.tables.flatMap((tb) => tb.rows.flatMap((r) => r.slice(1).filter((x, i) => (tb.by === 'row' || !tb.c || tb.c[i]) && !x.includes(' + ')))).map((x) => norm(x.split('|')[0].replace(/\(.*\)/, '').replace(/[^\p{L}\p{N}]+/gu, ' '))).filter((x) => x && x.split(' ').length <= 2);
     const missing = forms.filter((f) => !f.split(' ').every((x) => seen.includes(x)));
-    // Sentence parts and a heading are no forms.
+    // Columns without a colour explain or give examples; patterns ('zum + Nomen'), sentence parts and a heading are no forms.
     if (c.id !== 'a1-satzbau') assert.deepEqual(missing.filter((f) => !/^(alles|oft) /.test(f)), [], c.id);
   });
 });

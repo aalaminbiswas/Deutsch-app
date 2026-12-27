@@ -1,8 +1,8 @@
 // Finds the English meaning of every word in a sentence. No DOM here, so it can be tested in Node.
 // The format of the data is explained in data/glosses/index.js.
-import UNITS, { TALKS, WORDS, INFINITIVES, ADJECTIVES, PHRASES, SEPARABLE, PREFIXES, NAMES } from '../../data/glosses/index.js';
+import UNITS, { TALKS, GENERAL, WORDS, INFINITIVES, ADJECTIVES, PHRASES, SEPARABLE, PREFIXES, NAMES } from '../../data/glosses/index.js';
 
-const LISTS = { ...UNITS, talks: TALKS }; // whose sentences the meanings belong to
+const LISTS = { ...UNITS, talks: TALKS, general: GENERAL }; // whose sentences the meanings belong to
 const WORD = /['’]?[\p{L}\d]+(?:['’-][\p{L}\d]+)*/gu;
 const names = new Set(NAMES);
 const plain = (w) => w.replace('’', "'");

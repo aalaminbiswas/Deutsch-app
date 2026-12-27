@@ -1,6 +1,8 @@
 // The big test of a cheat sheet or a library topic: one question at a time, passed with 90 percent.
 import { store } from '../store.js';
-import { esc, bar, notFound } from '../ui.js';
+import { esc, bar, notFound, say } from '../ui.js';
+import { words, help, listen } from '../german.js';
+import { readable } from './quiz.js';
 import CHEATS from '../../data/cheats/index.js';
 import { shuffle } from '../game/exercises.js';
 import { langSwitch } from '../game/why.js';
@@ -54,7 +56,7 @@ export function viewTest(id) {
   // The text stays below the questions, and what is heard can be played again at any time.
   const source = lib?.item.text ? `<div class="card" style="margin-top:18px"><div class="text-block" lang="de">${esc(lib.item.text)}</div></div>` : '';
   const heard = lib?.item.lines ? `<button class="btn ghost block" data-dialog>${icon('ear')} ${t('play')}</button><details class="transcript"><summary>${t('show_transcript')}</summary><div class="card script">${lib.item.lines.map((l) => `<p>${l.s ? `<b>${esc(l.s)}:</b> ` : ''}<span lang="de">${esc(l.t)}</span></p>`).join('')}</div></details>` : '';
-  return `<section class="fade-in ctest"><div class="why-top"><h1>${w('title')}</h1>${langSwitch()}</div><p class="muted" lang="de">${esc(item.de)}</p>${heard}<div data-stage></div>${source}</section>`;
+  return `<section class="fade-in ctest"><div class="why-top"><h1>${w('title')}</h1>${langSwitch()}</div><p class="muted" lang="de">${esc(item.de)}</p><p class="muted small">${t('gloss_hint')}</p>${heard}<div data-stage></div>${source}</section>`;
 }
 export function bindTest(root, id, home) {
   const stage = root.querySelector('[data-stage]');
@@ -62,17 +64,18 @@ export function bindTest(root, id, home) {
   const dialog = root.querySelector('[data-dialog]'); if (dialog) dialog.onclick = () => playOn(dialog, findItem(id).item.lines);
   let run = C.loadRun(id) || C.newRun(id);
   const list = () => C.testOf(id, run.seed);
-  const line = (q, slot) => { let first = true; return text(q.text).replace(/___/g, () => { const s = first ? slot : '<span class="slot">&nbsp;</span>'; first = false; return s; }); };
-  const ask = (q, slot) => `${q.task ? `<p class="ask-task">${bold(q.task)}</p>` : ''}<div class="card">${q.say ? `<div class="ask"><button class="listen-btn" data-say="${esc(q.say)}" aria-label="${t('play')}">${icon('speaker')}</button></div>` : ''}${q.text ? `<div class="ask-line" lang="de">${line(q, slot)}</div>` : ''}
+  const gaps = (q) => (q.text.includes('___') ? q.answers[0].split(q.text.split('___').length > 2 ? ' … ' : '\n') : []);
+  // Words, phrases and drills were recorded as a whole.
+  const sound = (q) => (q.done ? say(q.heard || q.done) : listen(C.solved(q)));
+  const ask = (q) => `${q.task ? `<p class="ask-task">${bold(q.task)}</p>` : ''}<div class="card">${q.say ? `<div class="ask"><button class="listen-btn" data-say="${esc(q.say)}" aria-label="${t('play')}">${icon('speaker')}</button></div>` : ''}${q.text ? `<div data-tr><div class="ask-line" lang="de">${words(q.text, { answers: gaps(q), secret: q.secret ? [q.text] : [] })}</div>${q.meaning || q.secret ? '' : help(gaps(q).length ? C.solved(q) : q.text)}</div>` : ''}
     ${q.meaning ? `<div class="muted">${esc(pick(q.meaning))}</div>` : ''}${q.hint ? `<div class="muted" lang="de">${icon('pen')} ${esc(q.hint)}</div>` : ''}</div>`;
-  const answered = (q) => (q.done || q.text.split('___').length !== 2
-    ? `<div class="card"><div class="ask-line good" lang="de">${text(C.solved(q))}</div>${q.meaning ? `<div class="muted">${esc(pick(q.meaning))}</div>` : ''}</div>`
-    : ask(q, `<span class="slot good">${text(q.answers[0])}</span>`));
+  const answered = (q) => `<div class="card" data-tr><div class="ask-line ${gaps(q).length ? '' : 'good'}" lang="de">${gaps(q).length ? words(q.text, { answers: gaps(q), open: true }) : words(C.solved(q))}</div>
+    ${help(C.solved(q), { meaning: q.meaning, sound: sound(q), shown: true })}</div>`;
 
   function question(focus) {
     if (run.given.length === run.order.length) { done(); return; }
     const k = run.given.length; const q = list()[run.order[k]];
-    stage.innerHTML = `${bar(k / run.order.length * 100)}<p class="muted">${count(k + 1, run.order.length)}</p><div data-ask>${ask(q, '<span class="slot">&nbsp;</span>')}</div>
+    stage.innerHTML = `${bar(k / run.order.length * 100)}<p class="muted">${count(k + 1, run.order.length)}</p><div data-ask>${ask(q)}</div>
       ${q.options ? `<div class="opts">${shuffle(q.options).map((o) => `<button class="opt" lang="de" data-pick="${esc(o)}">${text(o)}</button>`).join('')}</div>`
     : `<form><input class="input" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${w('write')}" aria-label="${w('write')}"><div class="umlauts" lang="de">${['ä', 'ö', 'ü', 'ß'].map((x) => `<button type="button" data-letter="${x}">${x}</button>`).join('')}</div><button class="btn primary block">${w('check')}</button></form>`}<div data-verdict></div>`;
     const input = stage.querySelector('input');
@@ -90,7 +93,8 @@ export function bindTest(root, id, home) {
     const ok = C.answer(id, run, given); const last = run.given.length === run.order.length;
     stage.querySelector('.bar > i').style.width = `${run.given.length / run.order.length * 100}%`;
     stage.querySelector('[data-ask]').innerHTML = answered(q);
-    stage.querySelectorAll('[data-pick]').forEach((b) => { b.disabled = true; b.classList.add(b.dataset.pick === q.answers[0] ? 'correct' : b.dataset.pick === given ? 'wrong' : 'rest'); });
+    stage.querySelectorAll('[data-pick]').forEach((b) => { b.classList.add(b.dataset.pick === q.answers[0] ? 'correct' : b.dataset.pick === given ? 'wrong' : 'rest'); });
+    readable(stage.querySelectorAll('[data-pick]'), (b) => b.dataset.pick);
     stage.querySelector('form')?.remove();
     const box = stage.querySelector('[data-verdict]');
     box.innerHTML = `<div class="cverdict ${ok ? 'good' : ''}" role="status"><b>${ok ? `${icon('check')} ${w('right')}` : `${icon('x')} ${w('wrong')}`}</b>${ok || q.options ? '' : `<p>${w('yours')}: <span lang="de">${esc(given)}</span></p>`}<p>${esc(pick(q.why))}</p></div>
@@ -108,7 +112,7 @@ export function bindTest(root, id, home) {
         <p><b>${r.practice ? w('drilled') : `${count(r.right, r.of)}`}</b></p>${r.practice ? '' : `<p>${r.passed ? `${icon('trophy')} ${w('won')}` : w('lost')}</p>`}${r.passed && findItem(id) ? levelLine(findItem(id).lv.id) : ''}</div>
       ${r.wrong.length ? button('practice', `${w('practise')} (${num(r.wrong.length)})`, true) : ''}${r.practice || !r.passed ? button('again', w('again'), !r.wrong.length) : ''}
       <a class="btn block" href="${home}">${w('back')}</a>
-      ${r.wrong.length ? `<h2 style="margin-top:22px">${w('mistakes')}</h2><div class="wrong-list">${r.wrong.map((qi) => { const q = list()[qi]; return `<div class="card"><b lang="de">${text(C.solved(q))}</b><div class="muted">${w('yours')}: <span lang="de">${text(given[qi])}</span></div><div class="muted">${esc(pick(q.why))}</div></div>`; }).join('')}</div>` : ''}`;
+      ${r.wrong.length ? `<h2 style="margin-top:22px">${w('mistakes')}</h2><div class="wrong-list">${r.wrong.map((qi) => { const q = list()[qi]; return `<div class="card" data-tr><b lang="de">${words(C.solved(q))}</b>${help(C.solved(q), { meaning: q.meaning, sound: sound(q) })}<div class="muted">${w('yours')}: <span lang="de">${text(given[qi])}</span></div><div class="muted">${esc(pick(q.why))}</div></div>`; }).join('')}</div>` : ''}`;
     stage.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => { run = b.dataset.go === 'practice' ? C.practiceRun(id) : C.newRun(id); question(true); window.scrollTo(0, 0); }; });
   }
   question(false);

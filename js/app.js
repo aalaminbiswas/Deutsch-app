@@ -5,6 +5,7 @@ import { stop, speed, nextSpeed } from './tts.js';
 import { playOn } from './play-button.js';
 import { migrateProgress } from './migrate.js';
 import { toast, notFound, setBackTo, langButton } from './ui.js';
+import { clickGerman } from './german.js';
 import { listenForTaps } from './game/gloss.js';
 import { listenForWhy } from './game/why.js';
 import { viewPath, bindPath, viewUnit } from './game/path-view.js';
@@ -76,8 +77,8 @@ function route() {
 const START = 'deutsch-app:heute'; // the last "Heute", shown by index.html while the app is still loading
 let shown = location.hash.replace(/^#?\/?/, '') ? null : localStorage.getItem(START);
 
-// These pages use the texts of the stories, which arrive a moment after the app itself.
-const WITH_TEXT = ['play', 'cheats', 'rules', 'mistakes'];
+// These pages use the texts of the stories or the translations of the sentences, which arrive a moment after the app itself.
+const WITH_TEXT = ['play', 'level', 'cheats', 'rules', 'mistakes'];
 function waitForText() {
   app.innerHTML = '<div class="boot"><img src="icons/icon-192.png" alt=""></div>';
   loadText().then(render, () => {
@@ -135,12 +136,14 @@ function afterRender(parts) {
 }
 
 // ---------- events ----------
-const CLICKS = [clickToday, clickLibrary, clickDaily, clickSettings, clickExam, clickExamHome, clickMistakes, clickCheats, clickHowto];
+const CLICKS = [clickGerman, clickToday, clickLibrary, clickDaily, clickSettings, clickExam, clickExamHome, clickMistakes, clickCheats, clickHowto];
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-speed]')) { nextSpeed(); document.querySelectorAll('[data-speed]').forEach((b) => { b.textContent = `${speed()}×`; }); return; }
   if (e.target.closest('[data-lang]')) { setLang(lang() === 'bn' ? 'en' : 'bn'); return; }
   const sayBtn = e.target.closest('[data-say]');
   if (sayBtn) { playOn(sayBtn, sayBtn.dataset.say); return; }
+  const linesBtn = e.target.closest('[data-lines]');
+  if (linesBtn) { playOn(linesBtn, JSON.parse(linesBtn.dataset.lines).map((x) => ({ t: x }))); return; }
   CLICKS.some((click) => click(e, render));
 });
 document.addEventListener('change', (e) => changeSettings(e, render));
