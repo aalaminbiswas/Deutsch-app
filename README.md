@@ -25,7 +25,7 @@ It works like a game: a path of 60 units (plus short side stories that teach mor
 - **Speaking** in every unit: repeat lines, take part in a conversation, talk freely, and see which words the phone understood
 - **Live talks** (B1): phone calls, offices and talk in a group. The others speak without text, sometimes at the same time, and the learner answers at once; "Wie bitte?" gets the same in simpler words
 - **Writing** with a step-by-step check: every point of the task, verb position, verb forms, articles, spelling; the app points at a place and the learner corrects it
-- **My level** (Settings): all levels are open at first; with one chosen, only that one is loaded and shown, which makes the app lighter. The others are locked with their progress kept, and words learned there still come back in the review
+- **My level** (Settings): all levels are open at first; with one or two chosen, only those are loaded and shown (words are always open for all levels), which makes the app lighter. The others are locked with their progress kept, and words learned there still come back in the review
 - **Levelwelt** (tab, address `#/library`): everything of a level in one place: cheat sheets, grammar, reading, listening, writing, useful phrases and verb tables
 - **Natural German voices** for stories, conversations, words and exams; a second tap on a play button stops the sound, and long recordings have a bar to drag
 - Free, works offline (audio is saved as you play it, or all at once in Settings), no account. Progress stays on the phone; voice recordings are never saved or sent. Only checking your speech uses the phone's own online service (Google or Apple); it can be switched off in Settings.
@@ -80,7 +80,7 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `js/game/keep.js` | The "+" on a tapped word: keeps it for the learner's own review |
 | `js/game/help-button.js`, `help-ideas.js` | The help button on questions with a written answer |
 | `data/noun-genders.js` | Articles of everyday nouns that the vocabulary lists do not teach |
-| `js/my-level.js`, `js/switch-level.js` | The chosen level: which lists in `data/` are loaded, changing it, and the page in place of a locked level |
+| `js/my-level.js`, `js/switch-level.js` | The chosen levels: which lists in `data/` are loaded, changing it, and the page in place of a locked level |
 | `data/vocab.js` | Vocabulary of all levels, always loaded because the review needs it |
 | `js/store.js`, `js/migrate.js` | Saved progress, and moving old progress to a new version |
 | `sw.js` | Offline use and updates. Generated, do not edit the file list by hand |

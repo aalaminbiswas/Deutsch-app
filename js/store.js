@@ -21,7 +21,7 @@ function fresh() {
     exams: {},       // examId -> [{ at, score, max, sections }]
     shares: {},      // level -> percent finished, written down when it is locked: see js/switch-level.js
     streak: { last: null, count: 0, best: 0, days: {} }, // days: date -> activity count
-    daily: { goal: 5, learned: {}, levels: ['b1', 'b2'], tenses: {} }, // word rounds: wordId -> date learned; levels = which levels give new words; tenses = verb -> how many tenses after the present were shown
+    daily: { goal: 5, learned: {}, levels: ['b1', 'b2'], tenses: {} }, // word rounds: wordId -> date learned; levels = an earlier choice, now only the first level shown on the path; tenses = verb -> how many tenses after the present were shown
     selfcheck: {},   // task id or 'exam/section-part' -> { ticked, of, at }
     tests: {},       // cheat sheet or library topic -> { best, last (percent), tries, passedAt, wrong: [question], n, at }: see js/big-test.js
     plan: null,      // today's plan: see js/game/plan.js

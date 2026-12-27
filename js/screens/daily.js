@@ -2,21 +2,20 @@
 import { store } from '../store.js';
 import { t } from '../i18n.js';
 import { addCustom } from '../srs.js';
-import { WORDS, wordById } from '../../data/words/index.js';
-import { STAGES, garden, dueWords, newWords, learnedToday, dailyLevels } from '../game/round.js';
+import { wordById } from '../../data/words/index.js';
+import { STAGES, garden, dueWords, newWords, learnedToday } from '../game/round.js';
+import { WORD_LEVELS } from '../../data/levels.js';
 import { esc, bar, notFound, toast } from '../ui.js';
 import { wordHead, wordDetail } from './word.js';
 import { icon } from '../icons.js';
 import { landscape, tile } from '../art.js';
 import { talkingCouple } from '../couple.js';
-import { onlyLevel } from '../my-level.js';
 
 const ROWS = [[2, 6], [1, 8], [0, 9]]; // stage and most plants per row, the flowers at the back
 const settings = () => {
   const { goal } = store.get().daily;
   return `<details class="card word-settings"><summary>${t('word_settings')}</summary>
-    <label class="lbl">${t('daily_goal')}</label><div class="seg">${[5, 10, 15, 20].map((n) => `<button data-goal="${n}" class="${goal === n ? 'on' : ''}">${n}</button>`).join('')}</div>
-    <label class="lbl">${t('word_levels')}</label>${onlyLevel ? `<p class="muted small">${t('word_levels_only').replace('{l}', onlyLevel.toUpperCase())}</p>` : `<div class="seg">${['a2', 'b1', 'b2'].map((l) => `<button data-dlvl="${l}" class="${dailyLevels().includes(l) ? 'on' : ''}">${l.toUpperCase()} <span class="muted small">${WORDS.filter((w) => w.lvl === l).length}</span></button>`).join('')}</div>`}</details>`;
+    <label class="lbl">${t('daily_goal')}</label><div class="seg">${[5, 10, 15, 20].map((n) => `<button data-goal="${n}" class="${goal === n ? 'on' : ''}">${n}</button>`).join('')}</div></details>`;
 };
 const link = (href, pic, colour, title, sub) => `<a class="card row word-link" href="${href}">${tile(pic, colour)}<div class="grow"><div class="title">${title}</div><div class="sub">${sub}</div></div><span class="chev">${icon('chev')}</span></a>`;
 
@@ -35,6 +34,7 @@ export function viewDaily() {
       ${bar(Math.min(100, (done / goal) * 100))}
       ${more ? `<a class="btn game block" href="#/play/words">${icon('play')} ${t('round_start')}</a><div class="muted small round-note">${t('round_info')}</div>` : `<p class="muted">${t('all_learned')}</p>`}</div>
     ${link('#/daily/garden', 'tree', 'teal', t('garden_all'), `${total} ${t('words')}`)}
+    ${WORD_LEVELS.map((lv) => link(`#/level/${lv.id}/vocab`, 'cards', 'berry', t('words_of').replace('{l}', lv.name), `${lv.data.vocab.reduce((n, th) => n + th.words.length, 0)} ${t('words')}`)).join('')}
     ${link('#/daily/own', 'pen', 'vio', t('add_word'), own ? `${own} ${t('words')}` : t('own_words_sub'))}
     ${settings()}</section>`;
 }
@@ -72,16 +72,9 @@ export function viewWord(id) {
 }
 
 export function clickDaily(e, render) {
-  const { daily } = store.get();
-  const redraw = () => { store.save(); render(); document.querySelector('.word-settings').open = true; };
-  const lvl = e.target.closest('[data-dlvl]');
-  if (lvl) {
-    const on = new Set(dailyLevels()); const l = lvl.dataset.dlvl;
-    if (!on.has(l)) on.add(l); else if (on.size > 1) on.delete(l);
-    daily.levels = ['a2', 'b1', 'b2'].filter((x) => on.has(x)); redraw(); return true;
-  }
   const goal = e.target.closest('[data-goal]');
   if (!goal) return false;
-  daily.goal = +goal.dataset.goal; redraw();
+  store.get().daily.goal = +goal.dataset.goal;
+  store.save(); render(); document.querySelector('.word-settings').open = true;
   return true;
 }

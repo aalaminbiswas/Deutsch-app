@@ -1,4 +1,5 @@
 import DATA from './level-data.js';
+import VOCAB from './vocab.js';
 import { isOpen } from '../js/my-level.js';
 
 // Name and description of every level, also of the ones that are locked and not loaded.
@@ -12,6 +13,9 @@ export const ALL_LEVELS = [
 ];
 export const LEVELS = ALL_LEVELS.filter((l) => isOpen(l.id)).map((l) => ({ ...l, data: DATA[l.id] }));
 export const level = (id) => LEVELS.find((l) => l.id === id);
+// Words have no lock: the word lists of every level are open, whatever is chosen. A locked level has only these.
+export const WORD_LEVELS = ALL_LEVELS.map((l) => level(l.id) || { ...l, data: { vocab: VOCAB[l.id] } });
+export const levelWith = (id, sec) => (sec === 'vocab' ? WORD_LEVELS.find((l) => l.id === id) : level(id));
 
 // Section definitions shared by all levels.
 export const SECTIONS = [

@@ -7,7 +7,7 @@ import { SKILLS, readiness } from '../exam-ready.js';
 import { icon } from '../icons.js';
 import { cloud } from '../art.js';
 import { couple } from '../couple.js';
-import { onlyLevel } from '../my-level.js';
+import { openOr } from '../my-level.js';
 import { levelButtons } from '../switch-level.js';
 
 const PROVIDERS = [['telc', 'telc'], ['goethe', 'Goethe']];
@@ -53,7 +53,7 @@ function taskCard(lid, w) {
 }
 
 export function viewExamHome(param) {
-  const lid = param || onlyLevel || store.get().settings.examLevel; const lv = level(lid);
+  const lid = param || openOr(store.get().settings.examLevel); const lv = level(lid);
   if (!lv) return notFound();
   const list = (title, items) => (items.length ? `<div class="section-title"><h2>${title}</h2></div><div class="list">${items.join('')}</div>` : '');
   const exams = (full) => lv.data.exams.filter((e) => !!e.full === full).map((e) => examCard(lid, e));

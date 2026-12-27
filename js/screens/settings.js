@@ -8,14 +8,14 @@ import { speechExists } from '../speech.js';
 import { speechNote } from '../game/speaking.js';
 import { PLAN_MINUTES } from '../game/plan.js';
 import { icon } from '../icons.js';
-import { CHOICES, myLevel } from '../my-level.js';
-import { levelName } from '../switch-level.js';
+import { myLevel } from '../my-level.js';
+import { levelSwitches } from '../switch-level.js';
 
 export function viewSettings() {
   const s = store.get().settings;
   const seg = (name, opts) => `<div class="seg">${opts.map(([v, label]) => `<button data-set="${name}" data-val="${v}" class="${String(s[name]) === String(v) ? 'on' : ''}">${label}</button>`).join('')}</div>`;
   return `<section class="fade-in"><h1>${t('settings')}</h1>
-    <div class="card"><label class="lbl">${t('my_level')}</label><div class="seg">${CHOICES.map((c) => `<button data-my-level="${c}" class="${c === myLevel ? 'on' : ''}">${levelName(c)}</button>`).join('')}</div><p class="muted small" style="margin:8px 0 0">${t('my_level_note')}</p>
+    <div class="card"><label class="lbl">${t('my_level')}</label>${levelSwitches()}<p class="muted small" style="margin:8px 0 0">${t('my_level_note')}</p>
       <label class="lbl">${t('plan_minutes')}</label>${seg('planMinutes', PLAN_MINUTES.map((n) => [n, `${n} ${t('minutes')}`]))}
       <label class="lbl">${t('language')}</label>${seg('lang', [['bn', 'বাংলা'], ['en', 'English']])}
       <label class="lbl">${t('theme')}</label>${seg('theme', [['light', t('light')], ['dark', t('dark')], ['auto', t('auto')]])}

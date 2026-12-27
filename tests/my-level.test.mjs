@@ -18,10 +18,10 @@ if (!isMainThread) {
   await import('./setup.mjs');
   localStorage.setItem('deutsch-app:v1', JSON.stringify({ ...progress, settings: { myLevel: workerData, examLevel: 'b2' } }));
   const { store } = await import('../js/store.js');
-  const { LEVELS } = await import('../data/levels.js');
+  const { LEVELS, WORD_LEVELS } = await import('../data/levels.js');
   const { UNITS } = await import('../js/game/units.js');
   const { gameLevel, catchUpGrammar } = await import('../js/game/progress.js');
-  const { dailyLevels, newWords, dueWords } = await import('../js/game/round.js');
+  const { newWords, dueWords } = await import('../js/game/round.js');
   const { drillFor } = await import('../js/game/grammar.js');
   const { dueNow, ruleExercise } = await import('../js/game/mistakes.js');
   const { itemHref } = await import('../js/game/plan.js');
@@ -44,13 +44,18 @@ if (!isMainThread) {
     pages[lv.id] = await screen('library', 'viewLevel', lv.id);
     for (const sec of ['grammar', 'vocab', 'reading', 'listening', 'writing', 'redemittel']) for (const i of itemsOf(lv, sec)) { pages[i.id] = await screen('library', 'viewItem', lv.id, sec, i.id); testOf(i.id); }
   }
+  for (const lv of WORD_LEVELS) {
+    pages[`${lv.id}-words`] = await screen('library', 'viewSection', lv.id, 'vocab');
+    for (const th of lv.data.vocab) { pages[th.id] = await screen('library', 'viewItem', lv.id, 'vocab', th.id); if (!testOf(th.id).length) throw new Error(`no test: ${th.id}`); }
+  }
   for (const c of CHEATS) pages[c.id] = await screen('cheats', 'viewCheat', c.id);
   for (const u of UNITS) { pages[u.id] = viewUnit(u.id); u.steps.forEach((s) => { if (!exercisesFor(u, s).length) throw new Error(`${u.id}/${s.key} is empty`); }); }
   const { rules, ...own } = pages; // the rule book is the same for all levels
   parentPort.postMessage({
     levels: LEVELS.map((l) => l.id), units: [...new Set(UNITS.map((u) => u.lvl))], sheets: [...new Set(CHEATS.map((c) => c.lvl))],
-    now: [gameLevel(), ...dailyLevels()], fresh: [...new Set(newWords(9).map((w) => wordById(w.id).lvl))],
+    now: gameLevel(), fresh: [...new Set(newWords(12).map((w) => wordById(w.id).lvl))],
     review: { words: dueWords().map((w) => w.head), drills: ['g:fill:b1-g-zu', 'g:turn:a2-g-perfekt'].every((id) => drillFor(id)), due: dueNow(), nominal: !!ruleExercise('r:nominal') },
+    words: WORD_LEVELS.filter((lv) => pages.daily.includes(`#/level/${lv.id}/vocab`) && !lockedLevel(['level', lv.id, 'vocab'])).map((lv) => [lv.id, lv.data.vocab.length]),
     plan: store.get().plan.items.map(itemHref), shut: ['a1', 'a2', 'b1', 'b2'].filter((l) => lockedLevel(['level', l])),
     bad: Object.entries(pages).filter(([, html]) => !html || /undefined|NaN/.test(html)).map(([name]) => name),
     links: [...new Set(Object.values(own).flatMap((html) => [...html.matchAll(/href="#\/([^"]+)"/g)].map((x) => x[1])))].filter((x) => lockedLevel(x.split('/')) && !x.startsWith('locked/')),
@@ -58,24 +63,33 @@ if (!isMainThread) {
   });
 } else {
   const run = (choice) => new Promise((resolve, reject) => { new Worker(new URL(import.meta.url), { workerData: choice }).on('message', resolve).on('error', reject); });
-  const results = Object.fromEntries(await Promise.all(['a2', 'b1', 'b2', 'all', 'nonsense'].map(async (c) => [c, await run(c)])));
+  const results = Object.fromEntries(await Promise.all(['a2', 'b1', 'b2', 'a2+b1', 'a1+a2', 'all', 'a1', 'nonsense'].map(async (c) => [c, await run(c)])));
 
   test('one level: only this level is there, on every page', () => {
     for (const lvl of ['a2', 'b1', 'b2']) {
       const r = results[lvl];
-      assert.deepEqual([r.levels, r.units, r.now, r.fresh], [[lvl], [lvl], [lvl, lvl], [lvl]]);
+      assert.deepEqual([r.levels, r.units, r.now], [[lvl], [lvl], lvl]);
       assert.ok(r.sheets.every((x) => x === lvl));
       assert.deepEqual(r.shut, ['a1', 'a2', 'b1', 'b2'].filter((x) => x !== lvl));
       r.plan.forEach((href) => assert.ok(/^#\/play\/(review|mistakes)$/.test(href) || href.includes(`/${lvl}`), href));
       assert.deepEqual([r.bad, r.links], [[], []], lvl);
     }
   });
-  test('all levels: everything is open, as before; a level nobody knows counts as all', () => {
-    for (const c of ['all', 'nonsense']) {
+  test('all levels: everything is open, as before; a level nobody knows, or A1 alone, counts as all', () => {
+    for (const c of ['all', 'a1', 'nonsense']) {
       const r = results[c];
       assert.deepEqual([r.levels, r.sheets, r.shut, r.bad], [['a2', 'b1', 'b2'], ['a1', 'a2', 'b1'], [], []]);
-      assert.deepEqual(r.now, ['b2', 'b1', 'b2'], 'the choices made earlier');
+      assert.equal(r.now, 'b2', 'the choice made earlier');
     }
+  });
+  test('two levels: both are there, the other two are locked', () => {
+    const [two, base] = [results['a2+b1'], results['a1+a2']];
+    assert.deepEqual([two.levels, two.sheets, two.shut, two.bad, two.links], [['a2', 'b1'], ['a2', 'b1'], ['a1', 'b2'], [], []]);
+    assert.equal(two.now, 'a2', 'the path was at B2, which is locked: the first open level');
+    assert.deepEqual([base.levels, base.sheets, base.shut, base.bad, base.links], [['a2'], ['a1', 'a2'], ['b1', 'b2'], [], []]);
+  });
+  test('words have no level: all of them are open and new ones come from every level, whatever is chosen', () => {
+    for (const r of Object.values(results)) { assert.deepEqual(r.fresh.sort(), ['a2', 'b1', 'b2']); assert.deepEqual(r.words, results.all.words); assert.equal(r.words.length, 3); }
   });
   test('a new learner who opens the link has all levels open', async () => {
     const { store } = await import('./setup.mjs').then(() => import('../js/store.js'));

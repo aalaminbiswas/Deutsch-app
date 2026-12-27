@@ -4,7 +4,7 @@ import { t, L, both } from '../i18n.js';
 import { playOn } from '../play-button.js';
 import { addCard } from '../srs.js';
 import { plannedTask, todayPlan } from '../game/plan.js';
-import { LEVELS, ALL_LEVELS, SECTIONS, level } from '../../data/levels.js';
+import { LEVELS, ALL_LEVELS, WORD_LEVELS, SECTIONS, level, levelWith } from '../../data/levels.js';
 import VERBS from '../../data/words/verbs.js';
 import { EXAMPLES, wordByHead } from '../../data/words/index.js';
 import { esc, md, say, bar, artClass, plainWord, table, toast, notFound, speedBtn } from '../ui.js';
@@ -91,7 +91,7 @@ export function viewLevel(id) {
 }
 
 export function viewSection(lid, sec) {
-  const lv = level(lid); if (!lv) return notFound();
+  const lv = levelWith(lid, sec); if (!lv) return notFound();
   const items = itemsOf(lv, sec);
   const head = `<h1>${lv.name} · ${secTitle(sec)}</h1>`;
   if (!items.length) return `<section class="fade-in">${head}<div class="card empty"><div class="big">${icon('gear')}</div>${t('coming')}</div></section>`;
@@ -116,7 +116,7 @@ function doneButton(id) {
 const factsFor = (it) => ({ words: it.words, kind: it.check });
 
 export function viewItem(lid, sec, iid) {
-  const lv = level(lid); if (!lv) return notFound();
+  const lv = levelWith(lid, sec); if (!lv) return notFound();
   const it = itemsOf(lv, sec).find((x) => x.id === iid); if (!it) return notFound();
   const top = `<div class="chips" style="margin-bottom:8px"><span class="chip">${lv.name}</span><span class="chip">${secTitle(sec)}</span>${badge(it.id)}</div><h1>${esc(it.de)}</h1><p class="muted">${esc(L(it.title))}</p>`;
   let body = '';
@@ -153,7 +153,7 @@ export function viewItem(lid, sec, iid) {
 }
 
 export function bindItem(root, [, lid, sec, iid], render) {
-  const lv = level(lid); const it = lv && itemsOf(lv, sec).find((x) => x.id === iid);
+  const lv = levelWith(lid, sec); const it = lv && itemsOf(lv, sec).find((x) => x.id === iid);
   if (!it) return;
   const qs = it.exercises || it.questions;
   if (qs) bindQuiz(root, it.id, qs, { onScore: (score, max) => store.saveQuiz(it.id, score, max), onRetry: render });
@@ -185,7 +185,7 @@ export function clickLibrary(e, render) {
   }
   const addAll = e.target.closest('[data-addall]');
   if (!addAll) return false;
-  const th = LEVELS.flatMap((l) => l.data.vocab).find((x) => x.id === addAll.dataset.addall);
+  const th = WORD_LEVELS.flatMap((l) => l.data.vocab).find((x) => x.id === addAll.dataset.addall);
   let n = 0; th.words.forEach((w) => { if (addCard('w:' + wordByHead(plainWord(w[0])).id)) n++; });
   store.save(); toast(`${t('added')} (+${n})`);
   return true;

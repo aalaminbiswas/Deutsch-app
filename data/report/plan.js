@@ -30,7 +30,7 @@ export default {
     [false, ['কোন লেভেল থেকে শুরু করবে, তার ছোট পরীক্ষা', 'A short test that tells a new learner where to start']],
     [false, ['সপ্তাহের ছবি: কতটুকু শেখা হলো, কোথায় দুর্বল', 'A picture of the week: how much you learned and where you are weak']],
     [false, ['ফোন বদলালে অগ্রগতি সহজে ফিরে পাওয়া (এখন শুধু সেটিংস থেকে ফাইল)', 'Getting your progress back easily on a new phone (now only a file from the settings)']],
-    [true, ['সেটিংসে নিজের লেভেল বাছলে শুধু সেটাই লোড হয় আর দেখা যায়', 'With your level chosen in the settings, only that one is loaded and shown']],
+    [true, ['সেটিংসে নিজের এক বা একাধিক লেভেল বাছলে শুধু সেগুলোই লোড হয় আর দেখা যায়', 'With your levels chosen in the settings, only those are loaded and shown']],
     [false, ['নানা রকম আসল ফোনে পরীক্ষা, আর জার্মানভাষীর চোখে পাঠ দেখানো', 'Tests on different real phones, and a check of the lessons by a native speaker']],
   ].map(point),
   next: [

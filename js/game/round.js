@@ -9,7 +9,6 @@ import { isWordCard } from './grammar.js';
 import { wentRight } from './mistakes.js';
 import * as X from './exercises.js';
 import { PLANTS } from '../art.js';
-import { onlyLevel } from '../my-level.js';
 
 const CARDS = 7; // and a game of pairs at the end
 const PAIRS = 5;
@@ -41,17 +40,15 @@ export function garden() {
 }
 
 // ---------- new words ----------
-export const dailyLevels = () => { if (onlyLevel) return [onlyLevel]; const l = store.get().daily.levels; return l && l.length ? l : ['a2', 'b1', 'b2']; };
 export const learnedToday = () => Object.values(store.get().daily.learned).filter((d) => d === store.today()).length;
 export const dueWords = () => dueIds().filter(isWordCard).map(reviewWord).filter(Boolean);
 
 // The next words: one from the curated list (verbs with all tenses, nouns, adjectives), then two from the
-// level vocabulary, only from the levels the learner switched on.
+// level vocabulary. Words have no level lock: they come from all levels in turn, whatever level is chosen.
 export function newWords(n) {
-  const lv = dailyLevels();
   const { cards } = store.get().srs;
   const taken = new Set(Object.keys(store.get().daily.learned));
-  const free = (w) => lv.includes(w.lvl) && !taken.has(w.id) && !cards[`w:${w.id}`];
+  const free = (w) => !taken.has(w.id) && !cards[`w:${w.id}`];
   const order = ['v', 'n', 'v', 'a', 'n'];
   const out = [];
   while (out.length < n) {
@@ -119,7 +116,7 @@ export function buildRound({ audio = false } = {}) {
   if (verb && due.length === CARDS - 2 * fresh.length && due.length > 1) due = due.filter((w) => w !== (due.at(-1) === verb ? due.at(-2) : due.at(-1)));
 
   const words = [...fresh, ...due];
-  const lvl = wordById(words.find((w) => w.card.startsWith('w:'))?.id)?.lvl || dailyLevels()[0];
+  const lvl = wordById(words.find((w) => w.card.startsWith('w:'))?.id)?.lvl || 'b1';
   const pool = words.concat(WORDS.filter((w) => w.lvl === lvl).map((w) => ({ ...w, head: w.de })));
   const used = {};
   const game = (w, reps) => gameFor(w, pool, reps, used, audio);
