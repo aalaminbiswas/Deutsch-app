@@ -25,7 +25,8 @@ import { FLIP_SCREENS, bindFlip, stagesOf, roundResult } from './flip.js';
 import { levelLine } from '../level-progress.js';
 import { PASS, stepState, starsFor, finishStep, finishReview, gameLevel } from './progress.js';
 import { icon } from '../icons.js';
-import { img, unitArt } from '../art.js';
+import { balloon, CHEST, RAYS, STAR } from '../art.js';
+import { couple, react, aside, confetti } from '../couple.js';
 
 const REVIEW_SIZE = 15;
 const REVIEW_GRAMMAR = 5; // places kept for grammar, however many words are waiting
@@ -94,7 +95,7 @@ const SCREENS = {
   meaning: { title: 'ex_meaning', html: (e) => `<div class="ask">${wordBig(e.w)}${say(e.w.head)}</div>${optionList(e.options.map(tr))}`, answer: (e) => tr(e.w) },
   word: { title: 'ex_word', html: (e) => `<div class="ask"><div class="big-word">${esc(tr(e.w))}</div></div>${optionList(e.options.map((o) => o.head))}`, answer: (e) => e.w.head },
   listen: { title: 'ex_listen', html: (e) => `<div class="ask"><button class="listen-btn" data-say="${esc(e.w.head)}" aria-label="${t('play')}">${icon('speaker')}</button></div>${optionList(e.options.map((o) => o.head))}`, answer: (e) => `${e.w.head} = ${tr(e.w)}` },
-  article: { title: 'ex_article', html: ({ w }) => `<div class="ask"><div class="big-word">${esc(X.bare(w.head))}</div><div class="muted">${esc(tr(w))}</div></div><div class="articles">${['der', 'die', 'das'].map((a) => `<button class="opt" data-article="${a}">${a}</button>`).join('')}</div>`, answer: (e) => e.w.head },
+  article: { title: 'ex_article', html: ({ w }) => `<div class="ask"><div class="big-word">${esc(X.bare(w.head))}</div><div class="muted">${esc(tr(w))}</div></div><div class="articles">${[['der', '#2b78d6'], ['die', '#d93a72'], ['das', '#0f8a79']].map(([a, colour]) => `<button class="balloon" data-article="${a}" aria-label="${a}">${balloon(a, colour)}</button>`).join('')}</div>`, answer: (e) => e.w.head },
   cloze: { title: 'ex_cloze', html: (e) => `<div class="card">${gapLine(e.gap, '<span class="gap"></span>')}<div class="tr muted">${esc(tr({ bn: e.w.ex[1], en: e.w.ex[2] }))}</div></div>${optionList(e.options.map((o) => X.bare(o.head)))}`, answer: (e) => e.w.ex[0] },
   type: { title: 'ex_type', html: (e) => `<div class="card">${gapLine(e.gap, `<span class="gap hint">${esc(e.gap.form[0])}</span>`)}<div class="tr muted">${esc(tr({ bn: e.w.ex[1], en: e.w.ex[2] }))}</div></div><p class="muted">${esc(tr(e.w))}</p>
     <form data-type><input class="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></form>`, answer: (e) => e.w.ex[0] },
@@ -102,7 +103,7 @@ const SCREENS = {
   guess: { title: 'story_guess', html: (e) => `<div class="card"><div class="guess-line"><p class="gap-line">${esc(X.gap(e.w).before)}<mark>${esc(X.gap(e.w).form)}</mark>${esc(X.gap(e.w).after)}</p>${say(e.w.ex[0])}</div></div>${optionList(e.options.map(tr))}` },
   truth: { title: 'truth_word', html: (e) => `<div class="card"><div class="guess-line"><p class="gap-line">${esc(e.w.ex[0])}</p>${say(e.w.ex[0])}</div></div><p class="claim"><b lang="de">${esc(e.w.head)}</b> = ${esc(tr(e.claim))}</p><div class="truth"><button class="opt" data-truth="1">${t('truth_yes')}</button><button class="opt" data-truth="0">${t('truth_no')}</button></div>`, answer: (e) => `${e.w.head} = ${tr(e.w)}` },
   make: { title: 'make_own', html: ({ w }) => `<div class="ask"><div class="big-word ${artClass(w.de)}">${esc(w.head)}</div>${say(w.head)}</div><p class="muted">${esc(tr(w))}</p>${X.mustUse(w) ? `<p class="use-word">${t('use_word')} <b lang="de">${esc(X.mustUse(w))}</b></p>` : ''}<textarea class="input" rows="3" lang="de" autocapitalize="sentences" spellcheck="false" data-own></textarea><div data-model></div>` },
-  build: { title: 'ex_build', html: (e) => `${e.partner ? bubble(e.partner) : ''}<div class="prompt ${e.say ? 'mine' : ''}">${esc(tr(e))}</div>${tileBoard(e.tiles)}`, answer: (e) => e.de },
+  build: { title: 'ex_build', html: (e) => `${e.partner ? `${bubble(e.partner)}<div class="prompt mine">${esc(tr(e))}</div>` : `<div class="said">${couple()}<p class="prompt">${esc(tr(e))}</p></div>`}${tileBoard(e.tiles)}`, answer: (e) => e.de },
   match: { title: 'ex_match', html: (e) => `<div class="pairs"><div>${e.left.map((w) => `<button class="opt" data-l="${esc(w.id)}">${esc(w.head)}</button>`).join('')}</div><div>${e.right.map((w) => `<button class="opt" data-r="${esc(w.id)}">${esc(tr(w))}</button>`).join('')}</div></div>` },
   fill: { title: 'ex_fill', html: ({ drill: d, topic }) => `<div class="card"><p class="gap-line">${esc(d.text).replace('___', '<span class="gap"></span>')}</p><p class="muted">(${esc(d.hint)})</p><div class="tr muted">${esc(L(d.meaning))}</div></div>
     <form data-type><input class="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></form>${ruleHelp(topic)}`, answer: (e) => e.drill.de },
@@ -156,7 +157,27 @@ function foot(label, onClick, { disabled = false, extra = '', cls = '', hide = f
   el.className = `player-foot ${cls}`;
   el.innerHTML = `${extra}<button class="btn game block" data-go ${disabled ? 'disabled' : ''}>${label}</button>`;
   el.querySelector('[data-go]').onclick = onClick;
+  if (cls === 'ok' || cls === 'bad') cheer(el, cls === 'ok');
   return el.querySelector('[data-go]');
+}
+
+// After every answer the couple looks over the edge of the footer and has something to say about it.
+function cheer(el, ok) {
+  $('.on-look')?.remove();
+  el.insertAdjacentHTML('beforeend', `<div class="couple-box on-foot" aria-hidden="true"><div class="couple-talk"></div>${couple()}</div>`);
+  react(el.querySelector('.couple'), ok);
+  const box = el.querySelector('.on-foot'); const shown = $('[data-stage]').lastElementChild;
+  if (shown && shown.getBoundingClientRect().bottom > box.getBoundingClientRect().top) box.classList.add('brief'); // they stand in front of the answer, so they go again
+  if (ok) confetti(16, 0.7);
+}
+// Now and then they also say something while the learner is thinking, if there is room for them.
+function lookOn(e) {
+  if (e.type === 'story' || passive(e.type) || FLIP_SCREENS[e.type] || run.at % 3 !== 1) return;
+  const stage = $('[data-stage]');
+  const free = window.innerHeight - stage.firstElementChild.getBoundingClientRect().bottom - $('[data-foot]').offsetHeight;
+  if (free < 190) return;
+  stage.insertAdjacentHTML('beforeend', `<div class="couple-box on-look" aria-hidden="true"><div class="couple-talk"></div>${couple()}</div>`);
+  aside(stage.querySelector('.on-look .couple'));
 }
 
 function show() {
@@ -179,6 +200,7 @@ function show() {
   else if (BIND[e.type]) BIND[e.type](e);
   else if (passive(e.type)) foot(t('go_on'), next);
   else bindOptions(e);
+  if (run && run.queue[run.at] === e) lookOn(e);
 }
 const spokenScore = (ok) => { run.asked++; if (ok) run.firstTry++; else run.wrong++; };
 function next() { run.at++; show(); }
@@ -199,12 +221,12 @@ function count(e, ok) {
 
 function showScene(scene) {
   playScene({
-    stage: $('[data-stage]'), foot, scene, words: run.unit.words, art: unitArt(run.unit.id),
+    stage: $('[data-stage]'), foot, scene, words: run.unit.words, unit: run.unit.id,
     onProgress: (share) => setBar(share * 0.6),
     onScore: (ok) => { if (ok) run.firstTry++; else run.wrong++; },
     onMiss: (w) => { if (!run.queue.some((e) => e.again && e.w === w)) run.queue.push({ ...X.recall(w), again: true }); },
     onDone: () => {
-      $('[data-stage]').innerHTML = `<div class="finish fade-in">${img('cards', 'finish-cup')}<h1>${t('test_title')}</h1><p>${t('test_info')}</p></div>`;
+      $('[data-stage]').innerHTML = `<div class="finish fade-in">${couple('happy')}<h1>${t('test_title')}</h1><p>${t('test_info')}</p></div>`;
       window.scrollTo(0, 0);
       foot(t('start'), next);
     },
@@ -301,7 +323,7 @@ const BIND = {
     const right = e.w.head.split(' ')[0];
     $$('[data-article]').forEach((b) => { b.onclick = () => {
       $(`[data-article="${right}"]`).classList.add('correct');
-      if (b.dataset.article !== right) b.classList.add('wrong');
+      if (b.dataset.article !== right) b.classList.add('wrong'); // it falls; the right one flies off
       answered(e, b.dataset.article === right);
     }; });
     return true;
@@ -392,13 +414,16 @@ function finish() {
   if (run.marks) { showRoundResult(xp); return; }
   root.querySelector('.bar > i').style.width = '100%';
   $('[data-stage]').innerHTML = `<div class="finish fade-in">
-    ${won ? img('cup', 'finish-cup') : ''}${won ? `<div class="finish-stars">${step ? [1, 2, 3].map((i) => `<i class="${i <= stars ? 'on' : ''}">${icon('star')}</i>`).join('') : ''}</div>` : `<div class="finish-mark">${icon('loop')}</div>`}
     <h1>${boss ? t(won ? 'boss_won' : 'boss_lost') : t('lesson_done')}</h1>
+    ${won ? `<button class="chest" data-chest aria-label="${t('chest')}">${RAYS}${CHEST}${(step ? [1, 2, 3] : [1]).map((i) => `<span class="chest-star ${!step || i <= stars ? '' : 'off'}" style="--n:${step ? i - 2 : 0}">${STAR}</span>`).join('')}<b class="chest-hint">${t('chest')}</b></button>` : `<div class="couple-box"><div class="couple-talk"></div>${couple()}</div>`}
     <div class="finish-stats">${step?.kind === 'say' ? (asked ? `<div><b>${firstTry}/${asked}</b><span>${t('say_clear')}</span></div>` : '') : `<div><b>${Math.round(share * 100)}%</b><span>${t('first_try')}</span></div>`}<div><b>+${xp}</b><span>XP</span></div><div><b>${store.streakNow()}</b><span>${t('streak')}</span></div></div>
     ${won && step ? levelLine(unit.lvl) : ''}
     ${won && step?.words ? `<div class="finish-words"><b>${t('back_tomorrow')}</b><div>${step.words.map((w) => `<span>${esc(w.head)}</span>`).join('')}</div></div>` : ''}</div>`;
-  if (won) foot(t('go_on'), () => { location.hash = backTo(); });
-  else {
+  if (won) {
+    foot(t('go_on'), () => { location.hash = backTo(); });
+    $('[data-chest]').onclick = (ev) => { if (ev.currentTarget.classList.contains('opened')) return; ev.currentTarget.classList.add('opened'); confetti(50, 0.35); setTimeout(() => confetti(30, 0.35), 350); };
+  } else {
+    react($('.finish .couple'), false);
     foot(t('try_again'), () => { const { root: r, unit: u, step: s } = run; mountPlayer(r, u.id, s.key); });
     $('[data-foot]').insertAdjacentHTML('beforeend', `<a class="btn ghost block" style="margin-top:10px" href="${backTo()}">${t('go_back')}</a>`);
   }

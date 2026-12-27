@@ -10,7 +10,7 @@ if (!target && !process.env.VERCEL) { console.error('This would replace js/app.j
 const out = target ? path.resolve(target) : root;
 if (target) {
   fs.mkdirSync(out, { recursive: true });
-  ['index.html', 'manifest.webmanifest', 'sw.js', 'css', 'fonts', 'icons', 'img'].forEach((f) => fs.cpSync(path.join(root, f), path.join(out, f), { recursive: true }));
+  ['index.html', 'manifest.webmanifest', 'sw.js', 'css', 'fonts', 'icons'].forEach((f) => fs.cpSync(path.join(root, f), path.join(out, f), { recursive: true }));
 }
 const esbuild = (from, args) => execFileSync('npx', ['--yes', 'esbuild@0.28.2', ...args, '--minify', '--charset=utf8', '--target=es2021', '--log-level=error', '--allow-overwrite'], { cwd: from, stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 1e8 }).toString();
 

@@ -4,7 +4,7 @@ import { t, L } from '../i18n.js';
 import GUIDE from '../../data/guide.js';
 import { esc, md } from '../ui.js';
 import { icon } from '../icons.js';
-import { img } from '../art.js';
+import { PLANTS } from '../art.js';
 
 const TABS = [['today', icon('cal'), 'Heute'], ['path', icon('path'), 'Lernweg'], ['daily', icon('cards'), 'Wörter'], ['exam', icon('cap'), 'Prüfung'], ['more', icon('menu'), 'Mehr']];
 // Each element moves when it is drawn; `at` is the moment in seconds.
@@ -20,7 +20,7 @@ const SCENES = {
   tap: () => `<div class="how-line" lang="de">Das ist wirklich <span class="how-word"><em class="pop" ${at(1.4)}>strange</em>merkwürdig</span>.<div class="how-hand word" ${at(0.4)}>${icon('hand')}</div></div><div class="how-why in" ${at(2.4)}>${icon('puzzle')} ${t('how_why')}</div>`,
   say: () => `<div class="mic"><i ${at(0.2)}>${icon('mic')}</i></div><div class="how-line" lang="de">${seq(['Kann', 'ich', 'ihm', 'etwas', 'ausrichten?'], (w, n) => `<span class="how-heard" ${at(1 + n * 0.4)}>${w}</span> `)}</div>`,
   review: () => `<div class="how-card"><b lang="de">der Dieb</b><span class="in" ${at(0.8)}>${esc(L({ bn: 'চোর', en: 'thief' }))}</span></div><div class="how-days">${seq([1, 3, 7, 16], (d, n) => `<span class="in" ${at(1.4 + n * 0.6)}>${t('how_day').replace('{n}', d)}<i>${icon('loop')}</i></span>`)}</div>`,
-  words: () => `<div class="how-swipe"><b lang="de">der Koffer</b><i>${img('suitcase')}</i></div><div class="how-days three">${seq([0, 1, 2].map((i) => img(`plant-${i}`)), (x, n) => `<span class="pop" ${at(1.6 + n * 0.6)}><i>${x}</i></span>`)}</div>`,
+  words: () => `<div class="how-swipe"><b lang="de">der Koffer</b><i>${icon('suitcase')}</i></div><div class="how-days three">${seq(PLANTS, (x, n) => `<span class="pop" ${at(1.6 + n * 0.6)}><i>${x}</i></span>`)}</div>`,
   test: () => `<div class="how-test"><div class="how-bar"><i></i><em></em></div><div class="how-mark"><span class="in" ${at(0.3)}>90%</span></div><b class="pop" ${at(2.2)}>${icon('check')} 92%</b></div>`,
   exam: () => seq([['Lesen', 78], ['Hören', 71], ['Schreiben', 64], ['Sprechen', 66]], ([x, p], n) => `<div class="how-skill"><span lang="de">${x}</span><div><i style="--w:${p}%;--at:${0.3 + n * 0.4}s"></i></div></div>`),
 };
