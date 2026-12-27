@@ -32,6 +32,10 @@ export default {
     [false, ['নানা রকম আসল ফোনে পরীক্ষা, আর জার্মানভাষীর চোখে পাঠ দেখানো', 'Tests on different real phones, and a check of the lessons by a native speaker']],
   ].map(point),
   next: [
+    ['doing', ['a2', 'b1'], ['লাইব্রেরির পড়া, শোনা, লেখা আর মক টেস্টেও প্রতিটা শব্দ আর বাক্যের মানে', 'Meanings of every word and sentence also in the library texts, writing tasks and practice exams'],
+      ['গল্প, গ্রামার আর চিট শিটে আছে। না বুঝে আটকে থাকলে শেখা থেমে যায়।', 'Stories, grammar and cheat sheets have them. Learning stops where you do not understand.']],
+    ['doing', ['a2', 'b1'], ['লেখার প্রশ্নে "সাহায্য" বোতাম', 'A help button on questions with a written answer'],
+      ['উত্তর মনে না পড়লে ধাপে ধাপে ইশারা, আর প্রশ্নটা পরে রিভিউতে আবার আসবে।', 'Hints step by step when you cannot remember, and the question comes back in the review.']],
     ['planned', ['a2', 'b1'], ['রোজকার কথার রেডিমেড বাক্য: ফোন, অফিস, অভিযোগ, প্রতিবেশী, কাজ, আড্ডা', 'Ready-made phrases for everyday talk: phone, offices, complaints, neighbours, work, small talk'],
       ['রোজকার কথা বলাই মূল লক্ষ্য, আর এতে সবচেয়ে তাড়াতাড়ি ফল আসবে।', 'Everyday talk is the main goal, and this helps soonest.']],
     ['planned', ['a2', 'b1'], ['উচ্চারণের খেলা: কোন শব্দটা শুনলে, তারপর নিজে বলো', 'A pronunciation game: which word did you hear, then say it yourself'],

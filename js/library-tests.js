@@ -56,7 +56,7 @@ function vocab(theme, lv, seed) {
     const rnd = picker(seed, w.head);
     const far = (x) => (isPhrase(x.head) === isPhrase(w.head) ? 0 : 4) + (x.t === w.t ? 0 : 2) + (inTheme.has(x.head) ? 0 : 1);
     const base = { why: reason(w), done: w.head };
-    if (i % 3 === 0) return { ...base, task: MEANING, text: w.head, options: [meaning(w), ...others(w, pool, meaning, far, rnd)], answers: [meaning(w)] };
+    if (i % 3 === 0) return { ...base, task: MEANING, text: w.head, secret: true, options: [meaning(w), ...others(w, pool, meaning, far, rnd)], answers: [meaning(w)] };
     if (i % 3 === 1) return { ...base, task: HEAR, say: w.head, text: '', options: [meaning(w), ...others(w, pool, meaning, far, rnd)], answers: [meaning(w)] };
     return { ...base, task: GERMAN, text: meaning(w), options: [w.head, ...others(w, pool, (x) => x.head, far, rnd)], answers: [w.head] };
   });
@@ -88,7 +88,7 @@ function redemittel(item, lv, seed) {
   const blank = (p, m) => ({ text: `${p.head.slice(0, m.index)}___${p.head.slice(m.index + m[0].length)}`, meaning: why(p.bn, p.en), hint: `${m[0][0]}…`, answers: [m[0]], why: why(`${p.head} = ${p.bn}`, `${p.head} = ${p.en}`) });
   return list.flatMap((p, i) => {
     const far = (x) => (own.has(x.head) ? 0 : 0.5); const rnd = picker(seed, p.head); const [a, b] = gaps(p);
-    const base = { why: why(`${p.head} = ${p.bn}`, `${p.head} = ${p.en}`), done: p.head };
+    const base = { why: why(`${p.head} = ${p.bn}`, `${p.head} = ${p.en}`), done: p.head, heard: spoken(p) };
     const known = i % 2 ? { ...base, task: HEAR, say: spoken(p), text: '', options: [meaning(p), ...others(p, pool, meaning, far, rnd)], answers: [meaning(p)] }
       : { ...base, task: GERMAN, text: meaning(p), options: [p.head, ...others(p, pool, (x) => x.head, far, rnd)], answers: [p.head] };
     const whole = !/[…/]/.test(p.head) && p.head.split(' ').length <= 10;

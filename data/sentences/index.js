@@ -1,0 +1,9 @@
+// Translations of the German sentences that stand outside the stories: 'German sentence': ['Bengali', 'English'].
+//   grammar.js   grammar topics, cheat sheets and their tests
+// One entry per sentence, written exactly as on the page: gaps are filled with the right answer, notes in brackets,
+// {hints} and quotation marks are left out. js/sentences.js takes a longer text apart and puts the translations together.
+// The examples of the grammar topics, the cheat sheets and the useful phrases carry their own translation: not here.
+// tests/sentences.test.mjs names every sentence that is still missing.
+import grammar from './grammar.js';
+
+export default { ...grammar };

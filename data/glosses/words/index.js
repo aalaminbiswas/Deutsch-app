@@ -4,6 +4,7 @@ import small from './small.js';
 import verbs from './verbs.js';
 import nouns from './nouns.js';
 import adjectives from './adjectives.js';
+import pages, { adjectives as pageAdjectives, participles } from './pages.js';
 import { A2_THEMES, B1_THEMES } from '../../stories/side/index.js';
 
 const words = { ...basic };
@@ -31,6 +32,11 @@ for (const [de, en] of [...A2_THEMES, ...B1_THEMES].flatMap((th) => th.words)) {
   if (/^\p{Ll}+$/u.test(base) && !en.startsWith('to ')) adjectives[base] ??= meaning; // the program knows their endings
   else if (/^\p{L}+!?$/u.test(form)) add(form.replace('!', ''), form === base ? meaning : `${base} = ${meaning}`);
 }
+
+// The words of the other pages come last, so that they never change a meaning in a story.
+for (const [form, meaning] of Object.entries(pages)) add(form, meaning);
+for (const [base, meaning] of Object.entries(pageAdjectives)) adjectives[base] ??= meaning;
+for (const [base, meaning] of Object.entries(participles)) { add(base, meaning); for (const end of ['e', 'en', 'er', 'es', 'em']) add(base + end, `${base} = ${meaning}`); }
 
 // Basic forms of all verbs in the lists.
 const isInfinitive = (form) => /^\p{Ll}*(en|eln|ern|tun|sein)$/u.test(form);

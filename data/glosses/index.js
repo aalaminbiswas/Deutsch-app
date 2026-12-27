@@ -18,6 +18,7 @@
 // To add a unit: a file in its level's folder (it may start empty), a line here, then run the test. "every word of the glossed units has a meaning" lists what is missing.
 import phrases from './phrases.js';
 export { default as TALKS } from './talks.js';
+export { default as GENERAL } from './general.js';
 import smalltalk from './b1/01-smalltalk.js';
 import verbenAlltag from './b1/02-verben-alltag.js';
 import telefon from './b1/03-telefon.js';

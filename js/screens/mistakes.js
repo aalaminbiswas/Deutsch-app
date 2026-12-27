@@ -1,6 +1,7 @@
 // The mistake notebook and the rule book.
 import { t, L, both } from '../i18n.js';
 import { esc, md, say, notFound } from '../ui.js';
+import { words } from '../german.js';
 import { SECTIONS } from '../../data/rules.js';
 import { store } from '../store.js';
 import { wordById } from '../../data/words/index.js';
@@ -21,7 +22,7 @@ function itemHTML(m) {
   if (!x) return '';
   const times = m.n > 1 ? ` · ${m.n}×` : '';
   return `<div class="card mistake ${m.ok ? 'solved' : ''}">
-    <div class="guess-line"><b lang="de">${esc(x.de)}</b>${say(x.de)}</div>
+    <div class="guess-line"><b lang="de">${words(x.de)}</b>${say(x.de)}</div>
     <div class="muted">${esc(both(x.bn, x.en))}</div>
     ${!isWord && m.given && !m.ok ? `<div class="given"><span class="muted">${t('you_wrote')}:</span> <span lang="de">${esc(m.given)}</span></div>` : ''}
     <div class="mistake-foot">${isWord ? '' : whyButton(m.de, { given: m.given, wrong: !m.ok })}<span class="muted small">${m.ok ? `${icon('check')} ${t('mistake_ok')}` : `${t(isWord ? 'mistake_word' : 'mistake_sentence')}${times}`}</span>

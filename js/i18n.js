@@ -419,6 +419,7 @@ const S = {
   story_hint: { bn: `বুঝতে না পারলে লাইনে চাপ দাও, অনুবাদ দেখাবে। শুনতে চাইলে ${icon('speaker')} চাপো।`, en: `Tap a line to see the translation. Tap ${icon('speaker')} to hear it.` },
   story_hint_word: { bn: `কোনো শব্দে চাপ দাও, ইংরেজি অর্থ দেখাবে। + চাপলে শব্দটা তোমার রিভিউতে থাকবে। সেখান থেকে পুরো বাক্যের অনুবাদও দেখা যায়। শুনতে চাইলে ${icon('speaker')} চাপো।`, en: `Tap a word to see its meaning. Tap + to keep it for your review. From there you can also open the translation of the whole sentence. Tap ${icon('speaker')} to hear it.` },
   gloss_hint: { bn: 'শব্দে চাপ দিলে ইংরেজি অর্থ দেখাবে। + চাপলে শব্দটা তোমার রিভিউতে থাকবে।', en: 'Tap a word to see its meaning. Tap + to keep it for your review.' },
+  translation: { bn: 'অনুবাদ', en: 'Translation' },
   gloss_line: { bn: 'পুরো বাক্য', en: 'Whole sentence' },
   gloss_line_hide: { bn: 'অনুবাদ লুকাও', en: 'Hide translation' },
   gloss_keep: { bn: 'রিভিউতে রাখো', en: 'Keep for review' },

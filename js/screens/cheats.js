@@ -7,6 +7,7 @@ import { LEVELS } from '../../data/levels.js';
 import { UNITS } from '../game/units.js';
 import { langSwitch } from '../game/why.js';
 import { ruleById } from '../game/why-data.js';
+import { words, listen } from '../german.js';
 import { quizHTML, bindQuiz } from './quiz.js';
 import { badge, testCard } from './big-test.js';
 import { hasPassed, testOf } from '../big-test.js';
@@ -21,7 +22,6 @@ const W = {
   quiz: { bn: 'ছোট্ট কুইজ', en: 'Quick quiz' }, story: { bn: 'গল্প থেকে', en: 'From the story' }, more: { bn: 'আরও পড়ো', en: 'Read more' },
 };
 const bold = (o) => md(X(o).replace(/\*\*-(?=[a-z])/g, '**\u2011')).replace(/^<p>|<\/p>$/g, '');
-const coloured = (s) => esc(s).replace(/\[(\w+)\|([^\]]+)\]/g, '<b class="k-$1">$2</b>');
 // 'German|Bengali|English': the meaning stands under every form.
 function cell(text, tag, cls = '') {
   if (!text) return `<${tag}></${tag}>`;
@@ -73,7 +73,7 @@ export function viewCheat(id) {
     <h1 lang="de">${esc(c.de)}</h1><p class="muted">${esc(X(c.title))}<br><span class="cheat-forms" lang="de">${esc(c.forms)}</span></p>
     ${c.tables.map(tableHTML).join('')}
     ${c.diff ? `<div class="cheat-diff"><b>${icon('scales')} ${X(W.diff)}</b><p>${bold(c.diff)}</p></div>` : ''}
-    <h2>${X(W.examples)}</h2><div class="card">${c.examples.map(([de, b, e]) => `<div class="ex-line"><div><div class="de" lang="de">${coloured(de)}</div><div class="tr">${esc(both(b, e))}</div></div></div>`).join('')}</div>
+    <h2>${X(W.examples)}</h2><div class="card">${c.examples.map(([de, b, e]) => `<div class="ex-line">${listen(de)}<div><div class="de" lang="de">${words(de)}</div><div class="tr">${esc(both(b, e))}</div></div></div>`).join('')}</div>
     <div class="tip" style="margin-top:14px"><b>${icon('bulb')} ${X(W.tip)}</b><br>${bold(c.tip)}</div>
     <h2>${X(W.quiz)}</h2>${quizHTML(c.id, questions(c))}
     ${testCard(c.id, `#/cheats/${c.id}`)}

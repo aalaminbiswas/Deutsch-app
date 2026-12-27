@@ -1,6 +1,6 @@
 // The big test at the end of a cheat sheet or a library topic: parsing, checking and the result. No DOM here, so it can be tested in Node.
 // A question: { text, answers: [right, also right], why, options?, task?, hint?, meaning?, say?, done?, check? }
-//   text may have a gap ___; say = is played on a tap; done = shown after the answer; check = own way of comparing
+//   text may have a gap ___; secret = its words show no meaning yet; say = is played on a tap; done = shown after the answer; heard = its recording, if that has another text; check = own way of comparing
 import { store } from './store.js';
 import { norm, shuffle } from './game/exercises.js';
 import { TESTS } from '../data/cheats/index.js';
