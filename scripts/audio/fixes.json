@@ -50,5 +50,537 @@
   },
   "mager": {
     "take": 2
+  },
+  "halb": {
+    "take": 2,
+    "say": "Halb."
+  },
+  "teur": {
+    "take": 2,
+    "say": "Teur."
+  },
+  "über": {
+    "take": 2,
+    "say": "Über."
+  },
+  "nur": {
+    "take": 2,
+    "say": "Nur."
+  },
+  "näher": {
+    "take": 2,
+    "say": "Näher."
+  },
+  "im Sommer": {
+    "take": 2,
+    "say": "Im Sommer."
+  },
+  "unterm": {
+    "take": 2,
+    "say": "Unterm."
+  },
+  "wovon": {
+    "take": 2,
+    "say": "Wovon."
+  },
+  "darf es": {
+    "take": 2,
+    "say": "Darf es."
+  },
+  "wühlen": {
+    "take": 2,
+    "say": "Wühlen."
+  },
+  "hervorkommen": {
+    "take": 2,
+    "say": "Hervorkommen."
+  },
+  "viel": {
+    "take": 2,
+    "say": "Viel."
+  },
+  "ey": {
+    "take": 2,
+    "say": "Ey."
+  },
+  "bergab": {
+    "take": 2,
+    "say": "Bergab."
+  },
+  "fehler": {
+    "take": 2,
+    "say": "Fehler."
+  },
+  "wieder": {
+    "take": 2,
+    "say": "Wieder."
+  },
+  "So wie": {
+    "take": 2,
+    "say": "So wie."
+  },
+  "jammern": {
+    "take": 2,
+    "say": "Jammern."
+  },
+  "an den": {
+    "take": 2,
+    "say": "An den."
+  },
+  "das Räuspern": {
+    "take": 2,
+    "say": "Das Räuspern."
+  },
+  "sooo": {
+    "take": 2,
+    "say": "Sooo."
+  },
+  "aller": {
+    "take": 2,
+    "say": "Aller."
+  },
+  "kommend": {
+    "take": 2,
+    "say": "Kommend."
+  },
+  "die Band": {
+    "take": 2,
+    "say": "Die Band."
+  },
+  "das Kricket": {
+    "take": 2,
+    "say": "Das Kricket."
+  },
+  "eineinhalb": {
+    "take": 2,
+    "say": "Eineinhalb."
+  },
+  "mitten im": {
+    "take": 2,
+    "say": "Mitten im."
+  },
+  "je": {
+    "take": 2,
+    "say": "Je."
+  },
+  "kühl": {
+    "take": 2,
+    "say": "Kühl."
+  },
+  "sogar": {
+    "take": 2,
+    "say": "Sogar."
+  },
+  "rot": {
+    "take": 2,
+    "say": "Rot."
+  },
+  "die KI": {
+    "take": 2,
+    "say": "Die KI."
+  },
+  "Kaum ist": {
+    "take": 2,
+    "say": "Kaum ist."
+  },
+  "einscannen": {
+    "take": 2,
+    "say": "Einscannen."
+  },
+  "der Couscous": {
+    "take": 2,
+    "say": "Der Couscous."
+  },
+  "ihres": {
+    "take": 2,
+    "say": "Ihres."
+  },
+  "geehrt": {
+    "take": 2,
+    "say": "Geehrt."
+  },
+  "vielen": {
+    "take": 2,
+    "say": "Vielen."
+  },
+  "’ner": {
+    "take": 2,
+    "say": "’ner."
+  },
+  "die Wurst": {
+    "take": 2,
+    "say": "Die Wurst."
+  },
+  "leid": {
+    "take": 2,
+    "say": "Leid."
+  },
+  "vorhin": {
+    "take": 2,
+    "say": "Vorhin."
+  },
+  "seid": {
+    "take": 2,
+    "say": "Seid."
+  },
+  "der Mieter": {
+    "take": 2,
+    "say": "Der Mieter."
+  },
+  "welchem": {
+    "take": 2,
+    "say": "Welchem."
+  },
+  "bei Ihnen": {
+    "take": 2,
+    "say": "Bei Ihnen."
+  },
+  "die Soße": {
+    "take": 2,
+    "say": "Die Soße."
+  },
+  "oh": {
+    "take": 2,
+    "say": "Oh."
+  },
+  "sag’s": {
+    "take": 2,
+    "say": "Sag’s."
+  },
+  "ernst nehmen": {
+    "take": 2,
+    "say": "Ernst nehmen."
+  },
+  "das Genie": {
+    "take": 2,
+    "say": "Das Genie."
+  },
+  "erleben": {
+    "take": 2,
+    "say": "Erleben."
+  },
+  "pff": {
+    "take": 2,
+    "say": "Pff."
+  },
+  "mmh": {
+    "take": 2,
+    "say": "Mmh."
+  },
+  "köln": {
+    "take": 2,
+    "say": "Köln."
+  },
+  "runzeln": {
+    "take": 2,
+    "say": "Runzeln."
+  },
+  "die Sahne": {
+    "take": 2,
+    "say": "Die Sahne."
+  },
+  "weggehen": {
+    "take": 2,
+    "say": "Weggehen."
+  },
+  "wovor": {
+    "take": 2,
+    "say": "Wovor."
+  },
+  "abstellen": {
+    "take": 2,
+    "say": "Abstellen."
+  },
+  "paar": {
+    "take": 2,
+    "say": "Paar."
+  },
+  "warnen": {
+    "take": 2,
+    "say": "Warnen."
+  },
+  "das WG-Zimmer": {
+    "take": 2,
+    "say": "Das WG-Zimmer."
+  },
+  "das Boarding": {
+    "take": 2,
+    "say": "Das Boarding."
+  },
+  "wehren": {
+    "take": 2,
+    "say": "Wehren."
+  },
+  "abend": {
+    "take": 2,
+    "say": "Abend."
+  },
+  "eher": {
+    "take": 2,
+    "say": "Eher."
+  },
+  "durchs": {
+    "take": 2,
+    "say": "Durchs."
+  },
+  "immer wieder": {
+    "take": 2,
+    "say": "Immer wieder."
+  },
+  "sei": {
+    "take": 2,
+    "say": "Sei."
+  },
+  "bar": {
+    "take": 2,
+    "say": "Bar."
+  },
+  "jünger": {
+    "take": 2,
+    "say": "Jünger."
+  },
+  "beig": {
+    "take": 2,
+    "say": "Beig."
+  },
+  "unten": {
+    "take": 2,
+    "say": "Unten."
+  },
+  "gab es": {
+    "take": 2,
+    "say": "Gab es."
+  },
+  "gucken": {
+    "take": 2,
+    "say": "Gucken."
+  },
+  "aaah": {
+    "take": 2,
+    "say": "Aaah."
+  },
+  "selig": {
+    "take": 2,
+    "say": "Selig."
+  },
+  "wozu": {
+    "take": 2,
+    "say": "Wozu."
+  },
+  "du’s": {
+    "take": 2,
+    "say": "Du’s."
+  },
+  "rattattatt": {
+    "take": 2,
+    "say": "Rattattatt."
+  },
+  "solchen": {
+    "take": 2,
+    "say": "Solchen."
+  },
+  "uhr": {
+    "take": 2,
+    "say": "Uhr."
+  },
+  "ufer": {
+    "take": 2,
+    "say": "Ufer."
+  },
+  "fehlt": {
+    "take": 2,
+    "say": "Fehlt."
+  },
+  "eh": {
+    "take": 2,
+    "say": "Eh."
+  },
+  "dabei": {
+    "take": 2,
+    "say": "Dabei."
+  },
+  "sagt": {
+    "take": 2,
+    "say": "Sagt."
+  },
+  "lieb": {
+    "take": 2,
+    "say": "Lieb."
+  },
+  "Och nö": {
+    "take": 2,
+    "say": "Och nö."
+  },
+  "sind’s": {
+    "take": 2,
+    "say": "Sind’s."
+  },
+  "kümmern": {
+    "take": 2,
+    "say": "Kümmern."
+  },
+  "Oh nein": {
+    "take": 2,
+    "say": "Oh nein."
+  },
+  "lauf": {
+    "take": 2,
+    "say": "Lauf."
+  },
+  "hä": {
+    "take": 2,
+    "say": "Hä."
+  },
+  "der Esel": {
+    "take": 2,
+    "say": "Der Esel."
+  },
+  "rom": {
+    "take": 2,
+    "say": "Rom."
+  },
+  "das Bad": {
+    "take": 2,
+    "say": "Das Bad."
+  },
+  "Ach herrje": {
+    "take": 2,
+    "say": "Ach herrje."
+  },
+  "wegräumen": {
+    "take": 2,
+    "say": "Wegräumen."
+  },
+  "das Bengalisch": {
+    "take": 2,
+    "say": "Das Bengalisch."
+  },
+  "der Leserbrief": {
+    "take": 2,
+    "say": "Der Leserbrief."
+  },
+  "weh": {
+    "take": 2,
+    "say": "Weh."
+  },
+  "beides": {
+    "take": 2,
+    "say": "Beides."
+  },
+  "höhe": {
+    "take": 2,
+    "say": "Höhe."
+  },
+  "murmeln": {
+    "take": 2,
+    "say": "Murmeln."
+  },
+  "ähm": {
+    "take": 2,
+    "say": "Ähm."
+  },
+  "vorn": {
+    "take": 2,
+    "say": "Vorn."
+  },
+  "Seit dem Ersten": {
+    "take": 2,
+    "say": "Seit dem Ersten."
+  },
+  "meines": {
+    "take": 2,
+    "say": "Meines."
+  },
+  "andern": {
+    "take": 2,
+    "say": "Andern."
+  },
+  "nord": {
+    "take": 2,
+    "say": "Nord."
+  },
+  "gern": {
+    "take": 2,
+    "say": "Gern."
+  },
+  "meins": {
+    "take": 2,
+    "say": "Meins."
+  },
+  "hüpfen": {
+    "take": 2,
+    "say": "Hüpfen."
+  },
+  "iih": {
+    "take": 2,
+    "say": "Iih."
+  },
+  "fällt": {
+    "take": 2,
+    "say": "Fällt."
+  },
+  "nahe": {
+    "take": 2,
+    "say": "Nahe."
+  },
+  "dauern": {
+    "take": 2,
+    "say": "Dauern."
+  },
+  "immer heißer": {
+    "take": 2,
+    "say": "Immer heißer."
+  },
+  "der Dill": {
+    "take": 2,
+    "say": "Der Dill."
+  },
+  "herr": {
+    "take": 2,
+    "say": "Herr."
+  },
+  "jeder": {
+    "take": 2,
+    "say": "Jeder."
+  },
+  "Nein nein": {
+    "take": 2,
+    "say": "Nein nein."
+  },
+  "circa": {
+    "take": 2,
+    "say": "Circa."
+  },
+  "welcher": {
+    "take": 2,
+    "say": "Welcher."
+  },
+  "gähnen": {
+    "take": 2,
+    "say": "Gähnen."
+  },
+  "wohl": {
+    "take": 2,
+    "say": "Wohl."
+  },
+  "heißer": {
+    "take": 2,
+    "say": "Heißer."
+  },
+  "stehend": {
+    "take": 2,
+    "say": "Stehend."
+  },
+  "dieser": {
+    "take": 2,
+    "say": "Dieser."
+  },
+  "Halb so wild": {
+    "take": 2,
+    "say": "Halb so wild."
+  },
+  "Lieber Jonas,": {
+    "take": 2,
+    "say": "Lieber Jonas."
   }
 }

@@ -39,6 +39,7 @@
 [data-look="simple"] svg:not(.couple) [fill="#7a4fe0"] { fill: #7b54a5; } [data-look="simple"] svg:not(.couple) [fill="#0f9d8a"] { fill: #6a9f35; } [data-look="simple"] svg:not(.couple) [fill="#6fd6c5"] { fill: #b7d58c; }
 [data-look="simple"] svg:not(.couple) [fill="#e23a70"] { fill: #c02a5b; } [data-look="simple"] svg:not(.couple) [fill="#ff8a1f"] { fill: #e8842a; } [data-look="simple"] svg:not(.couple) [fill="#8f77d6"] { fill: #3f9fbd; }
 
-/* Without the two characters: no speech bubble corner, and the picture on "Heute" needs less height */
+/* Without the two characters: their faces are not in the logo either. No speech bubble corner, and the picture on "Heute" needs less height */
+[data-look="simple"] :is(.brand-mark, .boot img) { content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M0 0h48v48H0z' fill='%2300719a'/><path d='M0 0h9v48H0z' fill='%2300506d'/><path d='M9 36h39v3H9z' fill='%23f0ab2e'/><path d='M9 40h39v3H9z' fill='%239ac247'/><path d='M18 10h7.500c6.500 0 10.500 4 10.500 10s-4 10-10.500 10H18zM23 14.500v11h2.300c3.500 0 5.500-2 5.500-5.500s-2-5.500-5.500-5.500z' fill='%23fff' fill-rule='evenodd'/></svg>"); }
 [data-look="simple"] .coach-say::before { display: none; } [data-look="simple"] .said .prompt::before { display: none; }
 [data-look="simple"] .hero { height: calc(250px + var(--sat)); }
