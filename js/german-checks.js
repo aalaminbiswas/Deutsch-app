@@ -72,7 +72,7 @@ export function pieces(text) {
     return w;
   });
 }
-const INNER_DOT = '(?:(?<=\\d)\\.(?=\\d|\\s(?:\\p{Ll}|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember))|(?<=(?:^|[^\\p{L}])(?:z|B|bzw|ca|Nr|Str|Dr|usw))\\.(?=\\s?\\S))';
+const INNER_DOT = '(?:(?<=\\d)\\.(?=[\\d,]|\\s(?:\\p{Ll}|Stock|Klasse|Samstag|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember))|(?<=(?:^|[^\\p{L}])(?:z|B|bzw|ca|Nr|Str|Dr|usw))\\.(?=\\s?\\S))';
 export const sentencesOf = (text) => [...text.matchAll(new RegExp(`(?:[^.!?\\n]|${INNER_DOT})+[.!?]*`, 'gu'))]
   .map((m) => ({ text: m[0].trim(), from: m.index + m[0].length - m[0].trimStart().length })).filter((s) => /\p{L}/u.test(s.text)).map((s) => ({ ...s, to: s.from + s.text.length }));
 

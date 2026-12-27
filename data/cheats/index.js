@@ -1,4 +1,4 @@
-// Cheat sheets: one grammar topic at a glance, shown under Mehr. Listed per level (A1 too, for the basics; A2 and B2 have none yet).
+// Cheat sheets: one grammar topic at a glance, shown under Mehr. Listed per level (A1 too, for the basics; B2 has none yet).
 //   id, lvl, group (id from GROUPS), de, title { bn, en }, forms
 //           de and title are the name of the grammar topic, never its forms; forms ('ich · mich · mir') stands small below
 //   tables: [{ title?, heads: [head, ...], rows: [[label, cell, ...], ...], c?: [colour, ...], by?: 'row' }]
@@ -14,6 +14,8 @@
 //   The big test of a sheet is in <level>-tests.js.
 import a1 from './a1.js';
 import a1Tests from './a1-tests.js';
+import a2 from './a2.js';
+import a2Tests from './a2-tests.js';
 import b1 from './b1.js';
 import b1Tests from './b1-tests.js';
 
@@ -23,5 +25,5 @@ export const GROUPS = {
   satz: { bn: 'বাক্য গঠন', en: 'Building sentences' },
   wort: { bn: 'সময়, জায়গা, সংখ্যা', en: 'Time, place, numbers' },
 };
-export const TESTS = { ...a1Tests, ...b1Tests };
-export default [...a1, ...b1];
+export const TESTS = { ...a1Tests, ...a2Tests, ...b1Tests };
+export default [...a1, ...a2, ...b1];
