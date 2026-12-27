@@ -6,11 +6,26 @@ export default [
   {
     id: 'a2-dativ', lvl: 'a2', group: 'wer', de: 'Dativ', forms: 'dem Mann · der Frau · den Kindern', title: T('কাকে, কার সাথে: কে পাচ্ছে', 'To whom, with whom: who gets it'),
     tables: [
-      { by: 'row', c: ['nom', 'dat', 'dat', 'dat'], heads: ['maskulin|der|der', 'feminin|die|die', 'neutral|das|das', 'Plural|বহুবচন|plural'], rows: [
-        ['der, die, das|টা, টি|the', 'der Mann|লোকটা|the man', 'die Frau|মহিলাটা|the woman', 'das Kind|বাচ্চাটা|the child', 'die Kinder|বাচ্চারা|the children'],
+      { by: 'row', c: ['nom', 'akk', 'dat'], heads: ['maskulin|der|der', 'feminin|die|die', 'neutral|das|das', 'Plural|বহুবচন|plural'], rows: [
+        ['Nominativ|কে?|who?', 'der Mann|লোকটা|the man', 'die Frau|মহিলাটা|the woman', 'das Kind|বাচ্চাটা|the child', 'die Kinder|বাচ্চারা|the children'],
+        ['Akkusativ|কাকে? কী?|whom? what?', 'den Mann|লোকটাকে|the man', 'die Frau|মহিলাটাকে|the woman', 'das Kind|বাচ্চাটাকে|the child', 'die Kinder|বাচ্চাদের|the children'],
         ['Dativ|কাকে? কার সাথে?|to whom? with whom?', 'dem Mann|লোকটাকে, তার (সাথে)|(to) the man', 'der Frau|মহিলাটাকে, তার (সাথে)|(to) the woman', 'dem Kind|বাচ্চাটাকে, তার (সাথে)|(to) the child', 'den Kindern|বাচ্চাদের (সাথে)|(to) the children'],
-        ['ein, kein|একটা, কোনো না|a, no', 'einem Mann|একজন লোককে|(to) a man', 'einer Frau|একজন মহিলাকে|(to) a woman', 'einem Kind|একটা বাচ্চাকে|(to) a child', 'keinen Kindern|কোনো বাচ্চাকে না|(to) no children'],
-        ['mein|আমার|my', 'meinem Mann|আমার স্বামীকে|(to) my husband', 'meiner Frau|আমার স্ত্রীকে|(to) my wife', 'meinem Kind|আমার বাচ্চাকে|(to) my child', 'meinen Kindern|আমার বাচ্চাদের|(to) my children'],
+      ] },
+      { by: 'row', c: ['nom', 'akk', 'dat', 'dat'], heads: ['maskulin|der|der', 'feminin|die|die', 'neutral|das|das', 'Plural|বহুবচন|plural'], rows: [
+        ['Nominativ|কে?|who?', 'ein Mann|একজন লোক|a man', 'eine Frau|একজন মহিলা|a woman', 'ein Kind|একটা বাচ্চা|a child', 'keine Kinder|কোনো বাচ্চা না|no children'],
+        ['Akkusativ|কাকে? কী?|whom? what?', 'einen Mann|একজন লোককে|a man', 'eine Frau|একজন মহিলাকে|a woman', 'ein Kind|একটা বাচ্চাকে|a child', 'keine Kinder|কোনো বাচ্চাকে না|no children'],
+        ['Dativ|কাকে? কার সাথে?|to whom? with whom?', 'einem Mann|একজন লোককে|(to) a man', 'einer Frau|একজন মহিলাকে|(to) a woman', 'einem Kind|একটা বাচ্চাকে|(to) a child', 'keinen Kindern|কোনো বাচ্চাকে না|(to) no children'],
+        ['Dativ + mein|আমার|my', 'meinem Mann|আমার স্বামীকে|(to) my husband', 'meiner Frau|আমার স্ত্রীকে|(to) my wife', 'meinem Kind|আমার বাচ্চাকে|(to) my child', 'meinen Kindern|আমার বাচ্চাদের|(to) my children'],
+      ] },
+      { c: ['nom', 'akk', 'dat'], heads: ['Nominativ|কে?|who?', 'Akkusativ|কাকে?|whom?', 'Dativ|কাকে? কার সাথে?|to whom?'], rows: [
+        ['', 'ich|আমি|I', 'mich|আমাকে|me', 'mir|আমাকে, আমার (সাথে)|(to) me'],
+        ['', 'du|তুমি|you', 'dich|তোমাকে|you', 'dir|তোমাকে, তোমার (সাথে)|(to) you'],
+        ['', 'er|সে (ছেলে)|he', 'ihn|তাকে|him', 'ihm|তাকে, তার (সাথে)|(to) him'],
+        ['', 'sie|সে (মেয়ে)|she', 'sie|তাকে|her', 'ihr|তাকে, তার (সাথে)|(to) her'],
+        ['', 'es|এটা|it', 'es|এটাকে|it', 'ihm|এটাকে|(to) it'],
+        ['', 'wir|আমরা|we', 'uns|আমাদের|us', 'uns|আমাদের (সাথে)|(to) us'],
+        ['', 'ihr|তোমরা|you all', 'euch|তোমাদের|you all', 'euch|তোমাদের (সাথে)|(to) you all'],
+        ['', 'sie, Sie|তারা, আপনি|they, you', 'sie, Sie|তাদের, আপনাকে|them, you', 'ihnen, Ihnen|তাদের, আপনাকে|(to) them, you'],
       ] },
       { title: T('এই ক্রিয়াগুলোর সাথে সবসময় Dativ', 'Always Dativ after these verbs'), c: ['', 'dat'], heads: ['Verb|ক্রিয়া|verb', 'Beispiel|উদাহরণ|example'], rows: [
         ['', 'helfen|সাহায্য করা|to help', 'Ich helfe meiner Mutter.|আমি মাকে সাহায্য করি।|I help my mother.'],
@@ -20,6 +35,15 @@ export default [
         ['', 'passen|মাপে ঠিক হওয়া|to fit, to suit', 'Die Hose passt mir nicht.|প্যান্টটা আমার মাপে হয় না।|The trousers do not fit me.'],
         ['', 'gratulieren|অভিনন্দন জানানো|to congratulate', 'Wir gratulieren der Kollegin.|আমরা সহকর্মীকে অভিনন্দন জানাই।|We congratulate our colleague.'],
         ['', 'zuhören|মন দিয়ে শোনা|to listen to', 'Hör deinem Lehrer zu!|তোমার শিক্ষকের কথা শোনো!|Listen to your teacher!'],
+      ] },
+      { title: T('এই ছোট শব্দগুলোর পরে সবসময় Dativ', 'Always Dativ after these small words'), c: ['', 'dat'], heads: ['Präposition|ছোট শব্দ|small word', 'Beispiel|উদাহরণ|example'], rows: [
+        ['', 'aus|থেকে, ভেতর থেকে|from, out of', 'aus dem Haus|বাড়ি থেকে|out of the house'],
+        ['', 'bei|কারও কাছে, ওখানে|at, with', 'bei der Freundin|বান্ধবীর কাছে|at the friend’s'],
+        ['', 'mit|সাথে, দিয়ে|with, by', 'mit dem Kind|বাচ্চাটার সাথে|with the child'],
+        ['', 'nach|পরে|after', 'nach dem Essen|খাওয়ার পরে|after the meal'],
+        ['', 'seit|থেকে, ধরে|since, for', 'seit dem Sommer|গরমকাল থেকে|since the summer'],
+        ['', 'von|কারও, কারও থেকে|of, from', 'von der Lehrerin|শিক্ষিকার কাছ থেকে|from the teacher'],
+        ['', 'zu|কারও কাছে, দিকে|to', 'zu den Kindern|বাচ্চাদের কাছে|to the children'],
       ] },
     ],
     diff: T('বাংলায় Akkusativ আর Dativ দুটোতেই প্রায়ই **-কে** বসে: Ich sehe **den Mann**. (লোকটাকে দেখি) · Ich helfe **dem Mann**. (লোকটাকে সাহায্য করি)। বাংলা দেখে বোঝা যাবে না, **ক্রিয়াটা** ঠিক করে দেয়।', 'English shows no difference: Ich sehe **den Mann**. (I see the man) · Ich helfe **dem Mann**. (I help the man). **The verb** decides, so learn these verbs with the Dativ.'),
@@ -54,7 +78,7 @@ export default [
     ],
     diff: T('বাংলায় মানুষটার সাথে **-কে** বসে, জিনিসটার সাথে কিছু বসে না: বাচ্চাটা**কে** আপেল দিই। জার্মানে মানুষটা **Dativ** (dem Kind), জিনিসটা **Akkusativ** (den Apfel)।', 'English often says "to": I give the apple **to the child**. German uses no word for "to" here, only the **Dativ**: Ich gebe **dem Kind** den Apfel.'),
     examples: [['Kannst du [dat|mir] [akk|deinen Stift] geben?', 'তোমার কলমটা কি আমাকে দেবে?', 'Can you give me your pen?'], ['Ich schicke [dat|Ihnen] [akk|die Unterlagen] morgen.', 'কাগজপত্রগুলো আমি কাল আপনাকে পাঠাবো।', 'I will send you the documents tomorrow.'], ['Der Schlüssel? Ich bringe [akk|ihn] [dat|dir] gleich.', 'চাবিটা? এখনই তোমাকে এনে দিচ্ছি।', 'The key? I will bring it to you right away.']],
-    tip: T('ছোট শব্দ আগে দৌড়ায়: **সর্বনাম বিশেষ্যের আগে**। দুটোই ছোট হলে জিনিসটা আগে: Gib **es mir**!', 'Short words run ahead: **pronouns before nouns**. If both are short, the thing goes first: Gib **es mir**!'),
+    tip: T('ছোট শব্দ আগে বসে: **সর্বনাম বিশেষ্যের আগে**। দুটোই ছোট হলে জিনিসটা আগে: Gib **es mir**!', 'Short words go first: **pronouns before nouns**. If both are short, the thing comes before the person: Gib **es mir**!'),
     quiz: [
       q('Ich schenke ___ Mutter ein Buch.', ['meine', 'meiner', 'meinem'], 1, 'কাকে? Dativ, die Mutter → meiner।', 'To whom? Dativ, die Mutter → meiner.'),
       q('Er zeigt dem Gast ___ Garten.', ['dem', 'der', 'den'], 2, 'কী? Akkusativ, der Garten → den।', 'What? Akkusativ, der Garten → den.'),
@@ -261,7 +285,7 @@ export default [
     ],
     diff: T('মুখে অতীত বলতে প্রায় সব ক্রিয়ায় Perfekt (ich habe gemacht), শুধু **sein, haben** আর **Modalverben**-এ Präteritum: Ich **war** krank. Ich **hatte** Fieber. Ich **konnte** nicht kommen.', 'When speaking, most verbs use the Perfekt (ich habe gemacht). Only **sein, haben** and the **modal verbs** use the Präteritum: Ich **war** krank. Ich **hatte** Fieber. Ich **konnte** nicht kommen.'),
     examples: [['Gestern [verb|war] ich beim Arzt.', 'কাল আমি ডাক্তারের কাছে ছিলাম।', 'Yesterday I was at the doctor’s.'], ['Wir [verb|hatten] leider keine Zeit.', 'দুঃখিত, আমাদের সময় ছিল না।', 'Unfortunately we had no time.'], ['Ich [verb|konnte] nicht schlafen.', 'আমি ঘুমাতে পারিনি।', 'I could not sleep.']],
-    tip: T('অতীতে **ö আর ü-এর ফোঁটা উড়ে যায়**: k**ö**nnen → k**o**nnte, m**ü**ssen → m**u**sste, d**ü**rfen → d**u**rfte। আর ich, er একই: ich konnte, er konnte।', 'In the past **the dots fly away**: k**ö**nnen → k**o**nnte, m**ü**ssen → m**u**sste, d**ü**rfen → d**u**rfte. ich and er are the same: ich konnte, er konnte.'),
+    tip: T('অতীতে **ö আর ü-এর ফোঁটা থাকে না**: k**ö**nnen → k**o**nnte, m**ü**ssen → m**u**sste, d**ü**rfen → d**u**rfte। আর ich, er একই: ich konnte, er konnte।', 'In the past **the dots disappear**: k**ö**nnen → k**o**nnte, m**ü**ssen → m**u**sste, d**ü**rfen → d**u**rfte. ich and er are the same: ich konnte, er konnte.'),
     quiz: [
       q('Wo ___ du gestern?', ['war', 'wart', 'warst'], 2, 'du → warst।', 'du → warst.'),
       q('Ich ___ keinen Hunger.', ['hatte', 'habte', 'hattet'], 0, 'haben → hatte।', 'haben → hatte.'),
@@ -418,7 +442,7 @@ export default [
     ],
     diff: T('**denn** আর **weil** দুটোই "কারণ"। denn-এর পরে সাধারণ বাক্য: denn ich **bin** müde. weil-এর পরে ক্রিয়া শেষে: weil ich müde **bin**.', '**denn** and **weil** both mean because. After denn a normal sentence: denn ich **bin** müde. After weil the verb goes last: weil ich müde **bin**.'),
     examples: [['Ich lerne Deutsch, weil ich hier [verb|arbeite].', 'আমি জার্মান শিখি, কারণ আমি এখানে কাজ করি।', 'I am learning German because I work here.'], ['Schön, dass du da [verb|bist]!', 'তুমি এসেছ, খুব ভালো লাগছে!', 'It is great that you are here!'], ['Wenn es [verb|regnet], bleiben wir zu Hause.', 'বৃষ্টি হলে আমরা বাড়িতে থাকবো।', 'If it rains, we will stay at home.']],
-    tip: T('weil, dass, wenn ক্রিয়াটাকে **লাথি মেরে শেষে** পাঠায়। আর বাক্য wenn দিয়ে শুরু হলে মাঝখানে দুটো ক্রিয়া পাশাপাশি বসে: Wenn es **regnet, bleiben** wir …', 'weil, dass and wenn **kick the verb to the end**. If wenn starts the sentence, two verbs meet in the middle: Wenn es **regnet, bleiben** wir …'),
+    tip: T('weil, dass, wenn এলে ক্রিয়াটা **শেষে** যায়। আর বাক্য wenn দিয়ে শুরু হলে মাঝখানে দুটো ক্রিয়া পাশাপাশি বসে: Wenn es **regnet, bleiben** wir …', 'After weil, dass and wenn **the verb goes to the end**. If wenn starts the sentence, two verbs meet in the middle: Wenn es **regnet, bleiben** wir …'),
     quiz: [
       q('Ich komme nicht, ___ ich krank bin.', ['dass', 'weil', 'wenn'], 1, 'কারণ: weil।', 'A reason: weil.'),
       q('Ich weiß, ___ du recht hast.', ['weil', 'wenn', 'dass'], 2, 'জানা-র পরে: dass।', 'After knowing: dass.'),
@@ -448,7 +472,7 @@ export default [
     ],
     diff: T('**weil** পেছনের কারণ বলে, **deshalb** সামনের ফল বলে: Ich bleibe hier, **weil** ich krank bin. = Ich bin krank, **deshalb** bleibe ich hier.', '**weil** gives the reason, **deshalb** gives the result: Ich bleibe hier, **weil** ich krank bin. = Ich bin krank, **deshalb** bleibe ich hier.'),
     examples: [['Es regnet, [verb|deshalb] nehme ich den Bus.', 'বৃষ্টি হচ্ছে, তাই আমি বাস নিচ্ছি।', 'It is raining, so I am taking the bus.'], ['Es regnet, [verb|trotzdem] gehen wir spazieren.', 'বৃষ্টি হচ্ছে, তবুও আমরা হাঁটতে যাচ্ছি।', 'It is raining, but we are going for a walk anyway.'], ['Zieh eine Jacke an, [verb|sonst] wirst du krank.', 'জ্যাকেট পরো, নইলে অসুখ করবে।', 'Put on a jacket, otherwise you will get ill.']],
-    tip: T('deshalb, trotzdem, sonst, dann **এক নম্বর চেয়ারে** বসে। দুই নম্বর চেয়ারটা সবসময় ক্রিয়ার: deshalb **bleibe** ich, trotzdem **gehe** ich।', 'deshalb, trotzdem, sonst and dann sit on **chair one**. Chair two always belongs to the verb: deshalb **bleibe** ich, trotzdem **gehe** ich.'),
+    tip: T('deshalb, trotzdem, sonst, dann **এক নম্বর জায়গায়** বসে। দুই নম্বর জায়গাটা সবসময় ক্রিয়ার: deshalb **bleibe** ich, trotzdem **gehe** ich।', 'deshalb, trotzdem, sonst and dann stand in **place one**. Place two always belongs to the verb: deshalb **bleibe** ich, trotzdem **gehe** ich.'),
     quiz: [
       q('Ich habe Hunger, ___ koche ich etwas.', ['trotzdem', 'sonst', 'deshalb'], 2, 'ফল: deshalb।', 'The result: deshalb.'),
       q('Das Auto ist alt, ___ fährt es gut.', ['trotzdem', 'deshalb', 'sonst'], 0, 'আশার উল্টো: trotzdem।', 'Against what you expect: trotzdem.'),
@@ -501,11 +525,14 @@ export default [
         ['', 'unter|নিচে|under', 'unter den Tisch|টেবিলের নিচে (যাচ্ছে)|under the table', 'unter dem Tisch|টেবিলের নিচে (আছে)|under the table'],
         ['', 'neben|পাশে|next to', 'neben die Lampe|বাতির পাশে (রাখছি)|next to the lamp', 'neben der Lampe|বাতির পাশে (আছে)|next to the lamp'],
         ['', 'zwischen|মাঝখানে|between', 'zwischen die Häuser|বাড়িগুলোর মাঝখানে (যাচ্ছে)|between the houses', 'zwischen den Häusern|বাড়িগুলোর মাঝখানে (আছে)|between the houses'],
+        ['', 'über|ওপরে (না ছুঁয়ে), ওপর দিয়ে|over, above', 'über den Tisch|টেবিলের ওপর (ঝোলাচ্ছি)|over the table', 'über dem Tisch|টেবিলের ওপরে (ঝুলছে)|above the table'],
+        ['', 'vor|সামনে|in front of', 'vor die Tür|দরজার সামনে (যাচ্ছি)|to the front of the door', 'vor der Tür|দরজার সামনে (আছি)|in front of the door'],
+        ['', 'hinter|পেছনে|behind', 'hinter das Haus|বাড়ির পেছনে (যাচ্ছি)|behind the house', 'hinter dem Haus|বাড়ির পেছনে (আছি)|behind the house'],
       ] },
     ],
     diff: T('বাংলায় দুটোতেই একই শব্দ: টেবিল**ে** রাখি, টেবিল**ে** আছে। জার্মানে আলাদা: auf **den** Tisch (জিনিসটা নড়ে সেখানে পৌঁছায়) · auf **dem** Tisch (আগে থেকেই আছে)।', 'English often uses one word: on the table. German asks whether something **moves there**: auf **den** Tisch (it arrives) · auf **dem** Tisch (it is already there).'),
     examples: [['Stell die Milch bitte [akk|in den Kühlschrank]!', 'দুধটা ফ্রিজে রাখো, প্লিজ!', 'Put the milk in the fridge, please!'], ['Der Schlüssel liegt [dat|unter der Zeitung].', 'চাবিটা খবরের কাগজের নিচে।', 'The key is under the newspaper.'], ['Wir sitzen [dat|auf dem Balkon].', 'আমরা বারান্দায় বসে আছি।', 'We are sitting on the balcony.']],
-    tip: T('**Wo**-তে একটা ছোট শব্দ, যেন পা থেমে আছে → de**m**, de**r**। **Wohin**-এ লম্বা শব্দ, যেন হাঁটছে → de**n**, di**e**, da**s**। আর stell**en**, leg**en** করি আমি; steh**en**, lieg**en** করে জিনিসটা।', 'In **Wo** the thing rests → de**m**, de**r**. In **Wohin** it is on its way → de**n**, di**e**, da**s**. I do stellen and legen; the thing does stehen and liegen.'),
+    tip: T('**Wo?** (আছে) → de**m**, de**r**। **Wohin?** (যাচ্ছে) → de**n**, di**e**, da**s**। আর stell**en**, leg**en** করি আমি; steh**en**, lieg**en** করে জিনিসটা।', '**Wo?** (it is there) → de**m**, de**r**. **Wohin?** (it goes there) → de**n**, di**e**, da**s**. I do stellen and legen; the thing does stehen and liegen.'),
     quiz: [
       q('Ich hänge die Jacke in ___ Schrank.', ['dem', 'den', 'der'], 1, 'নড়াচড়া, der Schrank → den।', 'Movement, der Schrank → den.'),
       q('Die Katze schläft unter ___ Bett.', ['das', 'den', 'dem'], 2, 'স্থির, das Bett → dem।', 'At rest, das Bett → dem.'),

@@ -3,7 +3,7 @@
 import { LEVELS } from '../data/levels.js';
 import CHEATS from '../data/cheats/index.js';
 import STEPS from '../data/steps/index.js';
-import { sentencesOfCard } from '../js/step-sentences.js';
+import { sentencesOfLesson, blocksOf, askedSentence, answered } from '../js/step-sentences.js';
 import DRILLS from '../data/drills.js';
 import { WORDS } from '../data/words/index.js';
 import { testOf, solved } from '../js/big-test.js';
@@ -20,7 +20,7 @@ export function pageTexts() {
   const test = (id, written) => testOf(id).filter((q) => !q.done === written).map((q) => solved(q).replace(/\s*\{[^{}]*\}/g, ''));
   const pages = {
     grammar: topics.flatMap((g) => [...g.examples.map((e) => e.de), ...test(g.id, false), ...(DRILLS[g.id] || []).flatMap((d) => [d.de, d.given, d.model?.de])]),
-    questions: [...topics.flatMap((g) => [...g.exercises.map(asked), ...test(g.id, true)]), ...CHEATS.flatMap((c) => [...c.examples.map(([de]) => uncoloured(de)), ...c.quiz.map(asked), ...test(c.id, true)]), ...Object.values(STEPS).flat().flatMap((card) => sentencesOfCard(card).map(([de]) => uncoloured(de)))],
+    questions: [...topics.flatMap((g) => [...g.exercises.map(asked), ...test(g.id, true)]), ...CHEATS.flatMap((c) => [...c.examples.map(([de]) => uncoloured(de)), ...c.quiz.map(asked), ...test(c.id, true)]), ...Object.values(STEPS).flatMap((lesson) => [...sentencesOfLesson(lesson).map(([de]) => uncoloured(de)), ...blocksOf(lesson).filter((b) => b.ask && askedSentence(b)).map(answered)])],
     phrases: LEVELS.flatMap(({ data }) => data.redemittel.flatMap((r) => r.phrases.map(([de]) => de))),
     words: WORDS.flatMap((w) => Object.values(w.ex || {}).map(([de]) => de)),
   };

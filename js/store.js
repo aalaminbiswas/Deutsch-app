@@ -23,7 +23,6 @@ function fresh() {
     daily: { goal: 5, learned: {}, levels: ['b1', 'b2'], tenses: {} }, // word rounds: wordId -> date learned; levels = which levels give new words; tenses = verb -> how many tenses after the present were shown
     selfcheck: {},   // task id or 'exam/section-part' -> { ticked, of, at }
     tests: {},       // cheat sheet or library topic -> { best, last (percent), tries, passedAt, wrong: [question], n, at }: see js/big-test.js
-    steps: {},       // story lesson of a cheat sheet -> { at, far, doneAt }: see js/screens/steps.js
     plan: null,      // today's plan: see js/game/plan.js
     mistakes: {}, // notebook: see js/game/mistakes.js
     game: { level: null, xp: 0, days: {}, steps: {} }, // path: days = date -> XP, steps = "unit/step" -> { stars, at }
@@ -41,6 +40,7 @@ function migrate(s) {
   out.selfcheck = { ...(s.selfcheck || {}) };
   out.tests = { ...(s.cheats || {}), ...(s.tests || {}) }; // called cheats for a short time
   delete out.cheats;
+  delete out.steps; // the place in the story cards of a sheet, which are gone
   out.mistakes = { ...(s.mistakes || {}) };
   out.game = { ...f.game, ...(s.game || {}) };
   out.schema = SCHEMA;

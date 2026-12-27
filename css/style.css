@@ -513,33 +513,22 @@ table.cheat { width: 100%; border-collapse: collapse; line-height: 1.3; }
 .update-bar { position: fixed; z-index: 60; top: calc(env(safe-area-inset-top) + 74px); left: 50%; transform: translateX(-50%); width: min(92vw, 460px); display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 18px; border-radius: 22px; background: var(--bg-elev); border: 2px solid var(--accent); box-shadow: var(--shadow); font-weight: 600; }
 .update-bar span { flex: 1; }
 
-/* The story lesson at the top of a cheat sheet (js/screens/steps.js) */
-.sheet-story { padding: 16px; scroll-margin-top: 76px; font-size: 1.06rem; line-height: 1.55; }
-.sheet-story small { color: var(--muted); font-weight: 500; }
-.sheet-story [class*="k-"] { color: var(--k); }
-.step-top { display: flex; align-items: center; gap: 10px; } .step-top b { color: var(--accent); white-space: nowrap; } .step-top .bar { flex: 1; margin: 0; }
-.step-talk { display: flex; align-items: center; gap: 10px; margin: 14px 0 8px; } .step-pair { flex: none; width: 118px; padding-top: 12px; }
-.step-bubble { flex: 1; min-width: 0; margin: 0; padding: 10px 14px; border: 2px solid var(--line); border-radius: 18px; font-size: 1.1rem; line-height: 1.5; } .step-bubble small { display: block; font-size: .82rem; }
-.step-scene { display: flex; justify-content: center; gap: 8px; margin: 12px 0; }
-.step-scene figure { flex: 1; min-width: 0; max-width: 140px; margin: 0; padding: 8px 4px; border: 3px solid transparent; border-radius: 18px; text-align: center; }
-.step-scene figure.lit { border-color: var(--k); background: color-mix(in srgb, var(--k) 12%, transparent); }
-.step-scene svg:not(.ico) { width: 60px; height: 70px; } .step-thing { display: grid; place-items: center; height: 76px; color: var(--accent); } .step-thing .ico { width: 52px; height: 52px; }
-.step-scene figcaption > *, .step-bars > div > * { display: block; line-height: 1.3; } .step-scene small, .step-bars small { font-size: .9rem; }
-.step-line { display: flex; align-items: center; gap: 10px; margin: 10px 0; padding: 10px 14px; border-radius: 16px; background: var(--chip); } .step-line p { margin: 0; font-size: 1.2rem; font-weight: 600; line-height: 1.4; } .step-line > div { flex: 1; min-width: 0; }
-.step-line.wrong { justify-content: center; border: 2px dashed var(--bad); background: none; } .step-line.wrong.out p { text-decoration: line-through; opacity: .6; }
-.step-change { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; text-align: center; } .step-change p { margin: 0; font-size: 1.3rem; font-weight: 700; line-height: 1.35; } .step-change s { opacity: .6; } .step-change .arrow { color: var(--muted); }
-.step-change .pop { display: inline-block; padding: 0 8px; border-radius: 10px; background: color-mix(in srgb, var(--k) 16%, transparent); animation: step-pop .5s cubic-bezier(.2, 1.8, .4, 1) .3s both; }
-@keyframes step-pop { from { transform: scale(0) rotate(-14deg); } }
-.step-chairs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; } .step-chairs span { text-align: center; } .step-chairs span > b { display: block; padding: 7px 12px; border: 2px solid var(--line); border-bottom-width: 6px; border-radius: 14px 14px 6px 6px; font-size: 1.1rem; } .step-chairs i { font-style: normal; font-size: .8rem; color: var(--muted); }
-.step-under { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0 12px; }
-.step-bars { display: flex; align-items: flex-end; justify-content: center; gap: 10px; margin: 14px 0; text-align: center; } .step-bars > div { flex: 1; min-width: 0; max-width: 150px; } .step-bars i { display: block; height: calc(var(--h) * 30px); margin-bottom: 6px; border-radius: 12px 12px 4px 4px; background: var(--accent); opacity: calc(.3 + var(--h) * .23); }
-.step-time { position: relative; height: 96px; margin: 12px 6px; } .step-time::before { content: ''; position: absolute; left: 0; right: 0; top: 50px; height: 10px; border-radius: 6px; background: var(--chip); }
-.step-time i { position: absolute; } .step-time .now { left: calc(50% - 2px); top: 38px; width: 4px; height: 34px; border-radius: 3px; background: var(--text); } .step-time .span { top: 46px; min-width: 18px; height: 18px; margin-left: -9px; border-radius: 9px; background: var(--coral); }
-.step-time b { position: absolute; top: 6px; transform: translateX(-50%); white-space: nowrap; } .step-time small { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); }
-.step-note { margin: 12px 0; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--sun) 26%, transparent); }
-.step-opts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; } .step-opts .opt { flex: 1 1 120px; width: auto; min-height: 50px; justify-content: center; text-align: center; font-weight: 700; } .step-say { min-height: 1.6em; margin: 12px 0 0; text-align: center; }
-.step-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; margin-top: 8px; } .step-table th { font-size: .88rem; color: var(--muted); font-weight: 600; } .step-table td { padding: 7px 5px; background: var(--chip); text-align: center; font-weight: 600; } .step-table td:first-child { border-radius: 12px 0 0 12px; } .step-table td:last-child { border-radius: 0 12px 12px 0; }
-.step-nav { display: flex; gap: 10px; margin: 16px 0 12px; } .step-nav .primary { flex: 1; }
-.step-mark { display: flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; } .step-mark .ico { width: 18px; height: 18px; }
-@media (max-width: 420px) { .step-pair { width: 100px; } .step-table td { font-size: .95rem; } .step-change p { font-size: 1.16rem; } }
-@media (prefers-reduced-motion: reduce) { .step-change .pop { animation: none; } }
+/* The explanation at the top of a cheat sheet (js/screens/steps.js): violet = understand, yellow = memorise */
+.cheat-page { --step-u: #eee7ff; --step-ut: #5a2fc0; --step-m: #ffe08a; --step-mt: #573c00; }
+[data-theme="dark"] .cheat-page { --step-u: #2e2459; --step-ut: #cdbbff; --step-m: #57430f; --step-mt: #ffe59a; }
+.step-goal { margin: 16px 0 0; font-weight: 600; }
+.step-line { display: flex; align-items: center; gap: 10px; margin: 10px 0; padding: 10px 14px; border-radius: 16px; background: var(--bg-elev); } .step-line p { margin: 0; font-size: 1.2rem; font-weight: 600; line-height: 1.4; } .step-line > div { flex: 1; min-width: 0; } .step-line small { color: var(--muted); font-size: .95rem; }
+.step-line .k-nom, .step-part b[class^="k-"], .step-line [class^="k-"] { color: var(--k); }
+.step-plan { display: grid; gap: 10px; margin-top: 14px; } .step-plan > div { padding: 12px 16px; border-radius: 20px; } .step-plan b { display: flex; align-items: center; gap: 6px; font-size: 1.15rem; } .step-plan small { display: block; } .step-plan ul { margin: 6px 0 0; padding-left: 20px; } .step-plan li { margin: 2px 0; }
+.step-plan .u, .step-part.u, .step-part.b, .step-mark .u { background: var(--step-u); } .step-plan .m, .step-part.m, .step-mark .m { background: var(--step-m); }
+.u .step-tag, .b .step-tag, .step-plan .u b, .step-mark .u { color: var(--step-ut); } .m .step-tag, .step-plan .m b, .step-mark .m { color: var(--step-mt); }
+.step-part { margin-top: 14px; padding: 16px; border-radius: 24px; font-size: 1.08rem; line-height: 1.6; } .step-part p { margin: 10px 0; } .step-part li { margin: 8px 0; } .step-part ol { margin: 10px 0; padding-left: 24px; }
+.cheat-page .step-part h2 { margin: 2px 0 8px; font-size: 1.35rem; line-height: 1.3; } .step-part .step-tag { display: flex; align-items: center; gap: 6px; margin: 0; font-weight: 700; } .step-tag .ico, .step-plan .ico { width: 20px; height: 20px; }
+.step-words { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; margin: 10px 0; padding: 12px 16px; border-radius: 16px; background: var(--bg-elev); text-align: center; } .step-words b, .step-words small { display: block; line-height: 1.35; } .step-words b b { display: inline; } .step-words small { color: var(--muted); font-size: .88rem; }
+.step-care, .step-skip { padding: 10px 14px; border-radius: 16px; background: var(--bg-elev); } .step-skip { display: flex; gap: 8px; } .step-skip .ico { flex: none; width: 22px; height: 22px; margin-top: 3px; color: var(--ok); } .step-skip span { min-width: 0; }
+.step-ask { margin-top: 14px; } .step-gap { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 600; } .step-gap small { font-weight: 500; }
+.step-opts { display: flex; flex-wrap: wrap; gap: 10px; } .step-opts .opt { flex: 1 1 100px; width: auto; min-height: 50px; justify-content: center; text-align: center; font-weight: 700; } .step-part .step-say { min-height: 1.6em; font-weight: 600; }
+.cheat-page .step-table h2 { margin: 12px 0 6px; font-size: 1.05rem; } .step-table .btn { margin-top: 10px; background: var(--bg-elev); }
+.covered td:not(.cue):not(.seen) { cursor: pointer; background: var(--chip); border-left: 3px solid var(--bg-elev); } .covered td:not(.cue):not(.seen) > * { visibility: hidden; }
+.step-mark { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .step-mark span { padding: 2px 10px; border-radius: 99px; font-weight: 600; }
+@media (max-width: 480px) { .step-part { padding-inline: 12px; } .step-table .cheat-wrap { margin-inline: -8px; } .step-table .cheat th, .step-table .cheat td { padding-inline: 5px; } }

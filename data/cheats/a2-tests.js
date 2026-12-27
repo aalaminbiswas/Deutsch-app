@@ -1,6 +1,30 @@
 // The big tests of the A2 cheat sheets. The format is explained in a1-tests.js.
 export default {
   'a2-dativ': [
+    ['Akkusativ: শুধু der → den, ein → einen। die, das একই থাকে।', 'Akkusativ: only der → den, ein → einen. die and das stay the same.', [
+      'Ich sehe ___ Mann. (der Mann) | den | dem | der | das',
+      'Ich kenne ___ Frau dort. (die Frau) | die | der | den | dem',
+      'Siehst du ___ Kind dort? (das Kind) | das | dem | den | der',
+      'Ich brauche ___ Stuhl. (ein Stuhl) | einen | einem | ein | eine',
+      'Dort sehe ich ___ Frau. (ein) | eine | einen | einer | ein',
+      'Wir haben ___ Kinder. (kein) | keine | keinen | kein | keiner',
+      'Das Buch? Ich kenne ___ schon. {ওটা~it} | es | ihn | sie | ihm',
+    ]],
+    ['ich, mich, mir · du, dich, dir · er, ihn, ihm · sie, sie, ihr। helfen, danken আর mit চায় Dativ।', 'ich, mich, mir · du, dich, dir · er, ihn, ihm · sie, sie, ihr. helfen, danken and mit take the Dativ.', [
+      'Kennst du Tom? Ja, ich kenne ___. {টম~Tom} | ihn | ihm | er | ihr',
+      'Tom ist krank. Ich helfe ___. {টম~Tom} | ihm | ihn | er | ihr',
+      'Lina hat Geburtstag. Ich gratuliere ___. {লিনা~Lina} | ihr | sie | ihm | ihn',
+      'Wir verstehen das nicht. Kannst du ___ helfen? {আমাদের~us} | uns | euch | wir | mir',
+      'Kinder, ich helfe ___ gleich. {তোমাদের~you all} | euch | ihr | ihnen | uns',
+      'Meine Eltern sind alt. Ich helfe ___ oft. {তাদের~them} | ihnen | sie | ihr | ihn',
+      'Ich liebe ___. {তোমাকে~you} | dich | dir | du | mir',
+    ]],
+    ['aus, bei, mit, nach, seit, von, zu: এগুলোর পরে সবসময় Dativ।', 'aus, bei, mit, nach, seit, von, zu always take the Dativ.', [
+      'Das Kind kommt aus ___ Haus. (das Haus) | dem | das | den | der',
+      'Ich wohne bei ___ Freundin. (ein) | einer | eine | einem | einen',
+      'Der Brief ist von ___ Lehrerin. (die Lehrerin) | der | die | dem | den',
+      'Ich gehe zu ___ Kindern. {বহুবচন~plural} | den | die | dem | der',
+    ]],
     ['helfen, gehören, gefallen, schmecken, passen, gratulieren, zuhören: এগুলোর সাথে সবসময় Dativ। der/das → dem, die → der।', 'helfen, gehören, gefallen, schmecken, passen, gratulieren, zuhören always take the Dativ. der/das → dem, die → der.', [
       'Ich helfe ___ Mann. | dem | den | der | die',
       'Das Auto gehört ___ Frau. (die Frau) | der | die | dem | das',
@@ -534,6 +558,14 @@ export default {
     ]],
   ],
   'a2-wechsel': [
+    ['über, vor, hinter: Wohin? Akkusativ · Wo? Dativ।', 'über, vor, hinter: Wohin? Akkusativ · Wo? Dativ.', [
+      'Die Lampe hängt über ___ Tisch. (der Tisch) | dem | den | der | das',
+      'Ich hänge die Lampe über ___ Tisch. (der Tisch) | den | dem | der | das',
+      'Das Auto steht vor ___ Tür. (die Tür) | der | die | dem | den',
+      'Stell die Schuhe bitte vor ___ Tür! (die Tür) | die | der | dem | den',
+      'Der Garten ist hinter ___ Haus. (das Haus) | dem | das | den | der',
+      'Die Kinder laufen hinter ___ Haus. {সেখানে যাচ্ছে~they are going there} | das | dem | den | der',
+    ]],
     ['Wohin? জিনিসটা নড়ে সেখানে পৌঁছায় → Akkusativ: den, die, das।', 'Wohin? Something moves there → Akkusativ: den, die, das.', [
       'Stell die Blumen auf ___ Tisch! (der Tisch) | den | dem | der | das',
       'Ich lege das Buch auf ___ Sofa. (das Sofa) | das | dem | den | der',

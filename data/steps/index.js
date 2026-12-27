@@ -1,21 +1,18 @@
-// Story lessons: a cheat sheet explained step by step, the way one teaches a child. A sheet with a lesson here
-// shows it at the top (js/steps.js); the tables stand below. One thought on each card, in this order:
-// a little story, why, how, where it is used, a game, and only at the end a small table with one question to remember.
-//   { sheet id: [card, ...] }   written with w() (Frau Jilapi explains) and h() (Herr Brezel asks or makes a mistake):
-//   w(part, Bengali, English, show, question)     part: 'story' | 'why' | 'how' | 'where' | 'play' | 'end'
-// show, all optional, drawn in this order:
-//   scene   ['picture|colour|German|Bengali|English', ...]  picture: a person of js/steps.js or a name of js/icons.js;
-//           colour nom, akk, dat, verb or empty; with '?' in front it appears after the right answer
-//   bars    ['German|Bengali|English', ...]  each one higher than the last
-//   time    [from, to, label]  a place on the road of time in percent, now = 50
-//   change  [before, 'colour|after', noun or 'before>after', 'Bengali|English' before, 'Bengali|English' after]
-//   chairs  [[word, ...], Bengali, English, end = '.']  the places of a sentence; end '' = only a part of a sentence
-//   wrong   a sentence with a mistake; it is crossed out after the answer, and `lines` appear only then
-//   lines   [[German, Bengali, English], ...]  with a gap ___ for the question of the card
-//   table   [[cell, ...], ...]  first row = heads; a cell is German or 'Bengali|English'
-//   note    [Bengali, English]
-// question: q([right, wrong, ...], praise bn, praise en, hint bn, hint en); an option is German or 'Bengali|English'.
-// [dat|dem] colours a word, **bold** works in all texts.
+// The explanation of a cheat sheet in plain words, shown at the top of it (js/screens/steps.js).
+// It keeps two things apart: violet = to be understood once, yellow = to be learned by heart.
+// Rules for the texts: short sentences, no pictures or comparisons that need an explanation themselves, first an
+// example, then the rule, always how Bengali (or English) does it, and why something can only be memorised.
+//   { sheet id: { goal: [German, Bengali, English], parts: [part, ...] } }
+//   U(Bengali, English, block, ...)  understand      M(...)  memorise      B(...)  put it together, in steps
+// blocks (**bold** and the coloured [dat|dem] work in all texts):
+//   p     a paragraph [Bengali, English]
+//   s     a sentence [German, Bengali, English], with sound
+//   g     one sentence word by word: 'German|Bengali|English', ...
+//   ol    numbered steps [Bengali, English], ...
+//   t     table number n of the sheet (data/cheats/), can be covered to test oneself; every table must be in a lesson
+//   diff  the "what is the difference" text of the sheet;   tip  its memory tip
+//   skip  what need not be memorised
+//   ask   a question: text bn, en, [right, wrong, ...], praise bn, en, hint bn, en; an option is German or 'Bengali|English'
 import wer from './a2-wer.js';
 import verb from './a2-verb.js';
 import satz from './a2-satz.js';

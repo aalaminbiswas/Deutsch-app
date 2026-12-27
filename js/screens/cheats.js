@@ -21,7 +21,7 @@ const num = (n) => (bn() ? String(n).replace(/\d/g, (d) => '০১২৩৪৫�
 const W = {
   passed: { bn: 'পাস করা শিট', en: 'Sheets passed' },
   diff: { bn: 'পার্থক্যটা কোথায়?', en: 'What is the difference?' }, examples: { bn: 'উদাহরণ', en: 'Examples' }, tip: { bn: 'মনে রাখার কৌশল', en: 'Memory tip' },
-  quiz: { bn: 'ছোট্ট কুইজ', en: 'Quick quiz' }, story: { bn: 'গল্প থেকে', en: 'From the story' }, more: { bn: 'আরও পড়ো', en: 'Read more' }, sheet: { bn: 'পুরো ছক এক নজরে', en: 'Everything at a glance' },
+  quiz: { bn: 'ছোট্ট কুইজ', en: 'Quick quiz' }, story: { bn: 'গল্প থেকে', en: 'From the story' }, more: { bn: 'আরও পড়ো', en: 'Read more' },
 };
 const bold = (o) => md(X(o).replace(/\*\*-(?=[a-z])/g, '**\u2011')).replace(/^<p>|<\/p>$/g, '');
 // 'German|Bengali|English': the meaning stands under every form.
@@ -30,11 +30,12 @@ function cell(text, tag, cls = '') {
   const [de, b, e] = text.replace(/(^|[ /¨])-(?=[a-z])/g, '$1\u2011').split('|'); const meaning = both(b, e);
   return `<${tag} class="${cls}"><b lang="de">${esc(de)}</b>${meaning && meaning !== de ? `<small>${esc(meaning)}</small>` : ''}</${tag}>`;
 }
-function tableHTML(tb) {
+function tableHTML(tb, untitled = false) {
   const labels = tb.rows.some((r) => r[0]);
   const colour = (row, col) => { const c = tb.c[tb.by === 'row' ? row : col]; return c ? `k-${c}` : ''; };
-  return `${tb.title ? `<h2>${esc(X(tb.title))}</h2>` : ''}<div class="cheat-wrap"><table class="cheat ${tb.heads.length > 3 ? 'dense' : ''}"><thead><tr>${labels ? '<th></th>' : ''}${tb.heads.map((h, i) => cell(h, 'th', tb.by === 'row' ? '' : colour(0, i))).join('')}</tr></thead>
-    <tbody>${tb.rows.map(([label, ...cells], r) => `<tr>${labels ? cell(label, 'th', tb.by === 'row' ? colour(r) : '') : ''}${cells.map((c, i) => cell(c, 'td', colour(r, i))).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const cue = (i) => !labels && (!i || tb.heads[i] === tb.heads[0]); // stays visible when the table is covered (steps.js)
+  return `${tb.title && !untitled ? `<h2>${esc(X(tb.title))}</h2>` : ''}<div class="cheat-wrap"><table class="cheat ${tb.heads.length > 3 ? 'dense' : ''}"><thead><tr>${labels ? '<th></th>' : ''}${tb.heads.map((h, i) => cell(h, 'th', tb.by === 'row' ? '' : colour(0, i))).join('')}</tr></thead>
+    <tbody>${tb.rows.map(([label, ...cells], r) => `<tr>${labels ? cell(label, 'th', tb.by === 'row' ? colour(r) : '') : ''}${cells.map((c, i) => cell(c, 'td', `${colour(r, i)}${cue(i) ? ' cue' : ''}`.trim())).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
 // Two short sentences of the story, the easiest first, that use the form.
@@ -74,11 +75,10 @@ export function viewCheat(id) {
   const links = [...(c.more?.topics || []).map(topicLink), ...(c.more?.rules || []).map(ruleLink)].filter(Boolean);
   return `<section class="fade-in cheat-page"><div class="why-top"><span class="chip cheat-lvl">${c.lvl.toUpperCase()}</span>${badge(c.id)}<span class="grow"></span>${langSwitch()}</div>
     <h1 lang="de">${esc(c.de)}</h1><p class="muted">${esc(X(c.title))}<br><span class="cheat-forms" lang="de">${esc(c.forms)}</span></p>
-    ${stepsBox(c.id)}${hasSteps(c.id) ? `<h2>${X(W.sheet)}</h2>` : ''}
-    ${c.tables.map(tableHTML).join('')}
-    ${c.diff ? `<div class="cheat-diff"><b>${icon('scales')} ${X(W.diff)}</b><p>${bold(c.diff)}</p></div>` : ''}
+    ${hasSteps(c.id) ? stepsBox(c, tableHTML) : c.tables.map((tb) => tableHTML(tb)).join('')}
+    ${c.diff && !hasSteps(c.id) ? `<div class="cheat-diff"><b>${icon('scales')} ${X(W.diff)}</b><p>${bold(c.diff)}</p></div>` : ''}
     <h2>${X(W.examples)}</h2><div class="card">${c.examples.map(([de, b, e]) => `<div class="ex-line">${listen(de)}<div><div class="de" lang="de">${words(de)}</div><div class="tr">${esc(both(b, e))}</div></div></div>`).join('')}</div>
-    <div class="tip" style="margin-top:14px"><b>${icon('bulb')} ${X(W.tip)}</b><br>${bold(c.tip)}</div>
+    ${hasSteps(c.id) ? '' : `<div class="tip" style="margin-top:14px"><b>${icon('bulb')} ${X(W.tip)}</b><br>${bold(c.tip)}</div>`}
     <h2>${X(W.quiz)}</h2>${quizHTML(c.id, questions(c))}
     ${testCard(c.id, `#/cheats/${c.id}`)}
     ${story.length ? `<h2>${X(W.story)}</h2><div class="card">${story.map(({ unit, line }) => `<a class="ex-line" href="#/unit/${unit.id}"><div class="grow"><div class="de" lang="de">${esc(line[0]).replace(new RegExp(c.find.source, 'g'), (m) => `<mark>${m}</mark>`)}</div><div class="tr">${esc(both(line[1], line[2]))}</div><div class="tr">${unit.lvl.toUpperCase()} · ${esc(unit.de)}</div></div><span class="chev">${icon('chev')}</span></a>`).join('')}</div>` : ''}
@@ -86,7 +86,7 @@ export function viewCheat(id) {
 }
 export function bindCheat(root, id, render) {
   const c = CHEATS.find((x) => x.id === id);
-  bindSteps(root);
+  bindSteps(root.querySelector('.cheat-page') || root, id);
   if (c) bindQuiz(root, id, questions(c), { onScore: (score, max) => store.saveQuiz(id, score, max), onRetry: render });
 }
 export function clickCheats(e, render) {
