@@ -9,6 +9,7 @@ import { listenForTaps } from './game/gloss.js';
 import { listenForWhy } from './game/why.js';
 import { viewPath, bindPath, viewUnit } from './game/path-view.js';
 import { catchUpGrammar } from './game/progress.js';
+import { textReady, loadText } from './game/story-text.js';
 import { mountPlayer, unmountPlayer } from './game/player.js';
 import { viewLibrary, viewLevel, viewSection, viewItem, bindItem, clickLibrary } from './screens/library.js';
 import { viewExam, bindExam, clickExam, stopTimer, leaveExam } from './screens/exam.js';
@@ -73,7 +74,18 @@ function route() {
 const START = 'deutsch-app:start'; // the last "Heute", shown by index.html while the app is still loading
 let shown = location.hash.replace(/^#?\/?/, '') ? null : localStorage.getItem(START);
 
+// These pages use the texts of the stories, which arrive a moment after the app itself.
+const WITH_TEXT = ['play', 'cheats', 'rules', 'mistakes'];
+function waitForText() {
+  app.innerHTML = '<div class="boot"><img src="icons/icon-192.png" alt=""></div>';
+  loadText().then(render, () => {
+    app.innerHTML = `<div class="card empty"><p>${t('load_failed')}</p><button class="btn primary">${t('try_again')}</button></div>`;
+    app.querySelector('button').onclick = render;
+  });
+}
+
 function render() {
+  if (!textReady() && WITH_TEXT.includes(location.hash.split('/')[1])) { shown = null; waitForText(); return; }
   stop();
   resetSearch();
   const { html, nav, parts } = route();
@@ -129,6 +141,7 @@ listenForTaps();
 listenForWhy(render);
 applyTheme();
 render();
+setTimeout(() => loadText().catch(() => {}), 200); // after the first screen is drawn
 
 // ---------- offline and updates ----------
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
@@ -139,11 +152,15 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     // Check for a new version whenever the app comes back to the foreground.
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
   }).catch(() => {});
-  // When a new version takes over, reload once so the update shows (not in the middle of a mock test).
+  // When a new version takes over, reload once so the update shows: only when the app is put away,
+  // because a reload while someone looks at it feels like a slow start (never in the middle of a mock test).
   const hadController = !!navigator.serviceWorker.controller;
   let reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!hadController || reloaded || /^#\/(exam|play)/.test(location.hash)) return;
-    reloaded = true; location.reload();
+    if (!hadController || reloaded) return;
+    reloaded = true;
+    const update = () => { if (document.visibilityState === 'hidden' && !/^#\/(exam|play)/.test(location.hash)) location.reload(); };
+    document.addEventListener('visibilitychange', update);
+    update();
   });
 }

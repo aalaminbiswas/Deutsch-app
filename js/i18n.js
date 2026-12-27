@@ -199,6 +199,7 @@ const S = {
   task_write: { bn: 'লেখা', en: 'Writing' },
   task_speak: { bn: 'বলা', en: 'Speaking' },
   with_lists: { bn: 'চেকলিস্টসহ', en: 'with checklists' },
+  load_failed: { bn: 'লোড হলো না। ইন্টারনেট দেখে আবার চেষ্টা করো।', en: 'This did not load. Check the internet connection and try again.' },
   more: { bn: 'আরও', en: 'More' },
   library_short: { bn: 'গ্রামার, পড়া, শোনা, বাক্য', en: 'Grammar, reading, listening, phrases' },
   rules_count: { bn: '{n}টা নিয়ম', en: '{n} rules' },

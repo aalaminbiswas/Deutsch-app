@@ -23,7 +23,7 @@ const UNIT_ART = {
   'b2-v-medien': 'phone', 'b2-v-wirtschaft': 'coins', 'b2-v-recht': 'magnifier', 'b2-v-umwelt': 'globe', 'b2-v-gesellschaft': 'house',
 };
 export const unitArt = (id) => UNIT_ART[id] || 'books'; // a unit without a picture of its own
-export const img = (name, cls = '') => `<img class="${cls}" src="img/${name}.webp" alt="" loading="lazy" decoding="async">`;
+export const img = (name, cls = '') => `<img class="${cls}" src="img/${name}.webp" alt="" ${cls === 'scene-pic' ? '' : 'loading="lazy" '}decoding="async">`; // the big picture of "Heute" at once
 // Koblenz by day, in the evening or at night. The night is too dark for the light theme, there the evening stays.
 export const townNow = (dark, hour = new Date().getHours()) => (hour >= 6 && hour < 17 ? 'day' : dark && (hour >= 22 || hour < 6) ? 'night' : 'dusk');
 // Small pictures without a background, for tasks and results.
