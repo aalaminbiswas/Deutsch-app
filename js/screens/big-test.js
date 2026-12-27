@@ -49,7 +49,7 @@ export function viewTest(id) {
   if (!item || !C.testOf(id).length) return notFound();
   // The text stays below the questions, and what is heard can be played again at any time.
   const source = lib?.item.text ? `<div class="card" style="margin-top:18px"><div class="text-block" lang="de">${esc(lib.item.text)}</div></div>` : '';
-  const heard = lib?.item.lines ? `<button class="btn ghost block" data-dialog>${icon('ear')} ${t('play')}</button>` : '';
+  const heard = lib?.item.lines ? `<button class="btn ghost block" data-dialog>${icon('ear')} ${t('play')}</button><details class="transcript"><summary>${t('show_transcript')}</summary><div class="card script">${lib.item.lines.map((l) => `<p>${l.s ? `<b>${esc(l.s)}:</b> ` : ''}<span lang="de">${esc(l.t)}</span></p>`).join('')}</div></details>` : '';
   return `<section class="fade-in ctest"><div class="why-top"><h1>${w('title')}</h1>${langSwitch()}</div><p class="muted" lang="de">${esc(item.de)}</p>${heard}<div data-stage></div>${source}</section>`;
 }
 export function bindTest(root, id, home) {

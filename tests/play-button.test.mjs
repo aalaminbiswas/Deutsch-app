@@ -27,3 +27,11 @@ test('another button stops the first one', () => {
   assert.ok(!playing(a)); assert.equal(a.innerHTML, '🔊'); assert.ok(playing(b));
   playOn(b, 'Danke!');
 });
+test('a second in a conversation is found in the right recording', async () => {
+  const { clipAt } = await import('../js/tts.js');
+  assert.deepEqual(clipAt([5, 7, 9], 0), { i: 0, at: 0 });
+  assert.deepEqual(clipAt([5, 7, 9], 5), { i: 1, at: 0 });
+  assert.deepEqual(clipAt([5, 7, 9], 14), { i: 2, at: 2 });
+  assert.deepEqual(clipAt([5, 7, 9], 99), { i: 2, at: 8.7 }); // the very end: a little is still heard
+  assert.deepEqual(clipAt([5, 7, 9], -1), { i: 0, at: 0 });
+});

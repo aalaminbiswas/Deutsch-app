@@ -162,7 +162,7 @@ function play(ex, button) {
   const part = ex.sections[si].parts[pi]; const lines = qi === undefined ? part.audio : part.questions[qi].audio;
   if (part.plays) { run.plays[key] = (run.plays[key] || 0) + 1; keep(); }
   const mine = run;
-  playOn(button, lines, { onend: () => {
+  playOn(button, lines, { bar: false, onend: () => {
     if (run !== mine || !part.plays) return;
     button.innerHTML = playLabel(part, key); button.disabled = run.plays[key] >= part.plays;
   } });

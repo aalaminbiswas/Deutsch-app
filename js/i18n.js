@@ -67,6 +67,7 @@ const S = {
   result: { bn: 'ফলাফল', en: 'Result' },
   model_answer: { bn: 'নমুনা উত্তর', en: 'Model answer' },
   play: { bn: 'শোনো', en: 'Play' },
+  seek_sound: { bn: 'অডিওর জায়গা বদলাও', en: 'Position in the audio' },
   stop_sound: { bn: 'থামাও', en: 'Stop' },
   your_text: { bn: 'তোমার উত্তর এখানে লেখো…', en: 'Write your answer here…' },
   start_all: { bn: 'পুরো টেস্ট দাও', en: 'Take the whole test' },

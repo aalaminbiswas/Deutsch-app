@@ -208,6 +208,16 @@ a.card:active, button.card:active, .btn:active, .plan-item:active { transform: s
 }
 .say.playing { background: var(--coral); color: var(--on-coral); }
 
+/* The bar under a long recording */
+.seek { display: flex; align-items: center; gap: 12px; width: 100%; margin: 10px 0 4px; }
+.seek input { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 44px; margin: 0; background: none; cursor: pointer; touch-action: pan-y; }
+.seek input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--done, 0%), var(--line) var(--done, 0%)); }
+.seek input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--done, 0%), var(--line) var(--done, 0%)); }
+.seek input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border: 0; border-radius: 50%; background: var(--accent); }
+.seek input::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--accent); }
+.seek-time { flex: none; font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.transcript { margin-top: 10px; } .transcript summary { padding: 10px 2px; color: var(--accent); font-weight: 600; cursor: pointer; } .transcript p { margin: 0 0 10px; } .transcript p:last-child { margin: 0; }
+
 /* Lesson content */
 .lesson h2 { margin-top: 24px; }
 .lesson .card > h2:first-child { margin-top: 0; }
