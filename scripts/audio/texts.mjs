@@ -7,6 +7,7 @@ import TALKS from '../../data/talks/index.js';
 import DRILLS from '../../data/drills.js';
 import fs from 'node:fs';
 import { pageTexts, pageSentences, longTexts } from '../page-texts.mjs';
+import { keptWords, longSentences } from '../kept-words.mjs';
 import { filledText } from '../../js/exam-score.js';
 import { audioKey, spokenText } from '../../js/audio-key.js';
 
@@ -85,6 +86,8 @@ export function collectTexts() {
   for (const d of Object.values(DRILLS).flat()) add(d.model ? d.model.de : d.de);
   pageSentences([...pageTexts().questions, ...longTexts().questions]).forEach((s) => add(s));
   for (const { data } of LEVELS) for (const part of data.exams.flatMap((e) => e.sections).flatMap((s) => s.parts)) { if (part.text) add(filledText(part)); if (part.model) add(part.model); }
+  // The review of words that were kept with "+".
+  [...keptWords(), ...longSentences()].forEach((s) => add(s));
   add('Guten Tag! Ich lerne Deutsch.');
   return [...out.values()];
 }
