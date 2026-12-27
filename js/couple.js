@@ -1,11 +1,11 @@
-// The couple of the app: two hand-drawn cartoon people who quarrel, tease, laugh and make up.
+// The couple of the app: Herr Brezel and Frau Jilapi, two hand-drawn cartoon people who quarrel, tease, laugh and make up.
 // couple('happy') returns the drawing; wake(root) sets every couple with data-play in motion;
 // comment(root, ok, tip) answers an exercise. What they say is in data/jokes.js and data/tips.js.
 // Everything that moves is a CSS variable or a data attribute; the movements themselves are in css/world.css.
-import { lang } from './i18n.js';
+import { both, twin } from './i18n.js';
 import { esc, bold } from './ui.js';
 import { unitTip } from './tips.js';
-import { SCENES, RIGHT, WRONG, ASIDE, WOW } from '../data/jokes.js';
+import { SCENES, RIGHT, WRONG, ASIDE, WOW, HELLO } from '../data/jokes.js';
 
 // ---------- the drawing ----------
 const mouth = (lip,big)=>`<g class="m smile"><path d="M-21-7C-10-2 10-2 21-7 18 12-18 12-21-7z" fill="#fff" stroke="${lip}" stroke-width="4.500" stroke-linejoin="round"/></g><g class="m talk"><g class="flap"><ellipse rx="14" ry="11" fill="#5e1226" stroke="${lip}" stroke-width="4.500"/><path d="M-9-6h18v4H-9z" fill="#fff"/><ellipse cy="6" rx="8" ry="4" fill="#f0788a"/></g></g><g class="m laugh"><path d="M-25-10H25C26 20-26 20-25-10z" fill="#5e1226" stroke="${lip}" stroke-width="4.500" stroke-linejoin="round"/><path d="M-21-8h42l-2 7h-38z" fill="#fff"/><path d="M-12 9c5-8 19-8 24 0-5 6-19 6-24 0z" fill="#f0788a"/></g><g class="m sad"><path d="M-14 7C-7-5 7-5 14 7" fill="none" stroke="${lip}" stroke-width="6" stroke-linecap="round"/></g><g class="m grr"><rect x="-20" y="-9" width="40" height="18" rx="8" fill="#fff" stroke="${lip}" stroke-width="4.500"/><path d="M-20 0h40M-9-8V8M0-8V8M9-8V8" stroke="${lip}" stroke-width="2"/></g><g class="m oh"><ellipse rx="8" ry="10" fill="#5e1226" stroke="${lip}" stroke-width="4.500"/></g>`;
@@ -84,7 +84,6 @@ function draw(name, list) {
   try { localStorage.setItem(BAG, JSON.stringify(bags)); } catch { /* full: a joke may come twice */ }
   return list[i];
 }
-const said = ([who, bn, en]) => [who, lang() === 'bn' ? bn : en];
 
 // ---------- motion ----------
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -93,12 +92,12 @@ const later = (el, fn, ms) => { clearTimeout(timers.get(el)); timers.set(el, set
 // A couple outside the screen rests: that saves battery.
 const seen = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver((list) => list.forEach((x) => x.target.classList.toggle('rest', !x.isIntersecting)));
 
-// What they say, over their heads. `html` may be marked-up text.
-function speakLine(el, who, html) {
+// What they say, over their heads, as [Bengali, English]. The words between ** are bold.
+function speakLine(el, who, said) {
   const box = el.parentElement?.querySelector('.couple-talk');
   if (!box) return;
-  box.className = 'couple-talk'; box.innerHTML = html || ''; box.style.cssText = '';
-  if (!html) return;
+  box.className = 'couple-talk'; box.style.cssText = '';
+  twin(box, ...said.map(bold));
   void box.offsetWidth; // starts its little movement again
   if (el.closest('.map') && !findRoom(el, box)) return; // no free place on the map: they only gesture
   box.classList.add('on', who);
@@ -126,10 +125,10 @@ function playFrom(el, mood, scene, i = 0) {
   if (waiting(el)) { later(el, () => playFrom(el, mood, scene, i), 700); return; }
   const line = scene[i];
   if (!line) { playMood(el, MOODS[(MOODS.indexOf(mood) + 1) % MOODS.length]); return; }
-  const [who, text] = said(line);
+  const [who, bn, en] = line;
   act(el, ...poses(line[3]), line[4]);
-  speakLine(el, who, esc(text));
-  later(el, () => playFrom(el, mood, scene, i + 1), 1500 + Math.max(text.length * 45, 700)); // long lines stay longer
+  speakLine(el, who, [bn, en]);
+  later(el, () => playFrom(el, mood, scene, i + 1), 1500 + Math.max(both(bn, en).length * 45, 700)); // long lines stay longer
 }
 const playMood = (el, mood) => playFrom(el, mood, draw(mood, SCENES[mood]));
 export const nextScene = (el) => playMood(el, MOODS[Math.floor(Math.random() * MOODS.length)]);
@@ -142,14 +141,22 @@ function playTips(el, unit, who = 'h') {
   const { kind, text } = unitTip(unit); const other = who === 'h' ? 'w' : 'h';
   const pair = (a, b) => (who === 'h' ? `${a}/${b}` : `${b}/${a}`);
   act(el, ...poses(pair(TELL[kind], 'listen')));
-  speakLine(el, who, bold(text));
+  speakLine(el, who, text);
   if (calm()) return;
   later(el, () => {
     if (!el.isConnected) return;
     act(el, ...poses(pair('happy', kind === 'gram' ? 'think' : 'laugh')), kind === 'say' ? 'ha' : '');
-    speakLine(el, other, esc(draw('wow', WOW)[lang() === 'bn' ? 0 : 1]));
+    speakLine(el, other, draw('wow', WOW));
     later(el, () => playTips(el, unit, other), 2600);
-  }, 2600 + text.length * 70);
+  }, 2600 + both(...text).length * 70);
+}
+// When the app is opened they first say who they are, and again after a longer break.
+let greeted = 0;
+const BREAK = 30 * 60 * 1000;
+function hello() {
+  if (greeted && Date.now() - greeted < BREAK) return null;
+  greeted = Date.now();
+  return draw('hello', HELLO);
 }
 export function wake(root) {
   root.querySelectorAll('.couple').forEach((el) => {
@@ -157,17 +164,22 @@ export function wake(root) {
     el.dataset.awake = 1;
     if (seen) seen.observe(el);
     if (!('play' in el.dataset)) return;
+    const intro = el.closest('.says-hello') && hello();
     if (el.dataset.play) playTips(el, el.dataset.play);
+    else if (intro && !calm()) playFrom(el, 'hello', intro);
     else if (!calm()) nextScene(el);
-    else { const [who, text] = said(draw('aside', ASIDE)); speakLine(el, who, esc(text)); }
+    else { const [who, bn, en] = intro ? intro[0] : draw('aside', ASIDE); speakLine(el, who, [bn, en]); }
   });
 }
 // They stand beside a text in a lesson: who says it, and how they take it.
-const coachHTML = (html, cls = '') => `<div class="coach ${cls}">${couple()}<div class="coach-say">${html}</div></div>`;
+function coach(root, html, cls = '') {
+  root.insertAdjacentHTML('beforeend', `<div class="coach ${cls}">${couple()}<div class="coach-say"></div></div>`);
+  twin(root.lastElementChild.querySelector('.coach-say'), ...html);
+}
 // After an answer: the reason or something worth knowing, sometimes with a joke in front. `tip` comes from js/tips.js.
 export function comment(root, ok, tip) {
-  const joke = Math.random() < 0.35 ? `<b class="coach-joke">${esc(said(ok ? draw('right', RIGHT) : draw('wrong', WRONG))[1])}</b> ` : '';
-  root.insertAdjacentHTML('beforeend', coachHTML(joke + bold(tip.text)));
+  const joke = Math.random() < 0.35 ? (ok ? draw('right', RIGHT) : draw('wrong', WRONG)).slice(1, 3) : null;
+  coach(root, tip.text.map((x, i) => (joke ? `<b class="coach-joke">${esc(joke[i])}</b> ` : '') + bold(x)));
   const el = root.lastElementChild.querySelector('.couple');
   if (seen) seen.observe(el);
   const [pair, fx] = TOGETHER[ok ? (Math.random() < 0.5 ? 'five' : 'happy') : Math.random() < 0.5 ? 'blame' : 'oops'];
@@ -177,7 +189,7 @@ export function comment(root, ok, tip) {
 // While the learner thinks: a tip about the unit, without a play that takes the attention away.
 export function aside(root, unit) {
   const { text } = unitTip(unit);
-  root.insertAdjacentHTML('beforeend', coachHTML(bold(text), 'on-look'));
+  coach(root, text.map(bold), 'on-look');
   const el = root.lastElementChild.querySelector('.couple');
   if (seen) seen.observe(el);
   act(el, ...poses(Math.random() < 0.5 ? 'explain/listen' : 'listen/explain'));

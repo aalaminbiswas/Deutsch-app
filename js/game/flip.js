@@ -1,5 +1,5 @@
 // The flashcard of a word round (remember, turn over, swipe) and the result of the round.
-import { t, lang } from '../i18n.js';
+import { t, L, both } from '../i18n.js';
 import { esc, say, artClass } from '../ui.js';
 import { pictureOf } from '../../data/words/pictures.js';
 import { TENSE_NAME } from '../screens/word.js';
@@ -10,7 +10,7 @@ import { store } from '../store.js';
 import { icon } from '../icons.js';
 
 const SWIPE = 80; // px until a card counts as thrown
-const tr = (o) => (lang() === 'bn' ? o.bn : o.en);
+const tr = (o) => both(o.bn, o.en);
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const colour = (w) => artClass(w.head) || (w.t === 'v' ? 'art-verb' : 'art-other');
@@ -33,7 +33,7 @@ function back(e) {
 function front({ w, tense, reverse, fresh }) {
   const hint = t(fresh ? 'flip_guess' : tense ? 'flip_tense' : reverse ? 'flip_german' : 'flip_think');
   return `${reverse ? `<div class="flip-word ${long(tr(w))}">${esc(tr(w))}</div>` : `<div class="flip-word ${long(w.head)}" lang="de">${esc(w.head)}</div>`}
-    ${tense ? `<div class="flip-tense"><b lang="de">${tense.name}</b> ${esc(TENSE_NAME[tense.name][lang()])}</div>` : ''}<p>${hint}</p>`;
+    ${tense ? `<div class="flip-tense"><b lang="de">${tense.name}</b> ${esc(L(TENSE_NAME[tense.name]))}</div>` : ''}<p>${hint}</p>`;
 }
 
 export const FLIP_SCREENS = {

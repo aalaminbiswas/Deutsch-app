@@ -19,6 +19,15 @@ test('every unit of the path has at least three tips in both languages', () => {
   for (const [bn, en] of WOW) assert.ok(bn && en);
 });
 
+test('the reason after an answer comes in both languages', async () => {
+  const { answerTip } = await import('../js/tips.js');
+  const { WORDS } = await import('../data/words/index.js');
+  for (const w of WORDS) for (const ok of [true, false]) {
+    const { text } = answerTip(ok, 'b1-v-smalltalk', { w, article: /^(der|die|das) /.test(w.head) });
+    assert.equal(text.length, 2); assert.ok(text[0] && text[1] && !/undefined/.test(text[0])); assert.ok(!/[\u0980-\u09ff]|undefined/.test(text[1]), text[1]);
+  }
+});
+
 test('the map has its stops in order, and every bridge lies between two of them', () => {
   for (const n of [1, 5, 20, 38]) {
     const ys = Array.from({ length: n }, (_, i) => stopAt(i, n).y);

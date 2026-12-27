@@ -1,6 +1,6 @@
 // A live talk (data/talks/): other people speak in a noisy place, without text, and the learner answers at once.
 // "Wie bitte?" always helps: the same is said again in simpler words, as a friendly person would do it.
-import { t, L, lang } from '../i18n.js';
+import { t, L, both } from '../i18n.js';
 import { esc, md, say } from '../ui.js';
 import { playOn } from '../play-button.js';
 import { shuffle } from './exercises.js';
@@ -9,7 +9,7 @@ import { CROWD, PLACE_ICON } from './listening.js';
 import { bindSpeakScreen } from './speaking.js';
 import { icon } from '../icons.js';
 
-const tr = ([, bn, en]) => (lang() === 'bn' ? bn : en);
+const tr = ([, bn, en]) => both(bn, en);
 const inline = (x) => md(L(x)).replace(/^<p>|<\/p>$/g, '');
 const ANSWER_IN = 8; // seconds in which people expect an answer; nothing happens when they are over
 

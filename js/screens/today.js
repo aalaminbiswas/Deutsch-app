@@ -35,7 +35,7 @@ function heroHTML(next, done) {
   const [title, sub] = next ? titles(next) : [t('plan_all_done'), t('plan_done_sub')];
   return `<div class="hero">${landscape('heute')}
     <div class="scene-top"><span class="pill" title="${t('streak')}">${FLAME}${store.streakNow()}</span><span class="pill" title="XP">${STAR}${xpToday()}</span></div>
-    ${talkingCouple()}<button class="hero-tap" data-joke aria-label="${t('next_joke')}"></button></div>
+    ${talkingCouple('says-hello')}<button class="hero-tap" data-joke aria-label="${t('next_joke')}"></button></div>
     <div class="next-up"><span class="scene-label">${esc(title)}</span><h1>${esc(sub)}</h1>
       <a class="btn game block" href="${next ? itemHref(next) : '#/path'}">${icon('play')} ${t(!next ? 'plan_more' : done ? 'continue' : 'plan_start')}</a></div>`;
 }

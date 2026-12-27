@@ -3,12 +3,12 @@ import { store } from '../store.js';
 import { esc, bar, notFound } from '../ui.js';
 import CHEATS from '../../data/cheats/index.js';
 import { shuffle } from '../game/exercises.js';
-import { whyLang, langSwitch } from '../game/why.js';
+import { langSwitch } from '../game/why.js';
 import * as C from '../big-test.js';
 import { findItem } from '../library-tests.js';
 import { levelLine } from '../level-progress.js';
 import { playOn } from '../play-button.js';
-import { t } from '../i18n.js';
+import { t, L, lang, both } from '../i18n.js';
 import { icon } from '../icons.js';
 
 const W = {
@@ -21,12 +21,16 @@ const W = {
   drilled: ['ভুলগুলো আবার করা শেষ', 'Mistakes practised'], back: ['আগের পাতায় ফিরে যাও', 'Back to the topic'], mistakes: ['যেগুলো ভুল হয়েছে', 'Your mistakes'],
 };
 const PCT = Math.round(C.PASS * 100);
-const bn = () => whyLang() === 'bn';
-const num = (n) => (bn() ? String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]) : String(n));
-const w = (key, n = '') => W[key][bn() ? 0 : 1].replace('{n}', num(n)).replace('{p}', num(PCT));
-const text = (s) => esc(C.inLang(s, whyLang()));
+const bn = () => lang() === 'bn';
+const bnNum = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+const num = (n) => (bn() ? bnNum(n) : String(n));
+const inBoth = ([b, e], n) => both(b.replace('{n}', bnNum(n)).replace('{p}', bnNum(PCT)), e.replace('{n}', n).replace('{p}', PCT));
+const w = (key, n = '') => inBoth(W[key], n);
+const count = (a, b) => both(`${bnNum(a)} / ${bnNum(b)}`, `${a} / ${b}`);
+// Hints such as '{লিনা~Lina}' stand in the German text in the language of the explanations.
+const text = (s) => esc(s).replace(/\{([^~{}]*)~([^{}]*)\}/g, (_, b, e) => `<span data-hint>${both(b, e)}</span>`);
 const result = (id) => store.get().tests[id];
-const pick = (o) => (bn() ? o.bn : o.en);
+const pick = L;
 const bold = (o) => esc(pick(o)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 
 // ---------- on the sheet and in the list ----------
@@ -68,7 +72,7 @@ export function bindTest(root, id, home) {
   function question(focus) {
     if (run.given.length === run.order.length) { done(); return; }
     const k = run.given.length; const q = list()[run.order[k]];
-    stage.innerHTML = `${bar(k / run.order.length * 100)}<p class="muted">${num(k + 1)} / ${num(run.order.length)}</p><div data-ask>${ask(q, '<span class="slot">&nbsp;</span>')}</div>
+    stage.innerHTML = `${bar(k / run.order.length * 100)}<p class="muted">${count(k + 1, run.order.length)}</p><div data-ask>${ask(q, '<span class="slot">&nbsp;</span>')}</div>
       ${q.options ? `<div class="opts">${shuffle(q.options).map((o) => `<button class="opt" lang="de" data-pick="${esc(o)}">${text(o)}</button>`).join('')}</div>`
     : `<form><input class="input" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${w('write')}" aria-label="${w('write')}"><div class="umlauts" lang="de">${['ä', 'ö', 'ü', 'ß'].map((x) => `<button type="button" data-letter="${x}">${x}</button>`).join('')}</div><button class="btn primary block">${w('check')}</button></form>`}<div data-verdict></div>`;
     const input = stage.querySelector('input');
@@ -101,7 +105,7 @@ export function bindTest(root, id, home) {
     const good = r.practice ? !r.wrong.length : r.passed;
     const button = (action, label, main) => `<button class="btn ${main ? 'primary' : ''} block" data-go="${action}">${label}</button>`;
     stage.innerHTML = `<div class="card result"><div class="score-big ${good ? 'good' : ''}">${r.practice ? `${num(r.right)}/${num(r.of)}` : `${num(r.pct)}%`}</div>
-        <p><b>${r.practice ? w('drilled') : `${num(r.right)} / ${num(r.of)}`}</b></p>${r.practice ? '' : `<p>${r.passed ? `${icon('trophy')} ${w('won')}` : w('lost')}</p>`}${r.passed && findItem(id) ? levelLine(findItem(id).lv.id) : ''}</div>
+        <p><b>${r.practice ? w('drilled') : `${count(r.right, r.of)}`}</b></p>${r.practice ? '' : `<p>${r.passed ? `${icon('trophy')} ${w('won')}` : w('lost')}</p>`}${r.passed && findItem(id) ? levelLine(findItem(id).lv.id) : ''}</div>
       ${r.wrong.length ? button('practice', `${w('practise')} (${num(r.wrong.length)})`, true) : ''}${r.practice || !r.passed ? button('again', w('again'), !r.wrong.length) : ''}
       <a class="btn block" href="${home}">${w('back')}</a>
       ${r.wrong.length ? `<h2 style="margin-top:22px">${w('mistakes')}</h2><div class="wrong-list">${r.wrong.map((qi) => { const q = list()[qi]; return `<div class="card"><b lang="de">${text(C.solved(q))}</b><div class="muted">${w('yours')}: <span lang="de">${text(given[qi])}</span></div><div class="muted">${esc(pick(q.why))}</div></div>`; }).join('')}</div>` : ''}`;
@@ -116,7 +120,7 @@ const S = {
   write: ['অন্তত {n} শব্দ লেখো, নমুনা উত্তরের সাথে মেলাও, তারপর তালিকার সবগুলো ঠিক থাকলে টিক দাও।', 'Write at least {n} words, compare with the model answer, then tick every point that is right.'],
   speak: ['কথা রেকর্ড করে শোনো, নমুনা উত্তরের সাথে মেলাও, তারপর তালিকার সবগুলো ঠিক থাকলে টিক দাও।', 'Record yourself and listen, compare with the model answer, then tick every point that is right.'],
 };
-export const selfCard = (item) => `<div class="card test-card" data-self><h2>${icon('flag')} ${S.self[bn() ? 0 : 1]}</h2><p class="muted">${S[item.type === 'speak' ? 'speak' : 'write'][bn() ? 0 : 1].replace('{n}', num(item.words || 1))}</p><p data-self-result>${badge(item.id)}</p></div>`;
+export const selfCard = (item) => `<div class="card test-card" data-self><h2>${icon('flag')} ${both(...S.self)}</h2><p class="muted">${inBoth(S[item.type === 'speak' ? 'speak' : 'write'], item.words || 1)}</p><p data-self-result>${badge(item.id)}</p></div>`;
 export function selfScore(root, item, ticked, of, words) {
   const enough = item.type === 'speak' || words >= (item.words || 1) * 0.9;
   if (!enough || !of || ticked / of < C.PASS || C.hasPassed(item.id)) return;

@@ -517,6 +517,51 @@ const S = {
 };
 
 export const lang = () => store.get().settings.lang;
-export const t = (k) => (S[k] ? S[k][lang()] || S[k].en : k);
+
+// Everything shown in one language is remembered with the other one, so that translateTexts() can exchange it.
+const shown = new Map(); // text on the screen → [Bengali, English]
+const PIECES = /\*\*|\n+|<[^>]+>/; // bold words and lines become text nodes of their own
+export function both(bn, en) {
+  if (typeof bn === 'string' && typeof en === 'string' && bn && en && bn !== en) {
+    shown.set(bn, [bn, en]); shown.set(en, [bn, en]);
+    const [a, b] = [bn, en].map((x) => x.split(PIECES));
+    if (a.length > 1 && a.length === b.length) a.forEach((x, i) => { if (x.trim() && b[i].trim()) { const pair = [x.trim(), b[i].trim()]; pair.forEach((y) => shown.set(y, pair)); } });
+  }
+  return lang() === 'bn' ? bn || en : en || bn;
+}
+export const forgetTexts = () => shown.clear(); // a new page begins
+export const t = (k) => (S[k] ? both(S[k].bn, S[k].en) : k);
 // Pick the right language from a {bn, en} object (or return a plain string).
-export const L = (o) => (o == null ? '' : typeof o === 'string' ? o : o[lang()] || o.en || o.bn || '');
+export const L = (o) => (o == null ? '' : typeof o === 'string' ? o : both(o.bn, o.en) || '');
+
+// The text in the other language, or null if there is nothing to exchange. No DOM, so it can be tested in Node.
+export function exchanged(text, to = lang()) {
+  const i = to === 'bn' ? 0 : 1; const core = text.trim().replace(/\s+/g, ' ');
+  if (!core) return null;
+  const whole = shown.get(core) || shown.get(text.trim());
+  if (whole) return text.replace(text.trim(), () => whole[i]);
+  const digits = (s) => (i ? s.replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d)) : s);
+  // Part of a longer line, such as 'Learned: 3/10'. The longest texts first.
+  let out = digits(text);
+  for (const [from, pair] of [...shown].filter(([x, p]) => x.length > 2 && p[1 - i] === x && text.includes(x)).sort((a, b) => b[0].length - a[0].length)) {
+    out = out.replace(new RegExp(`(?<![\\p{L}\\p{M}])${from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{M}])`, 'gu'), () => pair[i]);
+  }
+  return out === text ? null : out;
+}
+// A text whose bold words stand elsewhere in the other language: the element keeps both versions.
+const twins = new WeakMap(); // element → [Bengali, English] as HTML
+export function twin(el, bn, en) { twins.set(el, [bn, en]); el.dataset.twin = ''; el.innerHTML = lang() === 'bn' ? bn : en; }
+const before = new WeakMap(); // text node → what it showed in the other language
+// Changes the language of a page that must not be drawn again, because the learner is in the middle of a task.
+export function translateTexts(root) {
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const nodes = [];
+  const german = (el) => { const box = el.closest('[data-hint], [lang="de"], .de, svg, textarea, [data-lang]'); return box && root.contains(box) && !box.matches('[data-hint]'); }; // the page itself is marked as German
+  while (walk.nextNode()) if (!walk.currentNode.parentElement.closest('[data-twin]') && !german(walk.currentNode.parentElement)) nodes.push(walk.currentNode);
+  root.querySelectorAll('[data-twin]').forEach((el) => { if (twins.has(el)) twin(el, ...twins.get(el)); });
+  nodes.forEach((n) => {
+    const last = before.get(n); // back to exactly what stood here
+    const text = last?.now === n.data ? last.was : exchanged(n.data);
+    if (text !== null) { before.set(n, { was: n.data, now: text }); n.data = text; }
+  });
+  root.querySelectorAll('[placeholder], [aria-label]').forEach((el) => ['placeholder', 'aria-label'].forEach((name) => { const text = el.hasAttribute(name) && exchanged(el.getAttribute(name)); if (text) el.setAttribute(name, text); }));
+}

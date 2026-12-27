@@ -36,7 +36,7 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `index.html`, `css/` | The page and its styles |
 | `data/` | **Everything that is taught**, without any program code |
 | `fonts/`, `js/icons.js`, `js/art.js` | The typeface, line icons and which unit shows which one, and the drawn landscape, plants, chest and balloons |
-| `js/couple.js`, `data/jokes.js` | The two cartoon characters and everything they say: little plays in four moods that run by themselves. Add jokes in `data/jokes.js`; the tests check them |
+| `js/couple.js`, `data/jokes.js` | The two cartoon characters, Herr Brezel and Frau Jilapi, and everything they say: little plays in four moods that run by themselves. Add jokes in `data/jokes.js`; the tests check them |
 | `js/tips.js`, `data/tips.js` | What the two say about the lesson: facts, grammar, expressions, tricks, and the reason after an answer. At least three tips per unit; the tests check them |
 | `js/game/map.js` | The map of the learning path, a walk through Koblenz |
 | `data/path.js` | Order of the 60 units and the side stories, their grammar and useful phrases |

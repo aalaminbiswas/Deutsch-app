@@ -1,7 +1,7 @@
 // Self-check of a free text: what the app can count itself, and a list the learner ticks off.
 // It is no correction, and no text leaves the phone.
 import CHECKLISTS from '../data/checklists.js';
-import { t, lang } from './i18n.js';
+import { t, both } from './i18n.js';
 import { esc } from './ui.js';
 import { store } from './store.js';
 import { icon } from './icons.js';
@@ -36,7 +36,7 @@ export function checklistHTML(kind, id, ticked = []) {
   if (!list.length) return '';
   return `<div class="card selfcheck" data-check-id="${esc(id)}"><div class="selfcheck-head"><b>${t('self_check')}</b><span class="chip" data-ticked>${ticked.length}/${list.length}</span></div>
     <p class="muted small">${t('self_check_info')}</p>
-    ${list.map(([bn, en], i) => `<label><input type="checkbox" ${ticked.includes(i) ? 'checked' : ''}><span>${esc(lang() === 'bn' ? bn : en)}</span></label>`).join('')}</div>`;
+    ${list.map(([bn, en], i) => `<label><input type="checkbox" ${ticked.includes(i) ? 'checked' : ''}><span>${esc(both(bn, en))}</span></label>`).join('')}</div>`;
 }
 export function bindChecklists(root, onTick) {
   root.querySelectorAll('.selfcheck').forEach((el) => {
