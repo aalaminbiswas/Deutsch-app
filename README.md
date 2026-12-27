@@ -81,7 +81,8 @@ node --test tests/*.test.mjs       # verb forms, progress upgrade, path, exercis
 node scripts/build-sw.mjs          # new version, so installed phones update themselves
 ```
 
-Vercel then runs `scripts/build.mjs`, which puts all JavaScript into one file, so the app starts quickly on a phone. Nothing of that is stored
+Vercel then runs `scripts/build.mjs`, which puts all JavaScript into one file, so the app starts quickly on a phone. Only `main` is
+deployed: the free plan allows 100 deployments a day, and commits on `claude/` branches would use them up. Nothing of that is stored
 in the repository; to try the result, run `node scripts/build.mjs /tmp/site`.
 
 ### Audio
