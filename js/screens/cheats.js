@@ -12,7 +12,7 @@ import { quizHTML, bindQuiz } from './quiz.js';
 import { badge, testCard } from './big-test.js';
 import { hasPassed, testOf } from '../big-test.js';
 import { icon } from '../icons.js';
-import { hasSteps, hasExceptions, stepsBox, stepsLine, bindSteps } from './steps.js';
+import { hasSteps, hasExceptions, stepsOf, stepsBox, stepsLine, bindSteps } from './steps.js';
 
 const bn = () => lang() === 'bn';
 const X = L;
@@ -63,6 +63,12 @@ export function viewCheats(lvl) {
   return `<section class="fade-in"><div class="why-top"><h1>${t('cheats')} <span class="chip cheat-lvl">${lvl.toUpperCase()}</span></h1>${langSwitch()}</div><p class="muted">${t('cheats_sub')}</p>
     ${tested ? `<div class="card cheat-sum"><b>${X(W.passed)}: ${num(passed)} / ${num(tested)}</b>${bar(passed / tested * 100)}</div>` : ''}
     ${Object.entries(GROUPS).map(([id, title]) => { const own = list.filter((c) => c.group === id); return own.length ? `<div class="section-title"><h2>${esc(X(title))}</h2></div><div class="list">${own.map(card).join('')}</div>` : ''; }).join('')}</section>`;
+}
+
+// A grammar topic explained in cards ('' if it has none); they are those of a cheat sheet or its own.
+export function topicSteps(topic) {
+  const id = stepsOf(topic); if (!hasSteps(id)) return '';
+  return stepsBox(CHEATS.find((c) => c.id === id) || { id }, tableHTML);
 }
 
 const questions = (c) => c.quiz.map((q) => ({ ...q, explain: X(q.explain), row: q.options.every((o) => o.length <= 11) }));

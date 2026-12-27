@@ -16,7 +16,8 @@ import { startButton, runReview } from './write-check.js';
 import { isFinished, isPassed, itemsOf, levelProgress, percent, sectionProgress } from '../level-progress.js';
 import { badge, testCard, selfCard, selfScore } from './big-test.js';
 import { icon } from '../icons.js';
-import { sheetsOf, sheetsPassed } from './cheats.js';
+import { sheetsOf, sheetsPassed, topicSteps } from './cheats.js';
+import { stepsOf, stepsLine, bindSteps } from './steps.js';
 import { isOpen } from '../my-level.js';
 import { savedShare } from '../switch-level.js';
 
@@ -102,7 +103,7 @@ export function viewSection(lid, sec) {
     const ok = isPassed(sec, it);
     return `<a class="card row ${ok ? 'cheat-passed' : ''}" href="#/level/${lid}/${sec}/${it.id}">
       <div class="num ${ok ? 'done' : ''}">${ok ? icon('check') : i + 1}</div>
-      <div class="grow"><div class="title">${esc(it.de)}</div><div class="sub">${chips}${esc(sub)}</div></div>${badge(it.id) || (isFinished(lv, sec, it) ? `<span class="chip">${t('done')}</span>` : '')}<span class="chev">${icon('chev')}</span></a>`;
+      <div class="grow"><div class="title">${esc(it.de)}</div><div class="sub">${chips}${esc(sub)}</div>${sec === 'grammar' ? stepsLine(stepsOf(it.id)) : ''}</div>${badge(it.id) || (isFinished(lv, sec, it) ? `<span class="chip">${t('done')}</span>` : '')}<span class="chev">${icon('chev')}</span></a>`;
   }).join('')}</div></section>`;
 }
 
@@ -119,10 +120,11 @@ export function viewItem(lid, sec, iid) {
   const lv = levelWith(lid, sec); if (!lv) return notFound();
   const it = itemsOf(lv, sec).find((x) => x.id === iid); if (!it) return notFound();
   const top = `<div class="chips" style="margin-bottom:8px"><span class="chip">${lv.name}</span><span class="chip">${secTitle(sec)}</span>${badge(it.id)}</div><h1>${esc(it.de)}</h1><p class="muted">${esc(L(it.title))}</p>`;
-  let body = '';
+  let body = ''; let cards = '';
   if (sec === 'grammar') {
-    body = `<div class="card explain">${md(L(it.explain))}</div>
-      ${table(it.table)}
+    cards = topicSteps(it.id);
+    const rule = `<div class="card explain">${md(L(it.explain))}</div>${table(it.table)}`;
+    body = `${cards ? `${cards}<details class="step-rule"><summary><b>${t('rule_short')}</b></summary>${rule}</details>` : rule}
       <h2>${t('examples')}</h2>
       <div class="card">${it.examples.map((e) => `<div class="ex-line">${say(e.de)}<div><div class="de">${words(e.de)}</div><div class="tr">${esc(L(e))}</div></div></div>`).join('')}</div>
       ${it.tip ? `<div class="tip" style="margin-top:12px">${icon('bulb')} ${esc(L(it.tip))}</div>` : ''}
@@ -149,12 +151,13 @@ export function viewItem(lid, sec, iid) {
   } else if (sec === 'redemittel') {
     body = `<div class="card">${it.phrases.map((p) => `<div class="ex-line">${say(p[0].replace(/…/g, ''))}<div><div class="de">${words(p[0])}</div><div class="tr">${esc(both(p[2], p[1]))}</div></div></div>`).join('')}</div>`;
   }
-  return `<section class="fade-in lesson">${top}${body}${testCard(it.id, `#/level/${lid}/${sec}/${it.id}`)}<div style="margin-top:18px">${doneButton(it.id)}</div></section>`;
+  return `<section class="fade-in lesson ${cards ? 'cheat-page' : ''}">${top}${body}${testCard(it.id, `#/level/${lid}/${sec}/${it.id}`)}<div style="margin-top:18px">${doneButton(it.id)}</div></section>`;
 }
 
 export function bindItem(root, [, lid, sec, iid], render) {
   const lv = levelWith(lid, sec); const it = lv && itemsOf(lv, sec).find((x) => x.id === iid);
   if (!it) return;
+  if (sec === 'grammar') bindSteps(root.querySelector('.lesson') || root, stepsOf(iid));
   const qs = it.exercises || it.questions;
   if (qs) bindQuiz(root, it.id, qs, { onScore: (score, max) => store.saveQuiz(it.id, score, max), onRetry: render });
   const dialog = root.querySelector('[data-dialog]'); if (dialog) dialog.onclick = () => playOn(dialog, it.lines);

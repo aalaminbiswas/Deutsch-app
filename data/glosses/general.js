@@ -5,6 +5,7 @@ export default {
   'hier [hält] der bus': 'halten = stops', '[bis] zum bahnhof': 'as far as', '[zu] weihnachten': 'at', 'wie [heißt] du': 'heißen = are called', 'etwas anderes': 'something else', '[auf] deutsch': 'in',
   '[erinnere] dich an den termin': 'erinnern = will remind', 'jemand [anders]': 'else', 'machte … aus': 'ausmachen = turned off', '[wurde] sehr müde': 'werden = became', 'ich [spreche] mit dem chef': 'sprechen = am talking',
   'ich [bitte] dich': 'bitten = ask', 'bin [zu] müde': 'too', 'besteht [aus]': 'of', 'ein [älterer] herr': 'elderly', 'älterer [herr]': 'der Herr = gentleman', 'immer besser': 'better and better', 'das [ja] nicht': '(a strong warning)',
+  '[steh] jetzt [auf]': 'aufstehen = get up', 'habe [ihn] nicht': 'him, it',
   '[am] dritten Mai': 'on the', '[am] fünften Mai': 'on the', 'ich [will] einen': 'wollen = want',
   'immer [laut] Musik': 'loud, loudly', 'nicht [laut] sein': 'loud, loudly', 'Musstet [ihr]': 'you (all)', 'für [Geschichte]': 'history', 'ich [leihe] dir': 'leihen = lend',
   '[beeilt] euch': 'sich beeilen = hurry up', 'nicht [wohl]': 'well', 'der [Nähe]': 'die Nähe = nearby', '[Erst] machen': 'first', 'welches [Fach]': 'das Fach = subject (at school)',

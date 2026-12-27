@@ -3,6 +3,7 @@
 // covered to test oneself. To understand, to memorise and the exceptions
 // are three separate piles of flash cards: a swipe or a button brings the next card of the pile.
 import STEPS from '../../data/steps/index.js';
+import { SAME } from '../../data/steps/same.js';
 import { both } from '../i18n.js';
 import { esc, bold } from '../ui.js';
 import { icon } from '../icons.js';
@@ -31,13 +32,14 @@ const order = (options, n) => options.map((_, i) => options[(i + n) % options.le
 const letters = (s) => s.replace(/[^\p{L}\p{M}]/gu, '');
 const same = (own, title) => !!own && letters(own.bn).includes(letters(title[0]));
 
+const tablesOf = (sheet) => STEPS[sheet.id].tables || sheet.tables;
 const SHOW = {
   p: (text) => `<p>${rich(both(...text))}</p>`,
   s: line,
   g: (list) => `<div class="step-words">${list.map((x) => { const [de, bn, en] = parts(x); return `<span><b lang="de">${rich(de)}</b><small>${esc(both(bn, en))}</small></span>`; }).join('')}</div>`,
   ol: (list) => `<ol>${list.map((x) => `<li>${rich(both(...x))}</li>`).join('')}</ol>`,
   skip: (text) => `<p class="step-skip">${icon('check')}<span>${rich(both(...text))}</span></p>`,
-  t: (n, sheet, tableHTML, title) => `<div class="step-table" data-cover>${tableHTML(sheet.tables[n], same(sheet.tables[n].title, title))}<button class="btn ghost block" data-cover-switch aria-pressed="false">${both(...COVER.on)}</button></div>`,
+  t: (n, sheet, tableHTML, title) => `<div class="step-table" data-cover>${tableHTML(tablesOf(sheet)[n], same(tablesOf(sheet)[n].title, title))}<button class="btn ghost block" data-cover-switch aria-pressed="false">${both(...COVER.on)}</button></div>`,
   sheet: (name, sheet) => `<p class="${name === 'diff' ? 'step-care' : ''}">${name === 'diff' ? `<b>${both('সাবধান:', 'Take care:')}</b> ` : ''}${rich(both(sheet[name].bn, sheet[name].en))}</p>`,
 };
 function askHTML(block, at, open = false) {
@@ -52,6 +54,8 @@ function askHTML(block, at, open = false) {
 
 // Explained from beginning to end (A2); the other sheets have only the pile of exceptions.
 export const hasSteps = (id) => !!STEPS[id]?.goal;
+// The cards of a grammar topic: its own ones, or those of a cheat sheet.
+export const stepsOf = (topic) => SAME[topic] || topic;
 export const hasExceptions = (id) => !hasSteps(id) && !!STEPS[id];
 const count = (id, kind) => STEPS[id].parts.filter((x) => x.kind === kind).length;
 const PILES = ['u', 'm', 'x'];

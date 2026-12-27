@@ -214,6 +214,7 @@ const S = {
   rules_count: { bn: '{n}টা নিয়ম', en: '{n} rules' },
   verbs_count: { bn: '{n}টা ক্রিয়া', en: '{n} verbs' },
   cheats: { bn: 'চিট শিট', en: 'Cheat sheets' },
+  rule_short: { bn: 'পুরো নিয়মটা এক জায়গায়', en: 'The whole rule in one place' },
   cheats_sub: { bn: 'এক পাতায় এক বিষয়: ছক, উদাহরণ আর মনে রাখার কৌশল', en: 'One topic on one page: table, examples and a memory tip' },
   // progress report
   report: { bn: 'অগ্রগতি রিপোর্ট', en: 'Progress report' },

@@ -10,12 +10,17 @@ const { store } = await import('../js/store.js');
 
 // The sheets that are explained from beginning to end; the others have only exceptions.
 const STEPS = Object.fromEntries(Object.entries(ALL).filter(([, lesson]) => lesson.goal));
+const page = (id) => (sheet(id) ? viewCheat(id) : viewItem('a2', 'grammar', id));
 const BN = /[\u0980-\u09ff]/;
+const { SAME } = await import('../data/steps/same.js');
+const { LEVELS } = await import('../data/levels.js');
+const { viewItem } = await import('../js/screens/library.js');
+const topics = LEVELS.find((l) => l.id === 'a2').data.grammar;
 const sheet = (id) => CHEATS.find((c) => c.id === id);
 
 test('every A2 sheet has an explanation, and every explanation a sheet', () => {
   assert.deepEqual(CHEATS.filter((c) => c.lvl === 'a2' && !STEPS[c.id]).map((c) => c.id), []);
-  assert.deepEqual(Object.keys(STEPS).filter((id) => !sheet(id)), []);
+  assert.deepEqual(Object.keys(ALL).filter((id) => !sheet(id) && !topics.some((g) => g.id === id)), []);
 });
 
 test('first something to understand, then to memorise, at the end a sentence of one’s own', () => {
@@ -30,7 +35,8 @@ test('first something to understand, then to memorise, at the end a sentence of 
 test('nothing of the sheet is lost: every table is in a yellow part, difference and tip are there', () => {
   for (const [id, lesson] of Object.entries(STEPS)) {
     const yellow = lesson.parts.filter((x) => x.kind === 'm').flatMap((x) => x.blocks);
-    assert.deepEqual(yellow.filter((b) => 't' in b).map((b) => b.t).sort(), sheet(id).tables.map((_, i) => i), id);
+    assert.deepEqual(yellow.filter((b) => 't' in b).map((b) => b.t).sort(), (lesson.tables || sheet(id).tables).map((_, i) => i), id);
+    if (!sheet(id)) continue;
     // The explanation of the adjectives says what is in its "diff" step by step.
     for (const name of id === 'a2-adjektiv' ? ['tip'] : ['diff', 'tip']) assert.equal(blocksOf(lesson).filter((b) => b.sheet === name).length, sheet(id)[name] ? 1 : 0, `${id}: ${name}`);
   }
@@ -55,13 +61,13 @@ test('the page shows it in both languages without raw marks', () => {
   store.reset();
   for (const lang of ['bn', 'en']) {
     store.setting('whyLang', lang); store.setting('lang', lang);
-    for (const id of Object.keys(ALL)) assert.doesNotMatch(viewCheat(id).replace(/<[^>]*>/g, ' '), /undefined|\*\*|\[(nom|akk|dat|verb)\|/, `${id} ${lang}`);
+    for (const id of Object.keys(ALL)) assert.doesNotMatch(page(id).replace(/<[^>]*>/g, ' '), /undefined|\*\*|\[(nom|akk|dat|verb)\|/, `${id} ${lang}`);
   }
 });
 
 test('three separate piles: one card of each is seen, nothing is lost', () => {
   for (const [id, { parts }] of Object.entries(STEPS)) {
-    const piles = viewCheat(id).split('data-deck="').slice(1);
+    const piles = page(id).split('data-deck="').slice(1);
     assert.deepEqual(piles.map((x) => x[0]), ['u', 'm', 'x'], id);
     piles.forEach((html) => {
       const cards = html.match(/<section class="step-part [umx]"[^>]*>/g);
@@ -85,4 +91,14 @@ test('every A1 and B1 sheet has its pile of exceptions, below its tables', () =>
     assert.ok(html.indexOf('<table') < html.indexOf('data-deck'), c.id);
     assert.doesNotMatch(html, /data-to-part/, c.id);
   }
+});
+
+test('every A2 grammar topic is explained in cards, and its old rule and table are still there', () => {
+  for (const g of topics) {
+    assert.ok(STEPS[SAME[g.id] || g.id], g.id);
+    const html = viewItem('a2', 'grammar', g.id);
+    assert.deepEqual(html.split('data-deck="').slice(1).map((x) => x[0]), ['u', 'm', 'x'], g.id);
+    assert.match(html, /<details class="step-rule">[\s\S]*card explain[\s\S]*<table/, g.id);
+  }
+  assert.deepEqual(Object.entries(SAME).filter(([topic, id]) => !topics.some((g) => g.id === topic) || !sheet(id)), []);
 });
