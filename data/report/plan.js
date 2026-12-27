@@ -34,9 +34,7 @@ export default {
     [false, ['নানা রকম আসল ফোনে পরীক্ষা, আর জার্মানভাষীর চোখে পাঠ দেখানো', 'Tests on different real phones, and a check of the lessons by a native speaker']],
   ].map(point),
   next: [
-    ['doing', ['a2'], ['A2 এর গ্রামার পাঠ সহজ ভাষায়: কোনটা বোঝার, কোনটা মুখস্থের, আর ব্যতিক্রম', 'The A2 grammar lessons in plain words: what to understand, what to memorise, and the exceptions'],
-      ['A2 এর চিট শিট এভাবেই লেখা। একই নিয়ম দুই জায়গায় একই ভাবে বোঝালে মাথায় গুছিয়ে থাকে।', 'The A2 cheat sheets are written this way. A rule sticks better if it is explained the same way in both places.']],
-    ['planned', ['a2'], ['A1 এর বাকি চিট শিট: ja/nein/doch, es gibt আর man, gern আর lieber, তারিখ, ঘড়ির সময়, বিশেষণ', 'The missing A1 cheat sheets: ja/nein/doch, es gibt and man, gern and lieber, dates, clock time, adjectives'],
+    ['doing', ['a2'], ['A1 এর বাকি চিট শিট: ja/nein/doch, es gibt আর man, gern আর lieber, তারিখ, ঘড়ির সময়, বিশেষণ', 'The missing A1 cheat sheets: ja/nein/doch, es gibt and man, gern and lieber, dates, clock time, adjectives'],
       ['এগুলো একদম গোড়ার জিনিস, প্রতিদিন লাগে, আর এখনো কোনো শিটে নেই।', 'These are the very basics, needed every day, and no sheet has them yet.']],
     ['planned', ['a2', 'b1'], ['রোজকার কথার রেডিমেড বাক্য: ফোন, অফিস, অভিযোগ, প্রতিবেশী, কাজ, আড্ডা', 'Ready-made phrases for everyday talk: phone, offices, complaints, neighbours, work, small talk'],
       ['রোজকার কথা বলাই মূল লক্ষ্য, আর এতে সবচেয়ে তাড়াতাড়ি ফল আসবে।', 'Everyday talk is the main goal, and this helps soonest.']],
