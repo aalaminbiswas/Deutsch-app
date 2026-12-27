@@ -157,7 +157,7 @@ a.plan-item:active { transform: translateY(4px); }
 .camp-dot { display: grid; place-items: center; width: 58px; height: 54px; border-radius: 50%; background: var(--coral); color: var(--on-coral); box-shadow: 0 7px 0 var(--coral-d); } .camp-dot .ico { width: 30px; height: 30px; } .camp.ok .camp-dot { background: var(--teal); color: #fff; box-shadow: 0 7px 0 var(--teal-d); }
 .camp:active .camp-dot { transform: translateY(5px); box-shadow: 0 2px 0 var(--coral-d); }
 .camp-name { margin-top: 11px; padding: 1px 11px; border-radius: 13px; background: var(--bg-elev); font-weight: 700; font-size: .92rem; white-space: nowrap; }
-.mountain-couple { position: absolute; right: 6%; bottom: 2%; width: 34%; }
+.mountain-couple { position: absolute; right: 6%; bottom: 2%; width: 29%; }
 
 /* ---------- lessons ---------- */
 .said { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 14px; } .said .couple { flex: none; width: 138px; margin-left: -6px; } .said .prompt { position: relative; flex: 1; margin: 0 0 26px; padding: 11px 15px; border: 2px solid var(--line); border-radius: 20px; }
