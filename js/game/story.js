@@ -11,7 +11,8 @@ import { wrongSentence, wrongWord, wentRight } from './mistakes.js';
 import { hintsFor } from '../screens/write-check.js';
 import { glossed, glossesOn, unlock, closeGloss } from './gloss.js';
 import { icon } from '../icons.js';
-import { img } from '../art.js';
+import { banner } from '../art.js';
+import { talkingCouple, wake } from '../couple.js';
 
 const tr = ([, bn, en]) => (lang() === 'bn' ? bn : en);
 const TASKS = ['order', 'ask', 'reply', 'build', 'write', 'truth', 'recall'];
@@ -27,11 +28,11 @@ const tellHTML = (l, secret) => `<div class="story-tell" data-tr><div class="de"
 const task = (label, body) => `<div class="story-task" data-task><div class="task-label">${label}</div>${body}</div>`;
 const options = (list) => `<div class="opts">${list.map(([i, text]) => `<button class="opt" data-pick="${i}">${esc(text)}</button>`).join('')}</div>`;
 
-export function playScene({ stage, foot, scene, words, art, onProgress, onScore, onMiss, onDone }) {
+export function playScene({ stage, foot, scene, words, unit, onProgress, onScore, onMiss, onDone }) {
   const recap = scene.recap ? `<div class="story-recap" data-tr><div class="task-label">${t('story_before')}</div><div class="de"><span>${glossed(scene.recap[0])}</span>${say(scene.recap[0])}</div><div class="tr" hidden>${esc(tr(scene.recap))}</div></div>` : '';
   const parts = [
     { beats: scene.warm || [], head: '' },
-    { beats: scene.beats, head: `<div class="story-pic">${img(art === 'dusk' ? 'lesson' : art)}</div><div class="story-place">${esc(scene.place)}</div><p class="story-hint">${t(glossesOn() ? 'story_hint_word' : 'story_hint')}</p>${recap}`, story: true },
+    { beats: scene.beats, head: `<div class="story-pic">${banner(unit, talkingCouple('small'))}</div><div class="story-place">${esc(scene.place)}</div><p class="story-hint">${t(glossesOn() ? 'story_hint_word' : 'story_hint')}</p>${recap}`, story: true },
     { beats: scene.practice, head: `<h2>${t('practice_title')}</h2><p class="story-hint">${t('practice_info')}</p>` },
   ].filter((p) => p.beats.length);
   const total = parts.reduce((n, p) => n + p.beats.length, 0);
@@ -230,6 +231,7 @@ export function playScene({ stage, foot, scene, words, art, onProgress, onScore,
     at = 0;
     feed.innerHTML = '';
     stage.querySelector('[data-head]').innerHTML = parts[part].head;
+    wake(stage);
     window.scrollTo(0, 0);
     next();
   }

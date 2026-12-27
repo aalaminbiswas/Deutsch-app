@@ -9,6 +9,7 @@ It works like a game: a path of 60 units (plus short side stories that teach mor
 
 ## What it does
 
+- **Two cartoon characters** who quarrel, tease, joke and sulk on every main screen and during lessons, always with something new
 - **Today**: a plan for the day (30 minutes unless you change it): review and mistakes first, then the next lesson, then a listening or speaking task
 - **Learning path** for A2, B1 and B2: words, everyday conversation, grammar, then a challenge; every unit can be started, and its steps open in order
 - **Story lessons**: read, choose, write and speak your way through a scene (first in B1 unit 1, more to follow)
@@ -34,7 +35,9 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | --- | --- |
 | `index.html`, `css/` | The page and its styles |
 | `data/` | **Everything that is taught**, without any program code |
-| `img/`, `fonts/`, `js/icons.js`, `js/art.js` | 3D pictures, the two typefaces, line icons, and which unit shows which picture |
+| `fonts/`, `js/icons.js`, `js/art.js` | The typeface, line icons and which unit shows which one, and the drawn landscape, plants, chest and balloons |
+| `js/couple.js`, `data/jokes.js` | The two cartoon characters and everything they say: little plays in four moods, and remarks during lessons. Add jokes in `data/jokes.js`; the tests check them |
+| `js/game/map.js` | The map of the learning path |
 | `data/path.js` | Order of the 60 units and the side stories, their grammar and useful phrases |
 | `data/report.js`, `data/report/` | Progress report (Mehr): what a learner can do after A2, B1 and B2, in everyday life and in the exam. **Update it, with its date, in every change that adds content or a feature**; `tests/report.test.mjs` fails when it is out of date |
 | `data/guide.js` | "How to use this app": the slides of the tour and what each section is for |

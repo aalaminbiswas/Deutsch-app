@@ -20,7 +20,8 @@ import { viewVerbs, viewVerb, bindVerbs } from './screens/verbs.js';
 import { viewSearch, bindSearch, resetSearch } from './screens/search.js';
 import { viewSettings, bindSettings, clickSettings, changeSettings, applyTheme } from './screens/settings.js';
 import { viewMistakes, viewRules, viewRule, clickMistakes } from './screens/mistakes.js';
-import { viewToday } from './screens/today.js';
+import { viewToday, clickToday } from './screens/today.js';
+import { wake } from './couple.js';
 import { viewExamHome, clickExamHome } from './screens/exam-home.js';
 import { viewMore } from './screens/more.js';
 import { viewTalks } from './screens/talks.js';
@@ -71,7 +72,7 @@ function route() {
   return { html, nav, parts };
 }
 
-const START = 'deutsch-app:start'; // the last "Heute", shown by index.html while the app is still loading
+const START = 'deutsch-app:heute'; // the last "Heute", shown by index.html while the app is still loading
 let shown = location.hash.replace(/^#?\/?/, '') ? null : localStorage.getItem(START);
 
 // These pages use the texts of the stories, which arrive a moment after the app itself.
@@ -91,7 +92,8 @@ function render() {
   const { html, nav, parts } = route();
   const playing = parts[0] === 'play';
   document.body.classList.toggle('playing', playing);
-  document.body.classList.toggle('home', !parts.length); // the picture of the town reaches under the top bar
+  document.body.dataset.tab = nav;
+  document.body.classList.toggle('home', !parts.length); // the picture reaches under the top bar
   unmountPlayer();
   if (html !== shown || playing) app.innerHTML = html; // already on the screen: no need to draw it twice
   shown = null;
@@ -116,11 +118,12 @@ function afterRender(parts) {
   if (a === 'settings') bindSettings();
   if (a === 'verbs' && !b) bindVerbs(app);
   if (a === 'daily' && b === 'own') bindOwn(app, render);
+  wake(app);
   app.querySelectorAll('[data-sent]').forEach((ta) => { ta.oninput = () => localStorage.setItem('sent:' + ta.dataset.sent, ta.value); });
 }
 
 // ---------- events ----------
-const CLICKS = [clickLibrary, clickDaily, clickSettings, clickExam, clickExamHome, clickMistakes, clickCheats, clickHowto];
+const CLICKS = [clickToday, clickLibrary, clickDaily, clickSettings, clickExam, clickExamHome, clickMistakes, clickCheats, clickHowto];
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-speed]')) { nextSpeed(); document.querySelectorAll('[data-speed]').forEach((b) => { b.textContent = `${speed()}×`; }); return; }
   const sayBtn = e.target.closest('[data-say]');
@@ -132,10 +135,10 @@ document.getElementById('backBtn').onclick = () => (history.length > 1 ? history
 document.getElementById('langBtn').onclick = () => { store.setting('lang', lang() === 'bn' ? 'en' : 'bn'); render(); };
 document.getElementById('themeBtn').onclick = () => {
   const cur = document.documentElement.dataset.theme; store.setting('theme', cur === 'dark' ? 'light' : 'dark'); applyTheme();
-  if (document.body.classList.contains('home')) render(); // another picture of the town
 };
-window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/exam')) leaveExam(); discardRecording(); stopListening(); render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/exam')) leaveExam(); discardRecording(); stopListening(); window.scrollTo(0, 0); render(); });
 migrateProgress();
+localStorage.removeItem('deutsch-app:start'); // the start screen of the design before
 catchUpGrammar();
 listenForTaps();
 listenForWhy(render);

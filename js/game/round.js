@@ -8,7 +8,7 @@ import { WORDS, CURATED, LEVEL_WORDS, wordById } from '../../data/words/index.js
 import { isWordCard } from './grammar.js';
 import { wentRight } from './mistakes.js';
 import * as X from './exercises.js';
-import { img } from '../art.js';
+import { PLANTS } from '../art.js';
 
 const CARDS = 7; // and a game of pairs at the end
 const PAIRS = 5;
@@ -28,8 +28,8 @@ export function reviewWord(cardId) {
 }
 
 // ---------- garden ----------
-// A word is a seedling at first and a tree only after four good recalls over several weeks.
-export const STAGES = ['plant-0', 'plant-1', 'plant-2'].map((name) => img(name, 'plant')); // seedling, growing, tree
+// A word is a seedling at first and in bloom only after four good recalls over several weeks.
+export const STAGES = PLANTS; // seedling, growing, in bloom
 export const stageOf = (card) => (!card ? -1 : card.reps >= 4 && card.interval >= 14 ? 2 : card.reps >= 2 ? 1 : 0);
 export const cardStage = (id) => stageOf(store.get().srs.cards[id]);
 export function garden() {
