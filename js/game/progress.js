@@ -3,6 +3,7 @@ import { store } from '../store.js';
 import { addCard, review } from '../srs.js';
 import { UNITS, unitsOf } from './units.js';
 import { grammarCards } from './grammar.js';
+import { allPaused } from './paused.js';
 
 const game = () => store.get().game;
 const key = (unit, step) => `${unit.id}/${step.key}`;
@@ -28,10 +29,11 @@ export function stepState(unit, step) {
   const before = unit.steps.slice(0, unit.steps.indexOf(step)).filter((s) => !['hear', 'say', 'live'].includes(s.kind)).at(-1);
   return !before || stepResult(unit, before) ? 'open' : 'locked';
 }
-// Where to go on: the unit played last, or the next one after it that is not finished yet.
+// Where to go on: the unit played last (also if the lesson is not finished yet), or the next one after it that is not finished yet.
 export function currentStep(lvl) {
   const units = unitsOf(lvl);
-  const playedAt = (u) => Math.max(0, ...u.steps.map((s) => stepResult(u, s)?.at || 0));
+  const paused = allPaused();
+  const playedAt = (u) => Math.max(0, ...u.steps.map((s) => Math.max(stepResult(u, s)?.at || 0, paused[key(u, s)]?.at || 0)));
   const last = units.reduce((a, b) => (playedAt(b) > playedAt(a) ? b : a));
   const open = units.filter((u) => !unitPassed(u) && unitOpen(u));
   const unit = open.find((u) => u.place >= last.place) || open[0];

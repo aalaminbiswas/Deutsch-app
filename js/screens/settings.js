@@ -1,5 +1,6 @@
 // Settings: language, theme, speech, backup and reset.
 import { store } from '../store.js';
+import { dropAllLessons } from '../game/paused.js';
 import { t, lang } from '../i18n.js';
 import { ttsAvailable, hasGermanVoice, audioStatus, downloadAudio, AUDIO_MB, SPEEDS } from '../tts.js';
 import { toast, bar } from '../ui.js';
@@ -69,7 +70,7 @@ export function clickSettings(e, render) {
     return true;
   }
   if (!e.target.closest('[data-reset]')) return false;
-  if (confirm(t('reset_q'))) { store.reset(); render(); }
+  if (confirm(t('reset_q'))) { store.reset(); dropAllLessons(); render(); }
   return true;
 }
 export function changeSettings(e, render) {

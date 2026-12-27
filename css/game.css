@@ -14,6 +14,7 @@
 .step.locked { color: var(--muted); } .step.locked .step-dot { background: var(--chip); border-color: var(--chip); color: var(--muted); }
 .step.here { font-weight: 700; } .step.here .step-dot { background: var(--coral); border-color: var(--coral); color: var(--on-coral); animation: beat 2.4s ease-out 3; }
 @keyframes beat { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--coral) 55%, transparent); } 60%, to { box-shadow: 0 0 0 14px transparent; } }
+.step-half { color: var(--muted); font-size: .92rem; font-weight: 700; }
 .step-go { padding: 5px 14px; border-radius: 20px; background: var(--coral); color: var(--on-coral); font-size: .92rem; font-weight: 700; }
 .stars i, .finish-stars i { font-style: normal; color: var(--line); }
 .stars i.on, .finish-stars i.on { color: #eda812; }

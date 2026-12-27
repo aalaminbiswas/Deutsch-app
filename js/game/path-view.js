@@ -4,6 +4,7 @@ import { esc, say, artClass } from '../ui.js';
 import { levelLine } from '../level-progress.js';
 import { unitsOf, unitById } from './units.js';
 import { stepState, stepResult, unitOpen, unitPassed, allUnitsOpen, currentStep, gameLevel, setGameLevel } from './progress.js';
+import { pausedAt } from './paused.js';
 import { icon } from '../icons.js';
 import { banner, unitIcon } from '../art.js';
 import { couple } from '../couple.js';
@@ -23,11 +24,13 @@ export const stepTitle = (unit, step) => {
 export const unitLabel = (unit) => (unit.side ? t('side_story') : `${t('unit')} ${unit.n}`);
 const stars = (n) => `<span class="stars" aria-label="${n}/3">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}">${icon('star')}</i>`).join('')}</span>`;
 
+const pausedStep = (unit, step) => pausedAt(`${unit.id}/${step.key}`);
+
 function stepHTML(unit, step, here) {
   const state = stepState(unit, step);
-  const res = stepResult(unit, step);
+  const res = stepResult(unit, step); const half = pausedStep(unit, step);
   return `<li><button class="step ${state} ${here ? 'here' : ''}" data-node="${unit.id}/${step.key}"><span class="step-dot">${icon(state === 'done' ? 'check' : state === 'locked' ? 'lock' : STEP_ICON[step.kind])}</span>
-    <span class="grow">${esc(stepTitle(unit, step))}</span>${res ? stars(res.stars) : here ? `<span class="step-go">${t('start')}</span>` : ''}</button></li>`;
+    <span class="grow">${esc(stepTitle(unit, step))}</span>${half ? `<span class="step-half">${Math.round(half.share * 100)}%</span>` : ''}${res ? stars(res.stars) : here ? `<span class="step-go">${t(half ? 'continue' : 'start')}</span>` : ''}</button></li>`;
 }
 
 const doneSteps = (u) => u.steps.filter((s) => stepState(u, s) === 'done').length;
@@ -76,7 +79,7 @@ function openUnit(root, unit) {
   sheet.className = `sheet lv-${unit.lvl}`;
   sheet.innerHTML = `<div class="sheet-body unit-sheet" role="dialog" aria-label="${esc(unitName(unit))}"><div class="unit-top"><div class="grow"><div class="muted small">${unitLabel(unit)}${unit.side ? '' : ` / ${unit.of}`} · <span lang="de">${esc(unit.de)}</span></div><h2>${esc(unitName(unit))}</h2></div><button class="icon-btn" data-close aria-label="${t('go_back')}">${icon('x')}</button></div>
     <ol class="steps">${unit.steps.map((s) => stepHTML(unit, s, s === next)).join('')}</ol>
-    <div class="unit-foot">${next ? `<a class="btn game block" href="#/play/${unit.id}/${next.key}">${icon('play')} ${t('start')}</a>` : ''}<a class="btn block" href="#/unit/${unit.id}">${icon('words')} ${t('guide')}</a></div></div>`;
+    <div class="unit-foot">${next ? `<a class="btn game block" href="#/play/${unit.id}/${next.key}">${icon('play')} ${t(pausedStep(unit, next) ? 'continue' : 'start')}</a>` : ''}<a class="btn block" href="#/unit/${unit.id}">${icon('words')} ${t('guide')}</a></div></div>`;
   sheet.hidden = false;
   const here = sheet.querySelector('.step.here'); const list = sheet.querySelector('.steps');
   if (here) list.scrollTop = here.offsetTop - list.clientHeight / 2;
@@ -91,13 +94,13 @@ function storySoFar(unit) {
 }
 
 function openSheet(root, unit, step) {
-  const state = stepState(unit, step);
+  const state = stepState(unit, step); const half = pausedStep(unit, step);
   const sheet = root.querySelector('#stepSheet');
   const words = step.words ? step.words.map((w) => w.head).join(' · ') : '';
   const about = state === 'locked' ? t(unitOpen(unit) ? 'locked_step' : 'locked_unit') : step.kind === 'boss' ? t(allUnitsOpen() ? 'boss_info_open' : 'boss_info') : step.kind === 'drill' ? t('drill_info') : ['hear', 'say'].includes(step.kind) ? t(`${step.kind}_info`) : step.kind === 'live' ? L(step.talk.about) : step.kind === 'talk' ? L(step.dialog.title) : step.scene?.where ? L(step.scene.where) : words;
   sheet.className = `sheet lv-${unit.lvl}`;
   sheet.innerHTML = `<div class="sheet-body"><div class="muted small">${unitLabel(unit)} · ${esc(unit.de)}</div><h2>${esc(stepTitle(unit, step))}</h2>${step.first && state !== 'locked' ? `${storySoFar(unit)}<p>${esc(L(unit.story.about))}</p>` : ''}<p>${esc(about)}</p>
-    ${state === 'locked' ? '' : `<a class="btn game block" href="#/play/${unit.id}/${step.key}">${state === 'done' ? t('play_again') : t('start')}</a>`}<button class="btn block" data-back="${unit.id}">${t('go_back')}</button></div>`;
+    ${state === 'locked' ? '' : `<a class="btn game block" href="#/play/${unit.id}/${step.key}">${half ? `${t('continue')} (${Math.round(half.share * 100)}%)` : state === 'done' ? t('play_again') : t('start')}</a>`}<button class="btn block" data-back="${unit.id}">${t('go_back')}</button></div>`;
   sheet.hidden = false;
 }
 
@@ -110,10 +113,28 @@ function walkTo(root, i, n, then) {
   setTimeout(() => { el.classList.remove('hopping'); if (el.isConnected) then(); }, 620);
 }
 
+// Glides to the unit the learner is in, which then bounces once. The couple comes back too, if it was sent to another stop.
+export function showCurrent(root, { arrive = false } = {}) {
+  const at = root.querySelector('.stop.now') || root.querySelector('.stop:last-of-type');
+  if (!at) return;
+  root.querySelector('#stepSheet').hidden = true;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const top = window.scrollY + at.getBoundingClientRect().top - window.innerHeight * 0.6;
+  if (arrive) { // the last bit of the way is seen, from whichever side has room for it
+    const most = document.documentElement.scrollHeight - window.innerHeight;
+    window.scrollTo(0, calm ? top : top + ARRIVE_FROM <= most ? top + ARRIVE_FROM : top - ARRIVE_FROM);
+  }
+  if (calm) { window.scrollTo(0, top); return; }
+  requestAnimationFrame(() => window.scrollTo({ top, behavior: 'smooth' }));
+  setTimeout(() => at.querySelector('.stop-dot').animate?.([{ scale: 1 }, { scale: 1.22 }, { scale: 0.95 }, { scale: 1 }], 520), Math.abs(top - window.scrollY) > 2000 ? 1100 : 550); // a long way takes longer
+  const all = unitsOf(gameLevel()); const here = all.findIndex((u) => u.id === at.dataset.unit);
+  walkTo(root, here, all.length, () => {});
+}
+const ARRIVE_FROM = 600; // pixels
+
 export function bindPath(root, rerender) {
   const all = unitsOf(gameLevel());
-  const at = root.querySelector('.stop.now') || root.querySelector('.stop:last-of-type');
-  if (at) window.scrollTo(0, window.scrollY + at.getBoundingClientRect().top - window.innerHeight * 0.6);
+  showCurrent(root, { arrive: true });
   startTraffic(root.querySelector('.map'), all.length);
   root.querySelector('.path').addEventListener('click', (e) => {
     const l = e.target.closest('[data-glvl]');
