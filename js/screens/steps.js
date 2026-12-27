@@ -8,6 +8,7 @@ import { esc, bold, bar } from '../ui.js';
 import { icon } from '../icons.js';
 import { words, listen } from '../german.js';
 import { couple, pose } from '../couple.js';
+import { TAG, chairText } from '../step-sentences.js';
 
 const PARTS = {
   story: { bn: 'গল্প', en: 'Story' }, why: { bn: 'কেন?', en: 'Why?' }, how: { bn: 'কীভাবে?', en: 'How?' },
@@ -17,7 +18,6 @@ const NAMES = { w: 'Frau Jilapi', h: 'Herr Brezel' };
 
 // ---------- texts ----------
 // '[dat|dem]' becomes coloured. Its line must not be mistaken for the one between two languages.
-const TAG = /\[(\w+)\|([^\]]*)\]/g;
 const rich = (s) => bold(s.replace(TAG, '\u0001$1\u0002$2\u0003')).replace(/\u0001(\w+)\u0002([^\u0003]*)\u0003/g, '<b class="k-$1">$2</b>');
 const parts = (s) => s.replace(TAG, '[$1\u0001$2]').split('|').map((x) => x.replaceAll('\u0001', '|'));
 // 'German|Bengali|English' → German with the meaning below; 'Bengali|English' → the language of the app
@@ -54,14 +54,6 @@ const SHOW = {
   table: ([heads, ...rows]) => `<table class="step-table"><thead><tr>${heads.map((x) => `<th>${either(x)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x) => `<td>${either(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`,
   note: ([bn, en]) => `<p class="step-note">${rich(both(bn, en))}</p>`,
 };
-const chairText = (list, end = '.') => (end ? list.join(' ').replace(TAG, '$2') + end : '');
-
-// The German sentences of a card as they are heard, with their translation: for the recordings, the tests and js/sentences.js.
-export const sentencesOfCard = (card) => [
-  ...(card.lines || []).map(([de, bn, en]) => [de.replace('___', card.ask?.options[0]), bn, en]),
-  ...(card.chairs && chairText(card.chairs[0], card.chairs[3]) ? [[chairText(card.chairs[0], card.chairs[3]), card.chairs[1], card.chairs[2]]] : []),
-];
-
 // ---------- the place in the lesson ----------
 export const hasSteps = (id) => !!STEPS[id];
 // { at: the open card, far: the furthest one, doneAt }

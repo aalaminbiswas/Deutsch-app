@@ -3,7 +3,7 @@
 import { LEVELS } from '../data/levels.js';
 import CHEATS from '../data/cheats/index.js';
 import STEPS from '../data/steps/index.js';
-import { sentencesOfCard } from '../js/screens/steps.js';
+import { sentencesOfCard } from '../js/step-sentences.js';
 import DRILLS from '../data/drills.js';
 import { WORDS } from '../data/words/index.js';
 import { testOf, solved } from '../js/big-test.js';

@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 const { default: STEPS } = await import('../data/steps/index.js');
 const { default: CHEATS } = await import('../data/cheats/index.js');
 const { icon } = await import('../js/icons.js');
-const { isPerson, placeOf, sentencesOfCard } = await import('../js/screens/steps.js');
+const { isPerson, placeOf } = await import('../js/screens/steps.js');
+const { sentencesOfCard } = await import('../js/step-sentences.js');
 const { store } = await import('../js/store.js');
 
 const BN = /[\u0980-\u09ff]/;
