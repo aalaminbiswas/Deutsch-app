@@ -55,7 +55,7 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `data/b1/exams-full.js` | Full-length B1 practice exams; the format is explained at the top |
 | `data/tests/` | Extra questions for the big tests of grammar topics and texts; the tests are put together in `js/library-tests.js` |
 | `data/cheats/` | Cheat sheets; the format is explained in `index.js`, the tests are in `<level>-tests.js` |
-| `data/steps/` | Explanations of the A2 cheat sheets, split into what to understand and what to memorise; the format is explained in `index.js` |
+| `data/steps/` | Explanations of the A2 cheat sheets, split into cards to understand and cards to memorise that are swiped; the format is explained in `index.js` |
 | `data/checklists.js` | Self-check lists for writing and speaking tasks |
 | `data/talks/` | Live talks; the format is explained in `index.js`, the lesson is `js/game/live.js`. Each belongs to a unit, and all are listed under More |
 | `data/dialogs/` | One conversation per unit |

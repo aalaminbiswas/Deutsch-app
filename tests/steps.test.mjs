@@ -56,3 +56,13 @@ test('the page shows it in both languages without raw marks', () => {
     for (const id of Object.keys(STEPS)) assert.doesNotMatch(viewCheat(id).replace(/<[^>]*>/g, ' '), /undefined|\*\*|\[(nom|akk|dat|verb)\|/, `${id} ${lang}`);
   }
 });
+
+test('the parts lie on top of each other: one is seen, each has its number, nothing is lost', () => {
+  for (const [id, { parts }] of Object.entries(STEPS)) {
+    const html = viewCheat(id); const cards = html.match(/<section class="step-part [umb]"[^>]*>/g);
+    assert.equal(cards.length, parts.length, id);
+    assert.deepEqual(cards.map((x) => x.includes('hidden')), parts.map((_, i) => i > 0), id);
+    const nav = html.slice(html.indexOf('deck-nav'), html.indexOf('deck-cards'));
+    assert.deepEqual([...nav.matchAll(/data-card="(\d+)"/g)].map((x) => Number(x[1])), parts.map((_, i) => i), id);
+  }
+});
