@@ -8,7 +8,7 @@ import { toast, notFound, setBackTo, langButton } from './ui.js';
 import { clickGerman } from './german.js';
 import { listenForTaps } from './game/gloss.js';
 import { listenForWhy } from './game/why.js';
-import { viewPath, bindPath, viewUnit } from './game/path-view.js';
+import { viewPath, bindPath, showCurrent, viewUnit } from './game/path-view.js';
 import { catchUpGrammar } from './game/progress.js';
 import { textReady, loadText } from './game/story-text.js';
 import { mountPlayer, unmountPlayer } from './game/player.js';
@@ -147,6 +147,8 @@ document.addEventListener('click', (e) => {
   CLICKS.some((click) => click(e, render));
 });
 document.addEventListener('change', (e) => changeSettings(e, render));
+// Lernweg tapped while the map is open: back to the unit the learner is in.
+document.querySelector('.bottomnav [data-nav="path"]').onclick = (e) => { if (location.hash === '#/path') { e.preventDefault(); showCurrent(app); } };
 document.getElementById('backBtn').onclick = () => (history.length > 1 ? history.back() : (location.hash = '#/'));
 document.getElementById('themeBtn').onclick = () => {
   const cur = document.documentElement.dataset.theme; store.setting('theme', cur === 'dark' ? 'light' : 'dark'); applyTheme();

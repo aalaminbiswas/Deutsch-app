@@ -113,10 +113,28 @@ function walkTo(root, i, n, then) {
   setTimeout(() => { el.classList.remove('hopping'); if (el.isConnected) then(); }, 620);
 }
 
+// Glides to the unit the learner is in, which then bounces once. The couple comes back too, if it was sent to another stop.
+export function showCurrent(root, { arrive = false } = {}) {
+  const at = root.querySelector('.stop.now') || root.querySelector('.stop:last-of-type');
+  if (!at) return;
+  root.querySelector('#stepSheet').hidden = true;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const top = window.scrollY + at.getBoundingClientRect().top - window.innerHeight * 0.6;
+  if (arrive) { // the last bit of the way is seen, from whichever side has room for it
+    const most = document.documentElement.scrollHeight - window.innerHeight;
+    window.scrollTo(0, calm ? top : top + ARRIVE_FROM <= most ? top + ARRIVE_FROM : top - ARRIVE_FROM);
+  }
+  if (calm) { window.scrollTo(0, top); return; }
+  requestAnimationFrame(() => window.scrollTo({ top, behavior: 'smooth' }));
+  setTimeout(() => at.querySelector('.stop-dot').animate?.([{ scale: 1 }, { scale: 1.22 }, { scale: 0.95 }, { scale: 1 }], 520), Math.abs(top - window.scrollY) > 2000 ? 1100 : 550); // a long way takes longer
+  const all = unitsOf(gameLevel()); const here = all.findIndex((u) => u.id === at.dataset.unit);
+  walkTo(root, here, all.length, () => {});
+}
+const ARRIVE_FROM = 600; // pixels
+
 export function bindPath(root, rerender) {
   const all = unitsOf(gameLevel());
-  const at = root.querySelector('.stop.now') || root.querySelector('.stop:last-of-type');
-  if (at) window.scrollTo(0, window.scrollY + at.getBoundingClientRect().top - window.innerHeight * 0.6);
+  showCurrent(root, { arrive: true });
   startTraffic(root.querySelector('.map'), all.length);
   root.querySelector('.path').addEventListener('click', (e) => {
     const l = e.target.closest('[data-glvl]');
