@@ -23,7 +23,6 @@ import { viewSettings, bindSettings, clickSettings, changeSettings, applyTheme }
 import { viewMistakes, viewRules, viewRule, clickMistakes } from './screens/mistakes.js';
 import { viewToday, clickToday } from './screens/today.js';
 import { wake } from './couple.js';
-import { simple } from './look.js';
 import { viewExamHome, clickExamHome } from './screens/exam-home.js';
 import { viewMore } from './screens/more.js';
 import { viewTalks } from './screens/talks.js';
@@ -104,7 +103,7 @@ function render() {
   const playing = parts[0] === 'play' && !locked;
   document.body.classList.toggle('playing', playing);
   document.body.dataset.tab = nav;
-  document.body.classList.toggle('home', !parts.length && !simple()); // the picture reaches under the top bar
+  document.body.classList.toggle('home', !parts.length); // the picture reaches under the top bar
   unmountPlayer();
   if (html !== shown || playing) app.innerHTML = html; // already on the screen: no need to draw it twice
   shown = null;

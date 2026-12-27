@@ -8,9 +8,9 @@ import { pausedAt } from './paused.js';
 import { icon } from '../icons.js';
 import { banner, unitIcon } from '../art.js';
 import { couple } from '../couple.js';
-import { simple } from '../look.js';
 import { mapSVG, mapHeight, stopAt, riversOf, BOAT, GONDOLA, cars } from './map.js';
 import { startTraffic } from './traffic.js';
+import { simple } from '../look.js';
 import { levelButtons } from '../switch-level.js';
 
 // Each kind of step has its own line icon.
@@ -52,13 +52,6 @@ const unitName = (u) => L(u.story ? u.story.title : u.title);
 const besideStop = (i, n) => { const { x, y } = stopAt(i, n); return { x: x + (x > 200 ? -88 : 88), y: y + 14 }; };
 const placeCouple = (at, n) => `left:${at.x / 4}%;top:${(at.y / mapHeight(n)) * 100}%`;
 
-// The simple look: the same units one below the other, without the map.
-function unitRow(u, cur) {
-  const state = unitPassed(u) ? 'passed' : cur?.unit === u ? 'now' : unitOpen(u) ? 'open' : 'locked'; const done = doneSteps(u);
-  return `<button class="unit-row ${state}" data-unit="${u.id}"><span class="unit-mark">${icon(state === 'passed' ? 'check' : state === 'locked' ? 'lock' : unitIcon(u.id))}</span>
-    <span class="grow"><b>${esc(unitName(u))}</b><span class="muted small">${unitLabel(u)} · <span lang="de">${esc(u.de)}</span></span></span><span class="muted small">${done}/${u.steps.length}</span></button>`;
-}
-
 export function viewPath() {
   const lvl = gameLevel();
   const cur = currentStep(lvl);
@@ -71,11 +64,11 @@ export function viewPath() {
       <div class="seg lvl-seg">${levelButtons(lvl, 'glvl', 'path')}</div>
       ${levelLine(lvl)}
     </div>
-    ${simple() ? `<div class="unit-list">${cur ? '' : `<p>${t('level_done')}</p>`}${all.map((u) => unitRow(u, cur)).join('')}</div>` : `<div class="map" style="aspect-ratio:400/${mapHeight(n)}">${mapSVG(n)}${cur ? '' : `<div class="map-done">${t('level_done')}</div>`}
+    <div class="map" style="aspect-ratio:400/${mapHeight(n)}">${mapSVG(n)}${cur ? '' : `<div class="map-done">${t('level_done')}</div>`}
       ${river ? `<div class="boat" style="top:${(river / mapHeight(n)) * 100}%">${BOAT}</div>` : ''}
       ${cars(n).map(([ax, ay, bx, by], i) => `<div class="gondola" style="left:${ax / 4}%;top:${(ay / mapHeight(n)) * 100}%;--dx:${(bx - ax) / 4};--dy:${(by - ay) / 4};animation-delay:${i % 2 * -4}s">${GONDOLA}</div>`).join('')}
       ${all.map((u, i) => stopHTML(u, i, all, cur)).join('')}
-      <div class="map-couple couple-box" data-at="${here}" style="${placeCouple(besideStop(here, n), n)}" aria-hidden="true"><div class="couple-talk"></div>${couple('still', 'data-play')}</div></div>`}
+      <div class="map-couple couple-box" data-at="${here}" style="${placeCouple(besideStop(here, n), n)}" aria-hidden="true"><div class="couple-talk"></div>${couple('still', 'data-play')}</div></div>
   </section>
   <div class="sheet" id="stepSheet" hidden></div>`;
 }
@@ -116,7 +109,7 @@ function openSheet(root, unit, step) {
 // The couple hops along to the stop that was tapped, then its steps open.
 function walkTo(root, i, n, then) {
   const el = root.querySelector('.map-couple');
-  if (!el || +el.dataset.at === i || matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(+el.dataset.at - i) > 6) { then(); return; }
+  if (simple() || +el.dataset.at === i || matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(+el.dataset.at - i) > 6) { then(); return; }
   el.dataset.at = i;
   el.classList.add('hopping'); el.style.cssText = placeCouple(besideStop(i, n), n);
   setTimeout(() => { el.classList.remove('hopping'); if (el.isConnected) then(); }, 620);
@@ -124,7 +117,7 @@ function walkTo(root, i, n, then) {
 
 // Glides to the unit the learner is in, which then bounces once. The couple comes back too, if it was sent to another stop.
 export function showCurrent(root, { arrive = false } = {}) {
-  const at = root.querySelector('[data-unit].now') || root.querySelector('[data-unit]:last-of-type');
+  const at = root.querySelector('.stop.now') || root.querySelector('.stop:last-of-type');
   if (!at) return;
   root.querySelector('#stepSheet').hidden = true;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -135,7 +128,7 @@ export function showCurrent(root, { arrive = false } = {}) {
   }
   if (calm) { window.scrollTo(0, top); return; }
   requestAnimationFrame(() => window.scrollTo({ top, behavior: 'smooth' }));
-  setTimeout(() => at.querySelector('.stop-dot')?.animate?.([{ scale: 1 }, { scale: 1.22 }, { scale: 0.95 }, { scale: 1 }], 520), Math.abs(top - window.scrollY) > 2000 ? 1100 : 550); // a long way takes longer
+  setTimeout(() => at.querySelector('.stop-dot').animate?.([{ scale: 1 }, { scale: 1.22 }, { scale: 0.95 }, { scale: 1 }], 520), Math.abs(top - window.scrollY) > 2000 ? 1100 : 550); // a long way takes longer
   const all = unitsOf(gameLevel()); const here = all.findIndex((u) => u.id === at.dataset.unit);
   walkTo(root, here, all.length, () => {});
 }

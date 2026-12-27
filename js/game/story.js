@@ -14,7 +14,8 @@ import { glossed, glossesOn, unlock, closeGloss } from './gloss.js';
 import { helpButton, bindHelp } from './help-button.js';
 import { icon } from '../icons.js';
 import { banner } from '../art.js';
-import { talkingCouple, wake } from '../couple.js';
+import { talkingCouple, tipBox, wake } from '../couple.js';
+import { simple } from '../look.js';
 
 const tr = ([, bn, en]) => both(bn, en);
 const TASKS = ['order', 'ask', 'reply', 'build', 'write', 'truth', 'recall'];
@@ -34,7 +35,7 @@ export function playScene({ stage, foot, scene, words, unit, from = null, onProg
   const recap = scene.recap ? `<div class="story-recap" data-tr><div class="task-label">${t('story_before')}</div><div class="de"><span>${glossed(scene.recap[0])}</span>${say(scene.recap[0])}</div><div class="tr" hidden>${esc(tr(scene.recap))}</div></div>` : '';
   const parts = [
     { beats: scene.warm || [], head: '' },
-    { beats: scene.beats, head: `<div class="story-pic">${banner(unit, talkingCouple('small', unit))}</div><div class="story-place">${esc(scene.place)}</div><p class="story-hint">${t(glossesOn() ? 'story_hint_word' : 'story_hint')}</p>${recap}`, story: true },
+    { beats: scene.beats, head: `<div class="story-pic">${banner(unit, talkingCouple('small', unit))}</div>${simple() ? tipBox(unit) : ''}<div class="story-place">${esc(scene.place)}</div><p class="story-hint">${t(glossesOn() ? 'story_hint_word' : 'story_hint')}</p>${recap}`, story: true },
     { beats: scene.practice, head: `<h2>${t('practice_title')}</h2><p class="story-hint">${t('practice_info')}</p>` },
   ].filter((p) => p.beats.length);
   const total = parts.reduce((n, p) => n + p.beats.length, 0);
