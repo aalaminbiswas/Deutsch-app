@@ -2,6 +2,7 @@
 const part = (kind) => (bn, en, ...blocks) => ({ kind, title: [bn, en], blocks });
 export const U = part('u');
 export const M = part('m');
+export const X = part('x');
 export const B = part('b');
 export const p = (bn, en) => ({ p: [bn, en] });
 export const s = (...line) => ({ s: line });

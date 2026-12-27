@@ -1,9 +1,9 @@
-// "Mehr": everything to look up, and the settings. Nine tiles, all on one phone screen without scrolling.
+// "Mehr": everything to look up, and the settings. Seven tiles, the report across the whole width, all on one phone screen without scrolling.
 import { t } from '../i18n.js';
 import { tile } from '../art.js';
 
 const TILES = [
-  ['report', 'chart', 'teal', 'report'], ['cheats', 'sheet', 'berry', 'cheats'], ['library', 'shelf', 'vio', 'library'],
+  ['report', 'chart', 'teal', 'report'], 
   ['rules', 'puzzle', 'orange', 'rules'], ['verbs', 'verb', 'teal', 'verbs'], ['howto', 'compass', 'berry', 'howto_tile'],
   ['talks', 'group', 'vio', 'talks'], ['info', 'info', 'orange', 'info'], ['settings', 'gear', 'teal', 'settings'],
 ];

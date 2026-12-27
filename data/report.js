@@ -20,7 +20,7 @@ import b2 from './report/b2.js';
 import plan from './report/plan.js';
 
 export default {
-  updated: '2026-12-27T17:01', // Berlin time
+  updated: '2026-12-27T17:19', // Berlin time
   plan, // what the app has and lacks, what comes next, what could go
   levels: { a2, b1, b2 },
 };

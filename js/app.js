@@ -28,7 +28,7 @@ import { viewMore } from './screens/more.js';
 import { viewTalks } from './screens/talks.js';
 import { viewReport } from './screens/report.js';
 import { viewHowto, bindHowto, clickHowto } from './screens/howto.js';
-import { viewCheats, viewCheat, bindCheat, clickCheats } from './screens/cheats.js';
+import { viewCheats, viewCheat, bindCheat } from './screens/cheats.js';
 import { keepQuiz } from './screens/quiz.js';
 import { viewTest, bindTest } from './screens/big-test.js';
 import { viewInfoList, viewInfo } from './screens/info.js';
@@ -36,7 +36,13 @@ import { viewInfoList, viewInfo } from './screens/info.js';
 const app = document.getElementById('app');
 
 // ---------- router ----------
-const TABS = { '': 1, path: 1, daily: 1, pruefung: 1, more: 1 }; // no back button here
+const TABS = { '': 1, path: 1, library: 1, daily: 1, pruefung: 1, more: 1 }; // no back button here
+// One level of the Levelwelt. A1 has cheat sheets only.
+function viewInLevel(lvl, sec, id, test) {
+  if (id) return test === 'test' ? viewTest(id) : viewItem(lvl, sec, id);
+  if (sec === 'cheats' || (lvl === 'a1' && !sec)) return viewCheats(lvl);
+  return sec ? viewSection(lvl, sec) : viewLevel(lvl);
+}
 function route() {
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch { return p; } });
   const [a, b, c, d, e] = parts;
@@ -46,11 +52,9 @@ function route() {
   else if (a === 'path') { html = viewPath(); nav = 'path'; }
   else if (a === 'unit') { html = viewUnit(b); nav = 'path'; }
   else if (a === 'play') html = '';
-  else if (a === 'library') html = viewLibrary();
+  else if (a === 'library') { html = viewLibrary(); nav = 'library'; }
   else if (a === 'pruefung' || (a === 'level' && c === 'exam')) { html = viewExamHome(b); nav = 'exam'; }
-  else if (a === 'level' && d) html = e === 'test' ? viewTest(d) : viewItem(b, c, d);
-  else if (a === 'level' && c) html = viewSection(b, c);
-  else if (a === 'level') html = viewLevel(b);
+  else if (a === 'level') { html = viewInLevel(b, c, d, e); nav = 'library'; }
   else if (a === 'exam') { html = viewExam(b, c); nav = 'exam'; }
   else if (a === 'verbs' && b) html = viewVerb(b);
   else if (a === 'verbs') html = viewVerbs();
@@ -68,7 +72,7 @@ function route() {
   else if (a === 'talks') html = viewTalks();
   else if (a === 'report') html = viewReport(b);
   else if (a === 'howto') html = viewHowto(b);
-  else if (a === 'cheats') html = c === 'test' ? viewTest(b) : b ? viewCheat(b) : viewCheats();
+  else if (a === 'cheats') { html = c === 'test' ? viewTest(b) : b ? viewCheat(b) : viewLibrary(); nav = 'library'; } // #/cheats: old links
   else html = notFound();
   if (TABS[a || ''] || a === 'talks') setBackTo(a ? `#/${a}` : '#/');
   return { html, nav, parts };
@@ -136,7 +140,7 @@ function afterRender(parts) {
 }
 
 // ---------- events ----------
-const CLICKS = [clickGerman, clickToday, clickLibrary, clickDaily, clickSettings, clickExam, clickExamHome, clickMistakes, clickCheats, clickHowto];
+const CLICKS = [clickGerman, clickToday, clickLibrary, clickDaily, clickSettings, clickExam, clickExamHome, clickMistakes, clickHowto];
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-speed]')) { nextSpeed(); document.querySelectorAll('[data-speed]').forEach((b) => { b.textContent = `${speed()}×`; }); return; }
   if (e.target.closest('[data-lang]')) { setLang(lang() === 'bn' ? 'en' : 'bn'); return; }

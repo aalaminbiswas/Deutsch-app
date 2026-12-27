@@ -19,7 +19,7 @@ test('every A2 sheet has an explanation, and every explanation a sheet', () => {
 test('first something to understand, then to memorise, at the end a sentence of one’s own', () => {
   for (const [id, { parts }] of Object.entries(STEPS)) {
     const kinds = parts.map((x) => x.kind).join('');
-    assert.match(kinds, /^u+m+b$/, id);
+    assert.match(kinds, /^u+m+x+b$/, id);
     assert.ok(blocksOf({ parts }).some((b) => b.ask), `${id}: no question`);
     assert.ok(parts.at(-1).blocks.some((b) => b.ol) && parts.at(-1).blocks.some((b) => b.s), `${id}: no steps`);
   }
@@ -57,12 +57,20 @@ test('the page shows it in both languages without raw marks', () => {
   }
 });
 
-test('the parts lie on top of each other: one is seen, each has its number, nothing is lost', () => {
+test('three separate piles: one card of each is seen, nothing is lost', () => {
   for (const [id, { parts }] of Object.entries(STEPS)) {
-    const html = viewCheat(id); const cards = html.match(/<section class="step-part [umb]"[^>]*>/g);
-    assert.equal(cards.length, parts.length, id);
-    assert.deepEqual(cards.map((x) => x.includes('hidden')), parts.map((_, i) => i > 0), id);
-    const nav = html.slice(html.indexOf('deck-nav'), html.indexOf('deck-cards'));
-    assert.deepEqual([...nav.matchAll(/data-card="(\d+)"/g)].map((x) => Number(x[1])), parts.map((_, i) => i), id);
+    const piles = viewCheat(id).split('data-deck="').slice(1);
+    assert.deepEqual(piles.map((x) => x[0]), ['u', 'm', 'x'], id);
+    piles.forEach((html) => {
+      const cards = html.match(/<section class="step-part [umx]"[^>]*>/g);
+      assert.equal(cards.length, parts.filter((x) => x.kind === html[0]).length, `${id} ${html[0]}`);
+      assert.deepEqual(cards.map((x) => x.includes('hidden')), cards.map((_, i) => i > 0), `${id} ${html[0]}`);
+    });
+  }
+});
+
+test('an exception is short: one or two paragraphs and at most two sentences', () => {
+  for (const [id, { parts }] of Object.entries(STEPS)) for (const { blocks } of parts.filter((x) => x.kind === 'x')) {
+    assert.ok(blocks[0].p && blocks.filter((b) => b.s).length <= 2 && blocks.length <= 4, id);
   }
 });

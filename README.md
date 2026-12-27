@@ -19,13 +19,13 @@ It works like a game: a path of 60 units (plus short side stories that teach mor
 - **"Why?" button**: after a wrong sentence, its parts in colour and the rule behind it
 - **Mistake notebook**: everything that went wrong, to practise again; the rule behind it returns in the daily review
 - **Exam**: Goethe and telc practice exams (B1 in full length), self-check lists for writing and speaking, and how ready you are per skill for both exams
-- **Big test for every library topic**: grammar, words (listening, gaps, choice, writing), texts and phrases, passed with 90 percent; writing and speaking with a self-check list. The level page shows the total: every path step, topic, test and practice exam counts
+- **Big test for every topic in the Levelwelt**: grammar, words (listening, gaps, choice, writing), texts and phrases, passed with 90 percent; writing and speaking with a self-check list. The level page shows the total: every path step, topic, test and practice exam counts
 - **Cheat sheets**: one grammar topic per page, with the Bengali or English meaning under every form (A1, A2 and B1), and a test on every form and rule that is passed with 90 percent; the A2 sheets explain the topic in plain words and keep apart what to understand and what to memorise, and their tables can be covered to test oneself
 - **Listening** in every unit: conversations in noisy places (mixed on the phone), spoken short forms and dictation, with adjustable speed
 - **Speaking** in every unit: repeat lines, take part in a conversation, talk freely, and see which words the phone understood
 - **Live talks** (B1): phone calls, offices and talk in a group. The others speak without text, sometimes at the same time, and the learner answers at once; "Wie bitte?" gets the same in simpler words
 - **Writing** with a step-by-step check: every point of the task, verb position, verb forms, articles, spelling; the app points at a place and the learner corrects it
-- **Library**: grammar, reading, listening, writing, useful phrases and verb tables
+- **Levelwelt** (tab, address `#/library`): everything of a level in one place: cheat sheets, grammar, reading, listening, writing, useful phrases and verb tables
 - **Natural German voices** for stories, conversations, words and exams; a second tap on a play button stops the sound, and long recordings have a bar to drag
 - Free, works offline (audio is saved as you play it, or all at once in Settings), no account. Progress stays on the phone; voice recordings are never saved or sent. Only checking your speech uses the phone's own online service (Google or Apple); it can be switched off in Settings.
 
@@ -55,7 +55,7 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `data/b1/exams-full.js` | Full-length B1 practice exams; the format is explained at the top |
 | `data/tests/` | Extra questions for the big tests of grammar topics and texts; the tests are put together in `js/library-tests.js` |
 | `data/cheats/` | Cheat sheets; the format is explained in `index.js`, the tests are in `<level>-tests.js` |
-| `data/steps/` | Explanations of the A2 cheat sheets, split into cards to understand and cards to memorise that are swiped; the format is explained in `index.js` |
+| `data/steps/` | Explanations of the A2 cheat sheets, split into three piles of cards: to understand, to memorise, exceptions (`a2-ausnahmen.js`); the format is explained in `index.js` |
 | `data/checklists.js` | Self-check lists for writing and speaking tasks |
 | `data/talks/` | Live talks; the format is explained in `index.js`, the lesson is `js/game/live.js`. Each belongs to a unit, and all are listed under More |
 | `data/dialogs/` | One conversation per unit |

@@ -1,4 +1,4 @@
-// Library: levels, their sections and single topics (grammar, vocabulary, reading ...).
+// Levelwelt (address #/library): levels, their sections and single topics (grammar, vocabulary, reading ...).
 import { store } from '../store.js';
 import { t, L, both } from '../i18n.js';
 import { playOn } from '../play-button.js';
@@ -16,6 +16,7 @@ import { startButton, runReview } from './write-check.js';
 import { isFinished, isPassed, itemsOf, levelProgress, percent, sectionProgress } from '../level-progress.js';
 import { badge, testCard, selfCard, selfScore } from './big-test.js';
 import { icon } from '../icons.js';
+import { sheetsOf, sheetsPassed } from './cheats.js';
 
 const secTitle = (id) => t(id);
 
@@ -27,11 +28,16 @@ function countLabel(lv, sec) {
   return `${items.length} ${t(SECTIONS.find((s) => s.id === sec).unit)}`;
 }
 
+const sheetCount = (lvl) => `${both(String(sheetsOf(lvl).length).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]), sheetsOf(lvl).length)}${both('টা চিট শিট', ' cheat sheets')}`;
+const sheetsBar = (lvl) => { const [passed, of] = sheetsPassed(lvl); return { text: `${t('passed_short')}: ${passed}/${of}`, pct: passed / of * 100 }; };
+
 export function viewLibrary() {
+  const a1 = sheetsBar('a1');
   return `<section class="fade-in">
     <h1>${t('library')}</h1><p class="muted">${t('library_sub')}</p>
-    <div class="section-title"><h2>${t('levels')}</h2></div>
-    <div class="grid">
+    <div class="grid" style="margin-top:16px">
+      <a class="card level-card a1" href="#/level/a1"><span class="chip tag">${percent(a1.pct)}%</span><div class="lvl">A1</div>
+        <div class="lvl-sub"><b>Grundlagen</b> · ${both('ভুলে যাওয়া ভিত্তি ঝালাই', 'Brush up the basics')}</div><div class="small muted">${sheetCount('a1')} · ${a1.text}</div>${bar(a1.pct, 'lvl-a1')}</a>
       ${LEVELS.map((lv) => {
         const p = levelProgress(lv);
         return `<a class="card level-card ${lv.id}" href="#/level/${lv.id}">
@@ -59,6 +65,8 @@ export function viewLevel(id) {
     </div>
     <div class="section-title"><h2>${t('syllabus')}</h2></div>
     <div class="grid grid-auto">
+      ${sheetsOf(lv.id).length ? `<a class="card tile wide" href="#/level/${lv.id}/cheats" style="--tc:var(--c-vocab)"><div class="ic">${icon('sheet')}</div>
+        <div class="grow"><h3>${t('cheats')}</h3><div class="count">${sheetCount(lv.id)} · ${sheetsBar(lv.id).text}</div>${bar(sheetsBar(lv.id).pct, 'lvl-' + lv.id)}</div><span class="chev">${icon('chev')}</span></a>` : ''}
       ${SECTIONS.map((sec) => sec.id === 'exam' ? `<a class="card tile wide" href="#/pruefung/${lv.id}" style="--tc:${sec.color}">
         <div class="ic">${icon(sec.icon)}</div>
         <div class="grow"><h3>${secTitle(sec.id)}</h3><div class="chips" style="margin:4px 0 8px"><span class="chip goethe">Goethe</span><span class="chip telc">telc</span><span class="chip">${countLabel(lv, sec.id)}</span><span class="chip">${sectionLabel(sectionProgress(lv, sec.id))}</span></div>

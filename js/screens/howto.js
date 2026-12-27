@@ -6,7 +6,7 @@ import { esc, md } from '../ui.js';
 import { icon } from '../icons.js';
 import { PLANTS } from '../art.js';
 
-const TABS = [['today', icon('cal'), 'Heute'], ['path', icon('path'), 'Lernweg'], ['daily', icon('cards'), 'Wörter'], ['exam', icon('cap'), 'Prüfung'], ['more', icon('menu'), 'Mehr']];
+const TABS = [['today', icon('cal'), 'Heute'], ['path', icon('path'), 'Lernweg'], ['library', icon('shelf'), 'Levelwelt'], ['daily', icon('cards'), 'Wörter'], ['exam', icon('cap'), 'Prüfung'], ['more', icon('menu'), 'Mehr']];
 // Each element moves when it is drawn; `at` is the moment in seconds.
 const at = (s) => `style="--at:${s}s"`;
 const seq = (rows, f) => rows.map(f).join('');
