@@ -6,6 +6,7 @@ import { esc, bar, notFound } from '../ui.js';
 import { SKILLS, readiness } from '../exam-ready.js';
 import { icon } from '../icons.js';
 import { cloud } from '../art.js';
+import { simple } from '../look.js';
 import { couple } from '../couple.js';
 
 const PROVIDERS = [['telc', 'telc'], ['goethe', 'Goethe']];
@@ -13,6 +14,7 @@ const PROVIDERS = [['telc', 'telc'], ['goethe', 'Goethe']];
 let climb = 'telc';
 const CAMPS = { lesen: [96, 398, 'book'], bausteine: [262, 352, 'puzzle'], hoeren: [128, 298, 'ear'], schreiben: [262, 248, 'pen'], sprechen: [150, 196, 'mic'] };
 function mountainHTML(lid) {
+  if (simple()) return ''; // the table below it has the same skills and links
   const ready = readiness(lid, climb); const camps = SKILLS.filter((s) => ready[s]);
   const way = [[40, 500], ...camps.map((s) => CAMPS[s]), [204, 92]].map(([x, y]) => `${x} ${y}`);
   const camp = (s) => { const [x, y, pic] = CAMPS[s]; const r = ready[s]; const pct = r.share == null ? '?' : `${Math.round(r.share * 100)}%`;

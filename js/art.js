@@ -1,5 +1,6 @@
 // Drawings of the app's world: the banks of the Rhine, word plants, the treasure chest. All SVG, in the colours of the theme.
 import { icon } from './icons.js';
+import { simple } from './look.js';
 
 // The icon of each unit of the path.
 const UNIT_ICON = {
@@ -76,7 +77,7 @@ const placeOf = Object.fromEntries(Object.entries(PLACE).flatMap(([room, ids]) =
 const scenery = (id) => (placeOf[id] ? `<svg class="landscape" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ROOMS[placeOf[id]]()}</svg>` : landscape(id));
 
 // The head of a unit or of a story: the place with the unit's icon on a big button, or with the couple in it.
-export const banner = (id, extra = '') => `<div class="banner">${scenery(id)}${extra || `<span class="banner-icon">${icon(unitIcon(id))}</span>`}</div>`;
+export const banner = (id, extra = '') => (simple() ? extra : `<div class="banner">${scenery(id)}${extra || `<span class="banner-icon">${icon(unitIcon(id))}</span>`}</div>`);
 
 // ---------- word plants: seedling, growing, in bloom ----------
 const LEAVES = '<path d="M30 78c-19 0-23-13-23-19 15-1 23 6 23 19zM30 70c19 0 23-13 23-19-15-1-23 6-23 19z" fill="#56bd5d"/>';
@@ -87,7 +88,7 @@ export const PLANTS = [
 ].map((body) => `<svg class="plant" viewBox="0 0 60 100" aria-hidden="true">${body}</svg>`);
 
 // ---------- lesson ----------
-export const balloon = (text, colour) => `<svg viewBox="0 0 120 210" aria-hidden="true"><path d="M46 142l6 30M74 142l-6 30M60 144v28" stroke="#8a5230" stroke-width="3"/><path d="M60 4c34 0 56 25 56 56 0 36-34 58-42 86H46C38 118 4 96 4 60 4 29 26 4 60 4z" fill="${colour}"/><path d="M60 4c18 0 28 25 28 56 0 36-14 58-17 86H49c-3-28-17-50-17-86 0-31 10-56 28-56z" fill="#fff" opacity=".18"/><path d="M88 12c17 9 28 27 28 48 0 36-34 58-42 86h-8c24-40 40-90 22-134z" fill="#1c123b" opacity=".14"/><text x="60" y="72" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" font-family="inherit">${text}</text><path d="M42 170h36l-4 26H46z" fill="#c98548"/><path d="M42 170h36v7H42z" fill="#8a5230"/></svg>`;
+export const balloon = (text, colour) => (simple() ? text : `<svg viewBox="0 0 120 210" aria-hidden="true"><path d="M46 142l6 30M74 142l-6 30M60 144v28" stroke="#8a5230" stroke-width="3"/><path d="M60 4c34 0 56 25 56 56 0 36-34 58-42 86H46C38 118 4 96 4 60 4 29 26 4 60 4z" fill="${colour}"/><path d="M60 4c18 0 28 25 28 56 0 36-14 58-17 86H49c-3-28-17-50-17-86 0-31 10-56 28-56z" fill="#fff" opacity=".18"/><path d="M88 12c17 9 28 27 28 48 0 36-34 58-42 86h-8c24-40 40-90 22-134z" fill="#1c123b" opacity=".14"/><text x="60" y="72" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" font-family="inherit">${text}</text><path d="M42 170h36l-4 26H46z" fill="#c98548"/><path d="M42 170h36v7H42z" fill="#8a5230"/></svg>`);
 export const STAR = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l5 11 12 1.500-9 8 2.500 12L20 29.500 9.500 35.500l2.500-12-9-8L15 14z" fill="#ffc62b" stroke="#d99a00" stroke-width="2.500" stroke-linejoin="round"/><path d="M20 8l3 8-6 1z" fill="#fff" opacity=".7"/></svg>';
 export const FLAME = '<svg class="flame" viewBox="0 0 40 46" aria-hidden="true"><path d="M20 1c3 8 15 13 15 27a15 15 0 0 1-30 1c0-7 4-10 6-15 2 2 3 4 4 6 4-5 6-11 5-19z" fill="#ff7a1a"/><path d="M20 20c2 5 8 7 8 14a8 8 0 0 1-16 0c0-6 6-8 8-14z" fill="#ffd23e"/></svg>';
 export const CHEST = '<svg viewBox="0 0 240 220" aria-hidden="true"><ellipse cx="120" cy="206" rx="98" ry="12" fill="#1c123b" opacity=".3"/><g class="chest-box"><path class="chest-light" d="M44 104L0-20h240l-44 124z" fill="#ffe27a" opacity="0"/><path d="M34 104h172v82a14 14 0 0 1-14 14H48a14 14 0 0 1-14-14z" fill="#c8702c"/><path d="M34 104h172v18H34z" fill="#8f4517"/><path d="M168 104h38v82a14 14 0 0 1-14 14h-24z" fill="#1c123b" opacity=".16"/><path d="M54 104h20v96H54zM166 104h20v96h-20z" fill="#ffc62b"/><g class="chest-lid"><path d="M34 106V84c0-32 24-52 54-52h64c30 0 54 20 54 52v22z" fill="#e0853a"/><path d="M152 32c30 0 54 20 54 52v22h-34c4-30-2-58-20-74z" fill="#1c123b" opacity=".14"/><path d="M54 106V48c6-6 13-10 20-13v71zM166 106V35c8 3 14 7 20 13v58z" fill="#ffc62b"/><path d="M34 92h172v14H34z" fill="#d99a00"/><rect x="102" y="84" width="36" height="42" rx="9" fill="#ffc62b" stroke="#d99a00" stroke-width="4"/><circle cx="120" cy="101" r="6" fill="#6b3a22"/><path d="M117 103h6v12h-6z" fill="#6b3a22"/></g></g></svg>';

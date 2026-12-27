@@ -1,4 +1,4 @@
-// Settings: language, theme, speech, backup and reset.
+// Settings: language, look, day or night, speech, backup and reset.
 import { store } from '../store.js';
 import { dropAllLessons } from '../game/paused.js';
 import { t, lang } from '../i18n.js';
@@ -15,6 +15,7 @@ export function viewSettings() {
   return `<section class="fade-in"><h1>${t('settings')}</h1>
     <div class="card"><label class="lbl">${t('plan_minutes')}</label>${seg('planMinutes', PLAN_MINUTES.map((n) => [n, `${n} ${t('minutes')}`]))}
       <label class="lbl">${t('language')}</label>${seg('lang', [['bn', 'বাংলা'], ['en', 'English']])}
+      <label class="lbl">${t('look')}</label>${seg('look', [['game', t('look_game')], ['simple', t('look_simple')]])}<p class="muted small" style="margin:8px 0 0">${t('look_note')}</p>
       <label class="lbl">${t('theme')}</label>${seg('theme', [['light', t('light')], ['dark', t('dark')], ['auto', t('auto')]])}
       <label class="lbl">${t('speech_rate')}</label>${seg('speed', SPEEDS.map((n) => [n, `${n}×`]))}
       <label class="lbl">${t('open_units')}</label>${seg('openUnits', [[true, t('on')], [false, t('off')]])}<p class="muted small" style="margin:8px 0 0">${t('open_units_note')}</p>
@@ -54,14 +55,16 @@ async function getAudio() {
 export function applyTheme() {
   let th = store.get().settings.theme;
   if (th === 'auto') th = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  document.documentElement.dataset.theme = th;
+  Object.assign(document.documentElement.dataset, { theme: th, look: store.get().settings.look });
 }
 
 export function clickSettings(e, render) {
   const set = e.target.closest('[data-set]');
   if (set) {
     const k = set.dataset.set; const v = ['speed', 'planMinutes'].includes(k) ? +set.dataset.val : ['openUnits', 'speech'].includes(k) ? set.dataset.val === 'true' : set.dataset.val;
-    store.setting(k, v); if (k === 'theme') applyTheme(); render(); return true;
+    store.setting(k, v); if (k === 'theme' || k === 'look') applyTheme();
+    if (k === 'look') localStorage.removeItem('deutsch-app:heute'); // the saved "Heute" has the other look
+    render(); return true;
   }
   if (e.target.closest('[data-audio-get]')) { getAudio(); return true; }
   if (e.target.closest('[data-export]')) {

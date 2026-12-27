@@ -1,0 +1,122 @@
+/* ===== The simple look (Settings, "Theme"): only text and buttons, printed like a coursebook. No drawings, no movement. ===== */
+.bottomnav .line { display: none; }
+
+/* No movement. The clock of a live talk stays: the talk goes on when it has run out. */
+[data-look="simple"] *:not(.live-clock i), [data-look="simple"] *::before, [data-look="simple"] *::after { animation: none !important; }
+[data-look="simple"] .btn:active:not(:disabled), [data-look="simple"] a.card:active, [data-look="simple"] button.card:active, [data-look="simple"] a.plan-item:active, [data-look="simple"] .more-tile:active .tile-icon, [data-look="simple"] .tile-word:active { transform: none; opacity: .7; }
+
+/* No drawings */
+[data-look="simple"] :is(.brand-mark, .boot img, .couple-box, .plant, .week .flame, .round-plant, .how-hand) { display: none; }
+[data-look="simple"] .week i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); } [data-look="simple"] .week .on i { background: var(--accent); border-color: var(--accent); }
+[data-look="simple"] .story-pic { margin: 0; }
+[data-look="simple"] .coach-say { padding: 10px 14px; border-radius: var(--r1); background: var(--accent-soft); } [data-look="simple"] .coach-say::before { display: none; }
+[data-look="simple"] .said .prompt { padding: 0; border: 0; } [data-look="simple"] .said .prompt::before { display: none; }
+[data-look="simple"] .finish { padding-top: 4vh; }
+
+/* The bar at the bottom: line icons */
+[data-look="simple"] .bottomnav svg { display: none; }
+[data-look="simple"] .bottomnav .ni { width: 26px; height: 26px; }
+[data-look="simple"] .bottomnav .line { display: block; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 1; filter: none; transform: none; }
+[data-look="simple"] .bottomnav [data-nav="more"] .line, [data-look="simple"] .bottomnav [data-nav="path"] .line { stroke-width: 2.4; }
+[data-look="simple"] .bottomnav a.active { color: var(--accent); font-weight: 700; }
+
+/* Flat shapes */
+[data-look="simple"] { --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Bengali', sans-serif; --radius: var(--r2); }
+[data-look="simple"] :is(h1, h2, h3, b, .title) { font-weight: 600; } [data-look="simple"] h1 { font-size: 1.6rem; font-weight: 700; }
+[data-look="simple"] :is(.btn, .tile-word, .opt, .path .seg, .climb-seg, .listen-btn) { box-shadow: none; }
+[data-look="simple"] :is(.btn, .opt, .input) { border-radius: var(--r1); font-weight: 600; } [data-look="simple"] .tile-word { border-width: 1px; border-radius: var(--r1); }
+[data-look="simple"] .seg { border-radius: var(--r1); } [data-look="simple"] .seg button { border-radius: calc(var(--r1) - 3px); font-weight: 600; }
+[data-look="simple"] :is(.review-card, .plan-item, .story-task, .story-word, .story-model, .garden-counts > div, .finish-stats > div) { border-radius: var(--r2); }
+[data-look="simple"] :is(.icon-btn, .pill-btn) { box-shadow: none; background: var(--chip); }
+[data-look="simple"] .bar { height: 6px; } [data-look="simple"] .player-top .bar { height: 8px; } [data-look="simple"] .bar > i { background: var(--accent); box-shadow: none; transition: none; }
+[data-look="simple"] .sheet-body { border-radius: var(--r2) var(--r2) 0 0; }
+[data-look="simple"] .step-dot { border-width: 1.5px; }
+
+/* Icons without coloured tiles */
+[data-look="simple"] .tile-icon { width: 40px; height: 40px; border-radius: var(--r1); background: var(--accent-soft); color: var(--accent); box-shadow: none; }
+[data-look="simple"] .tile-icon .ico { width: 22px; height: 22px; stroke-width: 1.9; } [data-look="simple"] .c-done.tile-icon { background: var(--ok-soft); color: var(--ok); }
+[data-look="simple"] .plan { gap: 10px; } [data-look="simple"] .plan-item b { font-size: 1.05rem; } [data-look="simple"] .plan-item .plan-min { font-weight: 500; color: var(--muted); }
+[data-look="simple"] .plan-item.now, [data-look="simple"] .plan-item.now.c-orange { background: var(--bg-elev); color: var(--text); box-shadow: var(--shadow), inset 3px 0 0 var(--accent); }
+[data-look="simple"] .plan-item.now .tile-icon { background: var(--accent); color: var(--on-accent); } [data-look="simple"] .plan-item.now .plan-sub { color: var(--muted); }
+[data-look="simple"] .next-up { margin-bottom: 8px; } [data-look="simple"] .next-up h1 { font-size: 1.3rem; } [data-look="simple"] .today-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 18px; } [data-look="simple"] .today-head h1 { margin: 0; }
+[data-look="simple"] .toast { background: var(--text); color: var(--bg); }
+
+/* "Mehr" as a list */
+[data-look="simple"] .more-grid { grid-template-columns: 1fr; gap: 0; border-radius: var(--r2); background: var(--bg-elev); box-shadow: var(--shadow); overflow: hidden; }
+[data-look="simple"] .more-tile { display: flex; align-items: center; gap: 14px; min-height: 62px; padding: 8px 16px; text-align: left; } [data-look="simple"] .more-tile + .more-tile { border-top: 1px solid var(--line); }
+[data-look="simple"] .more-tile .tile-icon { width: 40px; height: 40px; border-radius: var(--r1); } [data-look="simple"] .more-tile .ico { width: 22px; height: 22px; } [data-look="simple"] .more-tile b { font-size: 1.05rem; }
+
+/* der, die, das as plain buttons */
+[data-look="simple"] .articles { gap: 10px; } [data-look="simple"] .balloon { min-height: 56px; border: 1px solid var(--line); border-radius: var(--r1); background: var(--bg-elev); font-weight: 600; font-size: 1.1rem; }
+[data-look="simple"] .balloon.correct { background: var(--ok-soft); border-color: var(--ok); } [data-look="simple"] .balloon.wrong { background: var(--bad-soft); border-color: var(--bad); }
+
+/* The units as a list instead of the map */
+[data-look="simple"] .path-top { border-bottom-width: 1px; }
+.unit-list { display: grid; margin-top: 14px; border-radius: var(--r2); background: var(--bg-elev); box-shadow: var(--shadow); overflow: hidden; }
+.unit-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 68px; padding: 10px 16px; border: 0; background: none; text-align: left; line-height: 1.35; scroll-margin: 180px; } .unit-row + .unit-row { border-top: 1px solid var(--line); }
+.unit-row .grow { flex: 1; min-width: 0; display: grid; gap: 2px; } .unit-row b { font-size: 1.05rem; } .unit-row.locked b { color: var(--muted); }
+.unit-mark { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--chip); color: var(--muted); font-size: 1.05rem; }
+.unit-row.now { background: var(--accent-soft); } .unit-row.now .unit-mark { background: var(--accent); color: var(--on-accent); } .unit-row.passed .unit-mark { background: var(--ok-soft); color: var(--ok); }
+
+/* ===== The simple look is a printed coursebook: cream paper, slab-serif headings, one strong colour for each chapter ===== */
+@font-face { font-family: 'Bitter'; font-weight: 100 900; font-display: swap; src: url(../fonts/bitter-latin.woff2) format('woff2'); unicode-range: U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+@font-face { font-family: 'Noto Serif Bengali'; font-weight: 100 900; font-display: swap; src: url(../fonts/noto-serif-bengali.woff2) format('woff2'); unicode-range: U+964-965, U+980-9FF, U+200C-200D, U+20B9, U+25CC; }
+[data-look="simple"] {
+  --font: 'Bitter', 'Noto Serif Bengali', Georgia, serif; --r1: 6px; --r2: 6px;
+  --p-blue: #00719a; --p-green: #4c7f22; --p-berry: #b52654; --p-violet: #74499c; --p-orange: #b9540b; --p-teal: #1c7f74; /* the inks */
+  --bg: #fbf6ea; --bg-elev: #fffdf7; --text: #26231d; --muted: #655e50; --line: #ddd2ba; --chip: #f1e9d6; --shadow: 0 0 0 1px var(--line);
+  --accent: var(--p-blue); --on-accent: #fff; --accent-soft: #dcecf0; --coral: var(--p-blue); --coral-d: var(--p-blue); --on-coral: #fff; --sun: #e9a51c; --night: #003f57;
+  --ok: var(--p-green); --on-ok: #fff; --ok-soft: #e4eed3; --bad: var(--p-berry); --on-bad: #fff; --bad-soft: #f8dfe5;
+  --a2: var(--p-green); --a2-soft: #e4eed3; --b1: var(--p-blue); --b1-soft: #dcecf0; --b2: var(--p-violet); --b2-soft: #eae0f1;
+  --c-grammar: var(--p-orange); --c-vocab: var(--p-berry); --c-reading: var(--p-green); --c-listening: var(--p-teal); --c-writing: var(--p-violet); --c-redemittel: var(--p-teal); --c-exam: var(--p-blue);
+  --vio: var(--p-violet); --berry: var(--p-berry); --teal: var(--p-teal); --panel: var(--p-blue); --orange-soft: #f9e6d3; --teal-soft: #d9ece8;
+  --ribbon: linear-gradient(var(--p-blue) 0 4px, transparent 4px 6px, #f08a24 6px 8px, transparent 8px 9px, #9ac247 9px 12px, transparent 12px 13px, var(--p-berry) 13px 15px);
+}
+[data-look="simple"][data-theme="dark"] {
+  --p-blue: #6cc4e0; --p-green: #a9cf72; --p-berry: #f08fac; --p-violet: #c4a2e3; --p-orange: #f3a765; --p-teal: #79cfc2;
+  --bg: #1d1a15; --bg-elev: #28241c; --text: #f3ead8; --muted: #b9ae98; --line: #453e31; --chip: #353024;
+  --on-accent: #10242b; --on-coral: #10242b; --on-ok: #1a2608; --on-bad: #33101b; --accent-soft: #213a42; --ok-soft: #313b20; --bad-soft: #482530; --a2-soft: #313b20; --b1-soft: #213a42; --b2-soft: #392c45; --orange-soft: #46331f; --teal-soft: #20403b;
+}
+/* The page: a fold at the left edge, printed lines under the top bar */
+[data-look="simple"] body { background: linear-gradient(90deg, rgb(90 70 30 / .13), rgb(90 70 30 / .04) 9px, transparent 22px) var(--bg); }
+[data-look="simple"] .topbar { background: var(--bg); border: 0; }
+[data-look="simple"] .topbar::after { content: ''; position: absolute; inset: auto 0 -15px; height: 15px; background: var(--ribbon); pointer-events: none; }
+[data-look="simple"] :is(h1, h2, h3) { color: var(--accent); letter-spacing: -.01em; }
+[data-look="simple"] h1 { font-size: 1.65rem; }
+[data-look="simple"] mark { background: #ffe066; color: #26231d; border-radius: 0; padding: 0 .12em; }
+
+/* Every chapter and every section has its own ink */
+[data-look="simple"] :is(.unit-row, .more-tile, .plan > *):nth-child(6n + 1) { --ink: var(--p-blue); } [data-look="simple"] :is(.unit-row, .more-tile, .plan > *):nth-child(6n + 2) { --ink: var(--p-berry); }
+[data-look="simple"] :is(.unit-row, .more-tile, .plan > *):nth-child(6n + 3) { --ink: var(--p-green); } [data-look="simple"] :is(.unit-row, .more-tile, .plan > *):nth-child(6n + 4) { --ink: var(--p-orange); }
+[data-look="simple"] :is(.unit-row, .more-tile, .plan > *):nth-child(6n + 5) { --ink: var(--p-violet); } [data-look="simple"] :is(.unit-row, .more-tile, .plan > *):nth-child(6n) { --ink: var(--p-teal); }
+[data-look="simple"] :is(.more-tile, .plan-item) .tile-icon { background: var(--ink); color: var(--on-accent); border-radius: 4px; }
+[data-look="simple"] .plan-item.locked .tile-icon { opacity: .55; }
+[data-look="simple"] .plan-item { border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line); background: var(--bg-elev); } [data-look="simple"] .plan-item.now { box-shadow: inset 0 0 0 2px var(--ink); } [data-look="simple"] .plan-item b { color: var(--ink); }
+[data-look="simple"] .more-tile b { color: var(--ink); }
+
+/* The path is the table of contents */
+[data-look="simple"] .unit-list { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+[data-look="simple"] .unit-row { padding: 10px 4px; border-radius: 0; } [data-look="simple"] .unit-row + .unit-row { border-top: 1px dotted var(--muted); }
+[data-look="simple"] .unit-row .unit-mark { width: 44px; height: 44px; border-radius: 4px; background: var(--ink); color: var(--on-accent); }
+[data-look="simple"] .unit-row b { color: var(--ink); } [data-look="simple"] .unit-row.locked .unit-mark { opacity: .55; }
+[data-look="simple"] .unit-row.now { background: var(--bg-elev); width: calc(100% + 16px); padding-inline: 12px; margin-inline: -8px; box-shadow: inset 0 0 0 2px var(--ink); border-radius: 4px; }
+
+/* Boxes as in a coursebook: a thin coloured line, tips in orange */
+[data-look="simple"] .card { border-radius: 4px; }
+[data-look="simple"] .coach-say { background: var(--bg-elev); box-shadow: inset 0 0 0 1px var(--p-orange), inset 0 4px 0 var(--p-orange); border-radius: 0 0 14px 0; padding-top: 14px; }
+[data-look="simple"] .seg button.on { background: var(--accent); color: var(--on-accent); }
+[data-look="simple"] .bottomnav { background: var(--bg-elev); border-top: 3px solid var(--accent); }
+[data-look="simple"] .bottomnav a.active { box-shadow: inset 0 3px 0 #f08a24; }
+
+/* Each part of the app is a part of the book with its own colour */
+[data-look="simple"] body:has([data-nav="path"].active) { --accent: var(--p-green); --accent-soft: var(--ok-soft); } [data-look="simple"] body:has([data-nav="library"].active) { --accent: var(--p-violet); --accent-soft: var(--b2-soft); }
+[data-look="simple"] body:has([data-nav="daily"].active) { --accent: var(--p-berry); --accent-soft: var(--bad-soft); } [data-look="simple"] body:has([data-nav="exam"].active) { --accent: var(--p-orange); --accent-soft: var(--orange-soft); }
+[data-look="simple"] body:has([data-nav="more"].active) { --accent: var(--p-teal); --accent-soft: var(--teal-soft); }
+[data-look="simple"] body { --coral: var(--accent); --coral-d: var(--accent); --c: var(--accent); }
+/* The title of a page is a tab that comes in from the edge, like the chapter number of a coursebook */
+[data-look="simple"] main h1:not(.next-up h1) { width: fit-content; max-width: 100%; margin-left: -20px; padding: 5px 20px 6px; border-radius: 0 0 16px 0; background: var(--accent); color: var(--on-accent); box-shadow: -8px 0 0 var(--accent); }
+[data-look="simple"] .finish h1 { margin-inline: auto; padding-left: 20px; border-radius: 4px; box-shadow: none; }
+[data-look="simple"] .text-block::first-letter { font-size: 2.6em; line-height: .8; float: left; margin: .08em .1em 0 0; color: var(--accent); font-weight: 700; }
+[data-look="simple"] .topbar + main, [data-look="simple"] .topbar ~ main { padding-top: 26px; } [data-look="simple"] .path-top { top: calc(79px + var(--sat)); margin-top: -10px; }
+[data-look="simple"] .tbl th { background: var(--accent); color: var(--on-accent); } [data-look="simple"] a.card > .num:not(.done) { background: var(--accent); color: var(--on-accent); border-radius: 4px; }
+[data-look="simple"] body.playing.playing { --accent: var(--p-blue); --accent-soft: var(--b1-soft); }
