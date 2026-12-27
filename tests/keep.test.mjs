@@ -48,3 +48,9 @@ test('the sentence of a kept word is played from the recording of its line', asy
   assert.ok(isRecorded(line) && line.includes('Aber er kann die Straße nicht finden.'));
   assert.equal(soundOf('Diesen Satz gibt es nirgends.'), null);
 });
+
+test('every word that can be kept has a recording', async () => {
+  const { isRecorded } = await import('../js/tts.js');
+  const { keptWords } = await import('../scripts/kept-words.mjs');
+  assert.deepEqual(keptWords().filter((w) => !isRecorded(w)), [], 'record them with an [audio] commit');
+});

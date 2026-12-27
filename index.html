@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/game.css">
   <link rel="stylesheet" href="css/world.css">
-  <link rel="stylesheet" href="css/simple.css">
+  <link rel="stylesheet" href="css/book.css">
   <script>
     (function () {
       try {
@@ -47,16 +47,16 @@
     // Until the app is loaded, "Heute" stands here as it looked last time (saved by js/app.js).
     try {
       var start = /^#?\/?$/.test(location.hash) && localStorage.getItem('deutsch-app:heute');
-      if (start) { document.getElementById('app').innerHTML = start; document.body.classList.toggle('home', document.documentElement.dataset.look !== 'simple'); document.querySelector('.bottomnav a').classList.add('active'); }
+      if (start) { document.getElementById('app').innerHTML = start; document.body.classList.add('home'); document.querySelector('.bottomnav a').classList.add('active'); }
     } catch (e) {}
   </script>
   <nav class="bottomnav" aria-label="Navigation">
-    <a href="#/" data-nav="today"><span class="ni"><svg class="line" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg><svg viewBox="0 0 48 48"><path d="M5 22L24 6l19 16v20H5z" fill="#ff8a1f"/><path d="M24 6l19 16v20H30z" fill="#d4600a" opacity=".5"/><path d="M19 28h10v14H19z" fill="#fff"/></svg></span><span class="nl">Heute</span></a>
-    <a href="#/path" data-nav="path"><span class="ni"><svg class="line" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><svg viewBox="0 0 48 48"><path d="M4 12l13-5 14 5 13-5v29l-13 5-14-5-13 5z" fill="#0f9d8a"/><path d="M17 7l14 5v29l-14-5z" fill="#6fd6c5"/><path d="M10 30c8-2 6-10 14-10s6-6 12-6" stroke="#fff" stroke-width="3.500" stroke-dasharray="1 6" stroke-linecap="round" fill="none"/></svg></span><span class="nl">Lernweg</span></a>
-    <a href="#/library" data-nav="library"><span class="ni"><svg class="line" viewBox="0 0 24 24"><path d="M5 20v-5M10 20v-9M15 20V8M20 20V4"/></svg><svg viewBox="0 0 48 48"><rect x="4" y="32" width="10" height="11" rx="3" fill="#0f9d8a"/><rect x="14" y="24" width="10" height="19" rx="3" fill="#ffc62b"/><rect x="24" y="15" width="10" height="28" rx="3" fill="#7a4fe0"/><rect x="34" y="5" width="10" height="38" rx="3" fill="#e23a70"/></svg></span><span class="nl">Levelwelt</span></a>
-    <a href="#/daily" data-nav="daily"><span class="ni"><svg class="line" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v11"/></svg><svg viewBox="0 0 48 48"><rect x="6" y="12" width="24" height="30" rx="6" fill="#e23a70" transform="rotate(-9 18 27)"/><rect x="18" y="8" width="24" height="31" rx="6" fill="#7a4fe0" transform="rotate(7 30 23)"/><path d="M25 19l11 1M24 26l11 1" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/></svg></span><span class="nl">Wörter</span></a>
-    <a href="#/pruefung" data-nav="exam"><span class="ni"><svg class="line" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.500 3 3 6 3s6-1.500 6-3v-4.500"/></svg><svg viewBox="0 0 48 48"><path d="M3 42L22 12l20 30z" fill="#8f77d6"/><path d="M22 12l8 12-6 2-4-3-5 1z" fill="#fff"/><path d="M22 13V3h13l-4 4 4 4H24" fill="#ffc62b" stroke="#d99a00" stroke-width="1.500"/></svg></span><span class="nl">Prüfung</span></a>
-    <a href="#/more" data-nav="more"><span class="ni"><svg class="line" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><svg viewBox="0 0 48 48"><rect x="6" y="6" width="16" height="16" rx="5" fill="#ff8a1f"/><rect x="26" y="6" width="16" height="16" rx="5" fill="#e23a70"/><rect x="6" y="26" width="16" height="16" rx="5" fill="#0f9d8a"/><rect x="26" y="26" width="16" height="16" rx="5" fill="#7a4fe0"/></svg></span><span class="nl">Mehr</span></a>
+    <a href="#/" data-nav="today"><span class="ni"><svg viewBox="0 0 48 48"><path d="M5 22L24 6l19 16v20H5z" fill="#ff8a1f"/><path d="M24 6l19 16v20H30z" fill="#d4600a" opacity=".5"/><path d="M19 28h10v14H19z" fill="#fff"/></svg></span><span class="nl">Heute</span></a>
+    <a href="#/path" data-nav="path"><span class="ni"><svg viewBox="0 0 48 48"><path d="M4 12l13-5 14 5 13-5v29l-13 5-14-5-13 5z" fill="#0f9d8a"/><path d="M17 7l14 5v29l-14-5z" fill="#6fd6c5"/><path d="M10 30c8-2 6-10 14-10s6-6 12-6" stroke="#fff" stroke-width="3.500" stroke-dasharray="1 6" stroke-linecap="round" fill="none"/></svg></span><span class="nl">Lernweg</span></a>
+    <a href="#/library" data-nav="library"><span class="ni"><svg viewBox="0 0 48 48"><rect x="4" y="32" width="10" height="11" rx="3" fill="#0f9d8a"/><rect x="14" y="24" width="10" height="19" rx="3" fill="#ffc62b"/><rect x="24" y="15" width="10" height="28" rx="3" fill="#7a4fe0"/><rect x="34" y="5" width="10" height="38" rx="3" fill="#e23a70"/></svg></span><span class="nl">Levelwelt</span></a>
+    <a href="#/daily" data-nav="daily"><span class="ni"><svg viewBox="0 0 48 48"><rect x="6" y="12" width="24" height="30" rx="6" fill="#e23a70" transform="rotate(-9 18 27)"/><rect x="18" y="8" width="24" height="31" rx="6" fill="#7a4fe0" transform="rotate(7 30 23)"/><path d="M25 19l11 1M24 26l11 1" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/></svg></span><span class="nl">Wörter</span></a>
+    <a href="#/pruefung" data-nav="exam"><span class="ni"><svg viewBox="0 0 48 48"><path d="M3 42L22 12l20 30z" fill="#8f77d6"/><path d="M22 12l8 12-6 2-4-3-5 1z" fill="#fff"/><path d="M22 13V3h13l-4 4 4 4H24" fill="#ffc62b" stroke="#d99a00" stroke-width="1.500"/></svg></span><span class="nl">Prüfung</span></a>
+    <a href="#/more" data-nav="more"><span class="ni"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="16" height="16" rx="5" fill="#ff8a1f"/><rect x="26" y="6" width="16" height="16" rx="5" fill="#e23a70"/><rect x="6" y="26" width="16" height="16" rx="5" fill="#0f9d8a"/><rect x="26" y="26" width="16" height="16" rx="5" fill="#7a4fe0"/></svg></span><span class="nl">Mehr</span></a>
   </nav>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script type="module" src="js/app.js"></script>

@@ -49,7 +49,7 @@ const S = {
   add_word: { bn: 'নিজের শব্দ যোগ করো', en: 'Add your own word' },
   save: { bn: 'সেভ করো', en: 'Save' },
   look: { bn: 'থিম', en: 'Theme' }, look_game: { bn: 'গেম', en: 'Game' }, look_simple: { bn: 'বই', en: 'Book' },
-  look_note: { bn: 'গেম থিমে কার্টুন, ছবি আর অ্যানিমেশন থাকে। বই থিমটা সিম্পল: রঙিন ছাপা বইয়ের পাতার মতো, শুধু লেখা আর বোতাম। পাঠ, অপশন আর তোমার প্রোগ্রেস দুটোতেই এক।', en: 'The game theme has cartoons, pictures and animations. The book theme is simple: like the page of a colourful printed book, only text and buttons. Lessons, options and your progress are the same in both.' },
+  look_note: { bn: 'দুই থিমে সবকিছু একই জায়গায় থাকে। বই থিমে শুধু রং বদলায়, রঙিন ছাপা বইয়ের মতো, আর দুই কার্টুন চরিত্র থাকে না।', en: 'Everything stays in the same place in both themes. Book only changes the colours, like a printed coursebook, and leaves out the two cartoon characters.' },
   theme: { bn: 'দিন বা রাত', en: 'Day or night' }, light: { bn: 'লাইট', en: 'Light' }, dark: { bn: 'ডার্ক', en: 'Dark' }, auto: { bn: 'অটো', en: 'Auto' },
   language: { bn: 'ব্যাখ্যার ভাষা', en: 'Explanation language' },
   audio_title: { bn: 'অফলাইন অডিও', en: 'Offline audio' },
