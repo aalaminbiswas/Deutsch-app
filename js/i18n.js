@@ -142,7 +142,6 @@ const S = {
   word_of_day: { bn: 'আজকের শব্দ', en: 'Word of the day' },
   tense: { bn: 'কাল', en: 'Tense' },
   // the couple, the map, the chest and the mountain
-  mood_fight: { bn: 'ঝগড়া', en: 'Quarrel' }, mood_tease: { bn: 'খুনসুটি', en: 'Teasing' }, mood_laugh: { bn: 'হাসাহাসি', en: 'Jokes' }, mood_sulk: { bn: 'অভিমান', en: 'Sulking' },
   next_joke: { bn: 'আরেকটা মজা', en: 'Another joke' },
   chest: { bn: 'সিন্দুকে চাপ দাও', en: 'Tap the chest' },
   climb: { bn: '{lvl} চূড়ায় ওঠা', en: 'Climb to {lvl}' },

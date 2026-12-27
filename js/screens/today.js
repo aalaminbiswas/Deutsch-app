@@ -10,7 +10,7 @@ import { stepTitle, unitLabel } from '../game/path-view.js';
 import { xpToday, gameLevel } from '../game/progress.js';
 import { icon } from '../icons.js';
 import { landscape, tile, FLAME, STAR, KIND_ICON } from '../art.js';
-import { talkingCouple, playMood, nextScene, MOODS } from '../couple.js';
+import { talkingCouple, nextScene } from '../couple.js';
 
 function titles(item) {
   if (item.kind === 'review') return [t('review_today'), t('review_why')];
@@ -30,20 +30,17 @@ function itemHTML(item, now) {
   return `<li>${locked ? `<div class="${cls} waiting">${body}</div>` : `<a class="${cls}" href="${itemHref(item)}">${body}</a>`}</li>`;
 }
 
-// The couple on the bank of the Rhine; a tap on them, or on a mood, brings the next joke. Below them: what to do next.
+// The couple on the bank of the Rhine, who talk by themselves; a tap brings the next joke. Below them: what to do next.
 function heroHTML(next, done) {
   const [title, sub] = next ? titles(next) : [t('plan_all_done'), t('plan_done_sub')];
   return `<div class="hero">${landscape('heute')}
     <div class="scene-top"><span class="pill" title="${t('streak')}">${FLAME}${store.streakNow()}</span><span class="pill" title="XP">${STAR}${xpToday()}</span></div>
     ${talkingCouple()}<button class="hero-tap" data-joke aria-label="${t('next_joke')}"></button></div>
-    <div class="moods">${MOODS.map((m) => `<button data-mood="${m}">${t(`mood_${m}`)}</button>`).join('')}</div>
     <div class="next-up"><span class="scene-label">${esc(title)}</span><h1>${esc(sub)}</h1>
       <a class="btn game block" href="${next ? itemHref(next) : '#/path'}">${icon('play')} ${t(!next ? 'plan_more' : done ? 'continue' : 'plan_start')}</a></div>`;
 }
 export function clickToday(e) {
   const el = document.querySelector('.hero .couple');
-  const mood = e.target.closest('[data-mood]');
-  if (mood) { playMood(el, mood.dataset.mood); return true; }
   if (!e.target.closest('[data-joke]')) return false;
   nextScene(el);
   return true;

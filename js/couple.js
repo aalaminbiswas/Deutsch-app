@@ -1,9 +1,11 @@
 // The couple of the app: two hand-drawn cartoon people who quarrel, tease, laugh and make up.
-// couple('happy') returns the drawing; wake(root) sets every couple with data-play in motion; react(el, ok) answers an exercise.
-// What they say is in data/jokes.js.
+// couple('happy') returns the drawing; wake(root) sets every couple with data-play in motion;
+// comment(root, ok, tip) answers an exercise. What they say is in data/jokes.js and data/tips.js.
 // Everything that moves is a CSS variable or a data attribute; the movements themselves are in css/world.css.
 import { lang } from './i18n.js';
-import { SCENES, RIGHT, WRONG, ASIDE } from '../data/jokes.js';
+import { esc, bold } from './ui.js';
+import { unitTip } from './tips.js';
+import { SCENES, RIGHT, WRONG, ASIDE, WOW } from '../data/jokes.js';
 
 // ---------- the drawing ----------
 const mouth = (lip,big)=>`<g class="m smile"><path d="M-21-7C-10-2 10-2 21-7 18 12-18 12-21-7z" fill="#fff" stroke="${lip}" stroke-width="4.500" stroke-linejoin="round"/></g><g class="m talk"><g class="flap"><ellipse rx="14" ry="11" fill="#5e1226" stroke="${lip}" stroke-width="4.500"/><path d="M-9-6h18v4H-9z" fill="#fff"/><ellipse cy="6" rx="8" ry="4" fill="#f0788a"/></g></g><g class="m laugh"><path d="M-25-10H25C26 20-26 20-25-10z" fill="#5e1226" stroke="${lip}" stroke-width="4.500" stroke-linejoin="round"/><path d="M-21-8h42l-2 7h-38z" fill="#fff"/><path d="M-12 9c5-8 19-8 24 0-5 6-19 6-24 0z" fill="#f0788a"/></g><g class="m sad"><path d="M-14 7C-7-5 7-5 14 7" fill="none" stroke="${lip}" stroke-width="6" stroke-linecap="round"/></g><g class="m grr"><rect x="-20" y="-9" width="40" height="18" rx="8" fill="#fff" stroke="${lip}" stroke-width="4.500"/><path d="M-20 0h40M-9-8V8M0-8V8M9-8V8" stroke="${lip}" stroke-width="2"/></g><g class="m oh"><ellipse rx="8" ry="10" fill="#5e1226" stroke="${lip}" stroke-width="4.500"/></g>`;
@@ -61,13 +63,13 @@ function poses(pair) {
 }
 const TOGETHER = { still: ['still/still'], happy: ['happy/happy', 'ha'], five: ['five/five', 'love'], blame: ['blame/blame', 'angry'], oops: ['panic/laugh', 'ha'] };
 
-// attrs: data-play lets them act on their own.
+// attrs: data-play lets them act on their own; data-play="unit id" lets them talk about that unit.
 export function couple(pose = 'still', attrs = '') {
   const [pair, fx = ''] = TOGETHER[pose]; const [his, hers] = poses(pair);
   return `<svg class="couple" viewBox="0 -6 360 296" aria-hidden="true" data-fx="${fx}" ${attrs}><g>${drawn(HIM, 'him', his)}</g><g transform="translate(162 14) scale(.95)">${drawn(HER, 'her', hers)}</g>${FX}</svg>`;
 }
 // The couple with a speech bubble over it.
-export const talkingCouple = (cls = '') => `<div class="couple-box ${cls}" aria-hidden="true"><div class="couple-talk"></div>${couple('still', 'data-play')}</div>`;
+export const talkingCouple = (cls = '', unit = '') => `<div class="couple-box ${cls}" aria-hidden="true"><div class="couple-talk"></div>${couple('still', `data-play="${unit}"`)}</div>`;
 
 // ---------- jokes ----------
 // Every joke comes once before one is heard again, also after the app was closed.
@@ -91,54 +93,94 @@ const later = (el, fn, ms) => { clearTimeout(timers.get(el)); timers.set(el, set
 // A couple outside the screen rests: that saves battery.
 const seen = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver((list) => list.forEach((x) => x.target.classList.toggle('rest', !x.isIntersecting)));
 
-function speakLine(el, who, text) {
+// What they say, over their heads. `html` may be marked-up text.
+function speakLine(el, who, html) {
   const box = el.parentElement?.querySelector('.couple-talk');
   if (!box) return;
-  box.className = 'couple-talk'; box.textContent = text || '';
-  if (text) { void box.offsetWidth; box.className = `couple-talk on ${who}`; } // starts its little movement again
+  box.className = 'couple-talk'; box.innerHTML = html || ''; box.style.cssText = '';
+  if (!html) return;
+  void box.offsetWidth; // starts its little movement again
+  if (el.closest('.map') && !findRoom(el, box)) return; // no free place on the map: they only gesture
+  box.classList.add('on', who);
 }
-export const MOODS = Object.keys(SCENES);
-// One little play, then one of the next mood.
+// On the map a bubble must not cover the name of a lesson: above them, below them or beside them, or not at all.
+function findRoom(el, box) {
+  const map = el.closest('.map').getBoundingClientRect(); const at = el.getBoundingClientRect(); const w = box.offsetWidth; const h = box.offsetHeight;
+  const taken = [...el.closest('.map').querySelectorAll('.stop-name, .stop-dot')].map((x) => x.getBoundingClientRect());
+  const mid = at.left + at.width / 2; const inside = (x) => Math.max(map.left + 6, Math.min(x, map.right - w - 6));
+  const tries = [[inside(mid - w / 2), at.top - h - 8], [inside(mid - w * 0.8), at.top - h - 8], [inside(mid - w * 0.2), at.top - h - 8], [at.right + 4, at.top + 6], [at.left - w - 4, at.top + 6], [inside(mid - w / 2), at.bottom + 6]];
+  const free = ([x, y]) => x >= map.left && x + w <= map.right && y >= map.top && taken.every((r) => x + w < r.left - 4 || x > r.right + 4 || y + h < r.top - 4 || y > r.bottom + 4);
+  const i = tries.findIndex(free);
+  if (i < 0) return false;
+  const box0 = el.parentElement.getBoundingClientRect();
+  box.style.cssText = `inset:auto;left:${tries[i][0] - box0.left}px;top:${tries[i][1] - box0.top}px`;
+  box.classList.toggle('no-tail', i > 2);
+  return true;
+}
+
+const MOODS = Object.keys(SCENES);
+const waiting = (el) => el.classList.contains('rest') || document.hidden;
+// One little play, then one of the next mood: they go on by themselves.
 function playFrom(el, mood, scene, i = 0) {
   if (!el.isConnected) return;
-  if (el.classList.contains('rest') || document.hidden) { later(el, () => playFrom(el, mood, scene, i), 700); return; }
+  if (waiting(el)) { later(el, () => playFrom(el, mood, scene, i), 700); return; }
   const line = scene[i];
   if (!line) { playMood(el, MOODS[(MOODS.indexOf(mood) + 1) % MOODS.length]); return; }
   const [who, text] = said(line);
   act(el, ...poses(line[3]), line[4]);
-  speakLine(el, who, text);
+  speakLine(el, who, esc(text));
   later(el, () => playFrom(el, mood, scene, i + 1), 1500 + Math.max(text.length * 45, 700)); // long lines stay longer
 }
-export function playMood(el, mood) {
-  document.querySelectorAll('[data-mood]').forEach((b) => b.classList.toggle('on', b.dataset.mood === mood && !!el.closest('.hero')));
-  playFrom(el, mood, draw(mood, SCENES[mood]));
-}
+const playMood = (el, mood) => playFrom(el, mood, draw(mood, SCENES[mood]));
 export const nextScene = (el) => playMood(el, MOODS[Math.floor(Math.random() * MOODS.length)]);
+
+// In a lesson they talk about its subject: one explains, the other one answers. Then it is the other way round.
+const TELL = { gram: 'explain', trick: 'proud', say: 'tease', fact: 'talk' };
+function playTips(el, unit, who = 'h') {
+  if (!el.isConnected) return;
+  if (waiting(el)) { later(el, () => playTips(el, unit, who), 700); return; }
+  const { kind, text } = unitTip(unit); const other = who === 'h' ? 'w' : 'h';
+  const pair = (a, b) => (who === 'h' ? `${a}/${b}` : `${b}/${a}`);
+  act(el, ...poses(pair(TELL[kind], 'listen')));
+  speakLine(el, who, bold(text));
+  if (calm()) return;
+  later(el, () => {
+    if (!el.isConnected) return;
+    act(el, ...poses(pair('happy', kind === 'gram' ? 'think' : 'laugh')), kind === 'say' ? 'ha' : '');
+    speakLine(el, other, esc(draw('wow', WOW)[lang() === 'bn' ? 0 : 1]));
+    later(el, () => playTips(el, unit, other), 2600);
+  }, 2600 + text.length * 70);
+}
 export function wake(root) {
   root.querySelectorAll('.couple').forEach((el) => {
     if (el.dataset.awake) return;
     el.dataset.awake = 1;
     if (seen) seen.observe(el);
     if (!('play' in el.dataset)) return;
-    if (!calm()) nextScene(el); else speakLine(el, ...said(draw('aside', ASIDE)));
+    if (el.dataset.play) playTips(el, el.dataset.play);
+    else if (!calm()) nextScene(el);
+    else { const [who, text] = said(draw('aside', ASIDE)); speakLine(el, who, esc(text)); }
   });
 }
-// While the learner thinks: one remark, no play that takes the attention away.
-export function aside(el) {
+// They stand beside a text in a lesson: who says it, and how they take it.
+const coachHTML = (html, cls = '') => `<div class="coach ${cls}">${couple()}<div class="coach-say">${html}</div></div>`;
+// After an answer: the reason or something worth knowing, sometimes with a joke in front. `tip` comes from js/tips.js.
+export function comment(root, ok, tip) {
+  const joke = Math.random() < 0.35 ? `<b class="coach-joke">${esc(said(ok ? draw('right', RIGHT) : draw('wrong', WRONG))[1])}</b> ` : '';
+  root.insertAdjacentHTML('beforeend', coachHTML(joke + bold(tip.text)));
+  const el = root.lastElementChild.querySelector('.couple');
   if (seen) seen.observe(el);
-  const [who, text] = said(draw('aside', ASIDE));
-  act(el, ...poses(who === 'h' ? 'tease/bored' : 'bored/tease'));
-  speakLine(el, who, text);
-  later(el, () => { if (el.isConnected) act(el, ...poses('still/still')); }, 3500);
-}
-// The answer was right: they jump or give each other five. Wrong: each says it was the other one.
-export function react(el, ok) {
-  if (seen) seen.observe(el);
-  const [who, text] = said(ok ? draw('right', RIGHT) : draw('wrong', WRONG));
   const [pair, fx] = TOGETHER[ok ? (Math.random() < 0.5 ? 'five' : 'happy') : Math.random() < 0.5 ? 'blame' : 'oops'];
   act(el, ...poses(pair), fx);
-  speakLine(el, who, text);
-  later(el, () => { if (el.isConnected) act(el, ...poses(ok ? 'laugh/laugh' : 'huff/tease')); }, 1800);
+  later(el, () => { if (el.isConnected) act(el, ...poses(Math.random() < 0.5 ? 'explain/listen' : 'listen/explain')); }, 1800);
+}
+// While the learner thinks: a tip about the unit, without a play that takes the attention away.
+export function aside(root, unit) {
+  const { text } = unitTip(unit);
+  root.insertAdjacentHTML('beforeend', coachHTML(bold(text), 'on-look'));
+  const el = root.lastElementChild.querySelector('.couple');
+  if (seen) seen.observe(el);
+  act(el, ...poses(Math.random() < 0.5 ? 'explain/listen' : 'listen/explain'));
 }
 
 const COLOURS = ['#ff8a1f', '#ffc62b', '#e23a70', '#0f9d8a', '#7a4fe0', '#3fb4f0'];

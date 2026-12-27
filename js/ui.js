@@ -5,6 +5,8 @@ import { icon } from './icons.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const md = (s) => esc(s).split(/\n{2,}/).map((p) => `<p>${p.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</p>`).join('');
+// One line of text with **bold** parts, without a paragraph around it.
+export const bold = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 // Switches the speed of all recordings: 1 → 1.25 → 0.75.
 export const speedBtn = () => (ttsAvailable() ? `<button class="speed" data-speed aria-label="${t('speech_rate')}">${speed()}×</button>` : '');
 export const say = (text) => (ttsAvailable() ? `<button class="say" data-say="${esc(text)}" aria-label="Anhören">${icon('speaker')}</button>` : '');

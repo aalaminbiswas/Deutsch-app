@@ -3,7 +3,8 @@
 //   SCENES  little plays for "Heute", the map and the other pages, by mood: fight, tease, laugh, sulk (they make up at the end).
 //           A line is [who, Bengali, English, 'his/hers', effect]
 //   RIGHT, WRONG  one line after an answer in a lesson
-//   ASIDE   what they say while the learner is thinking
+//   ASIDE   a single remark, when motion is switched off on the phone
+//   WOW     the answer of the other one to a tip in a lesson
 export const SCENES = {
   fight: [
     [ // der or die?
@@ -253,4 +254,11 @@ export const ASIDE = [
   ['h', 'এটা পারলে আজ আমি রান্না করব!', 'Get it right and I will cook!'], ['w', 'প্লিজ ভুল কোরো, ওর রান্না খেয়েছ?', 'Have you tried his cooking? Careful!'],
   ['h', 'Los, los! আমরা গুনছি না!', "Los, los! We're not counting!"], ['w', 'মাথা ঠান্ডা রাখো, আমি ওকে সামলাচ্ছি!', "Stay cool, I'll handle him!"],
   ['h', 'হিন্ট লাগবে? আমারও লাগবে!', 'Need a hint? Me too!'], ['w', 'তুমি ভাবো, আমরা ঝগড়া করি!', 'You think, we argue!'],
+];
+// What the other one says to a tip about German (js/tips.js): [Bengali, English]
+export const WOW = [
+  ['সত্যি? আমি তো জানতাম না!', "Really? I didn't know that!"], ['এটা তো আমিই তোমাকে শিখিয়েছি!', 'I taught you that!'], ['লিখে রাখো, কাল ভুলে যাবে!', "Write it down, you'll forget it!"],
+  ['Echt? তাহলে এত দিন ভুল বলেছি!', 'Echt? Then I always said it wrong!'], ['Genau! একদম ঠিক।', 'Genau! Exactly.'], ['আবার বলো, আমি চা আনছিলাম!', 'Say that again, I was getting tea!'],
+  ['Aha! এখন সব পরিষ্কার!', 'Aha! Now it all makes sense!'], ['প্রফেসর সাহেব শুরু করলেন!', 'Here comes the professor!'], ['বাহ, আজ তুমি কাজের কথা বললে!', 'Wow, something useful from you!'],
+  ['Moment! আরেকবার, আস্তে!', 'Moment! Once more, slowly!'], ['এটা পরীক্ষায় আসবেই!', 'That will be in the exam!'], ['Krass! ভাষাটা পাগল!', 'Krass! What a crazy language!'],
 ];
