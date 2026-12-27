@@ -39,7 +39,7 @@ export function solved(q, answer = q.answers[0]) {
   return q.text.split('___').reduce((out, piece, i) => out + (parts[i - 1] ?? '') + piece);
 }
 
-// ---------- a run: { n, seed, order: [question], given: [answer] }, kept on the phone until it is finished ----------
+// ---------- a run: { n, seed, order: [question], given: [answer], helped: [places] }, kept on the phone until it is finished ----------
 const KEY = (id) => `draft:cheat:${id}`; // the name is from the time when only cheat sheets had a test
 const result = (id) => store.get().tests[id];
 const start = (id, order) => ({ n: testOf(id).length, seed: result(id)?.tries || 0, order: shuffle(order), given: [] });
@@ -49,13 +49,15 @@ export function loadRun(id) {
 export const newRun = (id) => start(id, testOf(id).map((_, i) => i));
 export const wrongOf = (id) => (result(id)?.n === testOf(id).length ? result(id).wrong : []);
 export const practiceRun = (id) => ({ ...start(id, wrongOf(id)), practice: true });
-export function answer(id, run, given) {
-  const q = testOf(id, run.seed)[run.order[run.given.length]];
+// An answer found with the help button is shown as right, but stays among the mistakes: the test is about what is known.
+export function answer(id, run, given, helped = false) {
+  const k = run.given.length; const q = testOf(id, run.seed)[run.order[k]];
   run.given.push(given);
+  if (helped) run.helped = [...(run.helped || []), k];
   if (!run.practice) localStorage.setItem(KEY(id), JSON.stringify(run));
   return isRight(q, given);
 }
-export const missed = (id, run) => run.order.filter((qi, k) => k < run.given.length && !isRight(testOf(id, run.seed)[qi], run.given[k]));
+export const missed = (id, run) => run.order.filter((qi, k) => k < run.given.length && (run.helped?.includes(k) || !isRight(testOf(id, run.seed)[qi], run.given[k])));
 
 // Saves a finished run. Practice only shortens the list of mistakes; a topic once passed stays passed.
 export function finish(id, run) {

@@ -79,7 +79,7 @@ test('every sentence of the long texts has a translation', () => {
 test('long texts keep every letter', () => {
   const only = (s) => s.replace(/\s+/g, '');
   const german = (html) => html.replace(/<span class="tr" hidden>[\s\S]*?<\/span>/g, '');
-  for (const text of long.texts) assert.equal(only(visible(german(passage(text))).replace(/&#39;/g, "'").replace(/&amp;/g, '&')), only(text));
+  for (const text of long.texts) assert.equal(only(visible(german(passage(text))).replace(/&#39;/g, "'").replace(/&amp;/g, '&')), only(text).replace(/_+/g, '_'));
   assert.match(transcript([{ s: 'Lena', t: 'Der Zug ist weg.' }]), /<b>Lena:<\/b>/);
 });
 

@@ -10,6 +10,7 @@ import { whyButton } from './why.js';
 import { wrongSentence, wrongWord, wentRight } from './mistakes.js';
 import { hintsFor } from '../screens/write-check.js';
 import { glossed, glossesOn, unlock, closeGloss } from './gloss.js';
+import { helpButton, bindHelp } from './help-button.js';
 import { icon } from '../icons.js';
 import { banner } from '../art.js';
 import { talkingCouple, wake } from '../couple.js';
@@ -70,12 +71,13 @@ export function playScene({ stage, foot, scene, words, unit, onProgress, onScore
   // Shows the verdict in the footer; the learner's own line then joins the conversation.
   const wordOf = (head) => words.find((x) => x.head === head);
   // `typed` is what the learner built or wrote; only then can the order be explained.
-  const verdict = (el, ok, answer, line, { note = '', typed = '', sentence = null, w = null, why = '' } = {}) => {
-    if (sentence) { if (ok) wentRight(`s:${sentence[0]}`); else wrongSentence(sentence, typed); }
-    onScore(ok);
+  const verdict = (el, ok, answer, line, { note = '', typed = '', sentence = null, w = null, why = '', helped = false, heading = '' } = {}) => {
+    if (sentence) { if (ok && !helped) wentRight(`s:${sentence[0]}`); else wrongSentence(sentence, helped ? '' : typed); }
+    onScore(ok && !helped);
+    el.querySelector('[data-steps]')?.remove();
     el.classList.add('answered');
     if (line && parts[part].story) { el.remove(); add(lineHTML('ich', line)); }
-    foot(t('go_on'), next, { cls: ok ? 'ok' : 'bad', extra: `<div class="verdict"><b>${ok ? 'Richtig!' : t('not_quite')}</b></div>${ok && !note ? '' : `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>`}${sentence ? whyButton(answer, { given: ok ? '' : typed, wrong: !ok }) : ''}`, about: { de: sentence?.[0], typed, w, why } });
+    foot(t('go_on'), next, { cls: ok ? 'ok' : 'bad', extra: `<div class="verdict"><b>${ok ? 'Richtig!' : heading || t('not_quite')}</b></div>${helped ? `<div class="verdict-answer small">${t('help_back')}</div>` : ''}${ok && !note ? '' : `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>`}${sentence ? whyButton(answer, { given: ok ? '' : typed, wrong: !ok }) : ''}`, about: { de: sentence?.[0], typed, w, why } });
     if (!line || !parts[part].story) reveal(el);
   };
   const choose = (el, answer, done) => {
@@ -140,19 +142,22 @@ export function playScene({ stage, foot, scene, words, unit, onProgress, onScore
     },
     recall(b) {
       const w = wordOf(b.recall);
-      const el = add(task(t(b.warm ? 'story_warm' : 'ex_recall'), `<div class="task-q">${esc(both(w.bn, w.en))}</div><input class="input" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${t('type_ph')}"><button class="hint-btn" data-hint>${t('hint')}</button>`));
-      const input = el.querySelector('input'); const hint = el.querySelector('[data-hint]');
+      const el = add(task(t(b.warm ? 'story_warm' : 'ex_recall'), `<div class="task-q">${esc(both(w.bn, w.en))}</div><input class="input" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${t('type_ph')}">${helpButton()}`));
+      const input = el.querySelector('input');
       const check = () => {
         if (!input.value.trim() || input.disabled) return;
         const r = X.checkRecall(input.value, w);
-        input.disabled = true; el.querySelector('[data-hint]')?.remove();
-        if (r.ok) wentRight(w.card); else { onMiss(w); wrongWord(w.card); }
-        verdict(el, r.ok, w.head, null, { note: r.note && t(r.note), w });
+        end(r.ok, { note: r.note && t(r.note), helped: help.used });
       };
+      const end = (ok, extra) => {
+        input.disabled = true;
+        if (ok && !extra.helped) wentRight(w.card); else { onMiss(w); wrongWord(w.card); }
+        verdict(el, ok, w.head, null, { w, ...extra });
+      };
+      const help = bindHelp(el, { input, answer: w.head, pool: X.shuffle(words).filter((x) => x.t === w.t).map((x) => x.head), right: (x) => X.checkRecall(x, w).ok, onShow: () => end(false, { helped: true, heading: t('help_answer') }) });
       const btn = foot(t('check_one'), check, { disabled: true });
       input.oninput = () => { btn.disabled = !input.value.trim(); };
       input.onkeydown = (e) => { if (e.key === 'Enter') check(); };
-      hint.onclick = () => { const x = X.bare(w.head); hint.outerHTML = `<div class="muted">${esc(x.slice(0, 2))}${' _'.repeat(x.length - 2)}</div>`; };
     },
     // Bring the events of the story into the right order.
     order(b) {
@@ -195,11 +200,12 @@ export function playScene({ stage, foot, scene, words, unit, onProgress, onScore
       slots.onclick = (e) => { const x = e.target.closest('[data-slot]'); if (x) { picked.splice(picked.indexOf(+x.dataset.slot), 1); draw(); } };
     },
     write(b) {
-      const el = add(task(t('story_write'), `<div class="task-q">${esc(tr(b.write))}</div><textarea class="input" rows="2" lang="de" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${t('type_ph')}"></textarea>`));
+      const el = add(task(t('story_write'), `<div class="task-q">${esc(tr(b.write))}</div><textarea class="input" rows="2" lang="de" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${t('type_ph')}"></textarea>${helpButton()}`));
       const input = el.querySelector('textarea');
+      const help = bindHelp(el, { input, answer: b.write[0], onShow: () => verdict(el, false, b.write[0], b.write, { sentence: b.write, helped: true, heading: t('help_answer') }) });
       const btn = foot(t('check_one'), () => {
         const result = X.compare(input.value, [b.write[0], ...(b.also || [])]);
-        verdict(el, result.ok, result.ok ? result.match : b.write[0], result.ok ? [result.match, b.write[1], b.write[2]] : b.write, { note: result.typo ? t('small_typo') : '', typed: input.value.trim(), sentence: b.write });
+        verdict(el, result.ok, result.ok ? result.match : b.write[0], result.ok ? [result.match, b.write[1], b.write[2]] : b.write, { note: result.typo ? t('small_typo') : '', typed: input.value.trim(), sentence: b.write, helped: help.used });
       }, { disabled: true });
       input.oninput = () => { btn.disabled = !input.value.trim(); };
     },

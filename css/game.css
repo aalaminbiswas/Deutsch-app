@@ -346,3 +346,10 @@ section > .rule-main { margin: 12px 0; } section > .rule-main p { margin: 0; }
 .live-clock.over i { display: none; } .live-clock.over { color: var(--muted); }
 @keyframes clock { to { transform: scaleX(0); } }
 
+
+/* help on questions with a written answer */
+.help-steps { display: grid; gap: 8px; margin-top: 10px; }
+.help-steps .hint-btn { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); }
+.help-steps p { margin: 4px 0; }
+.help-begin { font-weight: 700; font-size: 1.1rem; letter-spacing: .04em; }
+.tile-word.sel { border-color: var(--accent); background: var(--accent-soft, var(--bg-elev)); }

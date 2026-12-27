@@ -15,6 +15,7 @@ It works like a game: a path of 60 units (plus short side stories that teach mor
 - **Story lessons**: read, choose, write and speak your way through a scene (first in B1 unit 1, more to follow)
 - **Word rounds**: about 8 cards at a time, mixed from new words, words due again and small games; swipe cards coloured by der, die and das; verb tenses one at a time; learned words grow in a garden; a "+" on any tapped word keeps it for review
 - **Meanings everywhere**: in stories, grammar, cheat sheets, reading, listening, tests and practice exams a tap on a word shows its English meaning, and a button translates or plays the whole sentence; in a practice exam this is off until the learner turns it on
+- **Help on written answers**: the beginning of the answer, then words to choose from, then the answer itself; a question that needed help comes back
 - **"Why?" button**: after a wrong sentence, its parts in colour and the rule behind it
 - **Mistake notebook**: everything that went wrong, to practise again; the rule behind it returns in the daily review
 - **Exam**: Goethe and telc practice exams (B1 in full length), self-check lists for writing and speaking, and how ready you are per skill for both exams
@@ -74,6 +75,7 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `js/german-checks.js`, `data/writing-hints.js` | Finds typical mistakes in an own German text, and the hints for them; steps in `js/screens/write-check.js` |
 | `js/reviewers.js` | Who looks over a text; an AI could be added here later |
 | `js/game/keep.js` | The "+" on a tapped word: keeps it for the learner's own review |
+| `js/game/help-button.js`, `help-ideas.js` | The help button on questions with a written answer |
 | `data/noun-genders.js` | Articles of everyday nouns that the vocabulary lists do not teach |
 | `js/store.js`, `js/migrate.js` | Saved progress, and moving old progress to a new version |
 | `sw.js` | Offline use and updates. Generated, do not edit the file list by hand |
