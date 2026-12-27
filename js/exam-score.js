@@ -31,3 +31,16 @@ export function passed(ex, areas) {
   const { score, max } = total(areas);
   return score >= max * PASS;
 }
+
+// The text of a task with every gap filled, '(1) ___' or '___(1)': this is what is read aloud.
+const GAP = /\((\d+)\) ___|___\((\d+)\)/g;
+export function filledText({ text, questions = [] }) {
+  return text.replace(GAP, (gap, a, b, at) => {
+    const q = questions.find((x) => x.q.match(/\((\d+)\)/)?.[1] === (a || b));
+    if (!q) return gap;
+    const right = q.options[q.answer];
+    if (right !== right.toUpperCase()) return right;
+    const word = right.toLowerCase(); // chosen from a box with WORDS IN CAPITALS
+    return /(^|[.!?]\s+|\n\s*)$/.test(text.slice(0, at)) ? word[0].toUpperCase() + word.slice(1) : word;
+  });
+}

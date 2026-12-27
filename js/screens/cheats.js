@@ -5,6 +5,7 @@ import { esc, md, bar, notFound } from '../ui.js';
 import CHEATS, { GROUPS } from '../../data/cheats/index.js';
 import { LEVELS } from '../../data/levels.js';
 import { UNITS } from '../game/units.js';
+import { gameLevel } from '../game/progress.js';
 import { langSwitch } from '../game/why.js';
 import { ruleById } from '../game/why-data.js';
 import { words, listen } from '../german.js';
@@ -53,14 +54,15 @@ const ruleLink = (id) => { const r = ruleById(id); return r && [`#/rules/${id}`,
 export const cheatLevels = () => ['a1', 'a2', 'b1', 'b2'].filter((l) => CHEATS.some((c) => c.lvl === l));
 
 export function viewCheats() {
-  const levels = cheatLevels(); const saved = store.get().settings.cheatLevel;
-  const lid = levels.includes(saved) ? saved : levels[0];
+  const levels = cheatLevels();
+  // First the level that was chosen here, otherwise the learner's own level, otherwise the highest one with sheets.
+  const lid = [store.get().settings.sheetLevel, gameLevel(), levels[levels.length - 1]].find((l) => levels.includes(l));
   const list = CHEATS.filter((c) => c.lvl === lid);
   const card = (c) => `<a class="card row ${hasPassed(c.id) ? 'cheat-passed' : ''}" href="#/cheats/${c.id}"><div class="grow"><div class="title" lang="de">${esc(c.de)}</div><div class="sub">${esc(X(c.title))}</div><div class="sub cheat-forms" lang="de">${esc(c.forms)}</div></div>${badge(c.id)}<span class="chev">${icon('chev')}</span></a>`;
   const tested = list.filter((c) => testOf(c.id).length); const passed = tested.filter((c) => hasPassed(c.id)).length;
   return `<section class="fade-in"><div class="why-top"><h1>${t('cheats')} <span class="chip cheat-lvl">${lid.toUpperCase()}</span></h1>${langSwitch()}</div><p class="muted">${t('cheats_sub')}</p>
+    ${levels.length > 1 ? `<div class="cheat-levels">${levels.map((l) => `<button data-cheat-level="${l}" aria-pressed="${l === lid}"><b>${l.toUpperCase()}</b><small>${both(`${num(CHEATS.filter((c) => c.lvl === l).length)}টা শিট`, `${CHEATS.filter((c) => c.lvl === l).length} sheets`)}</small></button>`).join('')}</div>` : ''}
     ${tested.length ? `<div class="card cheat-sum"><b>${X(W.passed)}: ${num(passed)} / ${num(tested.length)}</b>${bar(passed / tested.length * 100)}</div>` : ''}
-    ${levels.length > 1 ? `<div class="seg lvl-seg">${levels.map((l) => `<button data-cheat-level="${l}" class="${l === lid ? 'on' : ''}">${l.toUpperCase()}</button>`).join('')}</div>` : ''}
     ${Object.entries(GROUPS).map(([id, title]) => { const own = list.filter((c) => c.group === id); return own.length ? `<div class="section-title"><h2>${esc(X(title))}</h2></div><div class="list">${own.map(card).join('')}</div>` : ''; }).join('')}</section>`;
 }
 
@@ -87,6 +89,6 @@ export function bindCheat(root, id, render) {
 export function clickCheats(e, render) {
   const b = e.target.closest('[data-cheat-level]');
   if (!b) return false;
-  store.setting('cheatLevel', b.dataset.cheatLevel); render();
+  store.setting('sheetLevel', b.dataset.cheatLevel); render();
   return true;
 }

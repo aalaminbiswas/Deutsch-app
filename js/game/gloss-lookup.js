@@ -92,7 +92,7 @@ function verbParts(words, i) {
 // ---------- small words whose meaning follows from their neighbours ----------
 const own = (list, w) => (Object.hasOwn(list, w) ? list[w] : null);
 const isVerb = (w) => INFINITIVES.has(w) || w === 'tut' || INFINITIVES.has((own(WORDS, w) || '').split(' = ')[0]);
-const isPlural = (w) => w === 'sind' || (/n$/.test(w) && !/^(bin|kann)$/.test(w) && isVerb(w));
+const isPlural = (w) => w === 'sind' || (/n$/.test(w) && !/^(bin|kann|gewann|begann)$/.test(w) && isVerb(w));
 const adjective = (w) => {
   for (const stem of [w, w.replace(/e[nrsm]?$/, '')]) if (own(ADJECTIVES, stem)) return ADJECTIVES[stem];
   return null;
@@ -165,7 +165,7 @@ const RULES = {
   als: (words, i) => {
     if (AS_IF.test(words[i + 1]?.word)) return 'as if';
     if (i && words[i - 1].part !== words[i].part && words[i - 1].sentence === words[i].sentence && words.some((w) => w.part === words[i - 1].part && /^(mehr|weniger|schneller)$/.test(w.word))) return 'than';
-    if (!i || words[i - 1].part !== words[i].part) return small(words[i + 1].word) || names.has(words[i + 1].word) ? 'when' : null;
+    if (!i || words[i - 1].part !== words[i].part) return !words[i + 1] ? null : small(words[i + 1].word) || names.has(words[i + 1].word) ? 'when' : null;
     return words.slice(0, i).some((w) => /^(mehr|lieber|besser|\p{Ll}+er)$/u.test(w.word) && w.part === words[i].part && !['immer', 'hier', 'der', 'er', 'wieder'].includes(w.word)) ? 'than' : null;
   },
 };
@@ -195,6 +195,74 @@ function byNeighbours(words, i) {
   return own(RULES, word)?.(words, i) || null;
 }
 
+// Outside the stories nobody has checked every sentence by hand, so these rules are more careful.
+const UNIT_OF_TIME = /^(\d{1,2}|halb|viertel|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|wie)$/i;
+const AMOUNT = /^(\d{1,3}|eine[mnr]?|eineinhalb|einigen|vielen|langem|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|vierzehn|zwanzig|dreißig|Stunden|Tagen|Wochen|Monaten|Jahren)$/i;
+const ZU_INSIDE = /^(ein|an|ab|auf|aus|herein|heraus|hin|mit|vor|zu|zurück|weg)zu\p{Ll}+n$/u; // anzurufen
+const together = (words, i) => (words[i + 1]?.part === words[i].part ? words[i + 1].word : '');
+const politeIn = (words, i) => words.some((w) => w !== words[i] && w.sentence === words[i].sentence && !w.first && /^(Sie|Ihnen|Ihr(e[mnrs]?)?)$/.test(w.word));
+const GENERAL_RULES = {
+  sie: (words, i) => {
+    const meaning = words[i].first || small(words[i].word) ? RULES.sie(words, i) : null;
+    if (small(words[i].word) || meaning !== 'they') return meaning;
+    return politeIn(words, i) ? 'you (polite)' : 'you (polite), they';
+  },
+  ihr: (words, i) => {
+    const next = together(words, i);
+    const known = RULES.ihr(words, i);
+    if (known || next === 'euch' || (!next && /^und$/i.test(words[i - 1]?.word || ''))) return 'you (all)';
+    const noun = !!next && (!small(next) || (/(e|es|er)$/.test(next) && !/^(die|eine|keine|viele|diese|der|alle)$/.test(next) && words[i + 2] && !small(words[i + 2].word)));
+    if (!noun) return null;
+    return words[i].first ? 'your (polite); her, their' : small(words[i].word) ? 'her, their' : null;
+  },
+  ihre: (words, i) => (words[i].first ? 'your (polite); her, their' : 'her, their'),
+  ihrer: (words, i) => (words[i].first ? 'your (polite); her, their' : 'her, their'),
+  um: (words, i) => {
+    const next = together(words, i);
+    if (UNIT_OF_TIME.test(next)) return 'at (time)';
+    if (words.some((w, k) => k > i && w.sentence === words[i].sentence && w.part - words[i].part < 2 && (w.word === 'zu' || ZU_INSIDE.test(w.word))) && words[i - 1]?.part !== words[i].part) return 'in order to';
+    if (words.slice(i + 1, i + 3).some((w) => /^(Haus|Tisch|Schultern|Ecke|ihn)$/.test(w.word))) return 'around';
+    return next === 'etwa' ? 'by' : next ? 'for, about' : null;
+  },
+  laut: (words, i) => {
+    const next = together(words, i);
+    return next && !/^(zu|so|etwas|sehr)$/i.test(words[i - 1]?.word || '') && !/^(und|oder|für|ist|genug|sein)$/.test(next) && !isVerb(next) ? 'according to' : null;
+  },
+  schwer: (words, i) => (words.some((w) => /^(Paket|Kiste|Tasche|Taschen|Koffer|sehen|Sofa|wiegt)$/.test(w.word)) ? 'heavy' : 'hard, difficult'),
+  nach: (words, i) => (/^\d+$/.test(together(words, i)) ? 'after' : RULES.nach(words, i)),
+  doch: (words, i) => (i && words[i - 1].part !== words[i].part && words[i - 1].sentence === words[i].sentence && together(words, i) ? 'but' : RULES.doch(words, i)),
+  seit: (words, i) => (AMOUNT.test(together(words, i)) ? 'for (until now)' : together(words, i) ? 'since' : null),
+  rund: (words, i) => (/^um$/.test(together(words, i)) ? null : /^(\d.*|ein|eine|elf|zwei|drei)$/.test(together(words, i)) ? 'about, roughly' : null),
+  neue: (words, i) => (together(words, i) ? 'new' : null),
+  feste: () => 'fixed',
+  sollte: () => 'sollen = should',
+  sollten: () => 'sollen = should',
+  vor: (words, i) => {
+    if (!together(words, i)) return 'before; in front of';
+    if (/^(Minuten|Stunden|Tagen|Wochen|Monaten|Jahren)$/.test(words[i + 2]?.word || '') && small(words[i + 1].word)) return 'ago';
+    return words.slice(i + 1, i + 4).some((w) => w.sentence === words[i].sentence && /^(Restaurant|Radio|Eingang|Bildschirm|Kino|Kindergarten|Hauptausgang|Tür|Wohnungstür|Haus|Schulen|Schule|Bahnhof|ihm|mir|uns|dir)$/.test(w.word)) ? 'in front of' : 'before';
+  },
+};
+// 'Frau Lange', 'Dr. Berg', 'Birgit Sommer': a family name, not the word 'long' or 'mountain'
+const surname = (words, i) => {
+  const before = words[i - 1];
+  if (!before || small(words[i].word) || /^(Dr|Doktor|Ärztin)$/.test(words[i].word)) return false;
+  return before.word === 'Dr' || (before.part === words[i].part && /^(Herrn?|Frau|Pfarrer|Petra|Birgit)$/.test(before.word));
+};
+const NOT_BEFORE_A_NOUN = /^(von|ihnen|den|einen|meinen|seinen|ihren|unseren|deinen|gegen|neben|zwischen|sie|die|eine|keine|meine|ihre|seine)$/;
+// 'der persönliche Kontakt': an unknown word with an ending between the article and a noun is an adjective.
+const beforeNoun = (words, i) => {
+  const [next, noun] = [words[i + 1], words[i + 2]];
+  return !!noun && noun.part === words[i].part && small(next.word) && /e[nrsm]?$/.test(next.word) && !small(noun.word) && !isVerb(next.word) && !NOT_BEFORE_A_NOUN.test(next.word) && !['Sie', 'Ihnen'].includes(noun.word);
+};
+function generalRule(words, i) {
+  const w = words[i];
+  if (!small(w.word) && !w.first && w.word !== w.word.toUpperCase()) return null;
+  const word = w.word.toLowerCase();
+  if (ARTICLES.has(word) && (words.length === 1 || beforeNoun(words, i))) return 'the';
+  return own(GENERAL_RULES, word)?.(words, i) || null;
+}
+
 export const hasGlosses = (unitId) => unitId in LISTS;
 
 // One item per word: { text, at, end, base, en, group }. Words of one phrase share the group;
@@ -217,9 +285,10 @@ export function glossesOf(text, unitId) {
   });
   words.forEach((w, i) => {
     if (w.en || names.has(w.word) || /^\d+$/.test(w.word)) return;
+    if (unitId === 'general' && surname(words, i)) return;
     // Only at the start of a sentence a capital letter says nothing about the word.
     const [a, b] = w.first ? [w.word.toLowerCase(), w.word] : [w.word, w.word.toLowerCase()];
-    const meaning = byNeighbours(words, i) || own(WORDS, a) || own(WORDS, b) || adjective(a) || adjective(b);
+    const meaning = (unitId === 'general' && generalRule(words, i)) || byNeighbours(words, i) || own(WORDS, a) || own(WORDS, b) || adjective(a) || adjective(b);
     if (meaning) Object.assign(w, entry(meaning, w.text), { group: i });
     else w.missing = true;
   });

@@ -78,7 +78,7 @@ const START = 'deutsch-app:heute'; // the last "Heute", shown by index.html whil
 let shown = location.hash.replace(/^#?\/?/, '') ? null : localStorage.getItem(START);
 
 // These pages use the texts of the stories or the translations of the sentences, which arrive a moment after the app itself.
-const WITH_TEXT = ['play', 'level', 'cheats', 'rules', 'mistakes'];
+const WITH_TEXT = ['play', 'level', 'cheats', 'rules', 'mistakes', 'exam'];
 function waitForText() {
   app.innerHTML = '<div class="boot"><img src="icons/icon-192.png" alt=""></div>';
   loadText().then(render, () => {
@@ -170,8 +170,9 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     // Check for a new version whenever the app comes back to the foreground.
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
   }).catch(() => {});
-  // When a new version takes over, reload once so the update shows: only when the app is put away,
+  // When a new version takes over, reload once so the update shows: by itself only when the app is put away,
   // because a reload while someone looks at it feels like a slow start (never in the middle of a mock test).
+  // Until then a bar offers the update.
   const hadController = !!navigator.serviceWorker.controller;
   let reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -180,5 +181,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     const update = () => { if (document.visibilityState === 'hidden' && !/^#\/(exam|play)/.test(location.hash)) location.reload(); };
     document.addEventListener('visibilitychange', update);
     update();
+    document.body.insertAdjacentHTML('beforeend', `<div class="update-bar" role="status"><span>${t('update_ready')}</span><button class="btn primary" data-update>${t('update_now')}</button></div>`);
+    document.querySelector('[data-update]').onclick = () => location.reload();
   });
 }

@@ -6,7 +6,8 @@ import STORIES from '../../data/stories/index.js';
 import TALKS from '../../data/talks/index.js';
 import DRILLS from '../../data/drills.js';
 import fs from 'node:fs';
-import { pageTexts, pageSentences } from '../page-texts.mjs';
+import { pageTexts, pageSentences, longTexts } from '../page-texts.mjs';
+import { filledText } from '../../js/exam-score.js';
 import { audioKey, spokenText } from '../../js/audio-key.js';
 
 // Everyday scenes; every line names its voice.
@@ -82,7 +83,8 @@ export function collectTexts() {
     for (const r of data.redemittel) for (const p of r.phrases) add(p[0].replace(/…/g, ''));
   }
   for (const d of Object.values(DRILLS).flat()) add(d.model ? d.model.de : d.de);
-  pageSentences(pageTexts().questions).forEach((s) => add(s));
+  pageSentences([...pageTexts().questions, ...longTexts().questions]).forEach((s) => add(s));
+  for (const { data } of LEVELS) for (const part of data.exams.flatMap((e) => e.sections).flatMap((s) => s.parts)) { if (part.text) add(filledText(part)); if (part.model) add(part.model); }
   add('Guten Tag! Ich lerne Deutsch.');
   return [...out.values()];
 }

@@ -15,6 +15,7 @@ export default {
     [true, ['মনে করে করে শেখা, আর ঠিক সময়ে রিভিউ', 'Recalling from memory, and review at the right time'], ['শব্দ, বাক্য আর গ্রামার কয়েক দিন পরপর ফিরে আসে।', 'Words, sentences and grammar come back after some days.']],
     [true, ['বোঝা যায় এমন গল্প, একটানা কাহিনি', 'Stories you can follow, with one long plot'], ['নতুন শব্দ আলাদা তালিকায় নয়, ঘটনার ভেতরে আসে।', 'New words come inside a story, not in a list.']],
     [true, ['ভুলের কারণ সাথে সাথে জানা', 'Knowing at once why something is wrong'], ['"কেন?" বোতাম, নিয়মের কার্ড আর ভুলের খাতা।', 'The "Why?" button, rule cards and the mistake notebook.']],
+    [true, ['আটকে গেলে ধাপে ধাপে ইশারা', 'Hints step by step when you are stuck'], ['প্রথমে শুরুর অক্ষর, তারপর বেছে নেওয়া, শেষে উত্তর। নিজে মনে করার চেষ্টাটা থাকে, আর প্রশ্নটা রিভিউতে ফেরে।', 'First the beginning, then a choice, then the answer. You still try to remember, and the question comes back.']],
     [false, ['পুরো বাক্য একসাথে মুখস্থ', 'Learning whole phrases'], ['তৈরি বাক্য মাথায় থাকলে কথা বলতে কম আটকায়। ফোন, অফিস বা কাজের জন্য এখনো কোনো তালিকা নেই।', 'With ready phrases you get stuck less when you speak. There is no list yet for the phone, offices or work.']],
     [false, ['উচ্চারণের কান আর মুখের ব্যায়াম', 'Pronunciation practice for ear and mouth'], ['ü আর u, ö আর o, ch আর sch: আগে পার্থক্য শুনতে শেখা, তারপর বলা। অ্যাপে এর আলাদা অনুশীলন নেই।', 'ü and u, ö and o, ch and sch: first hear the difference, then say it. The app has no practice for this.']],
     [false, ['দ্রুত বলা', 'Speaking fast'], ['একই কথা প্রতিবার কম সময়ে বললে গতি বাড়ে। গবেষণায় এটা কাজ করতে দেখা গেছে, অ্যাপে এখনো নেই।', 'Saying the same thing again in less time makes you faster. Studies found that it works; the app does not have it yet.']],
@@ -32,10 +33,6 @@ export default {
     [false, ['নানা রকম আসল ফোনে পরীক্ষা, আর জার্মানভাষীর চোখে পাঠ দেখানো', 'Tests on different real phones, and a check of the lessons by a native speaker']],
   ].map(point),
   next: [
-    ['doing', ['a2', 'b1'], ['লাইব্রেরির পড়া, শোনা, লেখা আর মক টেস্টেও প্রতিটা শব্দ আর বাক্যের মানে', 'Meanings of every word and sentence also in the library texts, writing tasks and practice exams'],
-      ['গল্প, গ্রামার আর চিট শিটে আছে। না বুঝে আটকে থাকলে শেখা থেমে যায়।', 'Stories, grammar and cheat sheets have them. Learning stops where you do not understand.']],
-    ['doing', ['a2', 'b1'], ['লেখার প্রশ্নে "সাহায্য" বোতাম', 'A help button on questions with a written answer'],
-      ['উত্তর মনে না পড়লে ধাপে ধাপে ইশারা, আর প্রশ্নটা পরে রিভিউতে আবার আসবে।', 'Hints step by step when you cannot remember, and the question comes back in the review.']],
     ['planned', ['a2', 'b1'], ['রোজকার কথার রেডিমেড বাক্য: ফোন, অফিস, অভিযোগ, প্রতিবেশী, কাজ, আড্ডা', 'Ready-made phrases for everyday talk: phone, offices, complaints, neighbours, work, small talk'],
       ['রোজকার কথা বলাই মূল লক্ষ্য, আর এতে সবচেয়ে তাড়াতাড়ি ফল আসবে।', 'Everyday talk is the main goal, and this helps soonest.']],
     ['planned', ['a2', 'b1'], ['উচ্চারণের খেলা: কোন শব্দটা শুনলে, তারপর নিজে বলো', 'A pronunciation game: which word did you hear, then say it yourself'],

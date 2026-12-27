@@ -10,7 +10,7 @@ import { unitById } from './units.js';
 import * as X from './exercises.js';
 import { playScene, leaveScene, taskCount } from './story.js';
 import { useGlosses, closeGloss } from './gloss.js';
-import { drillLesson, drillFor, checkDrill, isGrammarCard, isRuleCard } from './grammar.js';
+import { drillsOf, drillLesson, drillFor, checkDrill, isGrammarCard, isRuleCard } from './grammar.js';
 import { checkOrder, whyOf } from './why-data.js';
 import { whyButton } from './why.js';
 import { wrongSentence, wrongDrill, wrongWord, wentRight, openMistakes, exerciseFor, ruleExercise } from './mistakes.js';
@@ -28,6 +28,7 @@ import { icon } from '../icons.js';
 import { balloon, CHEST, RAYS, STAR } from '../art.js';
 import { couple, comment, aside, confetti } from '../couple.js';
 import { answerTip } from '../tips.js';
+import { helpButton, bindHelp } from './help-button.js';
 
 const REVIEW_SIZE = 15;
 const REVIEW_GRAMMAR = 5; // places kept for grammar, however many words are waiting
@@ -99,17 +100,17 @@ const SCREENS = {
   article: { title: 'ex_article', html: ({ w }) => `<div class="ask"><div class="big-word">${esc(X.bare(w.head))}</div><div class="muted">${esc(tr(w))}</div></div><div class="articles">${[['der', '#2b78d6'], ['die', '#d93a72'], ['das', '#0f8a79']].map(([a, colour]) => `<button class="balloon" data-article="${a}" aria-label="${a}">${balloon(a, colour)}</button>`).join('')}</div>`, answer: (e) => e.w.head },
   cloze: { title: 'ex_cloze', html: (e) => `<div class="card">${gapLine(e.gap, '<span class="gap"></span>')}<div class="tr muted">${esc(tr({ bn: e.w.ex[1], en: e.w.ex[2] }))}</div></div>${optionList(e.options.map((o) => X.bare(o.head)))}`, answer: (e) => e.w.ex[0] },
   type: { title: 'ex_type', html: (e) => `<div class="card">${gapLine(e.gap, `<span class="gap hint">${esc(e.gap.form[0])}</span>`)}<div class="tr muted">${esc(tr({ bn: e.w.ex[1], en: e.w.ex[2] }))}</div></div><p class="muted">${esc(tr(e.w))}</p>
-    <form data-type><input class="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></form>`, answer: (e) => e.w.ex[0] },
-  recall: { title: 'ex_recall', html: ({ w }) => `<div class="ask"><div class="big-word">${esc(tr(w))}</div></div><form data-type><input class="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></form>`, answer: (e) => e.w.head },
+    <form data-type><input class="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></form>${helpButton()}`, answer: (e) => e.w.ex[0] },
+  recall: { title: 'ex_recall', html: ({ w }) => `<div class="ask"><div class="big-word">${esc(tr(w))}</div></div><form data-type><input class="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></form>${helpButton()}`, answer: (e) => e.w.head },
   guess: { title: 'story_guess', html: (e) => `<div class="card"><div class="guess-line"><p class="gap-line">${esc(X.gap(e.w).before)}<mark>${esc(X.gap(e.w).form)}</mark>${esc(X.gap(e.w).after)}</p>${say(e.w.ex[0])}</div></div>${optionList(e.options.map(tr))}` },
   truth: { title: 'truth_word', html: (e) => `<div class="card"><div class="guess-line"><p class="gap-line">${esc(e.w.ex[0])}</p>${say(e.w.ex[0])}</div></div><p class="claim"><b lang="de">${esc(e.w.head)}</b> = ${esc(tr(e.claim))}</p><div class="truth"><button class="opt" data-truth="1">${t('truth_yes')}</button><button class="opt" data-truth="0">${t('truth_no')}</button></div>`, answer: (e) => `${e.w.head} = ${tr(e.w)}` },
   make: { title: 'make_own', html: ({ w }) => `<div class="ask"><div class="big-word ${artClass(w.de)}">${esc(w.head)}</div>${say(w.head)}</div><p class="muted">${esc(tr(w))}</p>${X.mustUse(w) ? `<p class="use-word">${t('use_word')} <b lang="de">${esc(X.mustUse(w))}</b></p>` : ''}<textarea class="input" rows="3" lang="de" autocapitalize="sentences" spellcheck="false" data-own></textarea><div data-model></div>` },
   build: { title: 'ex_build', html: (e) => `${e.partner ? `${bubble(e.partner)}<div class="prompt mine">${esc(tr(e))}</div>` : `<div class="said">${couple()}<p class="prompt">${esc(tr(e))}</p></div>`}${tileBoard(e.tiles)}`, answer: (e) => e.de },
   match: { title: 'ex_match', html: (e) => `<div class="pairs"><div>${e.left.map((w) => `<button class="opt" data-l="${esc(w.id)}">${esc(w.head)}</button>`).join('')}</div><div>${e.right.map((w) => `<button class="opt" data-r="${esc(w.id)}">${esc(tr(w))}</button>`).join('')}</div></div>` },
   fill: { title: 'ex_fill', html: ({ drill: d, topic }) => `<div class="card"><p class="gap-line">${esc(d.text).replace('___', '<span class="gap"></span>')}</p><p class="muted">(${esc(d.hint)})</p><div class="tr muted">${esc(L(d.meaning))}</div></div>
-    <form data-type><input class="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></form>${ruleHelp(topic)}`, answer: (e) => e.drill.de },
+    <form data-type><input class="input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></form>${helpButton()}${ruleHelp(topic)}`, answer: (e) => e.drill.de },
   turn: { title: 'ex_turn', html: ({ drill: d, topic }) => `<div class="card"><p class="gap-line">${esc(d.given)}</p></div><p class="drill-task">${bold(d.task)}</p>
-    <form data-type><textarea class="input" rows="2" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></textarea></form>${ruleHelp(topic)}`, answer: (e) => e.drill.de },
+    <form data-type><textarea class="input" rows="2" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></textarea></form>${helpButton()}${ruleHelp(topic)}`, answer: (e) => e.drill.de },
   own: { title: 'ex_own', html: ({ drill: d, topic }) => `<p class="drill-task" data-task>${bold(d.task)}</p><textarea class="input" rows="3" lang="de" autocapitalize="sentences" spellcheck="false" data-own></textarea><div data-model></div>${ruleHelp(topic)}` },
   question: { title: 'ex_question', html: (e) => `<h2 class="q-text">${esc(e.q)}</h2>${optionList(e.options)}`, answer: (e) => e.options[e.answer] },
 };
@@ -237,14 +238,15 @@ function remember(e, ok, typed) {
   } else if (e.w?.card) { if (ok) wentRight(e.w.card); else wrongWord(e.w.card); }
 }
 
-function answered(e, ok, { note = '', heading = '', answer: given = '', typed = '', picked = null } = {}) {
+function answered(e, ok, { note = '', heading = '', answer: given = '', typed = '', picked = null, helped = false } = {}) {
   $('[data-stage]').classList.add('locked');
-  count(e, ok);
-  remember(e, ok, typed);
-  if (e.review && !(e.again && ok)) review(e.review, ok ? 2 : 0);
+  const known = ok && !helped;
+  count(e, known);
+  remember(e, known, helped ? '' : typed);
+  if (e.review && !(e.again && ok)) review(e.review, known ? 2 : 0);
   // What was heard wrong twice is left for another day; everything else returns until it is right.
   // A conversation goes on.
-  if (!ok && !['boss', 'live'].includes(run.step?.kind) && !(e.again && LISTEN_SCREENS[e.type])) run.queue.push({ ...e, again: true });
+  if ((!ok || (helped && !e.again)) && !['boss', 'live'].includes(run.step?.kind) && !(e.again && LISTEN_SCREENS[e.type])) run.queue.push({ ...e, again: true });
   const answer = given || SCREENS[e.type].answer?.(e) || '';
   const spoken = e.spoken ? e.spoken : e.type === 'build' ? e.de : e.drill ? e.drill.de : e.gap ? e.w.ex[0] : e.w?.head;
   const why = e.drill ? `<div class="verdict-why">${bold(e.drill.meaning)}</div>` : ''; // the reason itself is told by the couple
@@ -253,7 +255,7 @@ function answered(e, ok, { note = '', heading = '', answer: given = '', typed = 
   const explain = spoken && whyOf(spoken) ? whyButton(spoken, { given: ok || !built ? '' : typed, wrong: !ok && built }) : '';
   const showAnswer = !ok || e.drill || e.type === 'question' || e.type === 'cloze' || e.type === 'type' || e.type === 'listen' || e.type === 'hearline' || e.type === 'written' || note;
   const extra = `<div class="verdict"><b>${ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : heading || t('not_quite')}</b>${spoken ? say(spoken) : ''}</div>
-    ${showAnswer ? `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>` : ''}${ok && e.say ? `<div class="verdict-answer">${t('say_aloud')}</div>` : ''}${why}${explain}`;
+    ${showAnswer ? `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>` : ''}${helped ? `<div class="verdict-answer small">${t('help_back')}</div>` : ''}${ok && e.say ? `<div class="verdict-answer">${t('say_aloud')}</div>` : ''}${why}${explain}`;
   foot(t('go_on'), () => { $('[data-stage]').classList.remove('locked'); next(); }, { extra, cls: ok ? 'ok' : 'bad', about: { why: reason(e), w: e.w, picked, article: e.type === 'article', de: e.type === 'build' || e.type === 'turn' ? e.de : '', typed } }).focus({ preventScroll: true });
 }
 
@@ -269,6 +271,13 @@ function bindOptions(e) {
     if (i !== correct) b.classList.add('wrong');
     answered(e, i === correct, { picked: e.options[i]?.head ? e.options[i] : null });
   }; });
+}
+// What has to be typed, and answers of the same kind to choose from when the learner needs help.
+const typedAnswer = (e) => (e.drill ? e.drill.answers[0] : e.type === 'recall' ? e.w.head : e.gap.form);
+function typedPool(e) {
+  if (e.drill) return drillsOf(e.topic?.id || e.topicId || e.review?.split(':')[2]).filter((d) => d.kind === e.drill.kind).flatMap((d) => d.answers);
+  const words = [...(run.unit?.words || []), ...WORDS.filter((w) => w.lvl === (run.unit?.lvl || gameLevel())).map((w) => ({ ...w, head: w.de }))].filter((w) => w.t === e.w.t && !X.isPhrase(w.head));
+  return X.shuffle(words).slice(0, 40).map((w) => (e.type === 'recall' ? w.head : X.bare(w.head)));
 }
 const BIND = {
   guess(e) {
@@ -329,10 +338,14 @@ const BIND = {
     const submit = () => {
       const got = X.norm(input.value); if (!got) return;
       input.disabled = true;
-      if (e.drill) { const r = checkDrill(input.value, e.drill); answered(e, r.ok, { note: r.typo ? t('small_typo') : '', answer: r.match && e.type === 'turn' ? r.match : '', typed: input.value.trim() }); return; }
-      if (e.type === 'recall') { const r = X.checkRecall(input.value, e.w); answered(e, r.ok, { note: r.note && t(r.note) }); return; }
-      answered(e, got === X.norm(e.gap.form) || got === X.norm(e.w.head));
+      const helped = help.used;
+      if (e.drill) { const r = checkDrill(input.value, e.drill); answered(e, r.ok, { helped, note: r.typo ? t('small_typo') : '', answer: r.match && e.type === 'turn' ? r.match : '', typed: input.value.trim() }); return; }
+      if (e.type === 'recall') { const r = X.checkRecall(input.value, e.w); answered(e, r.ok, { helped, note: r.note && t(r.note) }); return; }
+      answered(e, got === X.norm(e.gap.form) || got === X.norm(e.w.head), { helped });
     };
+    const right = (x) => (e.drill ? checkDrill(x, e.drill).ok : e.type === 'recall' ? X.checkRecall(x, e.w).ok : X.norm(x) === X.norm(e.gap.form));
+    const help = bindHelp($('[data-stage]'), { input, answer: typedAnswer(e), pool: typedPool(e), right, seen: e.type === 'type',
+      onShow: () => { input.disabled = true; answered(e, false, { helped: true, heading: t('help_answer') }); } });
     const go = foot(t('check_one'), submit, { disabled: true });
     input.oninput = () => { go.disabled = !input.value.trim(); };
     if (input.tagName === 'TEXTAREA') input.onkeydown = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); if (!go.disabled) go.click(); } };
