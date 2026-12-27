@@ -192,6 +192,8 @@ const S = {
   plan_listen: { bn: 'শোনার কাজ', en: 'Listening task' },
   plan_speak: { bn: 'বলার কাজ', en: 'Speaking task' },
   plan_locked: { bn: 'আগের পাঠ শেষ হলে খুলবে', en: 'Opens after the lesson before' },
+  mark_not_done: { bn: 'এখনও শেষ হয়নি', en: 'Not done yet' },
+  back_to: { bn: 'ফিরে যাও:', en: 'Back to' },
   back_to_plan: { bn: 'আজকের পরিকল্পনায় ফেরো', en: "Back to today's plan" },
   go_back: { bn: 'ফিরে যাও', en: 'Back' },
   review_rest: { bn: 'আরও রিভিউ বাকি', en: 'More to review' },

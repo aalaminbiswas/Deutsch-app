@@ -9,6 +9,7 @@ import { langSwitch } from '../game/why.js';
 import * as C from '../big-test.js';
 import { findItem } from '../library-tests.js';
 import { levelLine } from '../level-progress.js';
+import { exitOf, exitLabel } from './exit.js';
 import { playOn } from '../play-button.js';
 import { t, L, lang, both } from '../i18n.js';
 import { icon } from '../icons.js';
@@ -80,7 +81,8 @@ export function bindTest(root, id, home) {
       ${q.options ? `<div class="opts">${shuffle(q.options).map((o) => `<button class="opt" lang="de" data-pick="${esc(o)}">${text(o)}</button>`).join('')}</div>`
     : `<form><input class="input" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${w('write')}" aria-label="${w('write')}"><div class="umlauts" lang="de">${['ä', 'ö', 'ü', 'ß'].map((x) => `<button type="button" data-letter="${x}">${x}</button>`).join('')}</div><button class="btn primary block">${w('check')}</button></form>${helpButton()}`}<div data-verdict></div>`;
     const input = stage.querySelector('input');
-    if (focus) input?.focus();
+    // First to the top, then the keyboard: the other way round an iPhone pushes the field out of sight.
+    if (focus) { window.scrollTo(0, 0); input?.focus({ preventScroll: true }); }
     // The keyboard stays open while a letter is added.
     stage.querySelectorAll('[data-letter]').forEach((b) => {
       b.onpointerdown = (e) => e.preventDefault();
@@ -104,20 +106,23 @@ export function bindTest(root, id, home) {
     box.innerHTML = `<div class="cverdict ${ok ? 'good' : ''}" role="status"><b>${ok ? `${icon('check')} ${w('right')}` : given ? `${icon('x')} ${w('wrong')}` : t('help_answer')}</b>${helped ? `<p class="small">${t('help_counts')}</p>` : ''}${ok || q.options || !given ? '' : `<p>${w('yours')}: <span lang="de">${esc(given)}</span></p>`}<p>${esc(pick(q.why))}</p></div>
       <button class="btn primary block" data-next>${last ? w('result') : w('next')}</button>`;
     const next = box.querySelector('[data-next]');
-    next.onclick = () => { question(true); window.scrollTo(0, 0); };
+    next.onclick = () => { question(true); };
     next.focus({ preventScroll: true }); next.scrollIntoView({ block: 'nearest' });
   }
 
   function done() {
+    window.scrollTo(0, 0);
+    const exit = exitOf(home);
     const r = C.finish(id, run); const given = Object.fromEntries(run.order.map((qi, k) => [qi, run.given[k]]));
     const good = r.practice ? !r.wrong.length : r.passed;
     const button = (action, label, main) => `<button class="btn ${main ? 'primary' : ''} block" data-go="${action}">${label}</button>`;
+    const leave = `<button class="btn ${good ? 'primary' : ''} block" data-back-to="${exit}">${icon('check')} ${exitLabel(exit)}</button>`;
     stage.innerHTML = `<div class="card result"><div class="score-big ${good ? 'good' : ''}">${r.practice ? `${num(r.right)}/${num(r.of)}` : `${num(r.pct)}%`}</div>
         <p><b>${r.practice ? w('drilled') : `${count(r.right, r.of)}`}</b></p>${r.practice ? '' : `<p>${r.passed ? `${icon('trophy')} ${w('won')}` : w('lost')}</p>`}${r.passed && findItem(id) ? levelLine(findItem(id).lv.id) : ''}</div>
-      ${r.wrong.length ? button('practice', `${w('practise')} (${num(r.wrong.length)})`, true) : ''}${r.practice || !r.passed ? button('again', w('again'), !r.wrong.length) : ''}
-      <a class="btn block" href="${home}">${w('back')}</a>
+      ${good ? leave : ''}${r.wrong.length ? button('practice', `${w('practise')} (${num(r.wrong.length)})`, !good) : ''}${r.practice || !r.passed ? button('again', w('again'), !r.wrong.length) : ''}
+      ${good ? '' : leave}<button class="btn block" data-back-to="${home}">${w('back')}</button>
       ${r.wrong.length ? `<h2 style="margin-top:22px">${w('mistakes')}</h2><div class="wrong-list">${r.wrong.map((qi) => { const q = list()[qi]; return `<div class="card" data-tr><b lang="de">${words(C.solved(q))}</b>${help(C.solved(q), { meaning: q.meaning, sound: sound(q) })}<div class="muted">${C.isRight(q, given[qi]) || !given[qi] ? w('helped') : `${w('yours')}: <span lang="de">${text(given[qi])}</span>`}</div><div class="muted">${esc(pick(q.why))}</div></div>`; }).join('')}</div>` : ''}`;
-    stage.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => { run = b.dataset.go === 'practice' ? C.practiceRun(id) : C.newRun(id); question(true); window.scrollTo(0, 0); }; });
+    stage.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => { run = b.dataset.go === 'practice' ? C.practiceRun(id) : C.newRun(id); question(true); }; });
   }
   question(false);
 }
