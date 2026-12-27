@@ -4,7 +4,7 @@ import { both, list, situation, gap, can, mark } from './shape.js';
 export default {
   basis: { words: 1162, grammar: 25, exams: 2, reading: 4, listening: 4 }, // see contentOf() in js/report.js
   exam: { now: 80, goal: 85 },
-  life: { now: 63, goal: 66 },
+  life: { now: 64, goal: 66 },
   usable: { now: 66, goal: 68 },
   grammarShare: 95, // percent of the exam syllabus
   // Words of the B1 exam lists that were compared with levels A2 and B1 of the app.
@@ -42,13 +42,13 @@ export default {
   ], both),
   // Everyday life: how many of 100 such situations you manage without much help; and what stays hard.
   situations: list([
-    ['দোকান, রেস্টুরেন্ট', 'Shops, restaurants', 75, 77, 'অভিযোগ বা ফেরত নিয়ে তর্ক', 'arguing about a complaint or refund'],
-    ['ডাক্তার, ফার্মেসি', 'Doctor, pharmacy', 65, 68, 'ডাক্তারের লম্বা ব্যাখ্যা', 'long explanations by the doctor'],
-    ['একজনের সাথে আড্ডা', 'Small talk with one person', 68, 72, 'ঠাট্টা, আঞ্চলিক কথা', 'jokes, dialect'],
+    ['দোকান, রেস্টুরেন্ট', 'Shops, restaurants', 76, 77, 'অভিযোগ বা ফেরত নিয়ে তর্ক', 'arguing about a complaint or refund'],
+    ['ডাক্তার, ফার্মেসি', 'Doctor, pharmacy', 66, 68, 'ডাক্তারের লম্বা ব্যাখ্যা', 'long explanations by the doctor'],
+    ['একজনের সাথে আড্ডা', 'Small talk with one person', 70, 72, 'ঠাট্টা, আঞ্চলিক কথা', 'jokes, dialect'],
     ['বাস ও ট্রেনের ঘোষণা', 'Bus and train announcements', 60, 64, 'খারাপ স্পিকার, হঠাৎ বদল', 'bad speakers, sudden changes'],
-    ['কাজের জায়গা', 'At work', 58, 61, 'মিটিং, পেশার বিশেষ শব্দ', 'meetings, technical words'],
+    ['কাজের জায়গা', 'At work', 60, 61, 'মিটিং, পেশার বিশেষ শব্দ', 'meetings, technical words'],
     ['সরকারি অফিস', 'Offices and authorities', 63, 67, 'চিঠির ভাষা, নিয়মের শব্দ', 'the language of letters and rules'],
-    ['ফোনে কথা', 'On the phone', 64, 67, 'মুখ দেখা যায় না, অন্যজন দ্রুত বলে', 'no face to see, fast speech'],
+    ['ফোনে কথা', 'On the phone', 66, 67, 'মুখ দেখা যায় না, অন্যজন দ্রুত বলে', 'no face to see, fast speech'],
     ['কয়েকজনের দ্রুত আড্ডা', 'Fast talk in a group', 50, 50, 'একসাথে অনেকে বলে', 'many people talk at once'],
   ], situation),
   // state: 'doing' | 'planned' | 'open' (not decided) | 'you' (the app cannot do it)
