@@ -170,8 +170,9 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     // Check for a new version whenever the app comes back to the foreground.
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
   }).catch(() => {});
-  // When a new version takes over, reload once so the update shows: only when the app is put away,
+  // When a new version takes over, reload once so the update shows: by itself only when the app is put away,
   // because a reload while someone looks at it feels like a slow start (never in the middle of a mock test).
+  // Until then a bar offers the update.
   const hadController = !!navigator.serviceWorker.controller;
   let reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -180,5 +181,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     const update = () => { if (document.visibilityState === 'hidden' && !/^#\/(exam|play)/.test(location.hash)) location.reload(); };
     document.addEventListener('visibilitychange', update);
     update();
+    document.body.insertAdjacentHTML('beforeend', `<div class="update-bar" role="status"><span>${t('update_ready')}</span><button class="btn primary" data-update>${t('update_now')}</button></div>`);
+    document.querySelector('[data-update]').onclick = () => location.reload();
   });
 }

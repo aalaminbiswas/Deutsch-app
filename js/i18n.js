@@ -117,6 +117,8 @@ const S = {
   passed: { bn: 'পাস!', en: 'Passed!' },
   failed: { bn: 'আরেকটু প্র্যাকটিস দরকার', en: 'Needs more practice' },
   coming: { bn: 'কনটেন্ট শিগগিরই আসছে', en: 'Content coming soon' },
+  update_ready: { bn: 'অ্যাপের নতুন সংস্করণ এসেছে', en: 'A new version of the app is here' },
+  update_now: { bn: 'আপডেট করো', en: 'Update' },
   offline_ready: { bn: 'অ্যাপ এখন অফলাইনেও চলবে', en: 'App now works offline' },
   install: { bn: 'অ্যাপ ইনস্টল করো', en: 'Install app' },
   no_results: { bn: 'কিছু পাওয়া যায়নি', en: 'No results' },
