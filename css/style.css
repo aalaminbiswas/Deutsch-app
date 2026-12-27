@@ -23,7 +23,7 @@
   --b2: #0b7a6a;  --b2-soft: #d6f5ee;
   --c-grammar: #6a3fd0; --c-vocab: #c42a5e; --c-reading: #0b7a6a; --c-listening: #b8500a; --c-writing: #c42a5e; --c-redemittel: #0b7a6a; --c-exam: #6a3fd0;
   /* the landscape */
-  --sky1: #8edcff; --sky2: #dff5ff; --river: #3fb4f0; --river2: #7fd2fb; --land: #a5dd86; --land2: #84c96c; --hill: #6bb75c; --road: #ffe9b8; --roadd: #e2be78; --window: #7fb6d8;
+  --sky1: #8edcff; --sky2: #dff5ff; --river: #3fb4f0; --river2: #7fd2fb; --land: #a5dd86; --land2: #84c96c; --hill: #6bb75c; --road: #ffe9b8; --roadd: #e2be78; --river-deep: #2a93d6; --bank: #f3e2b3; --far: #9fc6e6; --window: #7fb6d8; --wall: #f3e6ff; --wall2: #e6d3fb; --floor: #dcb98c;
   --todo: #ffffff; --todo-d: #cfc5e6; --shut: #d9d2ea; --shut-d: #b7add0;
   --font: 'Baloo Da 2', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Bengali', sans-serif;
   color-scheme: light;
@@ -40,7 +40,7 @@
   --b1: #c9b5ff; --b1-soft: #3f3179;
   --b2: #6fe3d1; --b2-soft: #1b4a55;
   --c-grammar: #c9b5ff; --c-vocab: #ff93b5; --c-reading: #6fe3d1; --c-listening: #ffb26b; --c-writing: #ff93b5; --c-redemittel: #6fe3d1; --c-exam: #c9b5ff;
-  --sky1: #241a55; --sky2: #5a3f95; --river: #2c5fb8; --river2: #5b8fe0; --land: #2f6a68; --land2: #275957; --hill: #1f4a4d; --road: #b9a6e0; --roadd: #7d6bb0; --window: #ffd760;
+  --sky1: #241a55; --sky2: #5a3f95; --river: #2c5fb8; --river2: #5b8fe0; --land: #2f6a68; --land2: #275957; --hill: #1f4a4d; --road: #b9a6e0; --roadd: #7d6bb0; --river-deep: #214a9c; --bank: #6f7fb0; --far: #473a80; --window: #ffd760; --wall: #40327c; --wall2: #33276a; --floor: #6b5290;
   --todo: #4d3f8a; --todo-d: #2f2560; --shut: #3a3066; --shut-d: #262048;
   color-scheme: dark;
 }

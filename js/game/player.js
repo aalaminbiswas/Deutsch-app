@@ -26,7 +26,8 @@ import { levelLine } from '../level-progress.js';
 import { PASS, stepState, starsFor, finishStep, finishReview, gameLevel } from './progress.js';
 import { icon } from '../icons.js';
 import { balloon, CHEST, RAYS, STAR } from '../art.js';
-import { couple, react, aside, confetti } from '../couple.js';
+import { couple, comment, aside, confetti } from '../couple.js';
+import { answerTip } from '../tips.js';
 
 const REVIEW_SIZE = 15;
 const REVIEW_GRAMMAR = 5; // places kept for grammar, however many words are waiting
@@ -110,7 +111,7 @@ const SCREENS = {
   turn: { title: 'ex_turn', html: ({ drill: d, topic }) => `<div class="card"><p class="gap-line">${esc(d.given)}</p></div><p class="drill-task">${bold(d.task)}</p>
     <form data-type><textarea class="input" rows="2" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" lang="de" placeholder="${t('type_ph')}"></textarea></form>${ruleHelp(topic)}`, answer: (e) => e.drill.de },
   own: { title: 'ex_own', html: ({ drill: d, topic }) => `<p class="drill-task" data-task>${bold(d.task)}</p><textarea class="input" rows="3" lang="de" autocapitalize="sentences" spellcheck="false" data-own></textarea><div data-model></div>${ruleHelp(topic)}` },
-  question: { title: 'ex_question', html: (e) => `<h2 class="q-text">${esc(e.q)}</h2>${optionList(e.options)}`, answer: (e) => `${e.options[e.answer]}${e.explain ? ` – ${L(e.explain)}` : ''}` },
+  question: { title: 'ex_question', html: (e) => `<h2 class="q-text">${esc(e.q)}</h2>${optionList(e.options)}`, answer: (e) => e.options[e.answer] },
 };
 const passive = (type) => ['intro', 'rule', 'dialog', 'story', 'guess', 'make', 'own', ...SCENE_PASSIVE, ...LISTEN_PASSIVE, ...SPEAK_PASSIVE, ...LIVE_PASSIVE].includes(type);
 const scored = (e) => (e.type === 'story' ? taskCount(e.scene) : passive(e.type) || e.fresh ? 0 : 1);
@@ -151,33 +152,25 @@ function start(root, setup) {
 const $ = (sel) => run.root.querySelector(sel);
 const $$ = (sel) => [...run.root.querySelectorAll(sel)];
 
-function foot(label, onClick, { disabled = false, extra = '', cls = '', hide = false } = {}) {
+function foot(label, onClick, { disabled = false, extra = '', cls = '', hide = false, about = {} } = {}) {
   const el = $('[data-foot]');
   if (hide) { el.innerHTML = ''; el.className = 'player-foot idle'; return null; }
   el.className = `player-foot ${cls}`;
-  el.innerHTML = `${extra}<button class="btn game block" data-go ${disabled ? 'disabled' : ''}>${label}</button>`;
+  el.innerHTML = `<div data-extra>${extra}</div><button class="btn game block" data-go ${disabled ? 'disabled' : ''}>${label}</button>`;
   el.querySelector('[data-go]').onclick = onClick;
-  if (cls === 'ok' || cls === 'bad') cheer(el, cls === 'ok');
+  if (cls === 'ok' || cls === 'bad') {
+    $('.on-look')?.remove();
+    comment(el.querySelector('[data-extra]'), cls === 'ok', answerTip(cls === 'ok', run.unit?.id, about)); // the couple says why, or something worth knowing
+    if (cls === 'ok') confetti(16, 0.7);
+  }
   return el.querySelector('[data-go]');
 }
 
-// After every answer the couple looks over the edge of the footer and has something to say about it.
-function cheer(el, ok) {
-  $('.on-look')?.remove();
-  el.insertAdjacentHTML('beforeend', `<div class="couple-box on-foot" aria-hidden="true"><div class="couple-talk"></div>${couple()}</div>`);
-  react(el.querySelector('.couple'), ok);
-  const box = el.querySelector('.on-foot'); const shown = $('[data-stage]').lastElementChild;
-  if (shown && shown.getBoundingClientRect().bottom > box.getBoundingClientRect().top) box.classList.add('brief'); // they stand in front of the answer, so they go again
-  if (ok) confetti(16, 0.7);
-}
-// Now and then they also say something while the learner is thinking, if there is room for them.
+// Now and then the couple has a tip while the learner is thinking, if there is room for it.
 function lookOn(e) {
-  if (e.type === 'story' || passive(e.type) || FLIP_SCREENS[e.type] || run.at % 3 !== 1) return;
+  if (!run.unit || e.type === 'story' || passive(e.type) || FLIP_SCREENS[e.type] || run.at % 3 !== 1) return;
   const stage = $('[data-stage]');
-  const free = window.innerHeight - stage.firstElementChild.getBoundingClientRect().bottom - $('[data-foot]').offsetHeight;
-  if (free < 190) return;
-  stage.insertAdjacentHTML('beforeend', `<div class="couple-box on-look" aria-hidden="true"><div class="couple-talk"></div>${couple()}</div>`);
-  aside(stage.querySelector('.on-look .couple'));
+  if (window.innerHeight - stage.firstElementChild.getBoundingClientRect().bottom - $('[data-foot]').offsetHeight > 170) aside(stage, run.unit.id);
 }
 
 function show() {
@@ -244,7 +237,7 @@ function remember(e, ok, typed) {
   } else if (e.w?.card) { if (ok) wentRight(e.w.card); else wrongWord(e.w.card); }
 }
 
-function answered(e, ok, { note = '', heading = '', answer: given = '', typed = '' } = {}) {
+function answered(e, ok, { note = '', heading = '', answer: given = '', typed = '', picked = null } = {}) {
   $('[data-stage]').classList.add('locked');
   count(e, ok);
   remember(e, ok, typed);
@@ -254,15 +247,18 @@ function answered(e, ok, { note = '', heading = '', answer: given = '', typed = 
   if (!ok && !['boss', 'live'].includes(run.step?.kind) && !(e.again && LISTEN_SCREENS[e.type])) run.queue.push({ ...e, again: true });
   const answer = given || SCREENS[e.type].answer?.(e) || '';
   const spoken = e.spoken ? e.spoken : e.type === 'build' ? e.de : e.drill ? e.drill.de : e.gap ? e.w.ex[0] : e.w?.head;
-  const why = e.drill ? `<div class="verdict-why">${bold(e.drill.meaning)}<br>${icon('bulb')} ${bold(e.drill.why)}</div>` : e.tip ? `<div class="verdict-why">${icon('bulb')} ${bold(e.tip)}</div>` : '';
+  const why = e.drill ? `<div class="verdict-why">${bold(e.drill.meaning)}</div>` : ''; // the reason itself is told by the couple
   // Only sentences the learner put together are explained as wrong; elsewhere the structure is extra.
   const built = e.type === 'build' || e.type === 'turn';
   const explain = spoken && whyOf(spoken) ? whyButton(spoken, { given: ok || !built ? '' : typed, wrong: !ok && built }) : '';
   const showAnswer = !ok || e.drill || e.type === 'question' || e.type === 'cloze' || e.type === 'type' || e.type === 'listen' || e.type === 'hearline' || e.type === 'written' || note;
   const extra = `<div class="verdict"><b>${ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : heading || t('not_quite')}</b>${spoken ? say(spoken) : ''}</div>
     ${showAnswer ? `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>` : ''}${ok && e.say ? `<div class="verdict-answer">${t('say_aloud')}</div>` : ''}${why}${explain}`;
-  foot(t('go_on'), () => { $('[data-stage]').classList.remove('locked'); next(); }, { extra, cls: ok ? 'ok' : 'bad' }).focus({ preventScroll: true });
+  foot(t('go_on'), () => { $('[data-stage]').classList.remove('locked'); next(); }, { extra, cls: ok ? 'ok' : 'bad', about: { why: reason(e), w: e.w, picked, article: e.type === 'article', de: e.type === 'build' || e.type === 'turn' ? e.de : '', typed } }).focus({ preventScroll: true });
 }
+
+// A reason that was written for this very exercise.
+const reason = (e) => { const x = e.drill ? e.drill.why : e.tip || (e.type === 'question' && e.explain); return x || ''; };
 
 function bindOptions(e) {
   $('[data-foot]').innerHTML = ''; $('[data-foot]').className = 'player-foot idle';
@@ -271,7 +267,7 @@ function bindOptions(e) {
     const i = +b.dataset.pick;
     $$('[data-pick]')[correct].classList.add('correct');
     if (i !== correct) b.classList.add('wrong');
-    answered(e, i === correct);
+    answered(e, i === correct, { picked: e.options[i]?.head ? e.options[i] : null });
   }; });
 }
 const BIND = {
@@ -415,7 +411,7 @@ function finish() {
   root.querySelector('.bar > i').style.width = '100%';
   $('[data-stage]').innerHTML = `<div class="finish fade-in">
     <h1>${boss ? t(won ? 'boss_won' : 'boss_lost') : t('lesson_done')}</h1>
-    ${won ? `<button class="chest" data-chest aria-label="${t('chest')}">${RAYS}${CHEST}${(step ? [1, 2, 3] : [1]).map((i) => `<span class="chest-star ${!step || i <= stars ? '' : 'off'}" style="--n:${step ? i - 2 : 0}">${STAR}</span>`).join('')}<b class="chest-hint">${t('chest')}</b></button>` : `<div class="couple-box"><div class="couple-talk"></div>${couple()}</div>`}
+    ${won ? `<button class="chest" data-chest aria-label="${t('chest')}">${RAYS}${CHEST}${(step ? [1, 2, 3] : [1]).map((i) => `<span class="chest-star ${!step || i <= stars ? '' : 'off'}" style="--n:${step ? i - 2 : 0}">${STAR}</span>`).join('')}<b class="chest-hint">${t('chest')}</b></button>` : `<div class="couple-box"><div class="couple-talk"></div>${couple('oops')}</div>`}
     <div class="finish-stats">${step?.kind === 'say' ? (asked ? `<div><b>${firstTry}/${asked}</b><span>${t('say_clear')}</span></div>` : '') : `<div><b>${Math.round(share * 100)}%</b><span>${t('first_try')}</span></div>`}<div><b>+${xp}</b><span>XP</span></div><div><b>${store.streakNow()}</b><span>${t('streak')}</span></div></div>
     ${won && step ? levelLine(unit.lvl) : ''}
     ${won && step?.words ? `<div class="finish-words"><b>${t('back_tomorrow')}</b><div>${step.words.map((w) => `<span>${esc(w.head)}</span>`).join('')}</div></div>` : ''}</div>`;
@@ -423,7 +419,6 @@ function finish() {
     foot(t('go_on'), () => { location.hash = backTo(); });
     $('[data-chest]').onclick = (ev) => { if (ev.currentTarget.classList.contains('opened')) return; ev.currentTarget.classList.add('opened'); confetti(50, 0.35); setTimeout(() => confetti(30, 0.35), 350); };
   } else {
-    react($('.finish .couple'), false);
     foot(t('try_again'), () => { const { root: r, unit: u, step: s } = run; mountPlayer(r, u.id, s.key); });
     $('[data-foot]').insertAdjacentHTML('beforeend', `<a class="btn ghost block" style="margin-top:10px" href="${backTo()}">${t('go_back')}</a>`);
   }
