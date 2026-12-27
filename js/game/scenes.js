@@ -1,6 +1,6 @@
 // Scenes from everyday life (data/scenes/): listening, reading aloud, a phone call or a chat.
 // Each kind has its own order of exercises, so that lessons do not all feel the same.
-import { t, L, lang } from '../i18n.js';
+import { t, L, both } from '../i18n.js';
 import { esc, say } from '../ui.js';
 import { playOn } from '../play-button.js';
 import { glossed, glossesOn } from './gloss.js';
@@ -8,7 +8,7 @@ import { shuffle, intro, meaningOf, recall } from './exercises.js';
 import { canRecord, startRecording, stopRecording, discardRecording } from './recorder.js';
 import { icon } from '../icons.js';
 
-const tr = ([bn, en]) => (lang() === 'bn' ? bn : en);
+const tr = ([bn, en]) => both(bn, en);
 
 // The first option is always the right one in the data; it is shuffled here.
 function mixed(options) {

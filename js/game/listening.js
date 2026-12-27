@@ -1,6 +1,6 @@
 // The listening step of a unit: a conversation in a noisy place, spoken short forms, and sentences to write down.
 // It comes before the speaking step, where the learner takes part in the same conversation.
-import { t, L, lang } from '../i18n.js';
+import { t, L, both } from '../i18n.js';
 import { esc, say } from '../ui.js';
 import { playOn } from '../play-button.js';
 import PLACES from '../../data/listening-places.js';
@@ -11,7 +11,7 @@ import { checkOrder } from './why-data.js';
 import { glossed } from './gloss.js';
 import { icon } from '../icons.js';
 
-const tr = ([, bn, en]) => (lang() === 'bn' ? bn : en);
+const tr = ([, bn, en]) => both(bn, en);
 export const PLACE_ICON = { cafe: icon('cup'), party: icon('group'), office: icon('building'), station: icon('train'), street: icon('car'), outside: icon('tree'), home: icon('home'), phone: icon('phone') };
 // The people in the background: always the same few recordings, so that they are on the phone after the first time.
 export const CROWD = ['b1-v-meinung', 'b1-v-umwelt', 'b1-v-gesellschaft'].flatMap((id) => DIALOGS[id].lines.slice(1, 4).map((l) => l[1]));

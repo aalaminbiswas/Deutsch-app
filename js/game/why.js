@@ -2,14 +2,13 @@
 // The explanation has its own language switch, because many learners read rules best in Bengali
 // while the rest of the app is in English.
 import { store } from '../store.js';
-import { t } from '../i18n.js';
+import { t, lang, both } from '../i18n.js';
 import { esc, md, say, table } from '../ui.js';
 import { LEVELS } from '../../data/levels.js';
 import { whyOf, diagnose, ruleById, parse, verbPlace } from './why-data.js';
 import { tokens } from './exercises.js';
 import { icon } from '../icons.js';
 
-export const whyLang = () => store.get().settings.whyLang || 'bn';
 const W = {
   title: ['বাক্যটা এভাবে কেন?', 'Why is it built this way?'],
   yours: ['তোমার উত্তর', 'Your answer'],
@@ -27,8 +26,8 @@ const W = {
   middle: ['এখানে আগে **{a}**, তারপর **{b}**।', 'Here **{a}** comes before **{b}**.'],
   words: ['মিলিয়ে দেখো, এই অংশটা এমন হবে: **{a}**', 'Compare: this part should be **{a}**'],
 };
-const w = (key) => W[key][whyLang() === 'bn' ? 0 : 1];
-const X = (o) => (whyLang() === 'bn' ? o.bn : o.en);
+const w = (key) => both(...W[key]);
+const X = (o) => both(o.bn, o.en);
 const inline = (s) => md(s).replace(/^<p>|<\/p>$/g, '');
 
 const ROLE = {
@@ -38,7 +37,7 @@ const ROLE = {
   n: ['না', 'not'], a: ['বাড়তি কথা', 'extra word'], q: ['প্রশ্নের শব্দ', 'question word'], k: ['গোনার বাইরে', 'not counted'],
 };
 const COLOUR = { s: 'subj', v: 'verb', e: 'verb', f: 'verb', d: 'obj', o: 'obj', r: 'obj', p: 'obj', c: 'link', k: 'out' }; // the rest: 'info'
-const digit = (n) => (whyLang() === 'bn' ? '০১২'[n] : n);
+const digit = (n) => (lang() === 'bn' ? '০১২'[n] : n);
 
 export function partsHTML(clauses) {
   return `<div class="parts">${clauses.map((clause, i) => {
@@ -47,7 +46,7 @@ export function partsHTML(clauses) {
     const main = clause[0].role !== 'c';
     return `<div class="clause">${clause.map((p) => {
       const no = p.first ? 1 : p.role === 'v' && main ? place : 0;
-      return `<span class="part p-${COLOUR[p.role] || 'info'}"><small>${no ? `<i>${digit(no)}</i>` : ''}${ROLE[p.role][whyLang() === 'bn' ? 0 : 1]}</small><b lang="de">${esc(p.text.replace(/^[–/]\s/, ''))}</b></span>`;
+      return `<span class="part p-${COLOUR[p.role] || 'info'}"><small>${no ? `<i>${digit(no)}</i>` : ''}${both(...ROLE[p.role])}</small><b lang="de">${esc(p.text.replace(/^[–/]\s/, ''))}</b></span>`;
     }).join('')}</div>`;
   }).join('')}</div>`;
 }
@@ -61,7 +60,7 @@ export function ruleBody(rule, { link = false } = {}) {
 }
 const ruleCard = (rule, open) => `<details class="rule-card" ${open ? 'open' : ''}><summary><b>${esc(X(rule.title))}</b><span>${inline(X(rule.line))}</span></summary>${ruleBody(rule)}</details>`;
 
-export const langSwitch = () => `<div class="seg why-lang">${[['bn', 'বাংলা'], ['en', 'English']].map(([v, name]) => `<button data-why-lang="${v}" class="${whyLang() === v ? 'on' : ''}">${name}</button>`).join('')}</div>`;
+export const langSwitch = () => `<div class="seg why-lang">${[['bn', 'বাংলা'], ['en', 'English']].map(([v, name]) => `<button data-lang-to="${v}" class="${lang() === v ? 'on' : ''}">${name}</button>`).join('')}</div>`;
 
 const yours = (given, d) => `<p class="why-yours" lang="de">${tokens(given).map((x, i) => (d.bad.includes(i) ? `<mark>${esc(x)}</mark>` : esc(x))).join(' ')}</p>`;
 export const verdictOf = (d) => inline(w(d.kind).replace('{a}', d.a).replace('{b}', d.b));
@@ -103,12 +102,13 @@ function openWhy(de, given, from) {
 }
 
 // Called once when the app starts.
-export function listenForWhy(rerender) {
+// setLang changes the language of the page behind the sheet.
+export function listenForWhy(setLang) {
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-why]');
     if (btn) { openWhy(btn.dataset.why, btn.dataset.given, btn); return; }
-    const l = e.target.closest('[data-why-lang]');
-    if (l) { store.setting('whyLang', l.dataset.whyLang); if (sheet) { draw(); sheet.el.firstElementChild.classList.add('still'); } else rerender(); return; }
+    const l = e.target.closest('[data-lang-to]');
+    if (l) { setLang(l.dataset.langTo); if (sheet) { draw(); sheet.el.firstElementChild.classList.add('still'); } return; }
     if (sheet && (e.target === sheet.el || e.target.closest('[data-why-close]'))) closeWhy();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeWhy(); });

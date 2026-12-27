@@ -1,10 +1,10 @@
 // Entry point: picks the screen for the address, draws it and passes clicks on.
 import { store } from './store.js';
-import { t, lang } from './i18n.js';
+import { t, lang, forgetTexts, translateTexts } from './i18n.js';
 import { stop, speed, nextSpeed } from './tts.js';
 import { playOn } from './play-button.js';
 import { migrateProgress } from './migrate.js';
-import { toast, notFound, setBackTo } from './ui.js';
+import { toast, notFound, setBackTo, langButton } from './ui.js';
 import { listenForTaps } from './game/gloss.js';
 import { listenForWhy } from './game/why.js';
 import { viewPath, bindPath, viewUnit } from './game/path-view.js';
@@ -28,6 +28,7 @@ import { viewTalks } from './screens/talks.js';
 import { viewReport } from './screens/report.js';
 import { viewHowto, bindHowto, clickHowto } from './screens/howto.js';
 import { viewCheats, viewCheat, bindCheat, clickCheats } from './screens/cheats.js';
+import { keepQuiz } from './screens/quiz.js';
 import { viewTest, bindTest } from './screens/big-test.js';
 import { viewInfoList, viewInfo } from './screens/info.js';
 
@@ -88,6 +89,7 @@ function waitForText() {
 function render() {
   if (!textReady() && WITH_TEXT.includes(location.hash.split('/')[1])) { shown = null; waitForText(); return; }
   stop();
+  forgetTexts();
   resetSearch();
   const { html, nav, parts } = route();
   const playing = parts[0] === 'play';
@@ -101,8 +103,18 @@ function render() {
   if (playing) mountPlayer(app, parts[1], parts[2]);
   document.querySelectorAll('.bottomnav a').forEach((el) => el.classList.toggle('active', el.dataset.nav === nav));
   document.getElementById('backBtn').hidden = parts.length < 2 && !!TABS[parts[0] || ''];
-  document.getElementById('langBtn').textContent = lang() === 'bn' ? 'বাং' : 'EN';
+  drawLang();
   afterRender(parts);
+}
+
+// The same language everywhere. In the middle of a task only the texts change: nothing that was answered or written is lost.
+const drawLang = () => document.querySelectorAll('[data-lang]').forEach((b) => { b.outerHTML = langButton(); });
+const inTask = () => /^#\/play\/|\/test$/.test(location.hash) || app.querySelector('textarea[readonly]');
+function setLang(to) {
+  store.setting('lang', to);
+  if (!inTask()) { keepQuiz(); render(); return; }
+  drawLang(); translateTexts(app);
+  app.querySelectorAll('[data-lang-to]').forEach((b) => b.classList.toggle('on', b.dataset.langTo === to));
 }
 
 function afterRender(parts) {
@@ -126,13 +138,13 @@ function afterRender(parts) {
 const CLICKS = [clickToday, clickLibrary, clickDaily, clickSettings, clickExam, clickExamHome, clickMistakes, clickCheats, clickHowto];
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-speed]')) { nextSpeed(); document.querySelectorAll('[data-speed]').forEach((b) => { b.textContent = `${speed()}×`; }); return; }
+  if (e.target.closest('[data-lang]')) { setLang(lang() === 'bn' ? 'en' : 'bn'); return; }
   const sayBtn = e.target.closest('[data-say]');
   if (sayBtn) { playOn(sayBtn, sayBtn.dataset.say); return; }
   CLICKS.some((click) => click(e, render));
 });
 document.addEventListener('change', (e) => changeSettings(e, render));
 document.getElementById('backBtn').onclick = () => (history.length > 1 ? history.back() : (location.hash = '#/'));
-document.getElementById('langBtn').onclick = () => { store.setting('lang', lang() === 'bn' ? 'en' : 'bn'); render(); };
 document.getElementById('themeBtn').onclick = () => {
   const cur = document.documentElement.dataset.theme; store.setting('theme', cur === 'dark' ? 'light' : 'dark'); applyTheme();
 };
@@ -141,7 +153,7 @@ migrateProgress();
 localStorage.removeItem('deutsch-app:start'); // the start screen of the design before
 catchUpGrammar();
 listenForTaps();
-listenForWhy(render);
+listenForWhy(setLang);
 applyTheme();
 render();
 setTimeout(() => loadText().catch(() => {}), 200); // after the first screen is drawn
