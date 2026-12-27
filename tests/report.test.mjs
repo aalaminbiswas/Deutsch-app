@@ -35,9 +35,9 @@ test('the report is complete and its numbers make sense', () => {
 });
 
 test('the work plan says what, why and in which order', () => {
-  const { next, extra, ready } = REPORT.plan;
+  const { teacher, product, next, extra } = REPORT.plan;
   [...next, ...extra].forEach((x) => { bilingual(x.what, 'plan'); bilingual(x.why, x.what.en); });
-  ready.forEach((x) => bilingual(x.what, 'ready'));
+  [...teacher, ...product].forEach((x) => { bilingual(x.what, 'views'); if (x.why) bilingual(x.why, x.what.en); });
   next.forEach((x) => { assert.ok(['doing', 'planned'].includes(x.state)); x.levels.forEach((id) => assert.ok(REPORT.levels[id])); });
   assert.ok(next.findLastIndex((x) => x.state === 'doing') <= next.filter((x) => x.state === 'doing').length - 1, 'what is being built stands on top');
   extra.forEach((x) => assert.ok(['ask', 'lighter', 'keep'].includes(x.state)));
