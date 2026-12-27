@@ -1,4 +1,5 @@
 // The explanation of a cheat sheet in plain words, shown at the top of it (js/screens/steps.js).
+// Every part is a card; the learner swipes from one to the next. Keep a part short.
 // It keeps two things apart: violet = to be understood once, yellow = to be learned by heart.
 // Rules for the texts: short sentences, no pictures or comparisons that need an explanation themselves, first an
 // example, then the rule, always how Bengali (or English) does it, and why something can only be memorised.
