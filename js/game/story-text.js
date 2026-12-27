@@ -2,6 +2,7 @@
 // because they are half of the whole app and "Heute" does not need them. They are loaded right after the first screen.
 // Without the build the stories are complete from the beginning and there is nothing to load.
 import STORIES from '../../data/stories/index.js';
+import STEPS from '../../data/steps/index.js';
 import { setSentences } from '../sentences.js';
 
 const scenes = Object.entries(STORIES).flatMap(([id, story]) => story.scenes.map((scene, i) => ({ id, i, scene })));
@@ -12,7 +13,8 @@ export const textReady = () => ready;
 export function loadText() {
   if (ready) return Promise.resolve();
   const get = (file) => fetch(`js/${file}`).then((res) => { if (!res.ok) throw new Error(`${file}: ${res.status}`); return res.json(); });
-  loading ||= Promise.all([get('stories.json'), get('sentences.json')]).then(([texts, sentences]) => {
+  loading ||= Promise.all([get('stories.json'), get('sentences.json'), get('steps.json')]).then(([texts, sentences, steps]) => {
+    Object.assign(STEPS, steps);
     setSentences(sentences);
     scenes.forEach(({ id, i, scene }) => { [scene.beats, scene.practice] = texts[id]?.[i] || [[], []]; });
     ready = true;

@@ -4,7 +4,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
 const root = process.argv[2] || path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const bundled = process.argv.includes('--bundled');
-const include = ['index.html', 'manifest.webmanifest', ...(bundled ? ['js/app.js', 'js/stories.json', 'js/sentences.json'] : ['css', 'js', 'data']), 'fonts', 'icons'];
+const include = ['index.html', 'manifest.webmanifest', ...(bundled ? ['js/app.js', 'js/stories.json', 'js/sentences.json', 'js/steps.json'] : ['css', 'js', 'data']), 'fonts', 'icons'];
 const files = [];
 const walk = (p) => { const s = fs.statSync(path.join(root, p)); if (s.isDirectory()) fs.readdirSync(path.join(root, p)).sort().forEach((f) => walk(path.join(p, f))); else files.push(p.split(path.sep).join('/')); };
 include.forEach(walk);

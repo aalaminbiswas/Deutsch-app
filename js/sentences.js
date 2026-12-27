@@ -4,6 +4,7 @@
 import SENTENCES from '../data/sentences/index.js';
 import { LEVELS } from '../data/levels.js';
 import { EXAMPLES } from '../data/words/index.js';
+import STEPS from '../data/steps/index.js';
 import CHEATS from '../data/cheats/index.js';
 import { sentencesOf } from './german-checks.js';
 
@@ -26,8 +27,16 @@ function lessons() {
   Object.entries(EXAMPLES).forEach(([de, [bn, en]]) => add(de, bn, en));
   return taught;
 }
+// The lines of the story lessons, which arrive with the long texts.
+let told = null;
+function stories() {
+  if (told || !Object.keys(STEPS).length) return told;
+  told = {};
+  Object.values(STEPS).flat().forEach((card) => card.lines?.forEach(([de, bn, en]) => { const list = sentencesIn(de.replace('___', card.ask?.options[0])); if (list.length === 1) told[list[0]] ??= [bn, en].map((x) => x.replaceAll('**', '')); }));
+  return told;
+}
 const find = (list, key) => (list && Object.hasOwn(list, key) ? list[key] : null);
-const one = (s) => find(written, s) || find(lessons(), s);
+const one = (s) => find(written, s) || find(lessons(), s) || find(stories(), s);
 
 // [Bengali, English] of a whole text, or null if a sentence of it has no translation.
 export function translationOf(text) {

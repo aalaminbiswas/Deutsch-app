@@ -1,5 +1,11 @@
 // Meanings that depend on the sentence, for all pages outside the stories. Format: index.js.
 export default {
+  // A2 cheat sheets
+  'immer [laut] Musik': 'loud, loudly', 'nicht [laut] sein': 'loud, loudly', 'Musstet [ihr]': 'you (all)', 'für [Geschichte]': 'history', 'ich [leihe] dir': 'leihen = lend',
+  '[beeilt] euch': 'sich beeilen = hurry up', 'nicht [wohl]': 'well', 'der [Nähe]': 'die Nähe = nearby', '[Erst] machen': 'first', 'welches [Fach]': 'das Fach = subject (at school)',
+  'sein Auto [verkauft]': 'verkaufen = sold', '[Dürfte] ich': 'dürfen = could, may (polite)', 'mich [vorstellen]': 'sich vorstellen = to introduce (myself)', 'ist [zu] salzig': 'too', 'den Zug [nach]': 'to',
+  '[Würdet] [ihr]': 'would you (all)', '[ziehe] mich [aus]': 'sich ausziehen = get undressed', 'fliegen wir [nach]': 'to',
+  '[ziehe] es [aus]': 'ausziehen = undress (somebody)', 'Frau [Blumen]': 'die Blume = flowers',
   // reading and listening texts, exams
   'schenke [ihr] Blumen': 'her, to her', 'schenken [ihr] Blumen': 'her, to her', 'lasst [ihr]': 'you (all)', '[um] ein Jahr': 'by',
   'stell dir … vor': 'sich vorstellen = imagine', 'stellen Sie … vor': 'vorstellen = introduce, present', 'schlagen Sie … vor': 'vorschlagen = suggest',

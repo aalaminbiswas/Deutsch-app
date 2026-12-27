@@ -20,7 +20,7 @@ It works like a game: a path of 60 units (plus short side stories that teach mor
 - **Mistake notebook**: everything that went wrong, to practise again; the rule behind it returns in the daily review
 - **Exam**: Goethe and telc practice exams (B1 in full length), self-check lists for writing and speaking, and how ready you are per skill for both exams
 - **Big test for every library topic**: grammar, words (listening, gaps, choice, writing), texts and phrases, passed with 90 percent; writing and speaking with a self-check list. The level page shows the total: every path step, topic, test and practice exam counts
-- **Cheat sheets**: one grammar topic per page, with the Bengali or English meaning under every form (A1 and B1 so far), and a test on every form and rule that is passed with 90 percent
+- **Cheat sheets**: one grammar topic per page, with the Bengali or English meaning under every form (A1, A2 and B1), and a test on every form and rule that is passed with 90 percent; every A2 sheet begins with a story lesson that explains why and how, one thought on each card
 - **Listening** in every unit: conversations in noisy places (mixed on the phone), spoken short forms and dictation, with adjustable speed
 - **Speaking** in every unit: repeat lines, take part in a conversation, talk freely, and see which words the phone understood
 - **Live talks** (B1): phone calls, offices and talk in a group. The others speak without text, sometimes at the same time, and the learner answers at once; "Wie bitte?" gets the same in simpler words
@@ -54,7 +54,8 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `data/drills.js` | Written grammar practice per grammar topic (A2, B1 and B2); the format is explained in `drill-kinds.js` |
 | `data/b1/exams-full.js` | Full-length B1 practice exams; the format is explained at the top |
 | `data/tests/` | Extra questions for the big tests of grammar topics and texts; the tests are put together in `js/library-tests.js` |
-| `data/cheats/` | Cheat sheets; the format is explained in `index.js`, the tests are in `a1-tests.js` and `b1-tests.js` |
+| `data/cheats/` | Cheat sheets; the format is explained in `index.js`, the tests are in `<level>-tests.js` |
+| `data/steps/` | Story lessons at the top of the A2 cheat sheets, one small thought per card; the format is explained in `index.js` |
 | `data/checklists.js` | Self-check lists for writing and speaking tasks |
 | `data/talks/` | Live talks; the format is explained in `index.js`, the lesson is `js/game/live.js`. Each belongs to a unit, and all are listed under More |
 | `data/dialogs/` | One conversation per unit |

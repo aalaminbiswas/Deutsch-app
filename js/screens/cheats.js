@@ -13,6 +13,7 @@ import { quizHTML, bindQuiz } from './quiz.js';
 import { badge, testCard } from './big-test.js';
 import { hasPassed, testOf } from '../big-test.js';
 import { icon } from '../icons.js';
+import { hasSteps, stepsBox, stepsLine, bindSteps } from './steps.js';
 
 const bn = () => lang() === 'bn';
 const X = L;
@@ -20,7 +21,7 @@ const num = (n) => (bn() ? String(n).replace(/\d/g, (d) => '০১২৩৪৫�
 const W = {
   passed: { bn: 'পাস করা শিট', en: 'Sheets passed' },
   diff: { bn: 'পার্থক্যটা কোথায়?', en: 'What is the difference?' }, examples: { bn: 'উদাহরণ', en: 'Examples' }, tip: { bn: 'মনে রাখার কৌশল', en: 'Memory tip' },
-  quiz: { bn: 'ছোট্ট কুইজ', en: 'Quick quiz' }, story: { bn: 'গল্প থেকে', en: 'From the story' }, more: { bn: 'আরও পড়ো', en: 'Read more' },
+  quiz: { bn: 'ছোট্ট কুইজ', en: 'Quick quiz' }, story: { bn: 'গল্প থেকে', en: 'From the story' }, more: { bn: 'আরও পড়ো', en: 'Read more' }, sheet: { bn: 'পুরো ছক এক নজরে', en: 'Everything at a glance' },
 };
 const bold = (o) => md(X(o).replace(/\*\*-(?=[a-z])/g, '**\u2011')).replace(/^<p>|<\/p>$/g, '');
 // 'German|Bengali|English': the meaning stands under every form.
@@ -58,7 +59,7 @@ export function viewCheats() {
   // First the level that was chosen here, otherwise the learner's own level, otherwise the highest one with sheets.
   const lid = [store.get().settings.sheetLevel, gameLevel(), levels[levels.length - 1]].find((l) => levels.includes(l));
   const list = CHEATS.filter((c) => c.lvl === lid);
-  const card = (c) => `<a class="card row ${hasPassed(c.id) ? 'cheat-passed' : ''}" href="#/cheats/${c.id}"><div class="grow"><div class="title" lang="de">${esc(c.de)}</div><div class="sub">${esc(X(c.title))}</div><div class="sub cheat-forms" lang="de">${esc(c.forms)}</div></div>${badge(c.id)}<span class="chev">${icon('chev')}</span></a>`;
+  const card = (c) => `<a class="card row ${hasPassed(c.id) ? 'cheat-passed' : ''}" href="#/cheats/${c.id}"><div class="grow"><div class="title" lang="de">${esc(c.de)}</div><div class="sub">${esc(X(c.title))}</div><div class="sub cheat-forms" lang="de">${esc(c.forms)}</div>${stepsLine(c.id)}</div>${badge(c.id)}<span class="chev">${icon('chev')}</span></a>`;
   const tested = list.filter((c) => testOf(c.id).length); const passed = tested.filter((c) => hasPassed(c.id)).length;
   return `<section class="fade-in"><div class="why-top"><h1>${t('cheats')} <span class="chip cheat-lvl">${lid.toUpperCase()}</span></h1>${langSwitch()}</div><p class="muted">${t('cheats_sub')}</p>
     ${levels.length > 1 ? `<div class="cheat-levels">${levels.map((l) => `<button data-cheat-level="${l}" aria-pressed="${l === lid}"><b>${l.toUpperCase()}</b><small>${both(`${num(CHEATS.filter((c) => c.lvl === l).length)}টা শিট`, `${CHEATS.filter((c) => c.lvl === l).length} sheets`)}</small></button>`).join('')}</div>` : ''}
@@ -73,6 +74,7 @@ export function viewCheat(id) {
   const links = [...(c.more?.topics || []).map(topicLink), ...(c.more?.rules || []).map(ruleLink)].filter(Boolean);
   return `<section class="fade-in cheat-page"><div class="why-top"><span class="chip cheat-lvl">${c.lvl.toUpperCase()}</span>${badge(c.id)}<span class="grow"></span>${langSwitch()}</div>
     <h1 lang="de">${esc(c.de)}</h1><p class="muted">${esc(X(c.title))}<br><span class="cheat-forms" lang="de">${esc(c.forms)}</span></p>
+    ${stepsBox(c.id)}${hasSteps(c.id) ? `<h2>${X(W.sheet)}</h2>` : ''}
     ${c.tables.map(tableHTML).join('')}
     ${c.diff ? `<div class="cheat-diff"><b>${icon('scales')} ${X(W.diff)}</b><p>${bold(c.diff)}</p></div>` : ''}
     <h2>${X(W.examples)}</h2><div class="card">${c.examples.map(([de, b, e]) => `<div class="ex-line">${listen(de)}<div><div class="de" lang="de">${words(de)}</div><div class="tr">${esc(both(b, e))}</div></div></div>`).join('')}</div>
@@ -84,6 +86,7 @@ export function viewCheat(id) {
 }
 export function bindCheat(root, id, render) {
   const c = CHEATS.find((x) => x.id === id);
+  bindSteps(root);
   if (c) bindQuiz(root, id, questions(c), { onScore: (score, max) => store.saveQuiz(id, score, max), onRetry: render });
 }
 export function clickCheats(e, render) {

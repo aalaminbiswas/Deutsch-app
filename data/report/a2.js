@@ -8,8 +8,8 @@ export default {
   usable: { now: 64, goal: 66 },
   grammarShare: 95, // percent of the exam syllabus
   summary: both([
-    'A2 শেষ করলে দোকান, ডাক্তার, অফিস আর বন্ধুদের সাথে সহজ কথা চালাতে পারবে। A2 পরীক্ষার প্রায় সব গ্রামার আর প্রায় ১০টার মধ্যে ৯টা শব্দ অ্যাপে আছে। পরীক্ষার আসল মাপের অনুশীলন এখনো ছোট।',
-    'After A2 you can manage simple talk in shops, at the doctor, at offices and with friends. The app has nearly all A2 exam grammar and about 9 of 10 words. Practice at the real length of the exam is still short.',
+    'A2 শেষ করলে দোকান, ডাক্তার, অফিস আর বন্ধুদের সাথে সহজ কথা চালাতে পারবে। A2 পরীক্ষার প্রায় সব গ্রামার আর প্রায় ১০টার মধ্যে ৯টা শব্দ অ্যাপে আছে। গ্রামার ভালো করে বোঝার জন্য গল্পসহ ২১টা চিট শিট আর বড় টেস্ট আছে। পরীক্ষার আসল মাপের অনুশীলন এখনো ছোট।',
+    'After A2 you can manage simple talk in shops, at the doctor, at offices and with friends. The app has nearly all A2 exam grammar and about 9 of 10 words. 21 cheat sheets explain the grammar as little stories, each with a big test. Practice at the real length of the exam is still short.',
   ]),
   can: list([
     ['নিজের পরিবার নিয়ে সহজ কথা বলা', 'talk about your family in simple words', 'a2-v-familie'],
