@@ -11,7 +11,7 @@ It works like a game: a path of 60 units (plus short side stories that teach mor
 
 - **Two cartoon characters** who quarrel, tease, joke and sulk on every main screen and during lessons, always with something new
 - **Today**: a plan for the day (30 minutes unless you change it): review and mistakes first, then the next lesson, then a listening or speaking task
-- **Learning path** for A2, B1 and B2: words, everyday conversation, grammar, then a challenge; every unit can be started, and its steps open in order
+- **Learning path** for A2, B1 and B2: words, everyday conversation, grammar, then a challenge; every unit can be started, and its steps open in order; a lesson left in the middle goes on at the same place
 - **Story lessons**: read, choose, write and speak your way through a scene (first in B1 unit 1, more to follow)
 - **Word rounds**: about 8 cards at a time, mixed from new words, words due again and small games; swipe cards coloured by der, die and das; verb tenses one at a time; learned words grow in a garden; a "+" on any tapped word keeps it for review
 - **Meanings everywhere**: in stories, grammar, cheat sheets, reading, listening, tests and practice exams a tap on a word shows its English meaning, and a button translates or plays the whole sentence; in a practice exam this is off until the learner turns it on
@@ -63,6 +63,7 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `js/app.js` | Starts the app and opens the right screen |
 | `js/game/` | The path, lessons, stories, exercises, stars and unlocking |
 | `js/german.js` | German text outside the lessons: words to tap, translation and sound of a sentence |
+| `js/game/paused.js` | Keeps a lesson that was left in the middle, so that it goes on at the same place |
 | `js/game/plan.js` | Puts together the plan for today |
 | `js/game/round.js`, `js/game/flip.js` | Word rounds: which cards and games come, the garden; the swipe card and the result |
 | `data/words/pictures.js` | Pictures for the backs of the cards |

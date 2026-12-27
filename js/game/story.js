@@ -1,5 +1,6 @@
 // Plays one scene. The story comes first and runs without a break: lines appear one after the
 // other and the learner speaks for Rafi. Words and exercises follow on a page of their own.
+// onPlace({ part, at, share }) tells which beat comes next; with this as `from` the scene goes on there.
 import { t, L, both } from '../i18n.js';
 import { md, esc, say, artClass } from '../ui.js';
 import * as X from './exercises.js';
@@ -29,7 +30,7 @@ const tellHTML = (l, secret) => `<div class="story-tell" data-tr><div class="de"
 const task = (label, body) => `<div class="story-task" data-task><div class="task-label">${label}</div>${body}</div>`;
 const options = (list) => `<div class="opts">${list.map(([i, text]) => `<button class="opt" data-pick="${i}">${esc(text)}</button>`).join('')}</div>`;
 
-export function playScene({ stage, foot, scene, words, unit, onProgress, onScore, onMiss, onDone }) {
+export function playScene({ stage, foot, scene, words, unit, from = null, onProgress, onPlace = () => {}, onScore, onMiss, onDone }) {
   const recap = scene.recap ? `<div class="story-recap" data-tr><div class="task-label">${t('story_before')}</div><div class="de"><span>${glossed(scene.recap[0])}</span>${say(scene.recap[0])}</div><div class="tr" hidden>${esc(tr(scene.recap))}</div></div>` : '';
   const parts = [
     { beats: scene.warm || [], head: '' },
@@ -56,6 +57,7 @@ export function playScene({ stage, foot, scene, words, unit, onProgress, onScore
     return el;
   };
   const go = (label = t('go_on')) => foot(label, next);
+  const settle = () => onPlace({ part, at, share: done / total }); // this beat is over: it does not come again
   function next() {
     discardRecording(); closeGloss();
     onProgress(done / total);
@@ -64,6 +66,7 @@ export function playScene({ stage, foot, scene, words, unit, onProgress, onScore
       open();
       return;
     }
+    settle(); // left now, this beat is shown again
     done++;
     const beat = parts[part].beats[at++];
     PLAY[kindOf(beat)](beat);
@@ -73,21 +76,21 @@ export function playScene({ stage, foot, scene, words, unit, onProgress, onScore
   // `typed` is what the learner built or wrote; only then can the order be explained.
   const verdict = (el, ok, answer, line, { note = '', typed = '', sentence = null, w = null, why = '', helped = false, heading = '' } = {}) => {
     if (sentence) { if (ok && !helped) wentRight(`s:${sentence[0]}`); else wrongSentence(sentence, helped ? '' : typed); }
-    onScore(ok && !helped);
+    onScore(ok && !helped); settle();
     el.querySelector('[data-steps]')?.remove();
     el.classList.add('answered');
     if (line && parts[part].story) { el.remove(); add(lineHTML('ich', line)); }
     foot(t('go_on'), next, { cls: ok ? 'ok' : 'bad', extra: `<div class="verdict"><b>${ok ? 'Richtig!' : heading || t('not_quite')}</b></div>${helped ? `<div class="verdict-answer small">${t('help_back')}</div>` : ''}${ok && !note ? '' : `<div class="verdict-answer">${note ? `${note} ` : ''}${esc(answer)}</div>`}${sentence ? whyButton(answer, { given: ok ? '' : typed, wrong: !ok }) : ''}`, about: { de: sentence?.[0], typed, w, why } });
     if (!line || !parts[part].story) reveal(el);
   };
-  const choose = (el, answer, done) => {
+  const choose = (el, answer, then) => {
     foot('', null, { hide: true });
     el.querySelectorAll('[data-pick]').forEach((b) => { b.onclick = () => {
       if (el.classList.contains('answered')) return;
       const ok = +b.dataset.pick === answer;
       el.querySelector(`[data-pick="${answer}"]`).classList.add('correct');
       if (!ok) b.classList.add('wrong');
-      done(ok);
+      then(ok); settle();
     }; });
   };
 
@@ -222,7 +225,7 @@ export function playScene({ stage, foot, scene, words, unit, onProgress, onScore
         el.remove();
         add(lineHTML('ich', [own, '', '']).replace(/<div class="tr" hidden><\/div>/, ''));
         add(`<div class="story-model" data-tr><div class="task-label">${t('story_model')}</div><div class="de"><span>${glossed(b.model[0])}</span>${say(b.model[0])}</div><div class="tr">${esc(tr(b.model))}</div></div>`);
-        go();
+        settle(); go();
       }, { disabled: true });
       input.oninput = () => { btn.disabled = input.value.trim().split(/\s+/).length < 2; };
     },
@@ -233,14 +236,25 @@ export function playScene({ stage, foot, scene, words, unit, onProgress, onScore
       foot(t('said_it'), () => { el.classList.add('answered'); el.querySelectorAll('[data-rec], audio').forEach((x) => x.remove()); next(); });
     },
   };
-  function open() {
-    at = 0;
+  // What the learner already read, when a scene goes on: the story again up to here, without its tasks.
+  function past(b) {
+    const kind = kindOf(b);
+    const mine = { reply: () => b.options[b.answer], build: () => b.build, write: () => b.write, speak: () => b.speak, free: () => b.model }[kind];
+    if (['tell', 'line', 'real', 'tip', 'word'].includes(kind)) PLAY[kind](b);
+    else if (kind === 'guess') add(tellHTML(b.tell));
+    else if (kind === 'hear' || kind === 'loud') add(lineHTML(b.who, b.line));
+    else if (mine && parts[part].story) add(lineHTML('ich', mine()));
+  }
+  function open(start = 0) {
+    at = start;
     feed.innerHTML = '';
     stage.querySelector('[data-head]').innerHTML = parts[part].head;
     wake(stage);
     window.scrollTo(0, 0);
+    parts[part].beats.slice(0, at).forEach(past);
     next();
   }
-  open();
+  if (from && from.part < parts.length) { part = from.part; done = parts.slice(0, part).reduce((n, p) => n + p.beats.length, 0) + from.at; }
+  open(from ? from.at : 0);
 }
 export const leaveScene = () => discardRecording();

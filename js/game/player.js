@@ -1,13 +1,15 @@
 // Lesson player: shows one exercise at a time, gives feedback, repeats mistakes at the end.
+// A lesson that is left in the middle goes on at the same place later (paused.js).
 // Sound plays only when the learner taps a speaker button, never by itself.
 import { store } from '../store.js';
 import { t, L, both } from '../i18n.js';
 import { stop, hasGermanVoice } from '../tts.js';
 import { dueIds, review } from '../srs.js';
 import { WORDS, wordById } from '../../data/words/index.js';
-import { langButton, esc, md, say, artClass, table, backTo, speedBtn } from '../ui.js';
+import { langButton, esc, md, say, artClass, table, backTo, speedBtn, toast } from '../ui.js';
 import { unitById } from './units.js';
 import * as X from './exercises.js';
+import { saveLesson, loadLesson, dropLesson, pausedAt } from './paused.js';
 import { playScene, leaveScene, taskCount } from './story.js';
 import { useGlosses, closeGloss } from './gloss.js';
 import { drillsOf, drillLesson, drillFor, checkDrill, isGrammarCard, isRuleCard } from './grammar.js';
@@ -63,7 +65,7 @@ const mistakeQueue = () => openMistakes().map((m) => exerciseFor(m, (card) => {
   return w && X.reviewExercise(w, WORDS.filter((x) => x.lvl === gameLevel()).map((x) => ({ ...x, head: x.de })), 2, false);
 })).filter(Boolean).slice(0, PRACTICE_SIZE);
 
-function exercisesFor(unit, step) {
+export function exercisesFor(unit, step) {
   const audio = hasGermanVoice();
   if (step.kind === 'words') return X.wordLesson(step.words, unit.words, { warm: step.warm, due: dueExercises(3, unit.words.map((w) => w.card)), audio });
   if (step.kind === 'story') return [{ type: 'story', scene: { ...step.scene, warm: step.warm.map((w) => ({ recall: w.head, warm: true })) } }, ...X.sceneTest(step.words, unit.words, { due: dueExercises(2, unit.words.map((w) => w.card)), audio })];
@@ -129,13 +131,34 @@ export function mountPlayer(root, unitId, stepKey) {
   const unit = unitById(unitId);
   const step = unit?.steps.find((s) => s.key === stepKey);
   if (!step || stepState(unit, step) === 'locked') { location.hash = backTo(); return; }
-  start(root, { queue: exercisesFor(unit, step), unit, step });
+  const id = `${unit.id}/${step.key}`; const saved = loadLesson(id);
+  const old = saved?.queue.every((e) => e.type === 'story' || SCREENS[e.type]) ? saved : null; // an update may have dropped a kind of exercise
+  const fresh = () => start(root, { queue: exercisesFor(unit, step), unit, step });
+  if (old) askWhere(root, unit, id, { resume: () => start(root, { queue: old.queue, unit, step }, old), fresh }); else fresh();
+}
+// The lesson was left in the middle before: go on there, or begin again?
+function askWhere(root, unit, id, { resume, fresh }) {
+  const share = Math.round(pausedAt(id).share * 100);
+  root.innerHTML = `<div class="player lv-${unit.lvl}"><div class="player-top"><a class="icon-btn" href="${backTo()}" aria-label="${t('leave')}">${icon('x')}</a><div class="bar"><i style="width:${share}%"></i></div>${langButton()}</div>
+    <div class="stage"><div class="finish fade-in">${couple('happy')}<h1>${t('where_q')}</h1><p>${t('where_done').replace('{n}', share)}</p></div></div>
+    <div class="player-foot"><button class="btn game block" data-resume>${t('where_resume')}</button><button class="btn ghost block" style="margin-top:10px" data-fresh>${t('where_fresh')}</button></div></div>`;
+  root.querySelector('[data-resume]').onclick = resume;
+  root.querySelector('[data-fresh]').onclick = () => { dropLesson(id); fresh(); };
+}
+// Writes down where the learner is. `at` is the exercise that comes next: after an answer that is the one behind it.
+function keepLesson(at = run.at) {
+  if (!run.step || (at === 0 && !run.scene?.part && !run.scene?.at)) return; // nothing done yet
+  const story = run.queue[0].type === 'story';
+  const share = at > 0 ? shareAt(at) : story ? run.scene.share * SCENE_SHARE : 0;
+  const { queue, base, wrong, firstTry, asked, scene } = run;
+  run.kept = saveLesson(`${run.unit.id}/${run.step.key}`, share, { queue, at, base, wrong, firstTry, asked, scene: at ? null : scene });
 }
 export function unmountPlayer() { leaveScene(); stopListening(); useGlosses(null); run = null; }
 
-function start(root, setup) {
+function start(root, setup, old = null) {
   useGlosses(setup.step?.kind === 'live' ? 'talks' : setup.unit?.id);
   run = { ...setup, root, at: 0, base: setup.queue.length, wrong: 0, firstTry: 0, asked: setup.queue.reduce((n, e) => n + scored(e), 0) };
+  if (old) Object.assign(run, { at: old.at, base: old.base, wrong: old.wrong, firstTry: old.firstTry, asked: old.asked, scene: old.scene, kept: true });
   if (!run.queue.length) {
     root.innerHTML = `<div class="player"><div class="finish"><div class="finish-mark">${icon('check')}</div><h1>${t('no_due')}</h1></div><div class="player-foot"><a class="btn game block" href="${backTo()}">${t('go_back')}</a></div></div>`;
     return;
@@ -143,11 +166,9 @@ function start(root, setup) {
   root.innerHTML = `<div class="player lv-${run.unit?.lvl || gameLevel()}">
     <div class="player-top"><button class="icon-btn" data-quit aria-label="${t('leave')}">${icon('x')}</button>${run.marks ? '<div class="segs" data-segs></div><span class="combo" data-combo></span>' : '<div class="bar"><i></i></div>'}${speedBtn()}${langButton()}</div>
     <div class="stage" data-stage></div>
-    <div class="player-foot" data-foot></div>
-    <div class="sheet" data-leave hidden><div class="sheet-body"><p>${t('leave_q')}</p><button class="btn game block" data-stay>${t('stay')}</button><a class="btn ghost block" style="margin-top:10px" href="${backTo()}">${t('leave')}</a></div></div></div>`;
-  const leave = root.querySelector('[data-leave]');
-  root.querySelector('[data-quit]').onclick = () => { if (run.marks || (run.at === 0 && run.queue[0]?.type !== 'story')) location.hash = backTo(); else leave.hidden = false; };
-  root.querySelector('[data-stay]').onclick = () => { leave.hidden = true; };
+    <div class="player-foot" data-foot></div></div>`;
+  // No question: a lesson goes on where it was left, and in reviews and word rounds every answer already counts.
+  root.querySelector('[data-quit]').onclick = () => { if (run.kept) toast(t('lesson_kept')); location.hash = backTo(); };
   show();
 }
 const $ = (sel) => run.root.querySelector(sel);
@@ -177,12 +198,11 @@ function lookOn(e) {
 function show() {
   stop(); closeGloss();
   if (run.at >= run.queue.length) { finish(); return; }
+  keepLesson();
   const e = run.queue[run.at];
   if (e.type === 'story') { showScene(e.scene); return; }
   const screen = SCREENS[e.type];
-  // A scene takes longer than the test after it, so it fills more than half of the bar.
-  const story = run.queue[0].type === 'story';
-  setBar(story ? 0.6 + 0.4 * ((run.at - 1) / (run.queue.length - 1)) : run.at / run.queue.length);
+  setBar(shareAt(run.at));
   $('[data-stage]').innerHTML = `<div class="fade-in">${screen.title === '' ? '' : `<div class="ex-title">${t(e.rule ? 'rule_again' : e.say ? 'ex_say' : e.warm ? 'story_warm' : e.type === 'intro' ? X.newLabel(e.w.head) : screen.title)}</div>`}${screen.html(e)}</div>`;
   window.scrollTo(0, 0);
   if (e.type === 'dialog') playDialog(e.dialog);
@@ -198,6 +218,9 @@ function show() {
 }
 const spokenScore = (ok) => { run.asked++; if (ok) run.firstTry++; else run.wrong++; };
 function next() { run.at++; show(); }
+// A scene takes longer than the test after it, so it fills more than half of the bar.
+const SCENE_SHARE = 0.6;
+const shareAt = (at) => (run.queue[0].type === 'story' ? SCENE_SHARE + (1 - SCENE_SHARE) * ((at - 1) / (run.queue.length - 1)) : at / run.queue.length);
 const setBar = (share) => { if (run.marks) drawSegments(); else $('.bar > i').style.width = `${share * 100}%`; };
 // A word round shows one mark per card, and how many answers in a row were right.
 function drawSegments() {
@@ -216,10 +239,13 @@ function count(e, ok) {
 function showScene(scene) {
   playScene({
     stage: $('[data-stage]'), foot, scene, words: run.unit.words, unit: run.unit.id,
-    onProgress: (share) => setBar(share * 0.6),
+    from: run.scene,
+    onProgress: (share) => setBar(share * SCENE_SHARE),
+    onPlace: (place) => { run.scene = place; keepLesson(); },
     onScore: (ok) => { if (ok) run.firstTry++; else run.wrong++; },
     onMiss: (w) => { if (!run.queue.some((e) => e.again && e.w === w)) run.queue.push({ ...X.recall(w), again: true }); },
     onDone: () => {
+      keepLesson(1);
       $('[data-stage]').innerHTML = `<div class="finish fade-in">${couple('happy')}<h1>${t('test_title')}</h1><p>${t('test_info')}</p></div>`;
       window.scrollTo(0, 0);
       foot(t('start'), next);
@@ -247,6 +273,7 @@ function answered(e, ok, { note = '', heading = '', answer: given = '', typed = 
   // What was heard wrong twice is left for another day; everything else returns until it is right.
   // A conversation goes on.
   if ((!ok || (helped && !e.again)) && !['boss', 'live'].includes(run.step?.kind) && !(e.again && LISTEN_SCREENS[e.type])) run.queue.push({ ...e, again: true });
+  keepLesson(run.at + 1);
   const answer = given || SCREENS[e.type].answer?.(e) || '';
   const spoken = e.spoken ? e.spoken : e.type === 'build' ? e.de : e.drill ? e.drill.de : e.gap ? e.w.ex[0] : e.w?.head;
   const why = e.drill ? `<div class="verdict-why">${bold(e.drill.meaning)}</div>` : ''; // the reason itself is told by the couple
@@ -383,7 +410,7 @@ const BIND = {
       const first = sel.b; sel = null; first.classList.remove('sel');
       if (first.dataset[side === 'l' ? 'r' : 'l'] === b.dataset[side]) {
         [first, b].forEach((x) => x.classList.add('correct'));
-        if (++done === e.words.length) { count(e, slips <= 1); foot(t('go_on'), next, { cls: 'ok', extra: `<div class="verdict"><b>${t('good_job')}</b></div>` }); }
+        if (++done === e.words.length) { count(e, slips <= 1); keepLesson(run.at + 1); foot(t('go_on'), next, { cls: 'ok', extra: `<div class="verdict"><b>${t('good_job')}</b></div>` }); }
       } else {
         slips++;
         [first, b].forEach((x) => { x.classList.add('wrong'); setTimeout(() => x.classList.remove('wrong'), 500); });
@@ -419,6 +446,7 @@ function finish() {
   const won = !boss || share >= PASS;
   const stars = boss ? (share === 1 ? 3 : share >= 0.9 ? 2 : 1) : starsFor(wrong);
   const xp = !won ? 0 : step ? finishStep(unit, step, { stars, firstTry }) : finishReview(firstTry);
+  if (step) dropLesson(`${unit.id}/${step.key}`);
   if (run.round) planDone(run.round);
   if (run.marks) { showRoundResult(xp); return; }
   root.querySelector('.bar > i').style.width = '100%';

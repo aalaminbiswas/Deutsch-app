@@ -24,6 +24,7 @@ export default {
   ].map(point),
   product: [
     [true, ['প্রতিদিনের পরিকল্পনা, ধাপে ধাপে পথ, শেখার খেলা', 'A plan for each day, a path step by step, learning games']],
+    [true, ['মাঝপথে বের হলেও লেসন সেখান থেকেই আবার শুরু হয়', 'A lesson that was left goes on where it stopped']],
     [true, ['ইন্টারনেট ছাড়া চলে, নিজে নিজে আপডেট হয়', 'Works offline and updates itself']],
     [true, ['বাংলা আর ইংরেজি ব্যাখ্যা, স্বাভাবিক কণ্ঠ', 'Explanations in Bengali and English, natural voices']],
     [false, ['কোন লেভেল থেকে শুরু করবে, তার ছোট পরীক্ষা', 'A short test that tells a new learner where to start']],
