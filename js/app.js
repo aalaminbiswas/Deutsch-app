@@ -32,6 +32,8 @@ import { viewCheats, viewCheat, bindCheat } from './screens/cheats.js';
 import { keepQuiz } from './screens/quiz.js';
 import { viewTest, bindTest } from './screens/big-test.js';
 import { viewInfoList, viewInfo } from './screens/info.js';
+import { follow, goBackTo } from './trail.js';
+import { watchKeyboard } from './typing.js';
 import { clickLevel, lockedLevel, sayChanged, tellOffline, viewLocked } from './switch-level.js';
 
 const app = document.getElementById('app');
@@ -147,6 +149,8 @@ const CLICKS = [clickLevel, clickGerman, clickToday, clickLibrary, clickDaily, c
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-speed]')) { nextSpeed(); document.querySelectorAll('[data-speed]').forEach((b) => { b.textContent = `${speed()}×`; }); return; }
   if (e.target.closest('[data-lang]')) { setLang(lang() === 'bn' ? 'en' : 'bn'); return; }
+  const back = e.target.closest('[data-back-to]');
+  if (back) { goBackTo(back.dataset.backTo); return; }
   const sayBtn = e.target.closest('[data-say]');
   if (sayBtn) { playOn(sayBtn, sayBtn.dataset.say); return; }
   const linesBtn = e.target.closest('[data-lines]');
@@ -162,13 +166,15 @@ document.getElementById('backBtn').onclick = () => (history.length > 1 ? history
 document.getElementById('themeBtn').onclick = () => {
   const cur = document.documentElement.dataset.theme; store.setting('theme', cur === 'dark' ? 'light' : 'dark'); applyTheme();
 };
-window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/exam')) leaveExam(); discardRecording(); stopListening(); window.scrollTo(0, 0); render(); });
+window.addEventListener('hashchange', () => { follow(); if (!location.hash.startsWith('#/exam')) leaveExam(); discardRecording(); stopListening(); window.scrollTo(0, 0); render(); });
 migrateProgress();
 localStorage.removeItem('deutsch-app:start'); // the start screen of the design before
 catchUpGrammar();
 listenForTaps();
 listenForWhy(setLang);
 applyTheme();
+follow();
+watchKeyboard();
 render();
 sayChanged();
 setTimeout(() => loadText().catch(() => {}), 200); // after the first screen is drawn

@@ -82,6 +82,8 @@ Plain HTML, CSS and JavaScript modules. There is no build step and nothing to in
 | `data/noun-genders.js` | Articles of everyday nouns that the vocabulary lists do not teach |
 | `js/my-level.js`, `js/switch-level.js` | The chosen levels: which lists in `data/` are loaded, changing it, and the page in place of a locked level |
 | `data/vocab.js` | Vocabulary of all levels, always loaded because the review needs it |
+| `js/trail.js`, `js/screens/exit.js` | The pages the learner came through; where a finished topic or test leads back to |
+| `js/typing.js` | While the phone's keyboard is open: hides the tab bar and keeps the field in sight |
 | `js/store.js`, `js/migrate.js` | Saved progress, and moving old progress to a new version |
 | `sw.js` | Offline use and updates. Generated, do not edit the file list by hand |
 | `scripts/`, `tests/` | Content check, `sw.js` generator and tests |

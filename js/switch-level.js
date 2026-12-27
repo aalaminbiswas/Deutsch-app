@@ -51,7 +51,7 @@ export async function switchLevel(choice, then = location.hash, show = null) {
   await tellOffline(choice);
   localStorage.removeItem('deutsch-app:heute'); // the start picture shows the plan of the other level
   sessionStorage.setItem(DONE, choice);
-  history.replaceState(null, '', then || '#/');
+  history.replaceState(history.state, '', then || '#/');
   location.reload();
 }
 export function sayChanged() {

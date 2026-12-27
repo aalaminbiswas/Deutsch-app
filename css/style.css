@@ -302,6 +302,8 @@ button.card { width: 100%; text-align: left; font: inherit; color: inherit; curs
 .bottomnav a.active { color: var(--text); font-weight: 800; }
 .bottomnav a.active svg { opacity: 1; filter: none; transform: translateY(-4px) scale(1.2); }
 
+body.typing .bottomnav { display: none; } /* the keyboard is open, see js/typing.js */
+
 /* Toast */
 .toast {
   position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px);

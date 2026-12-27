@@ -16,6 +16,8 @@ import { startButton, runReview } from './write-check.js';
 import { isFinished, isPassed, itemsOf, levelProgress, percent, sectionProgress } from '../level-progress.js';
 import { badge, testCard, selfCard, selfScore } from './big-test.js';
 import { icon } from '../icons.js';
+import { exitOf, exitLabel } from './exit.js';
+import { goBackTo } from '../trail.js';
 import { sheetsOf, sheetsPassed, topicSteps } from './cheats.js';
 import { stepsOf, stepsLine, bindSteps } from './steps.js';
 import { isOpen } from '../my-level.js';
@@ -107,11 +109,13 @@ export function viewSection(lid, sec) {
   }).join('')}</div></section>`;
 }
 
-function doneButton(id) {
-  const task = plannedTask(id);
+// Marking a topic as done leads back to where it was opened from; so does the button once it is done.
+function doneButton(id, home) {
+  const exit = exitOf(home); const task = plannedTask(id);
   const d = store.isDone(id) && !(task && !task.done); // a repeated task of today's plan can be marked again
-  return `<button class="btn ${d ? 'ghost' : 'primary'} block" data-done="${esc(id)}" data-to="${d ? '' : 1}">${d ? icon('check') + ' ' + t('done') : t('mark_done')}</button>
-    ${task ? `<a class="btn ghost block" style="margin-top:10px" href="#/">← ${t('back_to_plan')}</a>` : ''}`;
+  return `${d ? `<button class="btn primary block" data-back-to="${exit}">${icon('check')} ${t('done')} · ${exitLabel(exit)}</button><button class="btn ghost block" style="margin-top:10px" data-done="${esc(id)}">${t('mark_not_done')}</button>`
+    : `<button class="btn primary block" data-done="${esc(id)}" data-to="${exit}">${t('mark_done')}</button>`}
+    ${task && exit !== '#/' ? `<a class="btn ghost block" style="margin-top:10px" href="#/">← ${t('back_to_plan')}</a>` : ''}`;
 }
 
 const factsFor = (it) => ({ words: it.words, kind: it.check });
@@ -151,7 +155,7 @@ export function viewItem(lid, sec, iid) {
   } else if (sec === 'redemittel') {
     body = `<div class="card">${it.phrases.map((p) => `<div class="ex-line">${say(p[0].replace(/…/g, ''))}<div><div class="de">${words(p[0])}</div><div class="tr">${esc(both(p[2], p[1]))}</div></div></div>`).join('')}</div>`;
   }
-  return `<section class="fade-in lesson ${cards ? 'cheat-page' : ''}">${top}${body}${testCard(it.id, `#/level/${lid}/${sec}/${it.id}`)}<div style="margin-top:18px">${doneButton(it.id)}</div></section>`;
+  return `<section class="fade-in lesson ${cards ? 'cheat-page' : ''}">${top}${body}${testCard(it.id, `#/level/${lid}/${sec}/${it.id}`)}<div style="margin-top:18px">${doneButton(it.id, `#/level/${lid}/${sec}/${it.id}`)}</div></section>`;
 }
 
 export function bindItem(root, [, lid, sec, iid], render) {
@@ -181,7 +185,8 @@ export function bindItem(root, [, lid, sec, iid], render) {
 export function clickLibrary(e, render) {
   const done = e.target.closest('[data-done]');
   if (done) {
-    store.markDone(done.dataset.done, !!done.dataset.to); todayPlan(); render();
+    store.markDone(done.dataset.done, !!done.dataset.to); todayPlan();
+    if (done.dataset.to) goBackTo(done.dataset.to); else render();
     const lv = LEVELS.find((l) => SECTIONS.some((sec) => itemsOf(l, sec.id).some((i) => i.id === done.dataset.done)));
     if (lv && done.dataset.to) toast(`${lv.name}: ${percent(levelProgress(lv).pct)}% ${t('complete')}`);
     return true;

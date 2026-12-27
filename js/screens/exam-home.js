@@ -1,4 +1,5 @@
 // "Prüfung": how ready the learner is for Goethe and telc, practice exams, writing and speaking tasks.
+import { replacePage } from '../trail.js';
 import { store } from '../store.js';
 import { t, L } from '../i18n.js';
 import { level } from '../../data/levels.js';
@@ -72,6 +73,6 @@ export function clickExamHome(e, render) {
   const b = e.target.closest('[data-exam-level]');
   if (!b) return false;
   store.setting('examLevel', b.dataset.examLevel);
-  if (location.hash === '#/pruefung') render(); else location.replace('#/pruefung');
+  if (location.hash === '#/pruefung') render(); else replacePage('#/pruefung');
   return true;
 }
