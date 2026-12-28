@@ -14,7 +14,9 @@
 //   The big test of a sheet is in <level>-tests.js.
 import { isOpen, ofLevel } from '../../js/my-level.js';
 import a1 from './a1.js';
+import a1More from './a1-more.js';
 import a1Tests from './a1-tests.js';
+import a1MoreTests from './a1-more-tests.js';
 import a2 from './a2.js';
 import a2Tests from './a2-tests.js';
 import b1 from './b1.js';
@@ -26,5 +28,5 @@ export const GROUPS = {
   satz: { bn: 'বাক্য গঠন', en: 'Building sentences' },
   wort: { bn: 'সময়, জায়গা, সংখ্যা', en: 'Time, place, numbers' },
 };
-export const TESTS = ofLevel({ ...a1Tests, ...a2Tests, ...b1Tests });
-export default [...a1, ...a2, ...b1].filter((c) => isOpen(c.lvl));
+export const TESTS = ofLevel({ ...a1Tests, ...a1MoreTests, ...a2Tests, ...b1Tests });
+export default [...a1, ...a1More, ...a2, ...b1].filter((c) => isOpen(c.lvl));

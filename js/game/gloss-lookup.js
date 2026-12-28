@@ -202,6 +202,7 @@ const ZU_INSIDE = /^(ein|an|ab|auf|aus|herein|heraus|hin|mit|vor|zu|zurück|weg)
 const together = (words, i) => (words[i + 1]?.part === words[i].part ? words[i + 1].word : '');
 const politeIn = (words, i) => words.some((w) => w !== words[i] && w.sentence === words[i].sentence && !w.first && /^(Sie|Ihnen|Ihr(e[mnrs]?)?)$/.test(w.word));
 const GENERAL_RULES = {
+  am: (words, i) => (/^[a-zäöüß]+ten$/.test(together(words, i)) && /^(Januar|Februar|März|April|Mai|Ju[nl]i|August|\w+ber)$/.test(words[i + 2]?.word || '') ? 'on the' : null),
   sie: (words, i) => {
     const meaning = words[i].first || small(words[i].word) ? RULES.sie(words, i) : null;
     if (small(words[i].word) || meaning !== 'they') return meaning;

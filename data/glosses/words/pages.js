@@ -42,5 +42,6 @@ export default {
   Wäschst: 'waschen = are washing', Räum: 'aufräumen = tidy up!', steig: 'einsteigen = get on!', wärmsten: 'warm = warmest', heißesten: 'heiß = hottest', einundzwanzigste: 'twenty-first', ältesten: 'alt = oldest', zwölfte: 'twelfth', zwölften: 'twelfth', siebten: 'seventh', fünfundzwanzigsten: 'twenty-fifth', einunddreißigste: 'thirty-first',
   // exceptions of the B1 cheat sheets
   Herzen: 'das Herz = heart', hing: 'hängen = was hanging',
+  zwanzigsten: 'twentieth', einunddreißigsten: 'thirty-first', // A1 dates
   Zeigst: 'zeigen = are showing', // A2 grammar
 };
