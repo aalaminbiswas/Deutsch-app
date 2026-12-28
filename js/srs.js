@@ -25,6 +25,18 @@ export function addCustom(word) {
   store.save();
   return id;
 }
+export const findCustom = (de) => store.get().srs.custom.find((c) => c.de.trim().toLowerCase() === de.trim().toLowerCase());
+// Its place in the review stays.
+export function changeCustom(id, word) {
+  Object.assign(store.get().srs.custom.find((c) => c.id === id), word);
+  store.save();
+}
+export function dropCustom(id) {
+  const { srs, mistakes } = store.get();
+  srs.custom = srs.custom.filter((c) => c.id !== id);
+  delete srs.cards[id]; delete mistakes[id];
+  store.save();
+}
 export function dueIds() {
   const end = startOfDay() + DAY;
   return Object.entries(store.get().srs.cards).filter(([, c]) => c.due < end).sort((a, b) => a[1].due - b[1].due).map(([id]) => id);

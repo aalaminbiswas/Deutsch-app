@@ -1,6 +1,6 @@
 // Multiple-choice quiz used on grammar, reading and listening pages.
 import { t, L } from '../i18n.js';
-import { esc } from '../ui.js';
+import { esc, toast } from '../ui.js';
 import { words, help, listen, passage } from '../german.js';
 import { icon } from '../icons.js';
 
@@ -40,7 +40,15 @@ export function bindQuiz(root, id, questions, { onScore, onRetry }) {
       qEl.querySelectorAll('.opt').forEach((b) => b.classList.remove('sel'));
       o.classList.add('sel'); picks[qi] = +o.dataset.o;
     }
-    if (e.target.closest('[data-check]') && !run.checked) { onScore(check(), questions.length); return; }
+    if (e.target.closest('[data-check]') && !run.checked) {
+      const open = questions.findIndex((_, i) => picks[i] == null);
+      if (open >= 0) { // only a whole quiz counts
+        toast(t('quiz_open').replace('{n}', questions.length - Object.keys(picks).length));
+        quiz.querySelector(`[data-q="${open}"]`).scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+      onScore(check(), questions.length); return;
+    }
     if (e.target.closest('[data-retry]')) { onRetry(); }
   });
   function check() {

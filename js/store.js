@@ -50,7 +50,8 @@ function migrate(s) {
 }
 
 let state;
-try { state = migrate(JSON.parse(localStorage.getItem(KEY)) || {}); }
+let written = null; // what this window saved or read last
+try { written = localStorage.getItem(KEY); state = migrate(JSON.parse(written) || {}); }
 catch { state = fresh(); }
 
 const listeners = new Set();
@@ -58,7 +59,7 @@ export const store = {
   get: () => state,
   save() {
     state.updatedAt = Date.now();
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { console.warn(e); }
+    try { const raw = JSON.stringify(state); localStorage.setItem(KEY, raw); written = raw; } catch (e) { console.warn(e); }
     listeners.forEach((fn) => fn(state));
   },
   on(fn) { listeners.add(fn); return () => listeners.delete(fn); },
@@ -123,6 +124,18 @@ export const store = {
     state = migrate(rest);
     this.save();
   },
-  reset() { state = fresh(); this.save(); },
+  reset() {
+    Object.keys(localStorage).filter((k) => /^(draft|sent):/.test(k)).forEach((k) => localStorage.removeItem(k)); // texts, half-done lessons, tests and exams
+    state = fresh(); this.save();
+  },
+  // The app can be open twice (two tabs, or a tab next to the installed app). Without this, the window that saves last
+  // would wipe out what was done in the other one. True if there was something newer.
+  sync() {
+    let raw; try { raw = localStorage.getItem(KEY); } catch { return false; }
+    if (!raw || raw === written) return false;
+    try { state = migrate(JSON.parse(raw)); } catch { return false; }
+    written = raw;
+    return true;
+  },
   today,
 };

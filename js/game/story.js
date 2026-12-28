@@ -212,6 +212,7 @@ export function playScene({ stage, foot, scene, words, unit, from = null, onProg
         verdict(el, result.ok, result.ok ? result.match : b.write[0], result.ok ? [result.match, b.write[1], b.write[2]] : b.write, { note: result.typo ? t('small_typo') : '', typed: input.value.trim(), sentence: b.write, helped: help.used });
       }, { disabled: true });
       input.oninput = () => { btn.disabled = !input.value.trim(); };
+      input.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!btn.disabled) btn.click(); } };
     },
     free(b) {
       const el = add(task(t('story_free'), `<div class="task-q">${esc(L(b.free))}</div>${b.use ? `<div class="use-word">${t('use_word')} <b lang="de">${esc(b.use)}</b></div>` : ''}<textarea class="input" rows="3" lang="de" spellcheck="false"></textarea>`));

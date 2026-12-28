@@ -1,5 +1,7 @@
 // While the keyboard of the phone is open: no tab bar (an iPhone lets it float in the middle of the page), and the field
-// that is written in stays in sight. An iPhone does not make the page smaller, it pushes the page up, sometimes too far.
+// that is written in stays in sight. Phones do not make the page smaller: an iPhone pushes it up, sometimes too far, and in
+// both iPhone and Android the lower part lies behind the keyboard. --keyboard is the height of that part; the button of a
+// lesson moves up by it (css/game.css).
 const FIELD = 'textarea, input:not([type="checkbox"], [type="range"], [type="file"])';
 const KEYBOARD = 150; // more height than this is only taken away by a keyboard, not by the bars of the browser
 
@@ -17,7 +19,8 @@ export function watchKeyboard() {
     const field = document.activeElement;
     if (!field?.matches(FIELD)) return 0;
     const bar = document.querySelector('.topbar').getBoundingClientRect().bottom; // 0 where the bar is hidden
-    return shiftFor(field.getBoundingClientRect(), Math.max(view.offsetTop, bar) + 8, view.offsetTop + view.height - 8);
+    const button = document.querySelector('.player-foot')?.offsetHeight || 0; // it stands above the keyboard
+    return shiftFor(field.getBoundingClientRect(), Math.max(view.offsetTop, bar) + 8, view.offsetTop + view.height - button - 8);
   };
   const settle = () => {
     if (!document.body.classList.contains('typing')) return;
@@ -27,17 +30,20 @@ export function watchKeyboard() {
     setTimeout(() => { if (shift()) document.activeElement.scrollIntoView({ block: 'center' }); }, 150);
   };
   const later = () => { clearTimeout(timer); timer = setTimeout(settle, 120); }; // the keyboard slides in
+  const root = document.documentElement;
+  const lift = () => root.style.setProperty('--keyboard', `${document.body.classList.contains('typing') ? Math.max(0, Math.round(root.clientHeight - view.offsetTop - view.height)) : 0}px`);
   const measure = () => {
     if (view.scale > 1.05) return; // zoomed in with two fingers
     if (view.width !== width) { width = view.width; full = 0; }
     full = Math.max(full, view.height);
     const open = full - view.height > KEYBOARD && !!document.activeElement?.matches(FIELD);
     const was = document.body.classList.contains('typing');
-    document.body.classList.toggle('typing', open);
+    document.body.classList.toggle('typing', open); lift();
     if (open) later();
     else if (was) window.scrollTo(window.scrollX, window.scrollY); // puts the bars back in their place
   };
   view.addEventListener('resize', measure);
+  view.addEventListener('scroll', lift);
   document.addEventListener('focusin', measure);
   document.addEventListener('focusout', () => setTimeout(measure)); // the next field may get the focus at once
   measure();

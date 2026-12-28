@@ -12,6 +12,7 @@ import * as X from './exercises.js';
 import { saveLesson, loadLesson, dropLesson, pausedAt } from './paused.js';
 import { playScene, leaveScene, taskCount } from './story.js';
 import { useGlosses, closeGloss } from './gloss.js';
+import { goBackTo, replacePage, cameFrom } from '../trail.js';
 import { drillsOf, drillLesson, drillFor, checkDrill, isGrammarCard, isRuleCard } from './grammar.js';
 import { checkOrder, whyOf } from './why-data.js';
 import { whyButton } from './why.js';
@@ -40,6 +41,8 @@ const PRAISE = ['Super!', 'Genau!', 'Prima!', 'Richtig!', 'Sehr gut!', 'Klasse!'
 const tr = (o) => both(o.bn, o.en);
 
 let run = null; // the lesson being played
+// Where a lesson leads to: the tab it was opened from; practising mistakes leads back to the notebook.
+const home = () => (cameFrom(location.hash) === '#/mistakes' ? '#/mistakes' : backTo());
 
 // ---------- review words ----------
 function dueExercises(n, except = []) {
@@ -130,7 +133,7 @@ export function mountPlayer(root, unitId, stepKey) {
   if (unitId === 'words') { const queue = buildRound({ audio: hasGermanVoice() }); start(root, { queue, unit: null, step: null, round: 'words', before: stagesOf(queue), marks: [], combo: 0, best: 0 }); return; }
   const unit = unitById(unitId);
   const step = unit?.steps.find((s) => s.key === stepKey);
-  if (!step || stepState(unit, step) === 'locked') { location.hash = backTo(); return; }
+  if (!step || stepState(unit, step) === 'locked') { setTimeout(() => replacePage(backTo())); return; }
   const id = `${unit.id}/${step.key}`; const saved = loadLesson(id);
   const old = saved?.queue.every((e) => e.type === 'story' || SCREENS[e.type]) ? saved : null; // an update may have dropped a kind of exercise
   const fresh = () => start(root, { queue: exercisesFor(unit, step), unit, step });
@@ -139,7 +142,7 @@ export function mountPlayer(root, unitId, stepKey) {
 // The lesson was left in the middle before: go on there, or begin again?
 function askWhere(root, unit, id, { resume, fresh }) {
   const share = Math.round(pausedAt(id).share * 100);
-  root.innerHTML = `<div class="player lv-${unit.lvl}"><div class="player-top"><a class="icon-btn" href="${backTo()}" aria-label="${t('leave')}">${icon('x')}</a><div class="bar"><i style="width:${share}%"></i></div>${langButton()}</div>
+  root.innerHTML = `<div class="player lv-${unit.lvl}"><div class="player-top"><button class="icon-btn" data-back-to="${home()}" aria-label="${t('leave')}">${icon('x')}</button><div class="bar"><i style="width:${share}%"></i></div>${langButton()}</div>
     <div class="stage"><div class="finish fade-in">${couple('happy')}<h1>${t('where_q')}</h1><p>${t('where_done').replace('{n}', share)}</p></div></div>
     <div class="player-foot"><button class="btn game block" data-resume>${t('where_resume')}</button><button class="btn ghost block" style="margin-top:10px" data-fresh>${t('where_fresh')}</button></div></div>`;
   root.querySelector('[data-resume]').onclick = resume;
@@ -150,17 +153,17 @@ function keepLesson(at = run.at) {
   if (!run.step || (at === 0 && !run.scene?.part && !run.scene?.at)) return; // nothing done yet
   const story = run.queue[0].type === 'story';
   const share = at > 0 ? shareAt(at) : story ? run.scene.share * SCENE_SHARE : 0;
-  const { queue, base, wrong, firstTry, asked, scene } = run;
-  run.kept = saveLesson(`${run.unit.id}/${run.step.key}`, share, { queue, at, base, wrong, firstTry, asked, scene: at ? null : scene });
+  const { queue, base, wrong, firstTry, skipped, asked, scene } = run;
+  run.kept = saveLesson(`${run.unit.id}/${run.step.key}`, share, { queue, at, base, wrong, firstTry, skipped, asked, scene: at ? null : scene });
 }
 export function unmountPlayer() { leaveScene(); stopListening(); useGlosses(null); run = null; }
 
 function start(root, setup, old = null) {
   useGlosses(setup.step?.kind === 'live' ? 'talks' : setup.unit?.id);
-  run = { ...setup, root, at: 0, base: setup.queue.length, wrong: 0, firstTry: 0, asked: setup.queue.reduce((n, e) => n + scored(e), 0) };
-  if (old) Object.assign(run, { at: old.at, base: old.base, wrong: old.wrong, firstTry: old.firstTry, asked: old.asked, scene: old.scene, kept: true });
+  run = { ...setup, root, at: 0, base: setup.queue.length, wrong: 0, firstTry: 0, skipped: 0, asked: setup.queue.reduce((n, e) => n + scored(e), 0) };
+  if (old) Object.assign(run, { at: old.at, base: old.base, wrong: old.wrong, firstTry: old.firstTry, skipped: old.skipped || 0, asked: old.asked, scene: old.scene, kept: true });
   if (!run.queue.length) {
-    root.innerHTML = `<div class="player"><div class="finish"><div class="finish-mark">${icon('check')}</div><h1>${t('no_due')}</h1></div><div class="player-foot"><a class="btn game block" href="${backTo()}">${t('go_back')}</a></div></div>`;
+    root.innerHTML = `<div class="player"><div class="finish"><div class="finish-mark">${icon('check')}</div><h1>${t('no_due')}</h1></div><div class="player-foot"><button class="btn game block" data-back-to="${home()}">${t('go_back')}</button></div></div>`;
     return;
   }
   root.innerHTML = `<div class="player lv-${run.unit?.lvl || gameLevel()}">
@@ -168,7 +171,7 @@ function start(root, setup, old = null) {
     <div class="stage" data-stage></div>
     <div class="player-foot" data-foot></div></div>`;
   // No question: a lesson goes on where it was left, and in reviews and word rounds every answer already counts.
-  root.querySelector('[data-quit]').onclick = () => { if (run.kept) toast(t('lesson_kept')); location.hash = backTo(); };
+  root.querySelector('[data-quit]').onclick = () => { if (run.kept) toast(t('lesson_kept')); goBackTo(home()); };
   show();
 }
 const $ = (sel) => run.root.querySelector(sel);
@@ -208,7 +211,7 @@ function show() {
   if (e.type === 'dialog') playDialog(e.dialog);
   else if (SCENE_SCREENS[e.type]) bindSceneScreen(e, { stage: $('[data-stage]'), foot, next, answered });
   else if (LISTEN_SCREENS[e.type]) bindListenScreen(e, { stage: $('[data-stage]'), foot, next, answered });
-  else if (SPEAK_SCREENS[e.type]) bindSpeakScreen(e, { stage: $('[data-stage]'), foot, next, onScore: spokenScore });
+  else if (SPEAK_SCREENS[e.type]) bindSpeakScreen(e, { stage: $('[data-stage]'), foot, next, onScore: spokenScore, onSkip: () => { run.skipped++; } });
   else if (LIVE_SCREENS[e.type]) bindLiveScreen(e, { stage: $('[data-stage]'), foot, next, answered, onScore: spokenScore });
   else if (FLIP_SCREENS[e.type]) bindFlip(e, { stage: $('[data-stage]'), foot, footer: $('[data-foot]'), next: (ok) => { if (!e.fresh) count(e, ok); else run.marks[run.at] = true; if (!ok) run.queue.push({ ...e, again: true }); next(); } });
   else if (BIND[e.type]) BIND[e.type](e);
@@ -437,14 +440,16 @@ function showRoundResult(xp) {
   $('[data-stage]').innerHTML = roundResult({ before: run.before, best: run.best, xp });
   const { root } = run;
   foot(t('round_again'), () => mountPlayer(root, 'words'));
-  $('[data-foot]').insertAdjacentHTML('beforeend', `<a class="btn ghost block" style="margin-top:10px" href="${backTo()}">${t('round_garden')}</a>`);
+  $('[data-foot]').insertAdjacentHTML('beforeend', `<button class="btn ghost block" style="margin-top:10px" data-back-to="${home()}">${t('round_garden')}</button>`);
 }
+// Lines that were not spoken cost stars: all skipped is one star, some skipped is two.
+const spokenStars = ({ queue, skipped }) => (!skipped ? 3 : skipped >= queue.filter((e) => SPEAK_SCREENS[e.type]).length ? 1 : 2);
 function finish() {
   const { unit, step, wrong, firstTry, asked, root } = run;
   const share = asked ? firstTry / asked : 1;
   const boss = step?.kind === 'boss';
   const won = !boss || share >= PASS;
-  const stars = boss ? (share === 1 ? 3 : share >= 0.9 ? 2 : 1) : starsFor(wrong);
+  const stars = boss ? (share === 1 ? 3 : share >= 0.9 ? 2 : 1) : Math.min(starsFor(wrong), spokenStars(run));
   const xp = !won ? 0 : step ? finishStep(unit, step, { stars, firstTry }) : finishReview(firstTry);
   if (step) dropLesson(`${unit.id}/${step.key}`);
   if (run.round) planDone(run.round);
@@ -457,10 +462,23 @@ function finish() {
     ${won && step ? levelLine(unit.lvl) : ''}
     ${won && step?.words ? `<div class="finish-words"><b>${t('back_tomorrow')}</b><div>${step.words.map((w) => `<span>${esc(w.head)}</span>`).join('')}</div></div>` : ''}</div>`;
   if (won) {
-    foot(t('go_on'), () => { location.hash = backTo(); });
+    foot(t('go_on'), () => goBackTo(home()));
     $('[data-chest]').onclick = (ev) => { if (ev.currentTarget.classList.contains('opened')) return; ev.currentTarget.classList.add('opened'); confetti(50, 0.35); setTimeout(() => confetti(30, 0.35), 350); };
   } else {
     foot(t('try_again'), () => { const { root: r, unit: u, step: s } = run; mountPlayer(r, u.id, s.key); });
-    $('[data-foot]').insertAdjacentHTML('beforeend', `<a class="btn ghost block" style="margin-top:10px" href="${backTo()}">${t('go_back')}</a>`);
+    $('[data-foot]').insertAdjacentHTML('beforeend', `<button class="btn ghost block" style="margin-top:10px" data-back-to="${home()}">${t('go_back')}</button>`);
   }
+}
+
+// With the keyboard of a computer: Enter presses the big button, the arrows turn a flip card away. Called once when the app starts.
+export function listenForKeys() {
+  document.addEventListener('keydown', (ev) => {
+    if (!run || ev.repeat || ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey || document.querySelector('.sheet')) return;
+    const foot = run.root.querySelector('[data-foot]'); const el = ev.target.closest?.('a, button, input, textarea, summary');
+    const answeredNow = /\b(ok|bad|calm)\b/.test(foot?.className);
+    if (el && !(answeredNow && el.matches('.opt, .balloon, .tile-word'))) return; // it does something of its own
+    const button = foot?.querySelector({ Enter: '[data-go]', ArrowLeft: '[data-no]', ArrowRight: '[data-yes]' }[ev.key] || '[data-none]');
+    if (!button || button.disabled) return;
+    ev.preventDefault(); button.click();
+  });
 }
