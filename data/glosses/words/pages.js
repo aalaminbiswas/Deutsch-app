@@ -43,5 +43,6 @@ export default {
   // exceptions of the B1 cheat sheets
   Herzen: 'das Herz = heart', hing: 'hängen = was hanging',
   zwanzigsten: 'twentieth', einunddreißigsten: 'thirty-first', // A1 dates
+  verwählt: 'sich verwählen = dialled the wrong number', Penizillin: 'das Penizillin = penicillin', Bluthochdruck: 'der Bluthochdruck = high blood pressure', abgebucht: 'abbuchen = taken from the account', Kündigungsfrist: 'die Kündigungsfrist = notice period', // everyday phrases
   Zeigst: 'zeigen = are showing', // A2 grammar
 };

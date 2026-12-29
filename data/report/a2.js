@@ -4,7 +4,7 @@ import { both, list, situation, gap, can, mark } from './shape.js';
 export default {
   basis: { words: 500, grammar: 22, exams: 0, reading: 15, listening: 15 }, // see contentOf() in js/report.js
   exam: { now: 73, goal: 78 },
-  life: { now: 69, goal: 72 },
+  life: { now: 70, goal: 72 },
   usable: { now: 64, goal: 66 },
   grammarShare: 95, // percent of the exam syllabus
   summary: both([
@@ -33,12 +33,12 @@ export default {
     ['**মক টেস্ট এখনো ছোট।** Goethe আর telc এর একটা করে আছে, আসল পরীক্ষার চেয়ে কম প্রশ্ন নিয়ে।', '**The practice exams are still short.** There is one for Goethe and one for telc, with fewer questions than the real ones.'],
   ], both),
   situations: list([
-    ['দোকান, রেস্টুরেন্ট', 'Shops, restaurants', 79, 81, 'অভিযোগ জানানো', 'making a complaint'],
-    ['একজনের সাথে সহজ আলাপ', 'Simple talk with one person', 74, 77, 'মতামত আর কারণ বলা', 'giving opinions and reasons'],
+    ['দোকান, রেস্টুরেন্ট', 'Shops, restaurants', 80, 81, 'অভিযোগ জানানো', 'making a complaint'],
+    ['একজনের সাথে সহজ আলাপ', 'Simple talk with one person', 75, 77, 'মতামত আর কারণ বলা', 'giving opinions and reasons'],
     ['ডাক্তার', 'Doctor', 70, 72, 'ডাক্তারের পরামর্শ বোঝা', "understanding the doctor's advice"],
     ['ট্রেন, পথ', 'Trains, directions', 72, 74, 'হঠাৎ বদলের ঘোষণা', 'announcements of sudden changes'],
     ['ছোট মেসেজ আর ফর্ম', 'Short messages and forms', 66, 69, 'অফিসের চিঠি', 'official letters'],
-    ['ফোনে কথা', 'On the phone', 53, 59, 'দ্রুত কথা, নাম আর নম্বর', 'fast speech, names and numbers'],
+    ['ফোনে কথা', 'On the phone', 56, 59, 'দ্রুত কথা, নাম আর নম্বর', 'fast speech, names and numbers'],
   ], situation),
   gaps: list([
     ['open', 'পুরো দৈর্ঘ্যের মক টেস্ট (আপাতত বন্ধ রাখা)', 'Full-length practice exams (put off for now)'],

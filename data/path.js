@@ -104,6 +104,12 @@ export const PATH = {
 
 // Useful phrases (Redemittel) that belong to a unit's conversation: theme id -> redemittel id.
 export const PHRASES = {
+  'a2-s-tomaten': 'a2-rm-telefon', 'a2-s-postkarte': 'a2-rm-amt', 'a2-v-wohnen': 'a2-rm-nachbarn',
+  'a2-s-anzug': 'a2-rm-umtausch', 'a2-v-reisen': 'a2-rm-unterwegs', 'a2-v-wetter': 'a2-rm-smalltalk',
+  'a2-s-uni': 'a2-rm-kollegen', 'b1-v-telefon': 'b1-rm-telefon', 'b1-v-verben-alltag': 'b1-rm-zeit',
+  'b1-v-arzt': 'b1-rm-arzt', 'b1-v-geld': 'b1-rm-reklamation', 'b1-v-buero': 'b1-rm-arbeit',
+  'b1-v-wohnen': 'b1-rm-vermieter', 'b1-v-gefuehle': 'b1-rm-reagieren', 'b1-v-charakter': 'b1-rm-bitten',
+  'b1-v-beruf': 'b1-rm-bewerbung',
   'a2-v-familie': 'a2-rm-vorstellen', 'a2-v-alltag': 'a2-rm-verstehen', 'a2-v-einkaufen': 'a2-rm-einkaufen',
   'a2-v-freizeit': 'a2-rm-verabreden', 'a2-v-gesundheit': 'a2-rm-arzt', 'a2-v-arbeit': 'a2-rm-brief',
   'b1-v-smalltalk': 'b1-rm-erzaehlen', 'b1-v-einladung': 'b1-rm-planen', 'b1-v-behoerden': 'b1-rm-formell',

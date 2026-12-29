@@ -5,6 +5,13 @@ export default {
   '[trinkst] du': 'trinken = do you drink', '[höre] gern': 'hören = listen to', '[hörst] du am': 'hören = do you listen to', 'nicht [leicht] er': 'light', 'er ist [langsam]': 'slow',
   'Uhr [frei]': 'free', 'juli [frei]': 'off (no work)', '[um] fünfzehn uhr': 'at (time)', 'ist [viertel]': 'quarter', 'um [viertel]': 'quarter', 'viertel [nach]': 'past', 'zehn [vor]': 'to',
   'fünf [nach] halb': 'past', 'halb sieben': 'half past six', 'halb neun': 'half past eight', '[wohnen] sie': 'wohnen = live', '[post] ist dort': 'post office',
+  // ready-made phrases for everyday talk
+  '[geht\'s]': 'gehen = are things', '[auf] einen tee': 'for', 'können wir [die] schicht': 'the', 'bis wann': 'by when',
+  '[lass] mich … [überlegen]': 'überlegen = let me think', 'was genau [meinst]': 'meinen = mean', '[damit] leider': 'with this', 'du [damit]': 'by that', '[auf] meiner rechnung': 'on',
+  'nehme [regelmäßig]': 'regularly', 'mit [ihrer] chefin': 'your (polite)', 'vertrag [kündigen]': 'to cancel', '[hätte] gern': 'would like', 'hätte [gern]': 'would like', 'morgen [vertreten]': 'to stand in for', 'dir [dabei]': 'with it',
+  '[wie] hoch': 'how', 'mehr [weiß]': 'wissen = know', 'schicken … [vorbei]': 'vorbeischicken = send round', '[das] freut mich': 'that', '[doch] nicht wahr': 'surely', 'doch [nicht] wahr': 'not', 'nicht [wahr] sein': 'true',
+  'etwas [ausmachen]': 'to mind', '[war\'s]': 'was it', 'hättest … dagegen': 'would you mind', 'ein [anderes] mal': 'another', 'zum [gespräch]': 'das Gespräch = interview', '[zu] meinen aufgaben [gehörte]': 'gehören zu = included',
+  'da ist [mir]': 'to me', 'noch [zu haben]': 'available', 'ich [noch] sagen': 'also', 'rechnung [stimmt]': 'stimmen = is right',
   // A2 cheat sheets
   // exceptions of the A1 and B1 cheat sheets
   'hier [hält] der bus': 'halten = stops', '[bis] zum bahnhof': 'as far as', '[zu] weihnachten': 'at', 'wie [heißt] du': 'heißen = are called', 'etwas anderes': 'something else', '[auf] deutsch': 'in',
