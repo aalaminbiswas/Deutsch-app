@@ -347,6 +347,16 @@ section > .rule-main { margin: 12px 0; } section > .rule-main p { margin: 0; }
 .live-clock.over i { display: none; } .live-clock.over { color: var(--muted); }
 @keyframes clock { to { transform: scaleX(0); } }
 
+/* ===== Pronunciation game ===== */
+.sound-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 10px; }
+.sound-word { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 14px 8px; border: 2px solid var(--line); border-radius: 18px; background: var(--bg-elev); text-align: center; overflow-wrap: anywhere; }
+.sound-word b { font-size: 1.25rem; } .sound-word span { color: var(--muted); font-size: .92rem; line-height: 1.3; }
+.sound-word.right { border-color: var(--ok); background: var(--ok-soft); }
+.sound-word.big { margin-bottom: 14px; padding: 20px; } .sound-word.big b { font-size: 1.9rem; }
+.sound-opts { grid-template-columns: 1fr 1fr; } .sound-opts .opt { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 14px 8px; text-align: center; overflow-wrap: anywhere; }
+.sound-opts .opt b { font-size: 1.25rem; } .sound-opts .opt span { font-size: .92rem; font-weight: 400; color: var(--muted); line-height: 1.3; } .sound-opts .opt:disabled { opacity: .55; }
+.card + .muted:has(+ .sound-pair) { margin-top: 18px; } .sound-tap { text-align: center; } [data-verdict] .sound-pair, .result + h2 { margin-top: 14px; }
+
 
 /* help on questions with a written answer */
 .help-steps { display: grid; gap: 8px; margin-top: 10px; }

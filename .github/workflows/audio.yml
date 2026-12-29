@@ -1,5 +1,5 @@
 # Records missing audio. Push a commit with [audio] in its message to a branch: the texts that
-# have no recording yet are spoken, checked and committed to the same branch as MP3 files.
+# have no recording yet are spoken (with [pages] as well: only those of the pages, not the words to keep with "+"), checked and committed to the same branch as MP3 files.
 name: Audio
 on:
   push:
@@ -23,7 +23,7 @@ jobs:
       - id: todo
         name: List missing recordings
         run: |
-          node scripts/audio/index.mjs --todo > todo.json
+          node scripts/audio/index.mjs --todo ${{ contains(github.event.head_commit.message, '[pages]') && '--pages' || '' }} > todo.json
           node -e "
             const n = JSON.parse(require('fs').readFileSync('todo.json')).length;
             const total = Math.min(18, Math.ceil(n / 60));

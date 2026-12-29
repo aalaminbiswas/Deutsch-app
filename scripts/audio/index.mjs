@@ -1,6 +1,7 @@
 // Keeps audio/ in step with the texts in data/.
 //   node scripts/audio/index.mjs           remove unused recordings, write data/audio-index.js
 //   node scripts/audio/index.mjs --todo    print the missing recordings as JSON for generate.py
+//   node scripts/audio/index.mjs --todo --pages    the same without the thousands of words that can be kept with "+"
 //
 // fixes.json corrects a recording that sounds wrong: { "Text": { "take": 2, "say": "Text as it should be read" } }.
 // Raise "take" to have it recorded again; "say" and "voice" are optional.
@@ -18,15 +19,15 @@ for (const text of Object.keys(fixes)) if (!known.has(text)) throw new Error(`fi
 // "sich informieren (über)" and "denken an + Akk." are read without the grammar note, "hell / dunkel" and "schreib … mit" with a pause.
 const readAloud = (text) => text.replace(/\s*\([^)]*\)/g, (m) => (text.length > 60 ? m : '')).replace(/\s*\+ (Akk|Dat)\.?/g, '').replace(/ \/ /g, ', ').replace(/(\S) … (?=\S)/g, '$1, ');
 
-const wanted = texts.map(({ key, text, voice, say }) => {
+const wanted = texts.map(({ key, text, voice, say, exact, kept }) => {
   const fix = fixes[text] || {};
-  return { name: fix.take > 1 ? `${key}.${fix.take}` : key, text, say: fix.say || say || readAloud(text), voice: fix.voice || voice };
+  return { name: fix.take > 1 ? `${key}.${fix.take}` : key, text, say: fix.say || say || readAloud(text), voice: fix.voice || voice, exact, kept };
 });
 const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)) : [];
 const have = new Set(files);
 
 if (process.argv.includes('--todo')) {
-  console.log(JSON.stringify(wanted.filter((w) => !have.has(w.name))));
+  console.log(JSON.stringify(wanted.filter((w) => !have.has(w.name) && !(w.kept && process.argv.includes('--pages')))));
 } else {
   const names = new Set(wanted.map((w) => w.name));
   const missing = wanted.filter((w) => !have.has(w.name));

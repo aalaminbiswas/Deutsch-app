@@ -27,6 +27,7 @@ import { wake } from './couple.js';
 import { viewExamHome, clickExamHome } from './screens/exam-home.js';
 import { viewMore } from './screens/more.js';
 import { viewTalks } from './screens/talks.js';
+import { viewSounds, viewSound, bindSound } from './screens/sounds.js';
 import { viewReport } from './screens/report.js';
 import { viewHowto, bindHowto, clickHowto } from './screens/howto.js';
 import { viewCheats, viewCheat, bindCheat } from './screens/cheats.js';
@@ -76,6 +77,7 @@ function route() {
   else if (a === 'settings') html = viewSettings();
   else if (a === 'more') html = viewMore();
   else if (a === 'talks') html = viewTalks();
+  else if (a === 'sounds') html = b ? viewSound(b) : viewSounds();
   else if (a === 'report') html = viewReport(b);
   else if (a === 'howto') html = viewHowto(b);
   else if (a === 'cheats') { html = c === 'test' ? viewTest(b) : b ? viewCheat(b) : viewLibrary(); nav = 'library'; } // #/cheats: old links
@@ -137,6 +139,7 @@ function afterRender(parts) {
   else if (a === 'cheats' && b) bindCheat(app, b, render);
   if (a === 'level' && e === 'test') bindTest(app, d, `#/level/${b}/${c}/${d}`);
   else if (a === 'level' && d) bindItem(app, parts, render);
+  if (a === 'sounds' && b) bindSound(app, b);
   if (a === 'exam') bindExam(parts, render);
   if (a === 'search') bindSearch(app);
   if (a === 'howto') bindHowto();
@@ -155,7 +158,7 @@ document.addEventListener('click', (e) => {
   const back = e.target.closest('[data-back-to]');
   if (back) { goBackTo(back.dataset.backTo); return; }
   const sayBtn = e.target.closest('[data-say]');
-  if (sayBtn) { playOn(sayBtn, sayBtn.dataset.say); return; }
+  if (sayBtn) { playOn(sayBtn, [{ t: sayBtn.dataset.say, v: sayBtn.dataset.voice }]); return; }
   const linesBtn = e.target.closest('[data-lines]');
   if (linesBtn) { playOn(linesBtn, JSON.parse(linesBtn.dataset.lines).map((x) => ({ t: x }))); return; }
   CLICKS.some((click) => click(e, render));

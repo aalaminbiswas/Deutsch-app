@@ -5,6 +5,7 @@ import DIALOGS from '../../data/dialogs/index.js';
 import STORIES from '../../data/stories/index.js';
 import TALKS from '../../data/talks/index.js';
 import DRILLS from '../../data/drills.js';
+import SOUNDS, { VOICES } from '../../data/sounds.js';
 import fs from 'node:fs';
 import { pageTexts, pageSentences, longTexts } from '../page-texts.mjs';
 import { keptWords, longSentences } from '../kept-words.mjs';
@@ -38,10 +39,10 @@ export function cast(speakers) {
 
 export function collectTexts() {
   const out = new Map();
-  const add = (text, voice = 'lena', say = undefined) => {
+  const add = (text, voice = 'lena', say = undefined, more = {}) => {
     const t = spokenText(text || ''); if (!t) return;
     const key = audioKey(t);
-    if (!out.has(key)) out.set(key, { key, text: t, voice, say });
+    if (!out.has(key)) out.set(key, { key, text: t, voice, say, ...more });
     else if (out.get(key).text !== t) throw new Error(`same key for "${t}" and "${out.get(key).text}"`);
   };
   const conversation = (lines) => { const who = cast([...new Set(lines.map((l) => l.s))]); lines.forEach((l) => add(l.t, who[l.s])); };
@@ -86,8 +87,10 @@ export function collectTexts() {
   for (const d of Object.values(DRILLS).flat()) add(d.model ? d.model.de : d.de);
   pageSentences([...pageTexts().questions, ...longTexts().questions]).forEach((s) => add(s));
   for (const { data } of LEVELS) for (const part of data.exams.flatMap((e) => e.sections).flatMap((s) => s.parts)) { if (part.text) add(filledText(part)); if (part.model) add(part.model); }
+  // The pronunciation game: every word in every voice, and it has to be understood exactly.
+  for (const word of new Set(SOUNDS.flatMap((g) => g.pairs.flatMap((p) => p.map(([de]) => de))))) for (const voice of VOICES) add(`${word}@${voice}`, voice, word, { exact: true });
   // The review of words that were kept with "+".
-  [...keptWords(), ...longSentences()].forEach((s) => add(s));
+  [...keptWords(), ...longSentences()].forEach((s) => add(s, 'lena', undefined, { kept: true }));
   add('Guten Tag! Ich lerne Deutsch.');
   return [...out.values()];
 }

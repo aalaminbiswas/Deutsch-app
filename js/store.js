@@ -23,6 +23,7 @@ function fresh() {
     streak: { last: null, count: 0, best: 0, days: {} }, // days: date -> activity count
     daily: { goal: 5, learned: {}, levels: ['b1', 'b2'], tenses: {} }, // word rounds: wordId -> date learned; levels = an earlier choice, now only the first level shown on the path; tenses = verb -> how many tenses after the present were shown
     selfcheck: {},   // task id or 'exam/section-part' -> { ticked, of, at }
+    sounds: {},      // pronunciation game: group -> { best (percent), tries, at }
     tests: {},       // cheat sheet or library topic -> { best, last (percent), tries, passedAt, wrong: [question], n, at }: see js/big-test.js
     plan: null,      // today's plan: see js/game/plan.js
     mistakes: {}, // notebook: see js/game/mistakes.js
@@ -42,6 +43,7 @@ function migrate(s) {
   out.tests = { ...(s.cheats || {}), ...(s.tests || {}) }; // called cheats for a short time
   delete out.cheats;
   delete out.steps; // the place in the story cards of a sheet, which are gone
+  out.sounds = { ...(s.sounds || {}) };
   out.shares = { ...(s.shares || {}) };
   out.mistakes = { ...(s.mistakes || {}) };
   out.game = { ...f.game, ...(s.game || {}) };
@@ -105,6 +107,11 @@ export const store = {
   saveTest(id, data) {
     state.tests[id] = { ...state.tests[id], ...data, at: Date.now() };
     if (data.passedAt) state.done[id] = state.done[id] || { at: Date.now() };
+    this.touch(); this.save();
+  },
+  saveSound(id, percent) {
+    const before = state.sounds[id];
+    state.sounds[id] = { best: Math.max(before?.best || 0, percent), tries: (before?.tries || 0) + 1, at: Date.now() };
     this.touch(); this.save();
   },
   saveExam(id, result) {

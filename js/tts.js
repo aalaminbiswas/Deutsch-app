@@ -11,6 +11,8 @@ export const AUDIO_MB = MB;
 // A recording is named "key" or "key.2" for a newer take of the same text.
 const clips = new Map(CLIPS.map((name) => [name.split('.')[0], name]));
 const clipOf = (text) => clips.get(audioKey(text));
+// A line { t, v } wants the recording of one certain voice (the pronunciation game has every word in all voices).
+const clipOfLine = (l) => (l.v && clips.get(audioKey(`${l.t}@${l.v}`))) || clipOf(l.t);
 // Has this text been recorded, or would the phone's own voice have to read it?
 export const isRecorded = (text) => !!clipOf(text);
 const url = (name) => `audio/${name}.mp3`;
@@ -131,7 +133,7 @@ export async function speak(input, { place, onend, from = 0, onready } = {}) {
     player.src = SILENCE;
     player.play().catch(() => {});
   }
-  let blobs = lines.map((l) => { const name = clipOf(l.t); return name ? loadClip(name) : null; });
+  let blobs = lines.map((l) => { const name = clipOfLine(l); return name ? loadClip(name) : null; });
   const whole = place && await inPlace(lines.map((l) => l.t), await Promise.all(blobs), lines.map((l) => l.early || 0), place);
   if (current !== run) return;
   if (whole) blobs = [whole];
@@ -147,7 +149,7 @@ export async function speak(input, { place, onend, from = 0, onready } = {}) {
     if (current !== run) return;
     // The phone's own voice only reads what has no recording (words the learner typed). If a recording
     // cannot be loaded or played, the learner is told so instead of hearing a robot.
-    if (!blob && !clipOf(lines[run.i].t)) await speakLine(lines[run.i].t, speakers.indexOf(lines[run.i].s || ''), run);
+    if (!blob && !clipOfLine(lines[run.i])) await speakLine(lines[run.i].t, speakers.indexOf(lines[run.i].s || ''), run);
     else if (!blob) { fail(run); return; } else {
       try { await playClip(blob, run, at); } catch { if (current === run) { fail(run); return; } }
     }

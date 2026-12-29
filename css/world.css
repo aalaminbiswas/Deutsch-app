@@ -143,10 +143,10 @@ a.plan-item:active { transform: translateY(4px); }
 
 /* ---------- Mehr: nine tiles on one screen ---------- */
 .more-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; }
-.more-tile:first-child { grid-column: 1 / -1; }
+.more-tile:first-child { grid-column: span 2; }
 .more-tile { display: grid; align-content: start; gap: 9px; text-align: center; animation: arrive .45s cubic-bezier(.2, 1.4, .4, 1) backwards; animation-delay: calc(var(--i) * 40ms); }
 .more-tile .tile-icon { width: 100%; height: clamp(76px, 14.5dvh, 116px); border-radius: 26px; box-shadow: 0 6px 0 var(--d); transition: transform .08s, box-shadow .08s; } .more-tile .ico { width: 46px; height: 46px; stroke-width: 2; }
-.more-tile:first-child .tile-icon { height: clamp(62px, 12dvh, 100px); }
+.more-tile:nth-child(-n + 2) .tile-icon { height: clamp(62px, 12dvh, 100px); }
 .more-tile:active .tile-icon { transform: translateY(6px); box-shadow: none; }
 .more-tile b { font-size: .98rem; font-weight: 700; line-height: 1.2; }
 @keyframes arrive { from { opacity: 0; transform: translateY(24px) scale(.94); } }

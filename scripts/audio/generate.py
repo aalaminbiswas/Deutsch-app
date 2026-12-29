@@ -62,7 +62,11 @@ def lighter_decoder(tts, prompts):
 letters = lambda s: re.sub(r"[^a-zäöüß0-9]", "", s.lower().replace("ß", "ss"))
 
 
-def score(wav, text, asr):
+# Single words are often written down as figures.
+FIGURES = {"4": "vier", "8": "acht"}
+
+
+def score(wav, text, asr, exact=False):
     """How well speech recognition understands the recording, 0 to 1."""
     if len(wav) < RATE * 0.2:
         return 0.0
@@ -70,8 +74,13 @@ def score(wav, text, asr):
     x = np.interp(np.arange(0, len(wav), RATE / 16000), np.arange(len(wav)), wav).astype(np.float32)
     segments, _ = asr.transcribe(np.pad(x, 4000), language="de", beam_size=5, condition_on_previous_text=False)
     heard = " ".join(s.text for s in segments)
+    if exact:  # Mutter or Mütter: one other letter is another word
+        found = letters(heard)
+        if FIGURES.get(found, found) == letters(text):
+            return 1.0
     ratio = difflib.SequenceMatcher(None, letters(text), letters(heard), autojunk=False).ratio()
-    return ratio * min(1, longest / seconds)
+    ratio *= min(1, longest / seconds)
+    return min(ratio, GOOD - 0.01) if exact else ratio
 
 
 def save(wav, path):
@@ -84,7 +93,7 @@ def main():
     todo, out = json.loads(Path(sys.argv[1]).read_text()), Path(sys.argv[2])
     shard, shards = map(int, (sys.argv[3] if len(sys.argv) > 3 else "1/1").split("/"))
     out.mkdir(exist_ok=True)
-    jobs = [{"clip": c["name"], "voice": c["voice"], "n": n, "text": p} for c in todo for n, p in enumerate(pieces(c["say"]))]
+    jobs = [{"clip": c["name"], "voice": c["voice"], "n": n, "text": p, "exact": c.get("exact", False)} for c in todo for n, p in enumerate(pieces(c["say"]))]
     clips = {c["name"]: c for c in todo}
     order = {name: i for i, name in enumerate(clips)}
     jobs = [j for j in jobs if order[j["clip"]] % shards == shard - 1]
@@ -121,7 +130,7 @@ def main():
                 assert rate == RATE
                 for j, wav in zip(group, wavs):
                     wav = trim(wav)
-                    s = score(wav, j["text"], asr)
+                    s = score(wav, j["text"], asr, j["exact"])
                     if s > j.get("score", -1):
                         j["score"], j["wav"] = s, wav
             print(f"  {min(i + BATCH, len(open_jobs))}/{len(open_jobs)} after {time.time() - start:.0f} s", flush=True)
@@ -137,7 +146,7 @@ def main():
         save(wav, out / f"{name}.mp3")
         worst = min(j["score"] for j in parts)
         if worst < GOOD:
-            doubtful.append((worst, name, clip["say"]))
+            doubtful.append((worst, name, clip["text"] if clip.get("exact") else clip["say"]))
     print(f"{seconds:.0f} s of audio in {time.time() - start:.0f} s, {len(doubtful)} doubtful")
     report = "".join(f"doubtful {s:.2f} {name} {text[:120]}\n" for s, name, text in sorted(doubtful))
     print(report)
