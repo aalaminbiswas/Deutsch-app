@@ -1,5 +1,6 @@
 // Entry point: picks the screen for the address, draws it and passes clicks on.
 import { store } from './store.js';
+import { myLevel } from './my-level.js';
 import { t, lang, forgetTexts, translateTexts } from './i18n.js';
 import { stop, speed, nextSpeed } from './tts.js';
 import { playOn } from './play-button.js';
@@ -11,7 +12,7 @@ import { listenForWhy } from './game/why.js';
 import { viewPath, bindPath, showCurrent, viewUnit } from './game/path-view.js';
 import { catchUpGrammar } from './game/progress.js';
 import { textReady, loadText } from './game/story-text.js';
-import { mountPlayer, unmountPlayer } from './game/player.js';
+import { mountPlayer, unmountPlayer, listenForKeys } from './game/player.js';
 import { viewLibrary, viewLevel, viewSection, viewItem, bindItem, clickLibrary } from './screens/library.js';
 import { viewExam, bindExam, clickExam, stopTimer, leaveExam } from './screens/exam.js';
 import { discardRecording } from './game/recorder.js';
@@ -32,7 +33,7 @@ import { viewCheats, viewCheat, bindCheat } from './screens/cheats.js';
 import { keepQuiz } from './screens/quiz.js';
 import { viewTest, bindTest } from './screens/big-test.js';
 import { viewInfoList, viewInfo } from './screens/info.js';
-import { follow, goBackTo } from './trail.js';
+import { follow, goBackTo, replacePage, canGoBack } from './trail.js';
 import { watchKeyboard } from './typing.js';
 import { clickLevel, lockedLevel, sayChanged, tellOffline, viewLocked } from './switch-level.js';
 
@@ -96,7 +97,9 @@ function waitForText() {
   });
 }
 
+let day = ''; // when the page was drawn
 function render() {
+  day = store.today();
   if (!textReady() && WITH_TEXT.includes(location.hash.split('/')[1])) { shown = null; waitForText(); return; }
   stop();
   forgetTexts();
@@ -162,15 +165,31 @@ document.addEventListener('change', (e) => changeSettings(e, render));
 document.addEventListener('contextmenu', (e) => { if (e.pointerType !== 'mouse' && e.target.closest?.('a, button')) e.preventDefault(); });
 // Lernweg tapped while the map is open: back to the unit the learner is in.
 document.querySelector('.bottomnav [data-nav="path"]').onclick = (e) => { if (location.hash === '#/path') { e.preventDefault(); showCurrent(app); } };
-document.getElementById('backBtn').onclick = () => (history.length > 1 ? history.back() : (location.hash = '#/'));
+document.getElementById('backBtn').onclick = () => (canGoBack() ? history.back() : replacePage('#/'));
 document.getElementById('themeBtn').onclick = () => {
   const cur = document.documentElement.dataset.theme; store.setting('theme', cur === 'dark' ? 'light' : 'dark'); applyTheme();
 };
 window.addEventListener('hashchange', () => { follow(); if (!location.hash.startsWith('#/exam')) leaveExam(); discardRecording(); stopListening(); window.scrollTo(0, 0); render(); });
+// The app comes back to the front, maybe on another day, or after something was done in a second window.
+// Only the main pages are drawn again: nobody loses a half-done task or a text.
+function wakeUp() {
+  const news = store.sync();
+  if (!news && day === store.today()) return;
+  const [a = '', b] = location.hash.replace(/^#\/?/, '').split('/');
+  if (b || !(TABS[a] || ['mistakes', 'report'].includes(a))) return;
+  if (news && store.get().settings.myLevel !== myLevel) { location.reload(); return; }
+  if (news) applyTheme();
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wakeUp(); });
+window.addEventListener('focus', wakeUp);
+window.addEventListener('storage', wakeUp);
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme); // the phone turns dark in the evening
 migrateProgress();
 localStorage.removeItem('deutsch-app:start'); // the start screen of the design before
 catchUpGrammar();
 listenForTaps();
+listenForKeys();
 listenForWhy(setLang);
 applyTheme();
 follow();

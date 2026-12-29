@@ -8,6 +8,16 @@ const mayCut = !/iPhone|iPad|iPod/.test(navigator.userAgent || '') && !(navigato
 const SILENT_AFTER = 9000; // ms without any sign from the service
 const LONGEST = 60000;
 
+// Chrome on Android hands out a long talk again and again from its beginning: 'ich', 'ich bin', 'ich bin müde'.
+// A part that begins with everything before it takes its place; other parts are put behind it.
+export function joinParts(parts) {
+  const plain = (s) => s.toLowerCase().replace(/[.,?!]/g, '').replace(/\s+/g, ' ').trim();
+  return parts.map((p) => p.trim()).filter(Boolean).reduce((said, part) => {
+    const [a, b] = [plain(said), plain(part)];
+    return b === a || b.startsWith(`${a} `) ? part : `${said} ${part}`.trim();
+  }, '');
+}
+
 let session = null; // the running one: { rec, cancel, ended }
 let failures = 0;
 let blocked = ''; // why it cannot be used until the app is opened again
@@ -44,7 +54,7 @@ export async function listen({ onText = () => {}, onEnd, long = false }) {
     if (over) return;
     alive();
     const parts = [...e.results];
-    const best = parts.map((p) => p[0].transcript.trim()).join(' ').trim();
+    const best = joinParts(parts.map((p) => p[0].transcript));
     if (!best) return;
     // Other guesses only make sense when the whole sentence came as one part.
     texts = parts.length === 1 ? [...parts[0]].map((a) => a.transcript.trim()).filter(Boolean) : [best];

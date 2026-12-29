@@ -28,7 +28,7 @@
 body.playing { padding-bottom: 0; }
 body.playing .topbar, body.playing .bottomnav { display: none; }
 body.playing main { padding: 0; }
-.player { min-height: calc(100dvh - var(--sat)); display: flex; flex-direction: column; }
+.player { min-height: calc(100dvh - var(--sat)); padding-bottom: var(--keyboard, 0px); display: flex; flex-direction: column; }
 .player-top { display: flex; align-items: center; gap: 12px; padding: 12px 20px; position: sticky; top: var(--sat); background: var(--bg); z-index: 5; }
 .player-top .bar { flex: 1; height: 18px; }
 .player-top .icon-btn { width: 44px; height: 44px; }
@@ -36,7 +36,7 @@ body.playing main { padding: 0; }
 .stage.locked { pointer-events: none; }
 .stage.locked .say { pointer-events: auto; }
 .ex-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 16px; }
-.player-foot { position: sticky; bottom: 0; padding: 14px 20px calc(16px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+.player-foot { position: sticky; bottom: var(--keyboard, 0px); z-index: 4; padding: 14px 20px calc(16px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
 .player-foot.idle { border: none; padding: 0; }
 .player-foot.ok { background: var(--ok-soft); border-color: transparent; --lv: var(--ok); }
 .player-foot.bad { background: var(--bad-soft); border-color: transparent; --lv: var(--bad); }

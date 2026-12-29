@@ -3,7 +3,7 @@ import './setup.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-const { pack, unpack, saveLesson, loadLesson, pausedAt, allPaused, dropLesson, dropAllLessons } = await import('../js/game/paused.js');
+const { pack, unpack, saveLesson, loadLesson, pausedAt, allPaused, dropLesson } = await import('../js/game/paused.js');
 const { UNITS, unitsOf } = await import('../js/game/units.js');
 const { exercisesFor } = await import('../js/game/player.js');
 const { currentStep } = await import('../js/game/progress.js');
@@ -45,7 +45,7 @@ test('a broken lesson starts again, and only the newest ones are kept', () => {
   assert.ok(loadLesson('u/19'));
   assert.equal(loadLesson('u/0'), null);
   assert.equal(localStorage.getItem('draft:lesson:u/0'), null);
-  dropAllLessons();
+  Object.keys(allPaused()).forEach(dropLesson);
   assert.deepEqual(allPaused(), {});
 });
 
@@ -53,6 +53,6 @@ test('the path goes on in the unit whose lesson was left', () => {
   const unit = unitsOf('b1')[6];
   saveLesson(`${unit.id}/${unit.steps[0].key}`, 0.5, { queue: [{ type: 'intro' }], at: 1 });
   assert.equal(currentStep('b1').unit, unit);
-  dropAllLessons();
+  Object.keys(allPaused()).forEach(dropLesson);
   assert.notEqual(currentStep('b1').unit, unit);
 });

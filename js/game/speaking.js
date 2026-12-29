@@ -94,7 +94,7 @@ const marked = (words) => words.map((w) => `<span class="${w.ok ? 'hit' : 'miss'
 
 // onScore(true | false): once, when the learner goes on. Not called when nothing could be judged.
 // e.models: several ways to say the same; the one closest to what was heard is compared (js/game/live.js).
-export function bindSpeakScreen(e, { stage, foot, next, onScore }) {
+export function bindSpeakScreen(e, { stage, foot, next, onScore, onSkip = () => {} }) {
   const $ = (sel) => stage.querySelector(sel);
   const target = $('[data-target]'); const hint = $('[data-hint]');
   const reveal = () => { target.hidden = false; const also = $('[data-also]'); if (also) also.hidden = false; $('[data-secret]')?.remove(); hint?.remove(); };
@@ -102,7 +102,7 @@ export function bindSpeakScreen(e, { stage, foot, next, onScore }) {
   const leave = () => { stopListening(); discardRecording(); next(); };
   const skip = () => {
     foot(t('go_on'), leave, { disabled: true, extra: `<button class="hint-btn say-skip" data-skip>${t('say_skip')}</button>` });
-    stage.parentElement.querySelector('[data-skip]').onclick = leave;
+    stage.parentElement.querySelector('[data-skip]').onclick = () => { onSkip(); leave(); };
   };
   const self = () => foot(t('said_it'), e.type === 'sayfree' ? model : () => { if (target.hidden) { target.innerHTML = `${esc(e.line[0])} ${say(e.line[0])}`; reveal(); foot(t('go_on'), leave); } else leave(); });
 

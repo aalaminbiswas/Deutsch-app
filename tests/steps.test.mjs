@@ -83,8 +83,8 @@ test('an exception is short: one or two paragraphs and at most two sentences', (
   }
 });
 
-test('every A1 and B1 sheet has its pile of exceptions, below its tables', () => {
-  for (const c of CHEATS.filter((x) => x.lvl !== 'a2')) {
+test('every other A1 and B1 sheet has its pile of exceptions, below its tables', () => {
+  for (const c of CHEATS.filter((x) => x.lvl !== 'a2' && !STEPS[x.id])) {
     assert.ok(ALL[c.id]?.parts.length >= 2 && ALL[c.id].parts.every((x) => x.kind === 'x'), c.id);
     const html = viewCheat(c.id);
     assert.deepEqual(html.split('data-deck="').slice(1).map((x) => x[0]), ['x'], c.id);

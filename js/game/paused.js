@@ -43,7 +43,6 @@ export function dropLesson(id) {
   delete all[id];
   localStorage.removeItem(keyOf(id)); localStorage.setItem(INDEX, JSON.stringify(all));
 }
-export function dropAllLessons() { Object.keys(index()).forEach(dropLesson); }
 
 export function saveLesson(id, share, lesson) {
   const all = index(); delete all[id];

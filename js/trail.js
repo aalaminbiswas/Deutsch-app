@@ -17,6 +17,7 @@ export function follow() {
   }
   pages[at] = here(); save();
 }
+export const canGoBack = () => at > 0;
 // Another page in place of this one.
 export function replacePage(to) {
   history.replaceState({ at }, '', to);

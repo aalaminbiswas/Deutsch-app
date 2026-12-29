@@ -8,6 +8,7 @@ import { LEVELS } from '../../data/levels.js';
 import { whyOf, diagnose, ruleById, parse, verbPlace } from './why-data.js';
 import { tokens } from './exercises.js';
 import { icon } from '../icons.js';
+import { closeOnBack } from '../close.js';
 
 const W = {
   title: ['বাক্যটা এভাবে কেন?', 'Why is it built this way?'],
@@ -88,7 +89,7 @@ export const whyButton = (de, { given = '', wrong = false } = {}) => (whyOf(de) 
 let sheet = null; // { el, de, given, from }
 export function closeWhy() {
   if (!sheet) return;
-  sheet.el.remove(); sheet.from?.focus?.({ preventScroll: true });
+  sheet.done(); sheet.el.remove(); sheet.from?.focus?.({ preventScroll: true });
   sheet = null;
 }
 function draw() { sheet.el.innerHTML = sheetHTML(sheet.de, sheet.given); }
@@ -97,7 +98,7 @@ function openWhy(de, given, from) {
   const el = document.createElement('div');
   el.className = `sheet lv-${/\blv-(a2|b1|b2)\b/.exec(from.closest('.player')?.className)?.[1] || 'b1'}`;
   document.body.append(el);
-  sheet = { el, de, given, from };
+  sheet = { el, de, given, from, done: closeOnBack(closeWhy) };
   draw();
   el.querySelector('[data-why-close]').focus({ preventScroll: true });
 }

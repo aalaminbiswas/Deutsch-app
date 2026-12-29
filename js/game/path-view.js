@@ -12,6 +12,7 @@ import { mapSVG, mapHeight, stopAt, riversOf, BOAT, GONDOLA, cars } from './map.
 import { startTraffic } from './traffic.js';
 import { simple } from '../look.js';
 import { levelButtons } from '../switch-level.js';
+import { closeOnBack } from '../close.js';
 
 // Each kind of step has its own line icon.
 const STEP_ICON = { words: 'words', listen: 'ear', read: 'speaker', phone: 'phone', chat: 'chat', story: 'book', grammar: 'grammar', drill: 'drill', hear: 'ear', say: 'mic', live: 'group', talk: 'talk', boss: 'trophy' };
@@ -73,6 +74,10 @@ export function viewPath() {
   <div class="sheet" id="stepSheet" hidden></div>`;
 }
 
+let unwatch = null; // set while the sheet is open
+function showSheet(sheet) { sheet.hidden = false; unwatch ??= closeOnBack(() => hideSheet(sheet)); }
+function hideSheet(sheet) { sheet.hidden = true; unwatch?.(); unwatch = null; }
+
 // The steps of a unit come up from below. The step that is next has its own big button.
 function openUnit(root, unit) {
   const cur = currentStep(unit.lvl);
@@ -82,7 +87,7 @@ function openUnit(root, unit) {
   sheet.innerHTML = `<div class="sheet-body unit-sheet" role="dialog" aria-label="${esc(unitName(unit))}"><div class="unit-top"><div class="grow"><div class="muted small">${unitLabel(unit)}${unit.side ? '' : ` / ${unit.of}`} · <span lang="de">${esc(unit.de)}</span></div><h2>${esc(unitName(unit))}</h2></div><button class="icon-btn" data-close aria-label="${t('go_back')}">${icon('x')}</button></div>
     <ol class="steps">${unit.steps.map((s) => stepHTML(unit, s, s === next)).join('')}</ol>
     <div class="unit-foot">${next ? `<a class="btn game block" href="#/play/${unit.id}/${next.key}">${icon('play')} ${t(pausedStep(unit, next) ? 'continue' : 'start')}</a>` : ''}<a class="btn block" href="#/unit/${unit.id}">${icon('words')} ${t('guide')}</a></div></div>`;
-  sheet.hidden = false;
+  showSheet(sheet);
   const here = sheet.querySelector('.step.here'); const list = sheet.querySelector('.steps');
   if (here) list.scrollTop = here.offsetTop - list.clientHeight / 2;
 }
@@ -103,7 +108,7 @@ function openSheet(root, unit, step) {
   sheet.className = `sheet lv-${unit.lvl}`;
   sheet.innerHTML = `<div class="sheet-body"><div class="muted small">${unitLabel(unit)} · ${esc(unit.de)}</div><h2>${esc(stepTitle(unit, step))}</h2>${step.first && state !== 'locked' ? `${storySoFar(unit)}<p>${esc(L(unit.story.about))}</p>` : ''}<p>${esc(about)}</p>
     ${state === 'locked' ? '' : `<a class="btn game block" href="#/play/${unit.id}/${step.key}">${half ? `${t('continue')} (${Math.round(half.share * 100)}%)` : state === 'done' ? t('play_again') : t('start')}</a>`}<button class="btn block" data-back="${unit.id}">${t('go_back')}</button></div>`;
-  sheet.hidden = false;
+  showSheet(sheet);
 }
 
 // The couple hops along to the stop that was tapped, then its steps open.
@@ -119,7 +124,7 @@ function walkTo(root, i, n, then) {
 export function showCurrent(root, { arrive = false } = {}) {
   const at = root.querySelector('.stop.now') || root.querySelector('.stop:last-of-type');
   if (!at) return;
-  root.querySelector('#stepSheet').hidden = true;
+  hideSheet(root.querySelector('#stepSheet'));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const top = window.scrollY + at.getBoundingClientRect().top - window.innerHeight * 0.6;
   if (arrive) { // the last bit of the way is seen, from whichever side has room for it
@@ -149,9 +154,9 @@ export function bindPath(root, rerender) {
     if (node) { const [uid, key] = node.dataset.node.split('/'); const unit = unitById(uid); openSheet(root, unit, unit.steps.find((s) => s.key === key)); return; }
     const back = e.target.closest('[data-back]');
     if (back) { openUnit(root, unitById(back.dataset.back)); return; }
-    if (e.target.id === 'stepSheet' || e.target.closest('[data-close]')) e.currentTarget.hidden = true;
+    if (e.target.id === 'stepSheet' || e.target.closest('[data-close]')) hideSheet(e.currentTarget);
   });
-  document.onkeydown = (e) => { const sheet = root.querySelector('#stepSheet'); if (e.key === 'Escape' && sheet) sheet.hidden = true; };
+  document.onkeydown = (e) => { const sheet = root.querySelector('#stepSheet'); if (e.key === 'Escape' && sheet) hideSheet(sheet); };
 }
 
 export function viewUnit(id) {

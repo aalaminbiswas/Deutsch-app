@@ -1,6 +1,5 @@
 // Settings: language, look, day or night, speech, backup and reset.
 import { store } from '../store.js';
-import { dropAllLessons } from '../game/paused.js';
 import { t, lang } from '../i18n.js';
 import { ttsAvailable, hasGermanVoice, audioStatus, downloadAudio, AUDIO_MB, SPEEDS } from '../tts.js';
 import { toast, bar } from '../ui.js';
@@ -28,7 +27,7 @@ export function viewSettings() {
     <div class="card"><p class="muted small">${t('audio_note').replace('{mb}', AUDIO_MB)}</p><div data-audio-box></div></div>` : ''}
     <div class="section-title"><h2>${t('backup')}</h2></div>
     <div class="card"><p class="muted small">${lang() === 'bn' ? 'তোমার প্রোগ্রেস শুধু এই ফোনে সেভ থাকে। ফোন বদলানোর আগে ব্যাকআপ ফাইল ডাউনলোড করে রাখো।' : 'Your progress is stored only on this device. Download a backup before switching phones.'}</p>
-      <div class="btn-row"><button class="btn ghost" data-export>⬇ ${t('export')}</button><label class="btn ghost">⬆ ${t('import')}<input type="file" accept="application/json" data-import hidden></label></div>
+      <div class="btn-row"><button class="btn ghost" data-export>⬇ ${t('export')}</button><label class="btn ghost">⬆ ${t('import')}<input type="file" accept=".json,application/json,application/octet-stream,text/plain" data-import hidden></label></div>
       <div class="btn-row"><button class="btn ghost" style="color:var(--bad)" data-reset>${t('reset')}</button></div></div>
     <p class="muted small" style="text-align:center;margin-top:20px">Deutsch A2–B2 · v2.0</p></section>`;
 }
@@ -79,11 +78,12 @@ export function clickSettings(e, render) {
     return true;
   }
   if (!e.target.closest('[data-reset]')) return false;
-  if (confirm(t('reset_q'))) { store.reset(); dropAllLessons(); restart(render); }
+  if (confirm(t('reset_q'))) { store.reset(); localStorage.removeItem('deutsch-app:heute'); restart(render); }
   return true;
 }
 export function changeSettings(e, render) {
   const file = e.target.matches('[data-import]') && e.target.files[0];
   if (!file) return;
+  e.target.value = ''; // so that the same file can be chosen again
   file.text().then((txt) => { try { store.importJSON(txt); applyTheme(); toast('✓'); restart(render); } catch { toast('Datei ungültig'); } });
 }

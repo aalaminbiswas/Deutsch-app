@@ -1,7 +1,7 @@
 // The word tab: the garden of learned words, the next round of cards, own words, and the settings for new words.
 import { store } from '../store.js';
 import { t } from '../i18n.js';
-import { addCustom } from '../srs.js';
+import { addCustom, findCustom, changeCustom, dropCustom } from '../srs.js';
 import { wordById } from '../../data/words/index.js';
 import { STAGES, garden, dueWords, newWords, learnedToday } from '../game/round.js';
 import { WORD_LEVELS } from '../../data/levels.js';
@@ -46,14 +46,18 @@ export function viewGarden() {
     ${[2, 1, 0].map((s) => `<h2>${STAGES[s]} ${t(`stage_${s}`)} (${beds[s].length})</h2>${beds[s].length ? `<div class="chips">${beds[s].map((w) => chip(w)).join('')}</div>` : `<p class="muted small">${t(`stage_${s}_none`)}</p>`}`).join('')}</section>`;
 }
 
+let editing = null; // id of the own word that is being corrected
 export function viewOwn() {
   const { custom } = store.get().srs;
-  return `<section class="fade-in"><h1>${t('add_word')}</h1>
-    <form class="card" id="addWord"><label class="lbl" for="own-de">Deutsch</label><input class="input" id="own-de" name="de" required lang="de" autocapitalize="off" placeholder="z. B. die Erfahrung, -en">
-      <label class="lbl" for="own-meaning">${t('meaning')}</label><input class="input" id="own-meaning" name="meaning" required>
-      <label class="lbl" for="own-ex">${t('own_example')}</label><input class="input" id="own-ex" name="ex" lang="de">
-      <div class="btn-row"><button class="btn primary block">${t('save')}</button></div></form>
-    ${custom.length ? `<h2 style="margin-top:20px">${t('own_words')} (${custom.length})</h2><div class="list">${[...custom].reverse().map((c) => `<div class="card word-row"><div class="grow"><div class="w" lang="de">${esc(c.de)}</div><div class="m">${esc(c.meaning)}</div></div></div>`).join('')}</div>` : ''}</section>`;
+  const now = custom.find((c) => c.id === editing); if (!now) editing = null;
+  const value = (k) => (now ? ` value="${esc(now[k])}"` : '');
+  return `<section class="fade-in"><h1>${t(now ? 'own_change' : 'add_word')}</h1>
+    <form class="card" id="addWord"><label class="lbl" for="own-de">Deutsch</label><input class="input" id="own-de" name="de" required lang="de" autocapitalize="off" placeholder="z. B. die Erfahrung, -en"${value('de')}>
+      <label class="lbl" for="own-meaning">${t('meaning')}</label><input class="input" id="own-meaning" name="meaning" required${value('meaning')}>
+      <label class="lbl" for="own-ex">${t('own_example')}</label><input class="input" id="own-ex" name="ex" lang="de"${value('ex')}>
+      <div class="btn-row">${now ? `<button type="button" class="btn ghost" data-own-cancel>${t('cancel_edit')}</button>` : ''}<button class="btn primary block">${t('save')}</button></div></form>
+    ${custom.length ? `<h2 style="margin-top:20px">${t('own_words')} (${custom.length})</h2><div class="list">${[...custom].reverse().map((c) => `<div class="card word-row own-row"><div class="grow"><div class="w" lang="de">${esc(c.de)}</div><div class="m">${esc(c.meaning)}</div>
+      <div class="own-acts"><button class="hint-btn" data-own-edit="${esc(c.id)}">${t('own_edit')}</button><button class="hint-btn" data-own-delete="${esc(c.id)}">${t('own_delete')}</button></div></div></div>`).join('')}</div>` : ''}</section>`;
 }
 export function bindOwn(root, render) {
   const form = root.querySelector('#addWord');
@@ -61,9 +65,20 @@ export function bindOwn(root, render) {
     e.preventDefault();
     const data = new FormData(form); const get = (k) => data.get(k).trim();
     if (!get('de') || !get('meaning')) return;
-    addCustom({ de: get('de'), meaning: get('meaning'), ex: get('ex') });
-    toast(t('added')); render();
+    const word = { de: get('de'), meaning: get('meaning'), ex: get('ex') };
+    const same = findCustom(word.de);
+    if (editing) {
+      if (same && same.id !== editing) dropCustom(same.id); // it was corrected to a word that is there already
+      changeCustom(editing, word); editing = null; toast(t('own_changed'));
+    } else if (same) { changeCustom(same.id, { ...word, ex: word.ex || same.ex }); toast(t('own_there')); } else { addCustom(word); toast(t('added')); }
+    render();
   };
+  const cancel = root.querySelector('[data-own-cancel]'); if (cancel) cancel.onclick = () => { editing = null; render(); };
+  root.querySelectorAll('[data-own-edit]').forEach((b) => { b.onclick = () => { editing = b.dataset.ownEdit; render(); window.scrollTo(0, 0); }; });
+  root.querySelectorAll('[data-own-delete]').forEach((b) => { b.onclick = () => {
+    const word = store.get().srs.custom.find((c) => c.id === b.dataset.ownDelete);
+    if (word && confirm(t('own_delete_q').replace('{w}', () => word.de))) { dropCustom(word.id); render(); }
+  }; });
 }
 
 export function viewWord(id) {

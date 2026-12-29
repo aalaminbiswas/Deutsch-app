@@ -48,6 +48,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; padding: 0; }
+html { overscroll-behavior-y: contain; } /* Android: pulling down does not reload the page in the middle of a task */
 body {
   font-family: var(--font);
   background: var(--bg);
@@ -330,6 +331,7 @@ body.typing .bottomnav { display: none; } /* the keyboard is open, see js/typing
 .word-row { display: flex; gap: 10px; align-items: center; padding: 12px 14px; }
 .word-row .grow .say { display: inline-grid; width: 36px; height: 36px; margin: -6px 0; vertical-align: middle; background: none; }
 .word-row .w { font-weight: 700; }
+.own-acts { display: flex; gap: 22px; margin-bottom: -8px; }
 .word-row .m { font-size: .86rem; color: var(--muted); }
 .art-der { color: #1f66c9; } .art-die { color: #b8326b; } .art-das { color: #0b7a6a; }
 [data-theme="dark"] .art-der { color: #8cc0ff; } [data-theme="dark"] .art-die { color: #ff9fc0; } [data-theme="dark"] .art-das { color: #6fe3d1; }
@@ -547,3 +549,10 @@ table.cheat { width: 100%; border-collapse: collapse; line-height: 1.3; }
 .covered td:not(.cue):not(.seen) { cursor: pointer; background: var(--chip); border-left: 3px solid var(--bg-elev); } .covered td:not(.cue):not(.seen) > * { visibility: hidden; }
 .step-mark { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .step-mark span { padding: 2px 10px; border-radius: 99px; font-weight: 600; }
 @media (max-width: 480px) { .step-part { padding-inline: 12px; } .step-table .cheat-wrap { margin-inline: -8px; } .step-table .cheat th, .step-table .cheat td { padding-inline: 5px; } }
+
+/* Very narrow phones, or a phone set to big letters */
+@media (max-width: 345px) {
+  .topbar { gap: 6px; padding-inline: 12px; } .top-actions { gap: 5px; } .brand-text { display: none; }
+  .lang-btn span { min-width: 30px; padding-inline: 3px; }
+  .bottomnav a { font-size: .62rem; min-width: 0; }
+}
